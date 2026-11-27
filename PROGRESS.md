@@ -292,3 +292,39 @@ Start time: Fri Nov 27 23:16:18 CST 2026 (`date`). Budget ≈ 8 h → no new wor
   This is the first threshold set in the grid that meets both precision targets with the highest
   confident recall; no test images were used.
 - real-v2 overlays done: evidence/real-v2/counts-{proto,new}.json and overlays.
+
+## M6 results complete (05:05)
+- All 3 configurations × 5 test sets done; table: `.venv/bin/python eval/compare_v2.py`
+  (eval/results/compare-v2.md). New-weights Blender: merged eval/results/20261128-042033-bl-new.json
+  from s0/s1 shards. Pipeline thresholds: *-bl-pipe, *-tj-pipe, *-gdansk-single-pipe,
+  *-gdansk-tagged-pipe, evidence/real-v2/counts-pipe.json.
+- Gdańsk tagged (300 photos, 514 boxes): recall 47.3 % in all three configurations (243 matched;
+  17 photos differ per image, sums equal). Detections 5 891 (1024 px) → 7 834 (2048 px), so
+  all-detection precision 4.1 % → 3.1 %; run_eval-style precision 58.8 % → 23.9 % (unmatched
+  detections labelled as a 23-class part: 170 → 775; confident ones 1 → 42 with crop thresholds,
+  4 with pipeline thresholds). Timings shared GPU; new2 resumed after a pause (73 / 233 images with
+  cached segmentation in new2 / pipe; cached images keep their first measured segment time).
+- D-M6-6 Runtime default NOT switched to the 23-class head: the web catalogue/matcher uses 51
+  moulds; a 23-class head would turn 28 catalogue moulds into "other". Added optional env var
+  SAVEBRICK_SHAPE_WEIGHTS in api/server.py (default unchanged, /recognize format unchanged).
+  Upload limit 2048 is live (web/src/api.ts).
+- Processes not started by me and left running: Blender PID 3190 (GUI, started 23:04 before this
+  session), uvicorn on port 8620 (another project, started Nov 20).
+
+## M4 speed table (05:15)
+- scripts/speed_v2.sh → evidence/speed-v2/speed.jsonl / speed.md (fresh process per row, warm-up +
+  1 timed pass, no other GPU job). photos/real 01–03: 20.0 / 26.9 / 26.9 s at both settings
+  (≤1024 px originals, sent unchanged). 2048-px originals, 1024 → 2048 upload: Blender spread
+  10.9 → 15.3 s, Blender crowded 12.6 → 19.4 s, Gdańsk tagged 11.7 → 15.7 s; peak RSS ≈1.0 →
+  1.4–1.9 GB, MPS driver 7.7–8.3 → 10.2–11.9 GB. All < 60 s → tile parameters unchanged.
+- REPORT-v2.md written (Chinese), comparison table from eval/results/compare-v2.md.
+
+## Wrap-up (05:20)
+- D-M7-1 Deleted .tmp/seg-cache (9.2 GB, created tonight by the evaluation runs, regenerable).
+  Project after: see REPORT-v2.md; new data under the 35 GB cap, free disk stayed ≥ 39 GiB.
+- Server option checked through FastAPI TestClient: default loads api/artifacts, with
+  SAVEBRICK_SHAPE_WEIGHTS=weights/shape-pipethr loads that head; /recognize keys unchanged
+  (crowded, detections, image, timings, version), 200 OK on a Blender test image.
+- make test 80/80 (05:16). No savebrick processes left running (checked ports 5273/8273 and
+  pgrep for eval/train/uvicorn/vite). Not mine and left alone: Blender PID 3190 (started 23:04,
+  before this session), uvicorn on :8620 (another project).
