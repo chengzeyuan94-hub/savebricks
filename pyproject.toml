@@ -7,6 +7,7 @@ dependencies = [
     "huggingface-hub>=2.4.0",
     "numpy>=2.5.5",
     "opencv-python-headless>=5.1.0.95",
+    "openexr>=3.3",
     "pillow>=13.0.0",
     "python-multipart>=0.0.34",
     "scikit-learn>=1.9.1",

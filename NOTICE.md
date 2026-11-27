@@ -45,3 +45,10 @@ compatibility of the data formats and parts.
 
 - three.js (MIT) is used to render the meshes; other npm/Python dependencies keep their own
   licences (see `package.json`, `pyproject.toml`).
+
+## Blender synthetic-photo assets — CC0 1.0
+
+- Ground materials and indoor HDRIs used by `render/blender/` come from Poly Haven
+  (<https://polyhaven.com>) and ambientCG (<https://ambientcg.com>), all CC0 1.0 (public domain).
+  They are downloaded by `render/blender/fetch_assets.py` into `render/blender/assets/` (not committed);
+  `render/blender/assets/MANIFEST.json` lists every asset with its source URL, author(s) and licence.

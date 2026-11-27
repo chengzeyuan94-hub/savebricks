@@ -10,3 +10,6 @@ data/synth/
 test-results/
 playwright-report/
 .cache/
+data/real-public/
+data/synth-bl/
+render/blender/assets/

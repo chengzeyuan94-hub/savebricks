@@ -114,3 +114,47 @@ Hand check (lead, by eye):
 ## Known problems
 - Real-photo recognition: ~96 % of detections uncertain/other; confident shape ≈ 74 %, colour ≈ 58 % (photo 01).
 - Small piles (8–15 bricks) rarely reach 3 ready/almost plans; small adaptive variants look crude.
+
+---
+
+# PROGRESS v2 — overnight recogniser (docs/GOAL_overnight_recogniser.md)
+
+Start time: Fri Nov 27 23:16:18 CST 2026 (`date`). Budget ≈ 8 h → no new work after ≈ 05:45, finish ≈ 07:15.
+
+## M0
+- `source env.sh && make test` → 80 passed / 0 failed (4 files, 3.9 s), 23:16.
+- Baseline committed as `d69a5cd import baseline fb33787`.
+- Git author: no user.name/email configured; git's auto identity (`程泽源 <chengzeyuan@…>`) used unchanged.
+- Disk at start: 75 GiB free; project 5.8 GB.
+
+## Decisions v2
+- V1 Blender units: 1 LDU = 0.01 m (parts 25× real size). Reason: Bullet's collision margins and
+  sleeping thresholds are tuned for objects of cm–m size; 0.4 mm/LDU parts jitter. Ground textures
+  and lights are scaled by the same factor (real size / 25), so the photo looks the same.
+- V2 Physics: Bullet rigid bodies, convex hull, margin 0.08 LDU, friction 0.55, 120 (spread) / 200
+  (crowded) frames + 60 settle frames where damping is keyframed to 0.95/0.98. Without the settle
+  phase rolling wheels and sliding plates still moved up to 13.6 LDU in the last 10 frames.
+- V3 Spread: parts placed non-overlapping in their rest pose (3/8 small random tilt), dropped from
+  0.1–1.2 LDU... (simulation removes residual tilt); crowded: random orientations dropped from
+  stacked spheres into an elliptic region, density 0.9–1.8 → real piling and occlusion.
+- V4 Beauty pass is written as linear EXR (`Standard` view) and the phone pipeline is in post.py:
+  partial auto white balance (strength 0.5–0.85, gains clamped 0.75–1.35), auto exposure to a
+  median target, extended-Reinhard tone curve, WB jitter ±4 %, blur, vignette, noise, JPEG 65–95.
+  Reason: first samples (AgX in Blender + full grey-world AWB) gave a strong orange cast with gains
+  up to 48×. Added `openexr` to the uv env (`uv add openexr`) to read EXR (cv2 has no EXR writer/reader here).
+- V5 Ground roughness floor 0.38–0.55: Poly Haven wood roughness maps gave mirror-like reflections
+  of the HDRI at phone scale.
+- V6 Spread image size: parts are added until footprint density 0.10–0.30 of the camera's ground
+  region is reached (30–130 parts); crowded 100–300 parts requested.
+- V7 Instance map: Cycles render with a view-layer material override (emission = Object Info colour
+  = id encoded as R + 256G + 65536B), Raw view transform, 1 sample, 0.01 px box filter, 8-bit PNG.
+  Exact ids (verified: every id in the PNG is an instance; no blended values).
+- V8 Train/test assets: 14 materials + 10 HDRIs train, 8 materials + 4 HDRIs test, disjoint
+  (render/blender/fetch_assets.py, MANIFEST.json). Lamp CCT, light level and AE target bands disjoint.
+
+## M1/M2 (00:05)
+- Generator: render/blender/{gen_blender.py, post.py, run.py, split_bl.py, fetch_assets.py, evidence.py}.
+- Gate passed (evidence/synth-bl/README.md, gate.json): mask IoU min 0.959, median of medians 0.988;
+  px_per_stud median 43.0 (18.8–63.3); 2 workers: spread 6.7 s/img, crowded 10–11 s/img; 0.62 MB/img.
+- Batch estimate: 600×6.7 + 600×10.5 + 60×6.7 + 50×10.5 ≈ 3.2 h with 2 workers → under the 3.5 h cap,
+  full target sizes kept. Order: test sets first, then train sets (so M6 has its test data early).
