@@ -1,0 +1,10 @@
+source ./env.sh && npx vitest run
+
+ RUN  v5.1.2 /Users/chengzeyuan/Developer/pinsha/.tmp/fresh
+
+
+ Test Files  4 passed (4)
+      Tests  80 passed (80)
+   Start at  05:10:50
+   Duration  3.98s (tests 92%, transform 6%, import 1%)
+

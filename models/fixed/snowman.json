@@ -1,0 +1,35 @@
+{"id": "snowman", "name": "雪人", "theme": "节日", "difficulty": 2, "steps": [
+  [
+   {"part": "3001", "colour": 15, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "snow"},
+   {"part": "3001", "colour": 15, "x": 0, "z": 2, "layer": 0, "rot": 0, "region": "snow"}
+  ],
+  [
+   {"part": "3001", "colour": 15, "x": 0, "z": 0, "layer": 3, "rot": 90, "region": "snow"},
+   {"part": "3001", "colour": 15, "x": 2, "z": 0, "layer": 3, "rot": 90, "region": "snow"}
+  ],
+  [
+   {"part": "6141", "colour": 0, "x": 1, "z": 0, "layer": 6, "rot": 0, "region": "button"},
+   {"part": "6141", "colour": 0, "x": 2, "z": 0, "layer": 6, "rot": 0, "region": "button"},
+   {"part": "3003", "colour": 15, "x": 1, "z": 1, "layer": 6, "rot": 0, "region": "snow"}
+  ],
+  [
+   {"part": "3666", "colour": 70, "x": -1, "z": 1, "layer": 9, "rot": 0, "region": "arm"},
+   {"part": "3023", "colour": 15, "x": 1, "z": 2, "layer": 9, "rot": 0, "region": "snow"}
+  ],
+  [
+   {"part": "3003", "colour": 15, "x": 1, "z": 1, "layer": 10, "rot": 0, "region": "snow"}
+  ],
+  [
+   {"part": "3020", "colour": 4, "x": 0, "z": 1, "layer": 13, "rot": 0, "region": "scarf"}
+  ],
+  [
+   {"part": "3003", "colour": 15, "x": 1, "z": 1, "layer": 14, "rot": 0, "region": "snow"}
+  ],
+  [
+   {"part": "3020", "colour": 0, "x": 0, "z": 1, "layer": 17, "rot": 0, "region": "hat"}
+  ],
+  [
+   {"part": "3003", "colour": 0, "x": 1, "z": 1, "layer": 18, "rot": 0, "region": "hat"}
+  ]
+ ]
+}

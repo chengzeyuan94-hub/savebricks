@@ -1,0 +1,54 @@
+[WebServer] W1127 04:45:59.060000 94730 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[WebServer] INFO:     Started server process [94730]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] [transformers] `memory_attention_rope_theta` is deprecated and will be removed in v5.0. Use `rope_parameters['rope_theta']` instead.
+[WebServer] Loading weights:   0%|          | 0/357 [00:00<?, ?it/s][WebServer] Loading weights: 100%|██████████| 357/357 [00:00<00:00, 7958.62it/s]
+[WebServer] Loading weights:   0%|          | 0/223 [00:00<?, ?it/s][WebServer] Loading weights: 100%|██████████| 223/223 [00:00<00:00, 8247.33it/s]
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8273 (Press CTRL+C to quit)
+
+Running 5 tests using 1 worker
+
+[01-towel/desktop] recognised in 19.9 s · 认出了 202 块，其余没认出的不会用到 · uncertain cards shown 10 · inventory kinds shown 21 · 其他零件 304 块（用不上）▼
+[01-towel/desktop] plans: ready 3, almost 1, fill-up 0
+[01-towel/desktop] built 3 steps to the finish screen
+  ✓  1 [desktop] › e2e/real.spec.ts:21:3 › real: 01-towel (35.9s)
+[WebServer] Loading weights:   0%|          | 0/357 [00:00<?, ?it/s][WebServer] Loading weights: 100%|██████████| 357/357 [00:00<00:00, 16504.82it/s]
+[synth-spread-000000/desktop] recognised in 26.5 s · 认出了 74 块，其余没认出的不会用到 · uncertain cards shown 10 · inventory kinds shown 4 · 其他零件 51 块（用不上）▼
+[synth-spread-000000/desktop] plans: ready 0, almost 0, fill-up 5
+  ✘  2 [desktop] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 (34.0s)
+[synth-spread-000001/desktop] recognised in 14.9 s · 认出了 61 块，其余没认出的不会用到 · uncertain cards shown 10 · inventory kinds shown 19 · 其他零件 17 块（用不上）▼
+[synth-spread-000001/desktop] plans: ready 4, almost 0, fill-up 0
+[synth-spread-000001/desktop] built 3 steps to the finish screen
+  ✓  3 [desktop] › e2e/real.spec.ts:21:3 › real: synth-spread-000001 (30.9s)
+[02-heap/desktop] recognised in 25.0 s · 认出了 55 块，其余没认出的不会用到 · crowded true · uncertain cards shown 10 · inventory kinds shown 2
+[02-heap/desktop] plans: ready 0, almost 0, fill-up 5
+  ✓  4 [desktop] › e2e/robust.spec.ts:17:3 › robust: 02-heap (33.5s)
+[03-bin/desktop] recognised in 25.0 s · 认出了 126 块，其余没认出的不会用到 · crowded true · uncertain cards shown 10 · inventory kinds shown 9
+[03-bin/desktop] plans: ready 0, almost 0, fill-up 5
+  ✓  5 [desktop] › e2e/robust.spec.ts:17:3 › robust: 03-bin (33.4s)
+
+
+  1) [desktop] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 ─────────────────────────────────
+
+    Error: plan list shows ≥ 3 models that are buildable now or miss 1–3 bricks
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 3
+    Received:    0
+
+      75 |     const nFill = await page.locator("[data-testid=closest-list] [data-testid=plan-card]").count();
+      76 |     console.log(`[${photo.name}/${info.project.name}] plans: ready ${nReady}, almost ${nAlmost}, fill-up ${nFill}`);
+    > 77 |     expect(nReady + nAlmost, "plan list shows ≥ 3 models that are buildable now or miss 1–3 bricks").toBeGreaterThanOrEqual(3);
+         |                                                                                                      ^
+      78 |
+      79 |     await (nReady ? ready.first() : page.getByTestId("plan-card").first()).click();
+      80 |     await expect(page.getByTestId("start-build")).toBeVisible();
+        at /Users/chengzeyuan/Developer/pinsha/e2e/real.spec.ts:77:102
+
+    Error Context: test-results/real-real-synth-spread-000000-desktop/error-context.md
+
+  1 failed
+    [desktop] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 ──────────────────────────────────
+  4 passed (2.9m)

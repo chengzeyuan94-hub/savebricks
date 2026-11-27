@@ -1,0 +1,22 @@
+{
+  "overall_precision": 0.9735023041474654,
+  "overall_recall": 0.2231907025884839,
+  "confident": 868,
+  "correct": 845,
+  "other": 1396,
+  "uncertain": 4028,
+  "spread_precision": 0.9629629629629629,
+  "crowded_precision": 0.922077922077922,
+  "scene_confident_precision": 0.953125,
+  "scene_confident": 320,
+  "note": "Train-validation split only; cached final head probabilities, exact production geometry gate simulation except crop solidity approximation.",
+  "settings": {
+    "aspect_tolerance": 0.32,
+    "scale_tolerance": 0.45,
+    "strength": 0.5,
+    "floor": 0.4,
+    "min_score": 0.5,
+    "oversize_long_studs": 8.9,
+    "oversize_short_studs": 4.8
+  }
+}

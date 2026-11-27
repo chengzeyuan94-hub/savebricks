@@ -1,0 +1,67 @@
+[dev] 安装前端依赖 (pnpm install)…
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +61
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 61, reused 0, downloaded 56, added 55
+Progress: resolved 61, reused 0, downloaded 61, added 61, done
+.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+
+dependencies:
++ react 19.3.1
++ react-dom 19.3.1
++ three 0.187.0
+
+devDependencies:
++ @playwright/test 1.65.1
++ @types/node 26.6.10
++ @types/react 19.3.3
++ @types/react-dom 19.3.0
++ @types/three 0.187.0
++ @vitejs/plugin-react 6.3.0
++ playwright 1.65.1
++ tsx 4.23.15
++ typescript 7.0.2
++ vite 8.3.8
++ vitest 5.1.2
+
+Done in 2.6s using pnpm v11.0.0
+[dev] 启动识别服务 :8273
+[dev] 启动网页 :5273
+[dev] 打开 http://localhost:5273 （首次识别需要加载模型，约 10–30 秒）
+
+  VITE v8.3.8  ready in 1194 ms
+
+  ➜  Local:   http://127.0.0.1:5273/
+W1127 05:10:30.439000 1399 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+INFO:     Started server process [1399]
+INFO:     Waiting for application startup.
+[transformers] `memory_attention_rope_theta` is deprecated and will be removed in v5.0. Use `rope_parameters['rope_theta']` instead.
+Loading weights:   0%|          | 0/357 [00:00<?, ?it/s]Loading weights: 100%|██████████| 357/357 [00:00<00:00, 14257.24it/s]
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 12340.42it/s]
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8273 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60436 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60465 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60465 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60499 - "POST /recognize HTTP/1.1" 200 OK
+Loading weights:   0%|          | 0/357 [00:00<?, ?it/s]Loading weights: 100%|██████████| 357/357 [00:00<00:00, 15505.02it/s]
+INFO:     127.0.0.1:60600 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60684 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60745 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60820 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60925 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60983 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61059 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61114 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61192 - "POST /recognize HTTP/1.1" 200 OK
+Terminated: 15
+[dev] 正在停止…
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1399]
+/Users/chengzeyuan/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+[dev] 正在停止…

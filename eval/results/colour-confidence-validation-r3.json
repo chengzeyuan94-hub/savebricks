@@ -1,0 +1,19 @@
+{
+  "validation_rows": 5661,
+  "accuracy": 0.9447094152976506,
+  "correct_close_frac": 0.028982797307404638,
+  "wrong_close_frac": 0.3546325878594249,
+  "correct_far30_frac": 0.0074794315632011965,
+  "wrong_far30_frac": 0.006389776357827476,
+  "correct_deltae_percentiles": {
+    "50": 9.311466697728296,
+    "80": 15.022394858807983,
+    "90": 18.96496630278383,
+    "95": 22.759920851464965,
+    "99": 28.597181531237354
+  },
+  "reliable_share": 0.9459459459459459,
+  "reliable_colour_accuracy": 0.9626517273576097,
+  "unreliable_colour_accuracy": 0.630718954248366,
+  "deltae_far_threshold": 30
+}

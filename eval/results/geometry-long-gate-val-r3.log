@@ -1,0 +1,13 @@
+W1127 03:45:46.526000 83969 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+{
+  "overall_precision": 0.9734411085450346,
+  "overall_recall": 0.22266244057052298,
+  "confident": 866,
+  "correct": 843,
+  "other": 1398,
+  "uncertain": 4030,
+  "spread_precision": 0.9626556016597511,
+  "crowded_precision": 0.922077922077922,
+  "scene_confident_precision": 0.9528301886792453,
+  "scene_confident": 318
+}

@@ -1,0 +1,24 @@
+{"id": "donut", "name": "甜甜圈", "theme": "食物", "difficulty": 2, "steps": [
+  [
+   {"part": "2357", "colour": 19, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "dough"},
+   {"part": "2357", "colour": 19, "x": 2, "z": 0, "layer": 0, "rot": 90, "region": "dough"},
+   {"part": "2357", "colour": 19, "x": 0, "z": 2, "layer": 0, "rot": 270, "region": "dough"},
+   {"part": "2357", "colour": 19, "x": 2, "z": 2, "layer": 0, "rot": 180, "region": "dough"}
+  ],
+  [
+   {"part": "3710", "colour": 29, "x": 0, "z": 0, "layer": 3, "rot": 0, "region": "icing"},
+   {"part": "3023", "colour": 29, "x": 0, "z": 1, "layer": 3, "rot": 90, "region": "icing"},
+   {"part": "3023", "colour": 29, "x": 3, "z": 1, "layer": 3, "rot": 90, "region": "icing"},
+   {"part": "3710", "colour": 29, "x": 0, "z": 3, "layer": 3, "rot": 0, "region": "icing"}
+  ],
+  [
+   {"part": "6141", "colour": 14, "x": 1, "z": 0, "layer": 4, "rot": 0, "region": "sprinkle-yellow"},
+   {"part": "6141", "colour": 1, "x": 3, "z": 1, "layer": 4, "rot": 0, "region": "sprinkle-blue"},
+   {"part": "6141", "colour": 15, "x": 0, "z": 2, "layer": 4, "rot": 0, "region": "sprinkle-white"},
+   {"part": "6141", "colour": 2, "x": 2, "z": 3, "layer": 4, "rot": 0, "region": "sprinkle-green"}
+  ],
+  [
+   {"part": "6141", "colour": 14, "x": 3, "z": 3, "layer": 4, "rot": 0, "region": "sprinkle-yellow"}
+  ]
+ ]
+}

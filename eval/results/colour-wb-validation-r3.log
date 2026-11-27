@@ -1,0 +1,6 @@
+W1127 04:01:50.538000 86516 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+wb_scenes Counter({'False': 59, 'True': 31}) pieces_corrected Counter({'False': 4519, 'True': 1142})
+baseline 0.9448860625331214 5349 5661
+final 0.9447094152976506 5348 5661
+correct dist95 22.759920851464965 far30frac 0.0074794315632011965 closefrac 0.028982797307404638
+wrong dist95 17.505081462873484 far30frac 0.006389776357827476 closefrac 0.3546325878594249

@@ -1,0 +1,24 @@
+{"id": "chair", "name": "椅子", "theme": "家具", "difficulty": 1, "steps": [
+  [
+   {"part": "3005", "colour": 70, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "wood"},
+   {"part": "3005", "colour": 70, "x": 2, "z": 0, "layer": 0, "rot": 0, "region": "wood"},
+   {"part": "3005", "colour": 70, "x": 0, "z": 1, "layer": 0, "rot": 0, "region": "wood"},
+   {"part": "3005", "colour": 70, "x": 2, "z": 1, "layer": 0, "rot": 0, "region": "wood"}
+  ],
+  [
+   {"part": "3021", "colour": 70, "x": 0, "z": 0, "layer": 3, "rot": 0, "region": "wood"}
+  ],
+  [
+   {"part": "3004", "colour": 70, "x": 0, "z": 1, "layer": 4, "rot": 0, "region": "wood"},
+   {"part": "3005", "colour": 70, "x": 2, "z": 1, "layer": 4, "rot": 0, "region": "wood"}
+  ],
+  [
+   {"part": "3005", "colour": 70, "x": 0, "z": 1, "layer": 7, "rot": 0, "region": "wood"},
+   {"part": "3004", "colour": 70, "x": 1, "z": 1, "layer": 7, "rot": 0, "region": "wood"}
+  ],
+  [
+   {"part": "3069", "colour": 70, "x": 0, "z": 1, "layer": 10, "rot": 0, "region": "wood"},
+   {"part": "3070", "colour": 70, "x": 2, "z": 1, "layer": 10, "rot": 0, "region": "wood"}
+  ]
+ ]
+}

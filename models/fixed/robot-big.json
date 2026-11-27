@@ -1,0 +1,51 @@
+{"id": "robot-big", "name": "大机器人", "theme": "机器人", "difficulty": 3, "steps": [
+  [
+   {"part": "3021", "colour": 72, "x": 0, "z": -1, "layer": 0, "rot": 90, "region": "foot"},
+   {"part": "3021", "colour": 72, "x": 4, "z": -1, "layer": 0, "rot": 90, "region": "foot"}
+  ],
+  [
+   {"part": "3003", "colour": 71, "x": 0, "z": 0, "layer": 1, "rot": 0, "region": "leg"},
+   {"part": "3003", "colour": 71, "x": 4, "z": 0, "layer": 1, "rot": 0, "region": "leg"}
+  ],
+  [
+   {"part": "3003", "colour": 71, "x": 0, "z": 0, "layer": 4, "rot": 0, "region": "leg"},
+   {"part": "3003", "colour": 71, "x": 4, "z": 0, "layer": 4, "rot": 0, "region": "leg"}
+  ],
+  [
+   {"part": "3020", "colour": 72, "x": -1, "z": 0, "layer": 7, "rot": 0, "region": "frame"},
+   {"part": "3020", "colour": 72, "x": 3, "z": 0, "layer": 7, "rot": 0, "region": "frame"}
+  ],
+  [
+   {"part": "3004", "colour": 71, "x": -1, "z": 0, "layer": 8, "rot": 90, "region": "arm"},
+   {"part": "3001", "colour": 1, "x": 0, "z": 0, "layer": 8, "rot": 0, "region": "body"},
+   {"part": "3003", "colour": 1, "x": 4, "z": 0, "layer": 8, "rot": 0, "region": "body"},
+   {"part": "3004", "colour": 71, "x": 6, "z": 0, "layer": 8, "rot": 90, "region": "arm"}
+  ],
+  [
+   {"part": "3004", "colour": 71, "x": -1, "z": 0, "layer": 11, "rot": 90, "region": "arm"},
+   {"part": "3003", "colour": 1, "x": 0, "z": 0, "layer": 11, "rot": 0, "region": "body"},
+   {"part": "3001", "colour": 1, "x": 2, "z": 0, "layer": 11, "rot": 0, "region": "body"},
+   {"part": "3004", "colour": 71, "x": 6, "z": 0, "layer": 11, "rot": 90, "region": "arm"}
+  ],
+  [
+   {"part": "3020", "colour": 72, "x": -1, "z": 0, "layer": 14, "rot": 0, "region": "frame"},
+   {"part": "3020", "colour": 72, "x": 3, "z": 0, "layer": 14, "rot": 0, "region": "frame"}
+  ],
+  [
+   {"part": "3005", "colour": 71, "x": 1, "z": 0, "layer": 15, "rot": 0, "region": "head"},
+   {"part": "3005", "colour": 14, "x": 2, "z": 0, "layer": 15, "rot": 0, "region": "eye"},
+   {"part": "3005", "colour": 14, "x": 3, "z": 0, "layer": 15, "rot": 0, "region": "eye"},
+   {"part": "3005", "colour": 71, "x": 4, "z": 0, "layer": 15, "rot": 0, "region": "head"}
+  ],
+  [
+   {"part": "3010", "colour": 71, "x": 1, "z": 1, "layer": 15, "rot": 0, "region": "head"}
+  ],
+  [
+   {"part": "3020", "colour": 71, "x": 1, "z": 0, "layer": 18, "rot": 0, "region": "head"}
+  ],
+  [
+   {"part": "3062", "colour": 4, "x": 1, "z": 1, "layer": 19, "rot": 0, "region": "antenna"},
+   {"part": "3062", "colour": 4, "x": 4, "z": 1, "layer": 19, "rot": 0, "region": "antenna"}
+  ]
+ ]
+}

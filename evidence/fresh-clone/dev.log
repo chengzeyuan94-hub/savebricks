@@ -1,0 +1,186 @@
+[dev] 安装前端依赖 (pnpm install)…
+! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-11.0.0.tgz
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +61
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 61, reused 61, downloaded 0, added 61, done
+.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+
+dependencies:
++ react 19.3.1
++ react-dom 19.3.1
++ three 0.187.0
+
+devDependencies:
++ @playwright/test 1.65.1
++ @types/node 26.6.10
++ @types/react 19.3.3
++ @types/react-dom 19.3.0
++ @types/three 0.187.0
++ @vitejs/plugin-react 6.3.0
++ playwright 1.65.1
++ tsx 4.23.15
++ typescript 7.0.2
++ vite 8.3.8
++ vitest 5.1.2
+
+Done in 1.6s using pnpm v11.0.0
+[dev] 安装 Python 依赖 (uv sync)…
+Using CPython 3.12.13
+Creating virtual environment at: .venv
+Downloading pydantic-core (2.0MiB)
+Downloading networkx (2.0MiB)
+Downloading transformers (12.9MiB)
+Downloading pygments (1.2MiB)
+Downloading pillow (4.6MiB)
+Downloading hf-xet (3.4MiB)
+Downloading sympy (6.0MiB)
+Downloading uvloop (1.3MiB)
+Downloading tokenizers (3.0MiB)
+Downloading numpy (5.3MiB)
+Downloading opencv-python-headless (24.6MiB)
+Downloading torchvision (1.7MiB)
+Downloading scikit-learn (7.9MiB)
+Downloading scipy (19.5MiB)
+Downloading torch (132.1MiB)
+ Downloaded pygments
+ Downloaded uvloop
+ Downloaded torchvision
+ Downloaded networkx
+ Downloaded pydantic-core
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded pillow
+ Downloaded numpy
+ Downloaded sympy
+ Downloaded scikit-learn
+ Downloaded transformers
+ Downloaded scipy
+ Downloaded opencv-python-headless
+ Downloaded torch
+Prepared 57 packages in 13.55s
+Installed 57 packages in 452ms
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + click==8.5.1
+ + cloudpickle==3.1.3
+ + fastapi==0.165.0
+ + filelock==4.3.1
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore2==2.16.2
+ + httptools==0.9.0
+ + httpx2==2.16.2
+ + huggingface-hub==2.4.0
+ + idna==3.20
+ + jinja2==3.1.6
+ + joblib==1.6.0
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + mdurl==0.1.2
+ + mpmath==1.3.0
+ + narwhals==2.29.0
+ + networkx==3.7
+ + numpy==2.5.5
+ + opencv-python-headless==5.1.0.95
+ + opentelemetry-api==1.45.2
+ + packaging==26.4
+ + pillow==13.0.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + python-dotenv==1.2.4
+ + python-multipart==0.0.34
+ + pyyaml==6.0.4
+ + regex==2026.11.25
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + scikit-learn==1.9.1
+ + scipy==1.18.1
+ + setuptools==84.2.1
+ + shellingham==1.5.4
+ + starlette==1.10.0
+ + sympy==1.14.0
+ + threadpoolctl==3.8.0
+ + tokenizers==0.23.3
+ + torch==2.15.0
+ + torchvision==0.29.2
+ + tqdm==4.70.1
+ + transformers==5.24.1
+ + truststore==0.10.5
+ + typer==0.29.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + uvicorn==0.54.0
+ + uvloop==0.23.0
+ + watchfiles==1.3.0
+ + websockets==17.4
+[dev] 首次运行：下载识别模型权重（约 0.6 GB，存到 weights/）…
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 9 files:  11%|█         | 1/9 [00:00<00:05,  1.48it/s]Fetching 9 files:  22%|██▏       | 2/9 [00:01<00:03,  2.07it/s]Fetching 9 files:  33%|███▎      | 3/9 [00:01<00:01,  3.21it/s]Fetching 9 files:  56%|█████▌    | 5/9 [00:01<00:00,  5.69it/s]Fetching 9 files:  67%|██████▋   | 6/9 [00:01<00:00,  5.50it/s]Fetching 9 files:  78%|███████▊  | 7/9 [00:01<00:00,  6.17it/s]Fetching 9 files:  89%|████████▉ | 8/9 [00:06<00:01,  1.59s/it]Fetching 9 files: 100%|██████████| 9/9 [00:07<00:00,  1.41s/it]Fetching 9 files: 100%|██████████| 9/9 [00:07<00:00,  1.19it/s]
+facebook/sam2.1-hiera-small: /Users/chengzeyuan/Developer/pinsha/.tmp/fresh/weights/hf/hub/models--facebook--sam2.1-hiera-small/snapshots/ee5bba1d82bb8749febdf90f45e84b687142ba03
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:02,  1.92it/s]Fetching 6 files:  33%|███▎      | 2/6 [00:00<00:01,  2.29it/s]Fetching 6 files:  67%|██████▋   | 4/6 [00:01<00:00,  4.37it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:04<00:01,  1.32s/it]Fetching 6 files: 100%|██████████| 6/6 [00:05<00:00,  1.04it/s]Fetching 6 files: 100%|██████████| 6/6 [00:05<00:00,  1.20it/s]
+facebook/dinov2-small: /Users/chengzeyuan/Developer/pinsha/.tmp/fresh/weights/hf/hub/models--facebook--dinov2-small/snapshots/ed25f3a31f01632728cabb09d1542f84ab7b0056
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:02,  1.89it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:09<00:01,  1.91s/it]Fetching 6 files: 100%|██████████| 6/6 [00:09<00:00,  1.56s/it]Fetching 6 files: 100%|██████████| 6/6 [00:09<00:00,  1.59s/it]
+facebook/dinov2-base: /Users/chengzeyuan/Developer/pinsha/.tmp/fresh/weights/hf/hub/models--facebook--dinov2-base/snapshots/f9e44c814b77203eaa57a6bdbbd535f21ede1415
+[dev] 启动识别服务 :8273
+[dev] 启动网页 :5273
+[dev] 打开 http://localhost:5273 （首次识别需要加载模型，约 10–30 秒）
+
+  VITE v8.3.8  ready in 1845 ms
+
+  ➜  Local:   http://127.0.0.1:5273/
+W1127 04:54:40.456000 96388 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+INFO:     Started server process [96388]
+INFO:     Waiting for application startup.
+[transformers] `memory_attention_rope_theta` is deprecated and will be removed in v5.0. Use `rope_parameters['rope_theta']` instead.
+Loading weights:   0%|          | 0/357 [00:00<?, ?it/s]Loading weights: 100%|██████████| 357/357 [00:00<00:00, 14554.64it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 15009.95it/s]
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8273 (Press CTRL+C to quit)
+INFO:     127.0.0.1:58255 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58278 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58302 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58305 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58445 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58445 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58491 - "POST /recognize HTTP/1.1" 200 OK
+Loading weights:   0%|          | 0/357 [00:00<?, ?it/s]Loading weights: 100%|██████████| 357/357 [00:00<00:00, 16069.61it/s]
+INFO:     127.0.0.1:58560 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58640 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58704 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58771 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58855 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58919 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58989 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59052 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59129 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59207 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59207 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59222 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59309 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59309 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59360 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59560 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59654 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59718 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59797 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59894 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59961 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60045 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60104 - "POST /recognize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60187 - "POST /recognize HTTP/1.1" 200 OK
+Terminated: 15
+[dev] 正在停止…
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [96388]
+/Users/chengzeyuan/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+[dev] 正在停止…

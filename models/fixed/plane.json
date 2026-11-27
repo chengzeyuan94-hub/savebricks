@@ -1,0 +1,26 @@
+{"id": "plane", "name": "小飞机", "theme": "交通", "difficulty": 2, "steps": [
+  [
+   {"part": "3660", "colour": 15, "x": 0, "z": 1, "layer": 0, "rot": 270, "region": "body"},
+   {"part": "3001", "colour": 15, "x": 2, "z": 1, "layer": 0, "rot": 0, "region": "body"},
+   {"part": "3001", "colour": 15, "x": 6, "z": 1, "layer": 0, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "3034", "colour": 4, "x": 5, "z": -2, "layer": 3, "rot": 90, "region": "wing"},
+   {"part": "3020", "colour": 15, "x": 0, "z": 1, "layer": 3, "rot": 0, "region": "body"},
+   {"part": "3023", "colour": 15, "x": 4, "z": 1, "layer": 3, "rot": 90, "region": "body"},
+   {"part": "3002", "colour": 15, "x": 7, "z": 1, "layer": 3, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "3062", "colour": 72, "x": 5, "z": -1, "layer": 4, "rot": 0, "region": "engine"},
+   {"part": "3039", "colour": 322, "x": 0, "z": 1, "layer": 4, "rot": 270, "region": "glass"},
+   {"part": "3003", "colour": 15, "x": 2, "z": 1, "layer": 4, "rot": 0, "region": "body"},
+   {"part": "3062", "colour": 72, "x": 5, "z": 4, "layer": 4, "rot": 0, "region": "engine"}
+  ],
+  [
+   {"part": "3020", "colour": 4, "x": 8, "z": 0, "layer": 6, "rot": 90, "region": "wing"}
+  ],
+  [
+   {"part": "3039", "colour": 4, "x": 8, "z": 1, "layer": 7, "rot": 270, "region": "wing"}
+  ]
+ ]
+}

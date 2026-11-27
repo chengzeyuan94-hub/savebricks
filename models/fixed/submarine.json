@@ -1,0 +1,37 @@
+{"id": "submarine", "name": "潜水艇", "theme": "交通", "difficulty": 2, "steps": [
+  [
+   {"part": "3660", "colour": 14, "x": 0, "z": 0, "layer": 0, "rot": 270, "region": "hull"},
+   {"part": "3001", "colour": 14, "x": 2, "z": 0, "layer": 0, "rot": 0, "region": "hull"},
+   {"part": "3001", "colour": 14, "x": 6, "z": 0, "layer": 0, "rot": 0, "region": "hull"},
+   {"part": "3660", "colour": 14, "x": 10, "z": 0, "layer": 0, "rot": 90, "region": "hull"}
+  ],
+  [
+   {"part": "3034", "colour": 14, "x": 0, "z": 0, "layer": 3, "rot": 0, "region": "hull"},
+   {"part": "3020", "colour": 14, "x": 8, "z": 0, "layer": 3, "rot": 0, "region": "hull"}
+  ],
+  [
+   {"part": "3039", "colour": 14, "x": 0, "z": 0, "layer": 4, "rot": 270, "region": "hull"},
+   {"part": "3001", "colour": 14, "x": 2, "z": 0, "layer": 4, "rot": 0, "region": "hull"},
+   {"part": "3001", "colour": 14, "x": 6, "z": 0, "layer": 4, "rot": 0, "region": "hull"},
+   {"part": "3039", "colour": 14, "x": 10, "z": 0, "layer": 4, "rot": 90, "region": "hull"}
+  ],
+  [
+   {"part": "6141", "colour": 15, "x": 1, "z": 0, "layer": 7, "rot": 0, "region": "light"},
+   {"part": "6141", "colour": 322, "x": 2, "z": 0, "layer": 7, "rot": 0, "region": "window"},
+   {"part": "6141", "colour": 322, "x": 3, "z": 0, "layer": 7, "rot": 0, "region": "window"},
+   {"part": "3003", "colour": 14, "x": 5, "z": 0, "layer": 7, "rot": 0, "region": "hull"}
+  ],
+  [
+   {"part": "6141", "colour": 322, "x": 8, "z": 0, "layer": 7, "rot": 0, "region": "window"},
+   {"part": "6141", "colour": 322, "x": 9, "z": 0, "layer": 7, "rot": 0, "region": "window"},
+   {"part": "6141", "colour": 15, "x": 1, "z": 1, "layer": 7, "rot": 0, "region": "light"}
+  ],
+  [
+   {"part": "3062", "colour": 72, "x": 6, "z": 0, "layer": 10, "rot": 0, "region": "periscope"},
+   {"part": "3069", "colour": 14, "x": 5, "z": 1, "layer": 10, "rot": 0, "region": "hull"}
+  ],
+  [
+   {"part": "3062", "colour": 72, "x": 6, "z": 0, "layer": 13, "rot": 0, "region": "periscope"}
+  ]
+ ]
+}

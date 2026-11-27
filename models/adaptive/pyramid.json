@@ -1,0 +1,12 @@
+{
+  "id": "pyramid",
+  "name": "金字塔",
+  "theme": "建筑",
+  "difficulty": 2,
+  "generator": "pyramid",
+  "params": [
+    {"base": [4, 6], "unit": ["brick"], "foot": ["none"]},
+    {"base": [4, 6, 8], "unit": ["brick"], "foot": ["plate"]},
+    {"base": [4, 6, 8], "unit": ["plate"], "tier": [1, 2, 3]}
+  ]
+}

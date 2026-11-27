@@ -1,0 +1,45 @@
+{"id": "apple-tree", "name": "苹果树", "theme": "植物", "difficulty": 2, "steps": [
+  [
+   {"part": "3020", "colour": 2, "x": 0, "z": 0, "layer": 0, "rot": 90, "region": "grass"},
+   {"part": "3020", "colour": 2, "x": 2, "z": 0, "layer": 0, "rot": 90, "region": "grass"}
+  ],
+  [
+   {"part": "3003", "colour": 70, "x": 1, "z": 1, "layer": 1, "rot": 0, "region": "trunk"}
+  ],
+  [
+   {"part": "3003", "colour": 70, "x": 1, "z": 1, "layer": 4, "rot": 0, "region": "trunk"}
+  ],
+  [
+   {"part": "3020", "colour": 2, "x": 1, "z": 0, "layer": 7, "rot": 90, "region": "leaf"}
+  ],
+  [
+   {"part": "3001", "colour": 2, "x": 0, "z": 0, "layer": 8, "rot": 0, "region": "leaf"},
+   {"part": "3001", "colour": 2, "x": 0, "z": 2, "layer": 8, "rot": 0, "region": "leaf"}
+  ],
+  [
+   {"part": "3001", "colour": 2, "x": 0, "z": 0, "layer": 11, "rot": 90, "region": "leaf"},
+   {"part": "3001", "colour": 2, "x": 2, "z": 0, "layer": 11, "rot": 90, "region": "leaf"}
+  ],
+  [
+   {"part": "3039", "colour": 2, "x": 0, "z": 0, "layer": 14, "rot": 270, "region": "leaf"},
+   {"part": "3039", "colour": 2, "x": 2, "z": 0, "layer": 14, "rot": 0, "region": "leaf"},
+   {"part": "3039", "colour": 2, "x": 0, "z": 2, "layer": 14, "rot": 180, "region": "leaf"},
+   {"part": "3039", "colour": 2, "x": 2, "z": 2, "layer": 14, "rot": 90, "region": "leaf"}
+  ],
+  [
+   {"part": "6141", "colour": 4, "x": 1, "z": 0, "layer": 17, "rot": 0, "region": "apple"},
+   {"part": "3003", "colour": 2, "x": 1, "z": 1, "layer": 17, "rot": 0, "region": "leaf"},
+   {"part": "6141", "colour": 4, "x": 3, "z": 1, "layer": 17, "rot": 0, "region": "apple"},
+   {"part": "6141", "colour": 4, "x": 0, "z": 2, "layer": 17, "rot": 0, "region": "apple"}
+  ],
+  [
+   {"part": "6141", "colour": 4, "x": 2, "z": 3, "layer": 17, "rot": 0, "region": "apple"},
+   {"part": "6141", "colour": 4, "x": 1, "z": 1, "layer": 20, "rot": 0, "region": "apple"}
+  ],
+  [
+   {"part": "6141", "colour": 2, "x": 2, "z": 1, "layer": 20, "rot": 0, "region": "leaf-top"},
+   {"part": "6141", "colour": 2, "x": 1, "z": 2, "layer": 20, "rot": 0, "region": "leaf-top"},
+   {"part": "6141", "colour": 4, "x": 2, "z": 2, "layer": 20, "rot": 0, "region": "apple"}
+  ]
+ ]
+}

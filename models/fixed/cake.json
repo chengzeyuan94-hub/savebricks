@@ -1,0 +1,43 @@
+{"id": "cake", "name": "生日蛋糕", "theme": "食物", "difficulty": 2, "steps": [
+  [
+   {"part": "3001", "colour": 19, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "sponge"},
+   {"part": "3001", "colour": 19, "x": 0, "z": 2, "layer": 0, "rot": 0, "region": "sponge"}
+  ],
+  [
+   {"part": "3020", "colour": 15, "x": 0, "z": 0, "layer": 3, "rot": 90, "region": "cream"},
+   {"part": "3020", "colour": 15, "x": 2, "z": 0, "layer": 3, "rot": 90, "region": "cream"}
+  ],
+  [
+   {"part": "3001", "colour": 29, "x": 0, "z": 0, "layer": 4, "rot": 0, "region": "sponge2"},
+   {"part": "3001", "colour": 29, "x": 0, "z": 2, "layer": 4, "rot": 0, "region": "sponge2"}
+  ],
+  [
+   {"part": "3020", "colour": 15, "x": 0, "z": 0, "layer": 7, "rot": 90, "region": "cream"},
+   {"part": "3020", "colour": 15, "x": 2, "z": 0, "layer": 7, "rot": 90, "region": "cream"}
+  ],
+  [
+   {"part": "6141", "colour": 4, "x": 0, "z": 0, "layer": 8, "rot": 0, "region": "berry"},
+   {"part": "6141", "colour": 4, "x": 1, "z": 0, "layer": 8, "rot": 0, "region": "berry"},
+   {"part": "6141", "colour": 4, "x": 3, "z": 0, "layer": 8, "rot": 0, "region": "berry"},
+   {"part": "3003", "colour": 29, "x": 1, "z": 1, "layer": 8, "rot": 0, "region": "sponge2"}
+  ],
+  [
+   {"part": "6141", "colour": 4, "x": 3, "z": 1, "layer": 8, "rot": 0, "region": "berry"},
+   {"part": "6141", "colour": 4, "x": 0, "z": 2, "layer": 8, "rot": 0, "region": "berry"},
+   {"part": "6141", "colour": 4, "x": 0, "z": 3, "layer": 8, "rot": 0, "region": "berry"},
+   {"part": "6141", "colour": 4, "x": 2, "z": 3, "layer": 8, "rot": 0, "region": "berry"}
+  ],
+  [
+   {"part": "6141", "colour": 4, "x": 3, "z": 3, "layer": 8, "rot": 0, "region": "berry"},
+   {"part": "3022", "colour": 15, "x": 1, "z": 1, "layer": 11, "rot": 0, "region": "cream"}
+  ],
+  [
+   {"part": "3062", "colour": 4, "x": 1, "z": 1, "layer": 12, "rot": 0, "region": "candle-red"},
+   {"part": "3062", "colour": 1, "x": 2, "z": 2, "layer": 12, "rot": 0, "region": "candle-blue"}
+  ],
+  [
+   {"part": "6141", "colour": 14, "x": 1, "z": 1, "layer": 15, "rot": 0, "region": "flame"},
+   {"part": "6141", "colour": 14, "x": 2, "z": 2, "layer": 15, "rot": 0, "region": "flame"}
+  ]
+ ]
+}

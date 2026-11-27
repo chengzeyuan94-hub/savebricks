@@ -1,0 +1,12 @@
+W1126 23:01:24.669000 34951 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[transformers] `memory_attention_rope_theta` is deprecated and will be removed in v5.0. Use `rope_parameters['rope_theta']` instead.
+Loading weights:   0%|          | 0/357 [00:00<?, ?it/s]Loading weights: 100%|██████████| 357/357 [00:00<00:00, 11308.22it/s]
+pp 16 bs 64 n 34 times [0.9979898929595947, 0.9996330738067627]
+pp 16 bs 128 n 34 times [0.9835319519042969, 0.9784080982208252]
+pp 16 bs 256 n 34 times [1.1413772106170654, 0.9670650959014893]
+pp 24 bs 64 n 46 times [2.1091439723968506, 2.1033501625061035]
+pp 24 bs 128 n 46 times [2.0624148845672607, 2.0573461055755615]
+pp 24 bs 256 n 46 times [2.0409300327301025, 2.048907995223999]
+pp 32 bs 64 n 59 times [3.668931722640991, 3.674973249435425]
+pp 32 bs 128 n 59 times [3.5912020206451416, 3.6643271446228027]
+pp 32 bs 256 n 59 times [3.576472043991089, 3.577737808227539]

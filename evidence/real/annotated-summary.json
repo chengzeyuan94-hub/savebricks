@@ -1,0 +1,80 @@
+{
+  "01": {
+    "detections": 508,
+    "other": 307,
+    "uncertain": 489,
+    "timings": {
+      "segment_s": 12.56,
+      "classify_s": 7.399,
+      "total_s": 19.961
+    },
+    "shape_info": {
+      "count": 508,
+      "embedding_s": 4.151121915783733,
+      "scale": {
+        "scale": 10.999976521287188,
+        "votes": 197,
+        "changed": 273
+      },
+      "geometry": {
+        "changed": 24,
+        "oversized": 34,
+        "stud_rejects": 1,
+        "scale": 10.999976521287188
+      }
+    },
+    "overlay": "evidence/real/overlay-01.png"
+  },
+  "02": {
+    "detections": 258,
+    "other": 202,
+    "uncertain": 257,
+    "timings": {
+      "segment_s": 21.638,
+      "classify_s": 3.411,
+      "total_s": 25.854
+    },
+    "shape_info": {
+      "count": 258,
+      "embedding_s": 2.157244708854705,
+      "scale": {
+        "scale": 18.920655933623706,
+        "votes": 55,
+        "changed": 141
+      },
+      "geometry": {
+        "changed": 13,
+        "oversized": 3,
+        "stud_rejects": 83,
+        "scale": 18.920655933623706
+      }
+    },
+    "overlay": "evidence/real/overlay-02.png"
+  },
+  "03": {
+    "detections": 304,
+    "other": 169,
+    "uncertain": 294,
+    "timings": {
+      "segment_s": 21.848,
+      "classify_s": 4.116,
+      "total_s": 25.966
+    },
+    "shape_info": {
+      "count": 304,
+      "embedding_s": 2.550448792055249,
+      "scale": {
+        "scale": 16.256405342903722,
+        "votes": 105,
+        "changed": 142
+      },
+      "geometry": {
+        "changed": 10,
+        "oversized": 5,
+        "stud_rejects": 44,
+        "scale": 16.256405342903722
+      }
+    },
+    "overlay": "evidence/real/overlay-03.png"
+  }
+}

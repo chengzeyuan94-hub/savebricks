@@ -1,0 +1,707 @@
+{
+  "timestamp": "2026-11-27T02:01:30",
+  "subsets": {
+    "test-spread": {
+      "subset": "test-spread",
+      "images": 15,
+      "gt_targets": 718,
+      "detection_recall": 0.8704735376044568,
+      "detection_precision": 0.8865248226950354,
+      "raw": {
+        "matched_targets": 625,
+        "matched_total": 625,
+        "detections": 989,
+        "shape_top1_hits": 338,
+        "shape_top3_hits": 511,
+        "colour_hits": 576,
+        "uncertain_count": 845,
+        "nonuncertain_matched": 143,
+        "nonuncertain_correct": 128,
+        "counted_false_positives": 80,
+        "unmatched_or_distractor_other": 284,
+        "unmatched_or_distractor_catalogue": 80
+      },
+      "shape_top1_matched": 0.5408,
+      "shape_top3_matched": 0.8176,
+      "colour_accuracy_matched": 0.9216,
+      "uncertain_share": 0.8543983822042467,
+      "top1_nonuncertain_matched": 0.8951048951048951,
+      "confident_precision": 0.8888888888888888,
+      "confident_total": 144,
+      "confident_correct": 128,
+      "seconds_per_image_mean": 39.61835917218899,
+      "seconds_per_image_max": 65.97564462479204,
+      "parts_per_image_mean": 47.86666666666667,
+      "parts_per_image_max": 126,
+      "timings_mean": {
+        "segment_s": 38.276340249863765,
+        "classify_s": 1.2737470305524767,
+        "total_s": 39.61835917218899
+      },
+      "confusions": [
+        {
+          "true": "3023",
+          "predicted": "other",
+          "count": 6
+        },
+        {
+          "true": "6091",
+          "predicted": "other",
+          "count": 5
+        },
+        {
+          "true": "3069",
+          "predicted": "85984",
+          "count": 5
+        },
+        {
+          "true": "3024",
+          "predicted": "other",
+          "count": 5
+        },
+        {
+          "true": "3795",
+          "predicted": "2456",
+          "count": 5
+        },
+        {
+          "true": "2431",
+          "predicted": "3710",
+          "count": 5
+        },
+        {
+          "true": "2420",
+          "predicted": "3022",
+          "count": 4
+        },
+        {
+          "true": "3460",
+          "predicted": "3008",
+          "count": 4
+        },
+        {
+          "true": "3022",
+          "predicted": "3003",
+          "count": 4
+        },
+        {
+          "true": "3068",
+          "predicted": "other",
+          "count": 4
+        },
+        {
+          "true": "3666",
+          "predicted": "3009",
+          "count": 4
+        },
+        {
+          "true": "3005",
+          "predicted": "other",
+          "count": 4
+        },
+        {
+          "true": "3022",
+          "predicted": "other",
+          "count": 4
+        },
+        {
+          "true": "3032",
+          "predicted": "other",
+          "count": 4
+        },
+        {
+          "true": "3005",
+          "predicted": "3024",
+          "count": 4
+        }
+      ],
+      "colour_confusions": [
+        {
+          "true": "72",
+          "predicted": "71",
+          "count": 8
+        },
+        {
+          "true": "15",
+          "predicted": "71",
+          "count": 6
+        },
+        {
+          "true": "71",
+          "predicted": "15",
+          "count": 6
+        },
+        {
+          "true": "71",
+          "predicted": "72",
+          "count": 4
+        },
+        {
+          "true": "73",
+          "predicted": "1",
+          "count": 4
+        },
+        {
+          "true": "72",
+          "predicted": "0",
+          "count": 3
+        },
+        {
+          "true": "1",
+          "predicted": "73",
+          "count": 2
+        },
+        {
+          "true": "4",
+          "predicted": "320",
+          "count": 2
+        },
+        {
+          "true": "0",
+          "predicted": "72",
+          "count": 2
+        },
+        {
+          "true": "14",
+          "predicted": "19",
+          "count": 2
+        }
+      ],
+      "per_image": [
+        {
+          "image": "000001",
+          "targets": 73,
+          "detections": 81,
+          "matches": 70,
+          "timings": {
+            "segment_s": 39.09247729182243,
+            "classify_s": 1.2564014997333288,
+            "total_s": 40.34903575014323
+          },
+          "crowded": false,
+          "confident_precision": 0.9545454545454546
+        },
+        {
+          "image": "000005",
+          "targets": 58,
+          "detections": 59,
+          "matches": 58,
+          "timings": {
+            "segment_s": 33.66486283298582,
+            "classify_s": 1.1158518749289215,
+            "total_s": 34.7808907921426
+          },
+          "crowded": false,
+          "confident_precision": 0.75
+        },
+        {
+          "image": "000009",
+          "targets": 26,
+          "detections": 32,
+          "matches": 24,
+          "timings": {
+            "segment_s": 39.72199104074389,
+            "classify_s": 0.6898439577780664,
+            "total_s": 40.41195841599256
+          },
+          "crowded": false,
+          "confident_precision": 0.9090909090909091
+        },
+        {
+          "image": "000013",
+          "targets": 17,
+          "detections": 36,
+          "matches": 12,
+          "timings": {
+            "segment_s": 34.41484300000593,
+            "classify_s": 0.5842249160632491,
+            "total_s": 34.99916075030342
+          },
+          "crowded": false,
+          "confident_precision": 0.8
+        },
+        {
+          "image": "000017",
+          "targets": 29,
+          "detections": 39,
+          "matches": 26,
+          "timings": {
+            "segment_s": 35.044995084404945,
+            "classify_s": 0.819584708660841,
+            "total_s": 35.86467420775443
+          },
+          "crowded": false,
+          "confident_precision": 0.8571428571428571
+        },
+        {
+          "image": "000021",
+          "targets": 44,
+          "detections": 178,
+          "matches": 39,
+          "timings": {
+            "segment_s": 57.9425592077896,
+            "classify_s": 3.1118258330971003,
+            "total_s": 62.07563483295962
+          },
+          "crowded": true,
+          "confident_precision": 0.8
+        },
+        {
+          "image": "000025",
+          "targets": 66,
+          "detections": 79,
+          "matches": 62,
+          "timings": {
+            "segment_s": 40.7954268748872,
+            "classify_s": 1.4479935001581907,
+            "total_s": 42.24358270922676
+          },
+          "crowded": false,
+          "confident_precision": 0.9166666666666666
+        },
+        {
+          "image": "000029",
+          "targets": 40,
+          "detections": 51,
+          "matches": 39,
+          "timings": {
+            "segment_s": 35.44152087485418,
+            "classify_s": 1.3530314997769892,
+            "total_s": 36.79467900004238
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000033",
+          "targets": 76,
+          "detections": 83,
+          "matches": 62,
+          "timings": {
+            "segment_s": 37.19831170793623,
+            "classify_s": 1.8258478753268719,
+            "total_s": 39.02434545895085
+          },
+          "crowded": false,
+          "confident_precision": 0.8333333333333334
+        },
+        {
+          "image": "000037",
+          "targets": 80,
+          "detections": 87,
+          "matches": 72,
+          "timings": {
+            "segment_s": 23.588758499827236,
+            "classify_s": 1.4904219172894955,
+            "total_s": 25.07949349982664
+          },
+          "crowded": true,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000041",
+          "targets": 22,
+          "detections": 33,
+          "matches": 20,
+          "timings": {
+            "segment_s": 31.560919957701117,
+            "classify_s": 0.5730855423025787,
+            "total_s": 32.13411966571584
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000045",
+          "targets": 13,
+          "detections": 48,
+          "matches": 9,
+          "timings": {
+            "segment_s": 34.581497750245035,
+            "classify_s": 0.8362861252389848,
+            "total_s": 35.41790237510577
+          },
+          "crowded": false,
+          "confident_precision": 0.0
+        },
+        {
+          "image": "000049",
+          "targets": 33,
+          "detections": 42,
+          "matches": 28,
+          "timings": {
+            "segment_s": 36.9251912496984,
+            "classify_s": 0.8577123750001192,
+            "total_s": 37.783106749877334
+          },
+          "crowded": false,
+          "confident_precision": 0.8571428571428571
+        },
+        {
+          "image": "000053",
+          "targets": 126,
+          "detections": 103,
+          "matches": 92,
+          "timings": {
+            "segment_s": 63.68228629184887,
+            "classify_s": 2.2925153328105807,
+            "total_s": 65.97564462479204
+          },
+          "crowded": false,
+          "confident_precision": 0.9
+        },
+        {
+          "image": "000057",
+          "targets": 15,
+          "detections": 38,
+          "matches": 12,
+          "timings": {
+            "segment_s": 30.48946208320558,
+            "classify_s": 0.8515785001218319,
+            "total_s": 31.34115875000134
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        }
+      ]
+    },
+    "test-crowded": {
+      "subset": "test-crowded",
+      "images": 13,
+      "gt_targets": 940,
+      "detection_recall": 0.7712765957446809,
+      "detection_precision": 0.7688229056203606,
+      "raw": {
+        "matched_targets": 725,
+        "matched_total": 725,
+        "detections": 1442,
+        "shape_top1_hits": 246,
+        "shape_top3_hits": 428,
+        "colour_hits": 632,
+        "uncertain_count": 1327,
+        "nonuncertain_matched": 103,
+        "nonuncertain_correct": 90,
+        "counted_false_positives": 218,
+        "unmatched_or_distractor_other": 499,
+        "unmatched_or_distractor_catalogue": 218
+      },
+      "shape_top1_matched": 0.3393103448275862,
+      "shape_top3_matched": 0.5903448275862069,
+      "colour_accuracy_matched": 0.8717241379310345,
+      "uncertain_share": 0.920249653259362,
+      "top1_nonuncertain_matched": 0.8737864077669902,
+      "confident_precision": 0.782608695652174,
+      "confident_total": 115,
+      "confident_correct": 90,
+      "seconds_per_image_mean": 52.11745975331332,
+      "seconds_per_image_max": 79.81787087535486,
+      "parts_per_image_mean": 72.3076923076923,
+      "parts_per_image_max": 158,
+      "timings_mean": {
+        "segment_s": 49.84005879807788,
+        "classify_s": 2.276035692327871,
+        "total_s": 52.11745975331332
+      },
+      "confusions": [
+        {
+          "true": "3070",
+          "predicted": "other",
+          "count": 7
+        },
+        {
+          "true": "3941",
+          "predicted": "other",
+          "count": 7
+        },
+        {
+          "true": "15068",
+          "predicted": "other",
+          "count": 6
+        },
+        {
+          "true": "3460",
+          "predicted": "other",
+          "count": 6
+        },
+        {
+          "true": "2431",
+          "predicted": "other",
+          "count": 6
+        },
+        {
+          "true": "3666",
+          "predicted": "3710",
+          "count": 6
+        },
+        {
+          "true": "3022",
+          "predicted": "other",
+          "count": 5
+        },
+        {
+          "true": "2420",
+          "predicted": "other",
+          "count": 5
+        },
+        {
+          "true": "3070",
+          "predicted": "54200",
+          "count": 5
+        },
+        {
+          "true": "2357",
+          "predicted": "other",
+          "count": 5
+        },
+        {
+          "true": "11477",
+          "predicted": "other",
+          "count": 5
+        },
+        {
+          "true": "6636",
+          "predicted": "other",
+          "count": 5
+        },
+        {
+          "true": "3031",
+          "predicted": "other",
+          "count": 5
+        },
+        {
+          "true": "85984",
+          "predicted": "other",
+          "count": 5
+        },
+        {
+          "true": "3622",
+          "predicted": "other",
+          "count": 5
+        }
+      ],
+      "colour_confusions": [
+        {
+          "true": "71",
+          "predicted": "72",
+          "count": 14
+        },
+        {
+          "true": "0",
+          "predicted": "72",
+          "count": 8
+        },
+        {
+          "true": "15",
+          "predicted": "71",
+          "count": 8
+        },
+        {
+          "true": "320",
+          "predicted": "4",
+          "count": 7
+        },
+        {
+          "true": "71",
+          "predicted": "19",
+          "count": 7
+        },
+        {
+          "true": "15",
+          "predicted": "19",
+          "count": 6
+        },
+        {
+          "true": "19",
+          "predicted": "25",
+          "count": 5
+        },
+        {
+          "true": "72",
+          "predicted": "70",
+          "count": 4
+        },
+        {
+          "true": "70",
+          "predicted": "25",
+          "count": 4
+        },
+        {
+          "true": "72",
+          "predicted": "71",
+          "count": 4
+        }
+      ],
+      "per_image": [
+        {
+          "image": "000001",
+          "targets": 33,
+          "detections": 74,
+          "matches": 24,
+          "timings": {
+            "segment_s": 30.844777749851346,
+            "classify_s": 1.9233229588717222,
+            "total_s": 32.76832437515259
+          },
+          "crowded": true,
+          "confident_precision": 0.875
+        },
+        {
+          "image": "000005",
+          "targets": 33,
+          "detections": 82,
+          "matches": 29,
+          "timings": {
+            "segment_s": 23.717414249666035,
+            "classify_s": 1.523570915684104,
+            "total_s": 25.241164333187044
+          },
+          "crowded": true,
+          "confident_precision": 0.8
+        },
+        {
+          "image": "000009",
+          "targets": 43,
+          "detections": 103,
+          "matches": 38,
+          "timings": {
+            "segment_s": 34.00679491600022,
+            "classify_s": 1.9644270418211818,
+            "total_s": 35.971468000207096
+          },
+          "crowded": true,
+          "confident_precision": 0.7
+        },
+        {
+          "image": "000013",
+          "targets": 141,
+          "detections": 100,
+          "matches": 75,
+          "timings": {
+            "segment_s": 77.81351608270779,
+            "classify_s": 1.9997838749550283,
+            "total_s": 79.81787087535486
+          },
+          "crowded": false,
+          "confident_precision": 0.0
+        },
+        {
+          "image": "000017",
+          "targets": 38,
+          "detections": 98,
+          "matches": 32,
+          "timings": {
+            "segment_s": 30.34063975000754,
+            "classify_s": 2.3562652077525854,
+            "total_s": 32.69719741726294
+          },
+          "crowded": true,
+          "confident_precision": 0.75
+        },
+        {
+          "image": "000021",
+          "targets": 77,
+          "detections": 141,
+          "matches": 65,
+          "timings": {
+            "segment_s": 64.13109174976125,
+            "classify_s": 2.455455499701202,
+            "total_s": 66.58757129125297
+          },
+          "crowded": true,
+          "confident_precision": 0.875
+        },
+        {
+          "image": "000025",
+          "targets": 43,
+          "detections": 75,
+          "matches": 38,
+          "timings": {
+            "segment_s": 38.77546433405951,
+            "classify_s": 1.5007296656258404,
+            "total_s": 40.27640404133126
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000029",
+          "targets": 50,
+          "detections": 97,
+          "matches": 41,
+          "timings": {
+            "segment_s": 37.385902208741754,
+            "classify_s": 2.2782497094012797,
+            "total_s": 39.664633749984205
+          },
+          "crowded": true,
+          "confident_precision": 0.8333333333333334
+        },
+        {
+          "image": "000033",
+          "targets": 89,
+          "detections": 112,
+          "matches": 68,
+          "timings": {
+            "segment_s": 68.43494791723788,
+            "classify_s": 2.3465495840646327,
+            "total_s": 70.78257654234767
+          },
+          "crowded": false,
+          "confident_precision": 0.8571428571428571
+        },
+        {
+          "image": "000037",
+          "targets": 86,
+          "detections": 82,
+          "matches": 53,
+          "timings": {
+            "segment_s": 75.77948099980131,
+            "classify_s": 1.651649083942175,
+            "total_s": 77.43193937512115
+          },
+          "crowded": false,
+          "confident_precision": 0.75
+        },
+        {
+          "image": "000041",
+          "targets": 48,
+          "detections": 74,
+          "matches": 42,
+          "timings": {
+            "segment_s": 35.852998541202396,
+            "classify_s": 1.5659495838917792,
+            "total_s": 37.41922149993479
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000045",
+          "targets": 101,
+          "detections": 175,
+          "matches": 92,
+          "timings": {
+            "segment_s": 62.91743804188445,
+            "classify_s": 3.730810832697898,
+            "total_s": 66.64908766699955
+          },
+          "crowded": true,
+          "confident_precision": 0.6470588235294118
+        },
+        {
+          "image": "000049",
+          "targets": 158,
+          "detections": 229,
+          "matches": 128,
+          "timings": {
+            "segment_s": 67.92029783409089,
+            "classify_s": 4.2917000418528914,
+            "total_s": 72.219517624937
+          },
+          "crowded": true,
+          "confident_precision": 0.6666666666666666
+        }
+      ]
+    }
+  }
+}

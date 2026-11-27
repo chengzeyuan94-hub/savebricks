@@ -1,0 +1,131 @@
+import type { Detection, Recognition } from "./types";
+import { catalog } from "./catalog";
+
+export const API_BASE: string = (import.meta.env.VITE_API as string | undefined) ?? "http://127.0.0.1:8273";
+export const TIMEOUT_MS = 120_000;
+
+/** `?mock=1`: synthetic detections; `?mock=real01|real02|real03`: recorded API responses (evidence/real). */
+export function mockMode(): string | null {
+  return new URLSearchParams(location.search).get("mock");
+}
+
+export function isMock(): boolean {
+  return mockMode() !== null;
+}
+
+// recorded responses of the real recogniser, loaded lazily and only in mock mode
+const FIXTURES = import.meta.glob("../../evidence/real/recognize-0[1-3]-r1.json", { import: "default" });
+
+export class RecognizeError extends Error {
+  constructor(public kind: "offline" | "timeout" | "server" | "aborted", message: string) {
+    super(message);
+  }
+}
+
+/** Downscale a picked/loaded image to ≤ maxSide px JPEG (the bytes we store and send). */
+export async function prepareImage(src: Blob, maxSide = 1024): Promise<{ blob: Blob; width: number; height: number }> {
+  const bmp = await createImageBitmap(src);
+  const s = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * s), h = Math.round(bmp.height * s);
+  if (s === 1 && src.type === "image/jpeg") return { blob: src, width: w, height: h };
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  c.getContext("2d")!.drawImage(bmp, 0, 0, w, h);
+  const blob = await new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("toBlob"))), "image/jpeg", 0.9));
+  return { blob, width: w, height: h };
+}
+
+export async function recognize(image: Blob, size: { width: number; height: number }, signal: AbortSignal): Promise<Recognition> {
+  const mode = mockMode();
+  const fx = mode?.match(/^real(0[1-3])$/);
+  if (fx) {
+    const load = FIXTURES[`../../evidence/real/recognize-${fx[1]}-r1.json`];
+    if (!load) throw new RecognizeError("server", "找不到示例识别结果");
+    await new Promise((r) => setTimeout(r, 600));
+    return (await load()) as Recognition;
+  }
+  if (mode !== null) return mockRecognize(size, signal);
+  const fd = new FormData();
+  fd.append("image", image, "photo.jpg");
+  const ctl = new AbortController();
+  const onAbort = () => ctl.abort("user");
+  signal.addEventListener("abort", onAbort);
+  const timer = setTimeout(() => ctl.abort("timeout"), TIMEOUT_MS);
+  try {
+    const r = await fetch(`${API_BASE}/recognize`, { method: "POST", body: fd, signal: ctl.signal });
+    if (!r.ok) throw new RecognizeError("server", `识别服务出错了（${r.status}），请再试一次`);
+    const j = (await r.json()) as Recognition;
+    if (!j || !Array.isArray(j.detections)) throw new RecognizeError("server", "识别服务返回的数据看不懂，请再试一次");
+    return j;
+  } catch (e) {
+    if (e instanceof RecognizeError) throw e;
+    if (ctl.signal.aborted) {
+      if (ctl.signal.reason === "timeout") throw new RecognizeError("timeout", "识别太久了（超过 2 分钟），请再试一次，或者少放一些零件");
+      throw new RecognizeError("aborted", "已取消");
+    }
+    throw new RecognizeError("offline", "识别服务没有启动，请先运行 ./dev.sh");
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener("abort", onAbort);
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// ?mock=1 only: deterministic fake detections so the UI can be exercised without the API.
+function rng(seed: number) {
+  return () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 2 ** 32;
+  };
+}
+
+async function mockRecognize(size: { width: number; height: number }, signal: AbortSignal): Promise<Recognition> {
+  await new Promise<void>((res, rej) => {
+    const t = setTimeout(res, 1800);
+    signal.addEventListener("abort", () => {
+      clearTimeout(t);
+      rej(new RecognizeError("aborted", "已取消"));
+    });
+  });
+  const rand = rng(size.width * 31 + size.height);
+  const cat = catalog();
+  const common = ["3001", "3003", "3004", "3005", "3020", "3022", "3023", "3010", "3039", "3069", "3024", "3710", "3040", "3062", "3068"];
+  const pool = common.filter((p) => cat.partById.has(p));
+  const parts = pool.length ? pool : cat.parts.slice(0, 12).map((p) => p.id);
+  const colours = [4, 14, 1, 15, 0, 2, 71, 25].filter((c) => cat.colourByCode.has(c));
+  const dets: Detection[] = [];
+  const cols = 7, rows = 7;
+  let n = 0;
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++) {
+      if (rand() < 0.15) continue;
+      const cx = ((c + 0.5 + (rand() - 0.5) * 0.5) / cols) * size.width;
+      const cy = ((r + 0.5 + (rand() - 0.5) * 0.5) / rows) * size.height;
+      const w = (0.05 + rand() * 0.05) * size.width, h = (0.035 + rand() * 0.04) * size.height;
+      const a = rand() * Math.PI;
+      const pts: [number, number][] = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([x, y]) => [
+        Math.round(cx + x * Math.cos(a) - y * Math.sin(a)),
+        Math.round(cy + x * Math.sin(a) + y * Math.cos(a)),
+      ]);
+      const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+      const other = rand() < 0.08;
+      const part = other ? "other" : parts[Math.floor(rand() * Math.min(parts.length, 9))];
+      const colour = colours[Math.floor(rand() * colours.length)];
+      const uncertain = !other && rand() < 0.15;
+      const alt = parts.filter((p) => p !== part).slice(0, 3);
+      const conf = uncertain ? 0.35 + rand() * 0.15 : 0.7 + rand() * 0.28;
+      dets.push({
+        id: `d${n++}`,
+        bbox: [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)],
+        polygon: pts,
+        part,
+        colour,
+        colour_candidates: [{ colour, score: 0.9 }, { colour: colours[(colours.indexOf(colour) + 1) % colours.length], score: 0.4 }],
+        candidates: other ? [] : [{ part, score: conf }, ...alt.map((p, i) => ({ part: p, score: conf * (0.8 - i * 0.15) }))],
+        confidence: conf,
+        uncertain,
+      });
+    }
+  return { image: size, detections: dets, crowded: size.width === 1024 && size.height === 682, version: "mock" };
+}

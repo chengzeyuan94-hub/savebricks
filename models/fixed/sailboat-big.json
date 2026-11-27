@@ -1,0 +1,45 @@
+{"id": "sailboat-big", "name": "大帆船", "theme": "交通", "difficulty": 3, "steps": [
+  [
+   {"part": "3660", "colour": 4, "x": 0, "z": 0, "layer": 0, "rot": 270, "region": "hull"},
+   {"part": "3001", "colour": 4, "x": 2, "z": 0, "layer": 0, "rot": 0, "region": "hull"},
+   {"part": "3001", "colour": 4, "x": 6, "z": 0, "layer": 0, "rot": 0, "region": "hull"},
+   {"part": "3660", "colour": 4, "x": 10, "z": 0, "layer": 0, "rot": 90, "region": "hull"}
+  ],
+  [
+   {"part": "3034", "colour": 19, "x": 0, "z": 0, "layer": 3, "rot": 0, "region": "deck"},
+   {"part": "3020", "colour": 19, "x": 8, "z": 0, "layer": 3, "rot": 0, "region": "deck"}
+  ],
+  [
+   {"part": "3039", "colour": 15, "x": 1, "z": 0, "layer": 4, "rot": 270, "region": "sail"},
+   {"part": "3004", "colour": 15, "x": 3, "z": 0, "layer": 4, "rot": 90, "region": "sail"},
+   {"part": "3001", "colour": 15, "x": 4, "z": 0, "layer": 4, "rot": 0, "region": "sail"},
+   {"part": "6141", "colour": 15, "x": 8, "z": 0, "layer": 4, "rot": 0, "region": "buoy"}
+  ],
+  [
+   {"part": "3003", "colour": 70, "x": 9, "z": 0, "layer": 4, "rot": 0, "region": "cabin"},
+   {"part": "6141", "colour": 15, "x": 8, "z": 1, "layer": 4, "rot": 0, "region": "buoy"}
+  ],
+  [
+   {"part": "3039", "colour": 15, "x": 2, "z": 0, "layer": 7, "rot": 270, "region": "sail"},
+   {"part": "3039", "colour": 15, "x": 4, "z": 0, "layer": 7, "rot": 270, "region": "sail"},
+   {"part": "3004", "colour": 15, "x": 6, "z": 0, "layer": 7, "rot": 90, "region": "sail"},
+   {"part": "3004", "colour": 15, "x": 7, "z": 0, "layer": 7, "rot": 90, "region": "sail"}
+  ],
+  [
+   {"part": "3068", "colour": 70, "x": 9, "z": 0, "layer": 7, "rot": 0, "region": "cabin"},
+   {"part": "3062", "colour": 70, "x": 3, "z": 0, "layer": 10, "rot": 0, "region": "mast"}
+  ],
+  [
+   {"part": "3039", "colour": 15, "x": 5, "z": 0, "layer": 10, "rot": 270, "region": "sail"},
+   {"part": "3004", "colour": 15, "x": 7, "z": 0, "layer": 10, "rot": 90, "region": "sail"},
+   {"part": "54200", "colour": 4, "x": 3, "z": 1, "layer": 10, "rot": 90, "region": "flag"}
+  ],
+  [
+   {"part": "3039", "colour": 15, "x": 6, "z": 0, "layer": 13, "rot": 270, "region": "sail"}
+  ],
+  [
+   {"part": "3062", "colour": 70, "x": 7, "z": 0, "layer": 16, "rot": 0, "region": "mast"},
+   {"part": "54200", "colour": 4, "x": 7, "z": 1, "layer": 16, "rot": 90, "region": "flag"}
+  ]
+ ]
+}

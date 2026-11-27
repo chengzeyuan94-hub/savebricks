@@ -1,0 +1,24 @@
+{"id": "elephant", "name": "大象", "theme": "动物", "difficulty": 1, "steps": [
+  [
+   {"part": "3062", "colour": 71, "x": -1, "z": 0, "layer": 0, "rot": 0, "region": "body"},
+   {"part": "3004", "colour": 71, "x": 0, "z": 0, "layer": 0, "rot": 90, "region": "body"},
+   {"part": "3004", "colour": 71, "x": 3, "z": 0, "layer": 0, "rot": 90, "region": "body"}
+  ],
+  [
+   {"part": "3062", "colour": 71, "x": -1, "z": 0, "layer": 3, "rot": 0, "region": "body"},
+   {"part": "3001", "colour": 71, "x": 0, "z": 0, "layer": 3, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "3003", "colour": 71, "x": -1, "z": 0, "layer": 6, "rot": 0, "region": "body"},
+   {"part": "3003", "colour": 71, "x": 1, "z": 0, "layer": 6, "rot": 0, "region": "body"},
+   {"part": "3004", "colour": 71, "x": 3, "z": 0, "layer": 6, "rot": 90, "region": "body"}
+  ],
+  [
+   {"part": "3020", "colour": 71, "x": -1, "z": -1, "layer": 9, "rot": 90, "region": "ear"}
+  ],
+  [
+   {"part": "6141", "colour": 0, "x": -1, "z": 0, "layer": 10, "rot": 0, "region": "eye"},
+   {"part": "6141", "colour": 0, "x": -1, "z": 1, "layer": 10, "rot": 0, "region": "eye"}
+  ]
+ ]
+}

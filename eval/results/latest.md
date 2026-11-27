@@ -1,0 +1,191 @@
+# Recognition evaluation
+
+Generated: 2026-11-27T04:44:19
+
+## test-spread
+
+- images: 60, GT targets: 3029, mean parts/image: 50.5
+- detection recall: 0.8716
+- detection precision: 0.9119
+- raw counts: matched targets 2640, detections 4039, counted false positives 255, unmatched/distractor other 1144, unmatched/distractor catalogue 255
+- shape top-1 matched: 0.5129
+- shape top-3 matched: 0.8163
+- colour accuracy matched: 0.8811
+- uncertain share: 0.8873
+- top-1 among non-uncertain matched: 0.9129
+- confident precision: 0.8989 (409/455)
+- seconds/image mean: 29.306, max: 61.590
+
+Top confusions:
+- 3795 → 2456: 15
+- 3023 → other: 14
+- 6141 → other: 13
+- 3660 → other: 11
+- 3004 → other: 11
+- 4032 → 3941: 11
+- 15068 → other: 11
+- 3010 → other: 11
+- 3666 → 3009: 10
+- 4032 → other: 9
+- 11477 → other: 8
+- 2431 → 3710: 8
+- 3062 → other: 8
+- 3622 → other: 8
+- 3069 → 85984: 7
+Top colour confusions:
+- colour 71 → 15: 31
+- colour 15 → 71: 26
+- colour 72 → 71: 25
+- colour 0 → 72: 21
+- colour 72 → 70: 19
+
+Per-image: image, targets, detections, matched targets, total seconds
+- 000000: targets 124, detections 125, matches 113, total_s 55.277
+- 000001: targets 73, detections 78, matches 67, total_s 30.827
+- 000002: targets 13, detections 20, matches 11, total_s 21.474
+- 000003: targets 50, detections 66, matches 44, total_s 21.422
+- 000004: targets 23, detections 28, matches 20, total_s 25.672
+- 000005: targets 58, detections 56, matches 55, total_s 27.832
+- 000006: targets 23, detections 72, matches 18, total_s 20.991
+- 000007: targets 28, detections 28, matches 25, total_s 25.804
+- 000008: targets 66, detections 71, matches 61, total_s 26.456
+- 000009: targets 26, detections 31, matches 23, total_s 27.883
+- 000010: targets 72, detections 101, matches 63, total_s 52.814
+- 000011: targets 19, detections 32, matches 18, total_s 23.973
+- 000012: targets 116, detections 114, matches 99, total_s 55.749
+- 000013: targets 17, detections 34, matches 13, total_s 26.161
+- 000014: targets 59, detections 82, matches 55, total_s 23.675
+- 000015: targets 38, detections 45, matches 32, total_s 16.679
+- 000016: targets 51, detections 50, matches 44, total_s 23.796
+- 000017: targets 29, detections 38, matches 25, total_s 28.432
+- 000018: targets 39, detections 45, matches 36, total_s 17.907
+- 000019: targets 73, detections 84, matches 67, total_s 26.770
+- 000020: targets 24, detections 27, matches 23, total_s 27.870
+- 000021: targets 44, detections 92, matches 40, total_s 21.644
+- 000022: targets 23, detections 27, matches 20, total_s 23.660
+- 000023: targets 105, detections 91, matches 84, total_s 25.793
+- 000024: targets 94, detections 110, matches 88, total_s 23.793
+- 000025: targets 66, detections 75, matches 62, total_s 31.379
+- 000026: targets 40, detections 61, matches 36, total_s 18.170
+- 000027: targets 84, detections 71, matches 61, total_s 27.374
+- 000028: targets 35, detections 48, matches 28, total_s 23.133
+- 000029: targets 40, detections 48, matches 37, total_s 25.324
+- 000030: targets 11, detections 70, matches 10, total_s 23.547
+- 000031: targets 96, detections 112, matches 86, total_s 52.019
+- 000032: targets 72, detections 78, matches 63, total_s 29.205
+- 000033: targets 76, detections 71, matches 51, total_s 30.137
+- 000034: targets 50, detections 74, matches 50, total_s 25.231
+- 000035: targets 14, detections 40, matches 12, total_s 28.427
+- 000036: targets 67, detections 72, matches 61, total_s 34.900
+- 000037: targets 80, detections 84, matches 72, total_s 19.911
+- 000038: targets 129, detections 144, matches 121, total_s 46.959
+- 000039: targets 79, detections 89, matches 74, total_s 28.656
+- 000040: targets 34, detections 45, matches 32, total_s 25.745
+- 000041: targets 22, detections 30, matches 19, total_s 25.723
+- 000042: targets 17, detections 32, matches 13, total_s 20.825
+- 000043: targets 70, detections 83, matches 66, total_s 24.408
+- 000044: targets 33, detections 37, matches 32, total_s 22.963
+- 000045: targets 13, detections 28, matches 9, total_s 25.213
+- 000046: targets 50, detections 49, matches 46, total_s 23.480
+- 000047: targets 79, detections 103, matches 69, total_s 39.965
+- 000048: targets 14, detections 18, matches 14, total_s 26.102
+- 000049: targets 33, detections 42, matches 27, total_s 22.811
+- 000050: targets 15, detections 18, matches 10, total_s 28.102
+- 000051: targets 104, detections 86, matches 67, total_s 29.364
+- 000052: targets 30, detections 68, matches 26, total_s 27.115
+- 000053: targets 126, detections 103, matches 92, total_s 61.590
+- 000054: targets 65, detections 135, matches 61, total_s 49.211
+- 000055: targets 15, detections 321, matches 14, total_s 56.967
+- 000056: targets 19, detections 52, matches 14, total_s 24.873
+- 000057: targets 15, detections 42, matches 13, total_s 22.928
+- 000058: targets 27, detections 36, matches 26, total_s 24.585
+- 000059: targets 22, detections 27, matches 22, total_s 29.686
+
+## test-crowded
+
+- images: 50, GT targets: 3941, mean parts/image: 78.8
+- detection recall: 0.7691
+- detection precision: 0.7633
+- raw counts: matched targets 3031, detections 6652, counted false positives 940, unmatched/distractor other 2681, unmatched/distractor catalogue 940
+- shape top-1 matched: 0.3481
+- shape top-3 matched: 0.6315
+- colour accuracy matched: 0.8687
+- uncertain share: 0.9438
+- top-1 among non-uncertain matched: 0.8931
+- confident precision: 0.8262 (309/374)
+- seconds/image mean: 45.038, max: 84.623
+
+Top confusions:
+- 3622 → other: 31
+- 2420 → other: 27
+- 3070 → other: 20
+- 6141 → other: 18
+- 59900 → other: 17
+- 3004 → other: 16
+- 2431 → other: 15
+- 3069 → other: 14
+- 11477 → other: 14
+- 3039 → other: 14
+- 3009 → other: 13
+- 3665 → other: 13
+- 3024 → other: 12
+- 4286 → other: 12
+- 85984 → other: 11
+Top colour confusions:
+- colour 15 → 71: 39
+- colour 71 → 72: 35
+- colour 0 → 72: 24
+- colour 320 → 4: 23
+- colour 72 → 70: 21
+
+Per-image: image, targets, detections, matched targets, total seconds
+- 000000: targets 80, detections 144, matches 67, total_s 51.596
+- 000001: targets 33, detections 72, matches 24, total_s 22.283
+- 000002: targets 64, detections 142, matches 55, total_s 58.742
+- 000003: targets 36, detections 70, matches 31, total_s 21.411
+- 000004: targets 44, detections 74, matches 37, total_s 22.452
+- 000005: targets 33, detections 79, matches 28, total_s 19.918
+- 000006: targets 69, detections 121, matches 59, total_s 32.418
+- 000007: targets 28, detections 83, matches 18, total_s 25.590
+- 000008: targets 43, detections 79, matches 32, total_s 22.636
+- 000009: targets 43, detections 98, matches 35, total_s 26.623
+- 000010: targets 50, detections 122, matches 39, total_s 51.119
+- 000011: targets 118, detections 243, matches 88, total_s 57.294
+- 000012: targets 103, detections 209, matches 92, total_s 60.751
+- 000013: targets 141, detections 102, matches 74, total_s 26.112
+- 000014: targets 33, detections 90, matches 24, total_s 19.926
+- 000015: targets 85, detections 201, matches 73, total_s 53.039
+- 000016: targets 57, detections 93, matches 43, total_s 24.014
+- 000017: targets 38, detections 93, matches 35, total_s 23.761
+- 000018: targets 71, detections 89, matches 47, total_s 25.768
+- 000019: targets 114, detections 112, matches 71, total_s 62.447
+- 000020: targets 68, detections 170, matches 55, total_s 48.932
+- 000021: targets 77, detections 141, matches 65, total_s 62.554
+- 000022: targets 67, detections 123, matches 57, total_s 51.200
+- 000023: targets 113, detections 214, matches 91, total_s 53.478
+- 000024: targets 43, detections 93, matches 37, total_s 18.811
+- 000025: targets 43, detections 72, matches 36, total_s 29.721
+- 000026: targets 83, detections 131, matches 70, total_s 68.757
+- 000027: targets 140, detections 224, matches 114, total_s 74.142
+- 000028: targets 106, detections 153, matches 78, total_s 59.018
+- 000029: targets 50, detections 94, matches 43, total_s 26.355
+- 000030: targets 51, detections 116, matches 40, total_s 80.832
+- 000031: targets 78, detections 179, matches 52, total_s 59.210
+- 000032: targets 112, detections 176, matches 79, total_s 73.898
+- 000033: targets 89, detections 118, matches 75, total_s 22.910
+- 000034: targets 120, detections 231, matches 92, total_s 84.623
+- 000035: targets 181, detections 233, matches 134, total_s 49.248
+- 000036: targets 144, detections 157, matches 105, total_s 81.994
+- 000037: targets 86, detections 78, matches 58, total_s 26.011
+- 000038: targets 68, detections 149, matches 60, total_s 57.976
+- 000039: targets 94, detections 201, matches 73, total_s 51.991
+- 000040: targets 58, detections 84, matches 48, total_s 23.032
+- 000041: targets 48, detections 69, matches 39, total_s 25.172
+- 000042: targets 52, detections 120, matches 41, total_s 56.348
+- 000043: targets 32, detections 107, matches 25, total_s 29.750
+- 000044: targets 109, detections 204, matches 95, total_s 55.058
+- 000045: targets 101, detections 175, matches 92, total_s 81.240
+- 000046: targets 105, detections 89, matches 55, total_s 30.181
+- 000047: targets 89, detections 77, matches 60, total_s 28.114
+- 000048: targets 93, detections 129, matches 62, total_s 50.195
+- 000049: targets 158, detections 229, matches 128, total_s 83.237

@@ -1,0 +1,44 @@
+{"id": "pumpkin", "name": "南瓜灯", "theme": "节日", "difficulty": 3, "steps": [
+  [
+   {"part": "3795", "colour": 25, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "pumpkin"},
+   {"part": "3795", "colour": 25, "x": 0, "z": 2, "layer": 0, "rot": 0, "region": "pumpkin"}
+  ],
+  [
+   {"part": "3005", "colour": 25, "x": 0, "z": 0, "layer": 1, "rot": 0, "region": "pumpkin"},
+   {"part": "3010", "colour": 0, "x": 1, "z": 0, "layer": 1, "rot": 0, "region": "face"},
+   {"part": "3005", "colour": 25, "x": 5, "z": 0, "layer": 1, "rot": 0, "region": "pumpkin"},
+   {"part": "3001", "colour": 25, "x": 0, "z": 1, "layer": 1, "rot": 0, "region": "pumpkin"}
+  ],
+  [
+   {"part": "3003", "colour": 25, "x": 4, "z": 1, "layer": 1, "rot": 0, "region": "pumpkin"},
+   {"part": "3010", "colour": 25, "x": 0, "z": 3, "layer": 1, "rot": 0, "region": "pumpkin"},
+   {"part": "3004", "colour": 25, "x": 4, "z": 3, "layer": 1, "rot": 0, "region": "pumpkin"}
+  ],
+  [
+   {"part": "3005", "colour": 25, "x": 0, "z": 0, "layer": 4, "rot": 0, "region": "pumpkin"},
+   {"part": "3005", "colour": 0, "x": 1, "z": 0, "layer": 4, "rot": 0, "region": "face"},
+   {"part": "3004", "colour": 25, "x": 2, "z": 0, "layer": 4, "rot": 0, "region": "pumpkin"},
+   {"part": "3005", "colour": 0, "x": 4, "z": 0, "layer": 4, "rot": 0, "region": "face"}
+  ],
+  [
+   {"part": "3005", "colour": 25, "x": 5, "z": 0, "layer": 4, "rot": 0, "region": "pumpkin"},
+   {"part": "3003", "colour": 25, "x": 0, "z": 1, "layer": 4, "rot": 0, "region": "pumpkin"},
+   {"part": "3001", "colour": 25, "x": 2, "z": 1, "layer": 4, "rot": 0, "region": "pumpkin"},
+   {"part": "3004", "colour": 25, "x": 0, "z": 3, "layer": 4, "rot": 0, "region": "pumpkin"}
+  ],
+  [
+   {"part": "3010", "colour": 25, "x": 2, "z": 3, "layer": 4, "rot": 0, "region": "pumpkin"},
+   {"part": "3795", "colour": 25, "x": 0, "z": 0, "layer": 7, "rot": 0, "region": "pumpkin"}
+  ],
+  [
+   {"part": "3795", "colour": 25, "x": 0, "z": 2, "layer": 7, "rot": 0, "region": "pumpkin"},
+   {"part": "54200", "colour": 25, "x": 0, "z": 0, "layer": 8, "rot": 270, "region": "pumpkin"}
+  ],
+  [
+   {"part": "54200", "colour": 25, "x": 5, "z": 0, "layer": 8, "rot": 90, "region": "pumpkin"},
+   {"part": "3004", "colour": 2, "x": 2, "z": 1, "layer": 8, "rot": 0, "region": "stem"},
+   {"part": "54200", "colour": 25, "x": 0, "z": 3, "layer": 8, "rot": 270, "region": "pumpkin"},
+   {"part": "54200", "colour": 25, "x": 5, "z": 3, "layer": 8, "rot": 90, "region": "pumpkin"}
+  ]
+ ]
+}

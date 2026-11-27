@@ -1,0 +1,29 @@
+{"id": "flower", "name": "花朵", "theme": "植物", "difficulty": 1, "steps": [
+  [
+   {"part": "3001", "colour": 25, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "pot"},
+   {"part": "3001", "colour": 25, "x": 0, "z": 2, "layer": 0, "rot": 0, "region": "pot"}
+  ],
+  [
+   {"part": "2431", "colour": 70, "x": 0, "z": 0, "layer": 3, "rot": 90, "region": "soil"},
+   {"part": "3069", "colour": 70, "x": 1, "z": 0, "layer": 3, "rot": 0, "region": "soil"},
+   {"part": "2431", "colour": 70, "x": 3, "z": 0, "layer": 3, "rot": 90, "region": "soil"},
+   {"part": "3003", "colour": 2, "x": 1, "z": 1, "layer": 3, "rot": 0, "region": "stem"}
+  ],
+  [
+   {"part": "3069", "colour": 70, "x": 1, "z": 3, "layer": 3, "rot": 0, "region": "soil"},
+   {"part": "3795", "colour": 2, "x": -1, "z": 1, "layer": 6, "rot": 0, "region": "leaf"}
+  ],
+  [
+   {"part": "3003", "colour": 2, "x": 1, "z": 1, "layer": 7, "rot": 0, "region": "stem"}
+  ],
+  [
+   {"part": "3020", "colour": 29, "x": 0, "z": 1, "layer": 10, "rot": 0, "region": "petal"}
+  ],
+  [
+   {"part": "3020", "colour": 29, "x": 1, "z": 0, "layer": 11, "rot": 90, "region": "petal"}
+  ],
+  [
+   {"part": "4032", "colour": 14, "x": 1, "z": 1, "layer": 12, "rot": 0, "region": "centre"}
+  ]
+ ]
+}

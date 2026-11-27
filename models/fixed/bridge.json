@@ -1,0 +1,36 @@
+{"id": "bridge", "name": "小桥", "theme": "建筑", "difficulty": 2, "steps": [
+  [
+   {"part": "3004", "colour": 71, "x": 0, "z": 0, "layer": 0, "rot": 90, "region": "pier"},
+   {"part": "3003", "colour": 71, "x": 5, "z": 0, "layer": 0, "rot": 0, "region": "pier"},
+   {"part": "3004", "colour": 71, "x": 11, "z": 0, "layer": 0, "rot": 90, "region": "pier"}
+  ],
+  [
+   {"part": "3660", "colour": 71, "x": 0, "z": 0, "layer": 3, "rot": 90, "region": "pier"},
+   {"part": "3660", "colour": 71, "x": 4, "z": 0, "layer": 3, "rot": 270, "region": "pier"},
+   {"part": "3660", "colour": 71, "x": 6, "z": 0, "layer": 3, "rot": 90, "region": "pier"},
+   {"part": "3660", "colour": 71, "x": 10, "z": 0, "layer": 3, "rot": 270, "region": "pier"}
+  ],
+  [
+   {"part": "3795", "colour": 70, "x": 0, "z": 0, "layer": 6, "rot": 0, "region": "deck"},
+   {"part": "3795", "colour": 70, "x": 6, "z": 0, "layer": 6, "rot": 0, "region": "deck"}
+  ],
+  [
+   {"part": "3062", "colour": 4, "x": 0, "z": 0, "layer": 7, "rot": 0, "region": "rail"},
+   {"part": "3062", "colour": 4, "x": 5, "z": 0, "layer": 7, "rot": 0, "region": "rail"},
+   {"part": "3062", "colour": 4, "x": 6, "z": 0, "layer": 7, "rot": 0, "region": "rail"},
+   {"part": "3062", "colour": 4, "x": 11, "z": 0, "layer": 7, "rot": 0, "region": "rail"}
+  ],
+  [
+   {"part": "3062", "colour": 4, "x": 0, "z": 1, "layer": 7, "rot": 0, "region": "rail"},
+   {"part": "3062", "colour": 4, "x": 5, "z": 1, "layer": 7, "rot": 0, "region": "rail"},
+   {"part": "3062", "colour": 4, "x": 6, "z": 1, "layer": 7, "rot": 0, "region": "rail"},
+   {"part": "3062", "colour": 4, "x": 11, "z": 1, "layer": 7, "rot": 0, "region": "rail"}
+  ],
+  [
+   {"part": "3666", "colour": 4, "x": 0, "z": 0, "layer": 10, "rot": 0, "region": "rail"},
+   {"part": "3666", "colour": 4, "x": 6, "z": 0, "layer": 10, "rot": 0, "region": "rail"},
+   {"part": "3666", "colour": 4, "x": 0, "z": 1, "layer": 10, "rot": 0, "region": "rail"},
+   {"part": "3666", "colour": 4, "x": 6, "z": 1, "layer": 10, "rot": 0, "region": "rail"}
+  ]
+ ]
+}

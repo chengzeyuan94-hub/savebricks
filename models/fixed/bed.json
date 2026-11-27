@@ -1,0 +1,19 @@
+{"id": "bed", "name": "小床", "theme": "家具", "difficulty": 1, "steps": [
+  [
+   {"part": "3795", "colour": 70, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "frame"},
+   {"part": "3795", "colour": 70, "x": 0, "z": 2, "layer": 0, "rot": 0, "region": "frame"}
+  ],
+  [
+   {"part": "3010", "colour": 70, "x": 0, "z": 0, "layer": 1, "rot": 90, "region": "frame"},
+   {"part": "3001", "colour": 15, "x": 1, "z": 0, "layer": 1, "rot": 90, "region": "mattress"},
+   {"part": "3001", "colour": 15, "x": 3, "z": 0, "layer": 1, "rot": 90, "region": "mattress"},
+   {"part": "3010", "colour": 70, "x": 5, "z": 0, "layer": 1, "rot": 90, "region": "frame"}
+  ],
+  [
+   {"part": "3010", "colour": 70, "x": 0, "z": 0, "layer": 4, "rot": 90, "region": "frame"},
+   {"part": "3710", "colour": 15, "x": 1, "z": 0, "layer": 4, "rot": 90, "region": "mattress"},
+   {"part": "3020", "colour": 1, "x": 2, "z": 0, "layer": 4, "rot": 90, "region": "blanket"},
+   {"part": "3710", "colour": 1, "x": 4, "z": 0, "layer": 4, "rot": 90, "region": "blanket"}
+  ]
+ ]
+}

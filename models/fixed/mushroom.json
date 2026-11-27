@@ -1,0 +1,24 @@
+{"id": "mushroom", "name": "蘑菇", "theme": "植物", "difficulty": 1, "steps": [
+  [
+   {"part": "3941", "colour": 15, "x": 1, "z": 1, "layer": 0, "rot": 0, "region": "stem"}
+  ],
+  [
+   {"part": "3660", "colour": 4, "x": 1, "z": 0, "layer": 3, "rot": 0, "region": "cap"},
+   {"part": "3660", "colour": 4, "x": 1, "z": 2, "layer": 3, "rot": 180, "region": "cap"}
+  ],
+  [
+   {"part": "3001", "colour": 4, "x": 0, "z": 0, "layer": 6, "rot": 90, "region": "cap"},
+   {"part": "3001", "colour": 4, "x": 2, "z": 0, "layer": 6, "rot": 90, "region": "cap"}
+  ],
+  [
+   {"part": "6141", "colour": 15, "x": 0, "z": 0, "layer": 9, "rot": 0, "region": "dot"},
+   {"part": "6141", "colour": 15, "x": 2, "z": 0, "layer": 9, "rot": 0, "region": "dot"},
+   {"part": "6141", "colour": 15, "x": 3, "z": 1, "layer": 9, "rot": 0, "region": "dot"},
+   {"part": "6141", "colour": 15, "x": 1, "z": 2, "layer": 9, "rot": 0, "region": "dot"}
+  ],
+  [
+   {"part": "6141", "colour": 15, "x": 0, "z": 3, "layer": 9, "rot": 0, "region": "dot"},
+   {"part": "6141", "colour": 15, "x": 3, "z": 3, "layer": 9, "rot": 0, "region": "dot"}
+  ]
+ ]
+}

@@ -1,0 +1,20 @@
+{"id": "gift", "name": "礼物盒", "theme": "节日", "difficulty": 1, "steps": [
+  [
+   {"part": "3001", "colour": 4, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "box"},
+   {"part": "3001", "colour": 4, "x": 0, "z": 2, "layer": 0, "rot": 0, "region": "box"}
+  ],
+  [
+   {"part": "3001", "colour": 4, "x": 0, "z": 0, "layer": 3, "rot": 90, "region": "box"},
+   {"part": "3001", "colour": 4, "x": 2, "z": 0, "layer": 3, "rot": 90, "region": "box"}
+  ],
+  [
+   {"part": "3023", "colour": 14, "x": 1, "z": 0, "layer": 6, "rot": 0, "region": "ribbon"},
+   {"part": "3020", "colour": 14, "x": 0, "z": 1, "layer": 6, "rot": 0, "region": "ribbon"},
+   {"part": "3023", "colour": 14, "x": 1, "z": 3, "layer": 6, "rot": 0, "region": "ribbon"}
+  ],
+  [
+   {"part": "85984", "colour": 14, "x": 1, "z": 1, "layer": 7, "rot": 270, "region": "ribbon"},
+   {"part": "85984", "colour": 14, "x": 2, "z": 1, "layer": 7, "rot": 90, "region": "ribbon"}
+  ]
+ ]
+}

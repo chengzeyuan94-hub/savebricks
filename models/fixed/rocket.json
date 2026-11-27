@@ -1,0 +1,26 @@
+{"id": "rocket", "name": "火箭", "theme": "交通", "difficulty": 1, "steps": [
+  [
+   {"part": "3039", "colour": 4, "x": -2, "z": 0, "layer": 0, "rot": 270, "region": "fin"},
+   {"part": "3941", "colour": 15, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "body"},
+   {"part": "3039", "colour": 4, "x": 2, "z": 0, "layer": 0, "rot": 90, "region": "fin"}
+  ],
+  [
+   {"part": "3020", "colour": 4, "x": -1, "z": 0, "layer": 3, "rot": 0, "region": "fin"}
+  ],
+  [
+   {"part": "3941", "colour": 15, "x": 0, "z": 0, "layer": 4, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "3941", "colour": 322, "x": 0, "z": 0, "layer": 7, "rot": 0, "region": "band"}
+  ],
+  [
+   {"part": "3941", "colour": 15, "x": 0, "z": 0, "layer": 10, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "54200", "colour": 4, "x": 0, "z": 0, "layer": 13, "rot": 270, "region": "nose"},
+   {"part": "54200", "colour": 4, "x": 1, "z": 0, "layer": 13, "rot": 0, "region": "nose"},
+   {"part": "54200", "colour": 4, "x": 0, "z": 1, "layer": 13, "rot": 180, "region": "nose"},
+   {"part": "54200", "colour": 4, "x": 1, "z": 1, "layer": 13, "rot": 90, "region": "nose"}
+  ]
+ ]
+}

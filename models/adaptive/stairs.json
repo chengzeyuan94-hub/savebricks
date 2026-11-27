@@ -1,0 +1,10 @@
+{
+  "id": "stairs",
+  "name": "楼梯",
+  "theme": "建筑",
+  "difficulty": 1,
+  "generator": "stairs",
+  "params": [
+    {"steps": [3, 4, 5], "depth": [1, 2], "width": [2], "base": ["none", "plate"]}
+  ]
+}

@@ -1,0 +1,50 @@
+{"id": "castle-tower", "name": "城堡塔", "theme": "建筑", "difficulty": 3, "steps": [
+  [
+   {"part": "3031", "colour": 2, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "ground"}
+  ],
+  [
+   {"part": "3005", "colour": 71, "x": 0, "z": 0, "layer": 1, "rot": 0, "region": "wall"},
+   {"part": "3004", "colour": 70, "x": 1, "z": 0, "layer": 1, "rot": 0, "region": "door"},
+   {"part": "3005", "colour": 71, "x": 3, "z": 0, "layer": 1, "rot": 0, "region": "wall"},
+   {"part": "3010", "colour": 71, "x": 0, "z": 1, "layer": 1, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3001", "colour": 71, "x": 0, "z": 2, "layer": 1, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3001", "colour": 71, "x": 0, "z": 0, "layer": 4, "rot": 90, "region": "wall"},
+   {"part": "3001", "colour": 71, "x": 2, "z": 0, "layer": 4, "rot": 90, "region": "wall"}
+  ],
+  [
+   {"part": "3005", "colour": 71, "x": 0, "z": 0, "layer": 7, "rot": 0, "region": "wall"},
+   {"part": "3004", "colour": 0, "x": 1, "z": 0, "layer": 7, "rot": 0, "region": "window"},
+   {"part": "3005", "colour": 71, "x": 3, "z": 0, "layer": 7, "rot": 0, "region": "wall"},
+   {"part": "3010", "colour": 71, "x": 0, "z": 1, "layer": 7, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3001", "colour": 71, "x": 0, "z": 2, "layer": 7, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3031", "colour": 71, "x": 0, "z": 0, "layer": 10, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3005", "colour": 71, "x": 0, "z": 0, "layer": 11, "rot": 0, "region": "battlement"},
+   {"part": "3005", "colour": 71, "x": 1, "z": 0, "layer": 11, "rot": 0, "region": "battlement"},
+   {"part": "3005", "colour": 71, "x": 3, "z": 0, "layer": 11, "rot": 0, "region": "battlement"},
+   {"part": "3005", "colour": 71, "x": 0, "z": 1, "layer": 11, "rot": 0, "region": "battlement"}
+  ],
+  [
+   {"part": "3062", "colour": 0, "x": 1, "z": 2, "layer": 11, "rot": 0, "region": "flag-black"},
+   {"part": "3005", "colour": 71, "x": 3, "z": 2, "layer": 11, "rot": 0, "region": "battlement"},
+   {"part": "3005", "colour": 71, "x": 0, "z": 3, "layer": 11, "rot": 0, "region": "battlement"},
+   {"part": "3005", "colour": 71, "x": 2, "z": 3, "layer": 11, "rot": 0, "region": "battlement"}
+  ],
+  [
+   {"part": "3005", "colour": 71, "x": 3, "z": 3, "layer": 11, "rot": 0, "region": "battlement"},
+   {"part": "3062", "colour": 0, "x": 1, "z": 2, "layer": 14, "rot": 0, "region": "flag-black"}
+  ],
+  [
+   {"part": "54200", "colour": 4, "x": 1, "z": 2, "layer": 17, "rot": 90, "region": "flag-red"}
+  ]
+ ]
+}

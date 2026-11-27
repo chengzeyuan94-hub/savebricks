@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+.tmp/
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+weights/
+data/synth/
+test-results/
+playwright-report/
+.cache/

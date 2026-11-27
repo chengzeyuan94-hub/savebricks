@@ -1,0 +1,6 @@
+library: 56 fixed models, 5 adaptive families; 30 trials per size
+size | readyFixed readyAdaptive almostFixed almostAdaptive fillUp | cards (min/avg) | trials with ready+almost <3 | dup families | ms (avg)
+   8 |        0.0           0.1         0.0            0.3     4.2 | 3 / 4.5 | 30 | 0 | 15.2
+  15 |        0.0           0.8         0.1            0.6     1.7 | 3 / 3.2 | 23 | 0 | 12.5
+  30 |        0.0           2.2         1.0            1.0     0.1 | 3 / 4.4 | 4 | 0 | 13.5
+  60 |        0.3           3.9         6.0            0.6     0.0 | 6 / 10.9 | 0 | 0 | 18.3

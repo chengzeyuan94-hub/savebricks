@@ -1,0 +1,25 @@
+{"id": "sailboat", "name": "小帆船", "theme": "交通", "difficulty": 1, "steps": [
+  [
+   {"part": "3660", "colour": 4, "x": 0, "z": 0, "layer": 0, "rot": 270, "region": "hull"},
+   {"part": "3001", "colour": 4, "x": 2, "z": 0, "layer": 0, "rot": 0, "region": "hull"},
+   {"part": "3660", "colour": 4, "x": 6, "z": 0, "layer": 0, "rot": 90, "region": "hull"}
+  ],
+  [
+   {"part": "3034", "colour": 19, "x": 0, "z": 0, "layer": 3, "rot": 0, "region": "deck"}
+  ],
+  [
+   {"part": "3001", "colour": 15, "x": 2, "z": 0, "layer": 4, "rot": 0, "region": "sail"}
+  ],
+  [
+   {"part": "3039", "colour": 15, "x": 3, "z": 0, "layer": 7, "rot": 270, "region": "sail"},
+   {"part": "3004", "colour": 15, "x": 5, "z": 0, "layer": 7, "rot": 90, "region": "sail"}
+  ],
+  [
+   {"part": "3039", "colour": 15, "x": 4, "z": 0, "layer": 10, "rot": 270, "region": "sail"}
+  ],
+  [
+   {"part": "59900", "colour": 70, "x": 5, "z": 0, "layer": 13, "rot": 0, "region": "mast"},
+   {"part": "54200", "colour": 4, "x": 5, "z": 1, "layer": 13, "rot": 90, "region": "flag"}
+  ]
+ ]
+}

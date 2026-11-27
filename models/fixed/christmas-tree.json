@@ -1,0 +1,54 @@
+{"id": "christmas-tree", "name": "圣诞树", "theme": "节日", "difficulty": 3, "steps": [
+  [
+   {"part": "3003", "colour": 70, "x": 2, "z": 2, "layer": 0, "rot": 0, "region": "trunk"}
+  ],
+  [
+   {"part": "3003", "colour": 70, "x": 2, "z": 2, "layer": 3, "rot": 0, "region": "trunk"}
+  ],
+  [
+   {"part": "3795", "colour": 2, "x": 2, "z": 0, "layer": 6, "rot": 90, "region": "tree"}
+  ],
+  [
+   {"part": "3795", "colour": 2, "x": 0, "z": 0, "layer": 7, "rot": 0, "region": "tree"},
+   {"part": "3795", "colour": 2, "x": 0, "z": 2, "layer": 7, "rot": 0, "region": "tree"},
+   {"part": "3795", "colour": 2, "x": 0, "z": 4, "layer": 7, "rot": 0, "region": "tree"}
+  ],
+  [
+   {"part": "3039", "colour": 2, "x": 0, "z": 0, "layer": 8, "rot": 270, "region": "tree"},
+   {"part": "3039", "colour": 2, "x": 2, "z": 0, "layer": 8, "rot": 0, "region": "tree"},
+   {"part": "3039", "colour": 2, "x": 4, "z": 0, "layer": 8, "rot": 0, "region": "tree"},
+   {"part": "3039", "colour": 2, "x": 0, "z": 2, "layer": 8, "rot": 270, "region": "tree"}
+  ],
+  [
+   {"part": "3003", "colour": 2, "x": 2, "z": 2, "layer": 8, "rot": 0, "region": "tree"},
+   {"part": "3039", "colour": 2, "x": 4, "z": 2, "layer": 8, "rot": 90, "region": "tree"},
+   {"part": "3039", "colour": 2, "x": 0, "z": 4, "layer": 8, "rot": 180, "region": "tree"},
+   {"part": "3039", "colour": 2, "x": 2, "z": 4, "layer": 8, "rot": 180, "region": "tree"}
+  ],
+  [
+   {"part": "3039", "colour": 2, "x": 4, "z": 4, "layer": 8, "rot": 90, "region": "tree"},
+   {"part": "3039", "colour": 2, "x": 1, "z": 1, "layer": 11, "rot": 270, "region": "tree"}
+  ],
+  [
+   {"part": "3039", "colour": 2, "x": 3, "z": 1, "layer": 11, "rot": 0, "region": "tree"},
+   {"part": "3039", "colour": 2, "x": 1, "z": 3, "layer": 11, "rot": 180, "region": "tree"},
+   {"part": "3039", "colour": 2, "x": 3, "z": 3, "layer": 11, "rot": 90, "region": "tree"}
+  ],
+  [
+   {"part": "6141", "colour": 4, "x": 2, "z": 1, "layer": 14, "rot": 0, "region": "ball-red"},
+   {"part": "3003", "colour": 2, "x": 2, "z": 2, "layer": 14, "rot": 0, "region": "tree"},
+   {"part": "6141", "colour": 14, "x": 4, "z": 2, "layer": 14, "rot": 0, "region": "ball-yellow"},
+   {"part": "6141", "colour": 15, "x": 1, "z": 3, "layer": 14, "rot": 0, "region": "ball-white"}
+  ],
+  [
+   {"part": "6141", "colour": 1, "x": 3, "z": 4, "layer": 14, "rot": 0, "region": "ball-blue"},
+   {"part": "4032", "colour": 14, "x": 2, "z": 2, "layer": 17, "rot": 0, "region": "star"}
+  ],
+  [
+   {"part": "54200", "colour": 14, "x": 2, "z": 2, "layer": 18, "rot": 270, "region": "star"},
+   {"part": "54200", "colour": 14, "x": 3, "z": 2, "layer": 18, "rot": 0, "region": "star"},
+   {"part": "54200", "colour": 14, "x": 2, "z": 3, "layer": 18, "rot": 180, "region": "star"},
+   {"part": "54200", "colour": 14, "x": 3, "z": 3, "layer": 18, "rot": 90, "region": "star"}
+  ]
+ ]
+}

@@ -1,0 +1,20 @@
+[dev] 安装前端依赖 (pnpm install)…
+! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-12.23.0.tgz
+node:internal/modules/cjs/loader:1386
+  throw err;
+  ^
+
+Error: Cannot find module '/Users/chengzeyuan/Developer/pinsha/.tmp/fresh/.cache/node/corepack/v1/pnpm/12.23.0/bin/pnpm.cjs'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)
+    at Function._load (node:internal/modules/cjs/loader:1192:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+    at executeUserEntryPoint (node:internal/modules/run_main:171:5)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.22.0

@@ -1,0 +1,11 @@
+{
+  "id": "house-shell",
+  "name": "小房子框",
+  "theme": "建筑",
+  "difficulty": 2,
+  "generator": "house",
+  "params": [
+    {"size": ["tiny", "small", "medium"], "wall": [1], "roof": ["plate", "none"]},
+    {"size": ["small", "medium"], "wall": [2], "roof": ["plate", "none"]}
+  ]
+}

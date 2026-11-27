@@ -1,0 +1,28 @@
+{"id": "helicopter", "name": "直升机", "theme": "交通", "difficulty": 1, "steps": [
+  [
+   {"part": "3710", "colour": 72, "x": 1, "z": 0, "layer": 0, "rot": 0, "region": "skid"},
+   {"part": "3710", "colour": 72, "x": 1, "z": 3, "layer": 0, "rot": 0, "region": "skid"}
+  ],
+  [
+   {"part": "3710", "colour": 72, "x": 1, "z": 0, "layer": 1, "rot": 90, "region": "skid"},
+   {"part": "3710", "colour": 72, "x": 4, "z": 0, "layer": 1, "rot": 90, "region": "skid"}
+  ],
+  [
+   {"part": "3001", "colour": 4, "x": 1, "z": 1, "layer": 2, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "3039", "colour": 322, "x": 1, "z": 1, "layer": 5, "rot": 270, "region": "glass"},
+   {"part": "3795", "colour": 4, "x": 3, "z": 1, "layer": 5, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "3003", "colour": 4, "x": 3, "z": 1, "layer": 6, "rot": 0, "region": "body"},
+   {"part": "3040", "colour": 4, "x": 7, "z": 1, "layer": 6, "rot": 270, "region": "body"}
+  ],
+  [
+   {"part": "3022", "colour": 0, "x": 3, "z": 1, "layer": 9, "rot": 0, "region": "rotor"}
+  ],
+  [
+   {"part": "3666", "colour": 0, "x": 1, "z": 1, "layer": 10, "rot": 0, "region": "rotor"}
+  ]
+ ]
+}

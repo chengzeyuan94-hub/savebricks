@@ -1,0 +1,53 @@
+{"id": "dining-set", "name": "餐桌椅", "theme": "家具", "difficulty": 3, "steps": [
+  [
+   {"part": "3034", "colour": 19, "x": 1, "z": -1, "layer": 0, "rot": 0, "region": "floor"},
+   {"part": "3034", "colour": 19, "x": 1, "z": 1, "layer": 0, "rot": 0, "region": "floor"}
+  ],
+  [
+   {"part": "3005", "colour": 70, "x": 4, "z": -1, "layer": 1, "rot": 0, "region": "table"},
+   {"part": "3005", "colour": 70, "x": 5, "z": -1, "layer": 1, "rot": 0, "region": "table"},
+   {"part": "3005", "colour": 4, "x": 1, "z": 0, "layer": 1, "rot": 0, "region": "chair"},
+   {"part": "3005", "colour": 4, "x": 3, "z": 0, "layer": 1, "rot": 0, "region": "chair"}
+  ],
+  [
+   {"part": "3005", "colour": 4, "x": 6, "z": 0, "layer": 1, "rot": 0, "region": "chair"},
+   {"part": "3005", "colour": 4, "x": 8, "z": 0, "layer": 1, "rot": 0, "region": "chair"},
+   {"part": "3005", "colour": 4, "x": 1, "z": 1, "layer": 1, "rot": 0, "region": "chair"},
+   {"part": "3005", "colour": 4, "x": 3, "z": 1, "layer": 1, "rot": 0, "region": "chair"}
+  ],
+  [
+   {"part": "3005", "colour": 4, "x": 6, "z": 1, "layer": 1, "rot": 0, "region": "chair"},
+   {"part": "3005", "colour": 4, "x": 8, "z": 1, "layer": 1, "rot": 0, "region": "chair"},
+   {"part": "3005", "colour": 70, "x": 4, "z": 2, "layer": 1, "rot": 0, "region": "table"},
+   {"part": "3005", "colour": 70, "x": 5, "z": 2, "layer": 1, "rot": 0, "region": "table"}
+  ],
+  [
+   {"part": "3005", "colour": 70, "x": 4, "z": -1, "layer": 4, "rot": 0, "region": "table"},
+   {"part": "3005", "colour": 70, "x": 5, "z": -1, "layer": 4, "rot": 0, "region": "table"},
+   {"part": "3021", "colour": 4, "x": 1, "z": 0, "layer": 4, "rot": 0, "region": "chair"},
+   {"part": "3021", "colour": 4, "x": 6, "z": 0, "layer": 4, "rot": 0, "region": "chair"}
+  ],
+  [
+   {"part": "3005", "colour": 70, "x": 4, "z": 2, "layer": 4, "rot": 0, "region": "table"},
+   {"part": "3005", "colour": 70, "x": 5, "z": 2, "layer": 4, "rot": 0, "region": "table"}
+  ],
+  [
+   {"part": "3004", "colour": 4, "x": 1, "z": 0, "layer": 5, "rot": 90, "region": "chair"},
+   {"part": "3004", "colour": 4, "x": 8, "z": 0, "layer": 5, "rot": 90, "region": "chair"}
+  ],
+  [
+   {"part": "3020", "colour": 70, "x": 4, "z": -1, "layer": 7, "rot": 90, "region": "table"},
+   {"part": "3004", "colour": 4, "x": 1, "z": 0, "layer": 8, "rot": 90, "region": "chair"}
+  ],
+  [
+   {"part": "6141", "colour": 4, "x": 4, "z": -1, "layer": 8, "rot": 0, "region": "fruit-red"},
+   {"part": "4032", "colour": 15, "x": 4, "z": 0, "layer": 8, "rot": 0, "region": "dish"},
+   {"part": "3004", "colour": 4, "x": 8, "z": 0, "layer": 8, "rot": 90, "region": "chair"},
+   {"part": "6141", "colour": 25, "x": 5, "z": 2, "layer": 8, "rot": 0, "region": "fruit-orange"}
+  ],
+  [
+   {"part": "3069", "colour": 4, "x": 1, "z": 0, "layer": 11, "rot": 90, "region": "chair"},
+   {"part": "3069", "colour": 4, "x": 8, "z": 0, "layer": 11, "rot": 90, "region": "chair"}
+  ]
+ ]
+}

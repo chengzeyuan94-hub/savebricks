@@ -1,0 +1,21 @@
+{"id": "tent", "name": "帐篷", "theme": "建筑", "difficulty": 1, "steps": [
+  [
+   {"part": "3020", "colour": 2, "x": 0, "z": 0, "layer": 0, "rot": 90, "region": "grass"},
+   {"part": "3020", "colour": 2, "x": 2, "z": 0, "layer": 0, "rot": 90, "region": "grass"}
+  ],
+  [
+   {"part": "3040", "colour": 25, "x": 0, "z": 0, "layer": 1, "rot": 0, "region": "tent"},
+   {"part": "3040", "colour": 0, "x": 1, "z": 0, "layer": 1, "rot": 0, "region": "door"},
+   {"part": "3040", "colour": 0, "x": 2, "z": 0, "layer": 1, "rot": 0, "region": "door"},
+   {"part": "3040", "colour": 25, "x": 3, "z": 0, "layer": 1, "rot": 0, "region": "tent"}
+  ],
+  [
+   {"part": "3039", "colour": 25, "x": 0, "z": 2, "layer": 1, "rot": 180, "region": "tent"},
+   {"part": "3039", "colour": 25, "x": 2, "z": 2, "layer": 1, "rot": 180, "region": "tent"}
+  ],
+  [
+   {"part": "2431", "colour": 25, "x": 0, "z": 1, "layer": 4, "rot": 0, "region": "tent"},
+   {"part": "2431", "colour": 25, "x": 0, "z": 2, "layer": 4, "rot": 0, "region": "tent"}
+  ]
+ ]
+}

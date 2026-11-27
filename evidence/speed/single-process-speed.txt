@@ -1,0 +1,7 @@
+data/synth/test-spread/img/000037.jpg dets 84 {'segment_s': 8.011, 'classify_s': 1.244, 'total_s': 9.256} wall 9.30
+data/synth/test-spread/img/000037.jpg dets 84 {'segment_s': 7.738, 'classify_s': 1.215, 'total_s': 8.953} wall 8.99
+data/synth/test-spread/img/000039.jpg dets 89 {'segment_s': 12.586, 'classify_s': 1.257, 'total_s': 13.843} wall 13.88
+data/synth/test-crowded/img/000035.jpg dets 233 {'segment_s': 20.292, 'classify_s': 3.169, 'total_s': 24.258} wall 24.29
+photos/real/01_spread_on_towel.jpg dets 508 {'segment_s': 12.301, 'classify_s': 7.337, 'total_s': 19.639} wall 19.68
+photos/real/02_dense_heap_closeup.jpg dets 258 {'segment_s': 21.792, 'classify_s': 3.389, 'total_s': 25.182} wall 25.22
+photos/real/03_bin_with_baseplates.jpg dets 304 {'segment_s': 21.311, 'classify_s': 4.095, 'total_s': 25.408} wall 25.45

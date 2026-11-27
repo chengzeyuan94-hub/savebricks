@@ -1,0 +1,54 @@
+{"id": "skyscraper", "name": "高楼", "theme": "建筑", "difficulty": 3, "steps": [
+  [
+   {"part": "3020", "colour": 72, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "base"}
+  ],
+  [
+   {"part": "3005", "colour": 15, "x": 0, "z": 0, "layer": 1, "rot": 0, "region": "wall"},
+   {"part": "3004", "colour": 322, "x": 1, "z": 0, "layer": 1, "rot": 0, "region": "window"},
+   {"part": "3005", "colour": 15, "x": 3, "z": 0, "layer": 1, "rot": 0, "region": "wall"},
+   {"part": "3005", "colour": 15, "x": 0, "z": 1, "layer": 1, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3004", "colour": 322, "x": 1, "z": 1, "layer": 1, "rot": 0, "region": "window"},
+   {"part": "3005", "colour": 15, "x": 3, "z": 1, "layer": 1, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3001", "colour": 15, "x": 0, "z": 0, "layer": 4, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3005", "colour": 15, "x": 0, "z": 0, "layer": 7, "rot": 0, "region": "wall"},
+   {"part": "3004", "colour": 322, "x": 1, "z": 0, "layer": 7, "rot": 0, "region": "window"},
+   {"part": "3005", "colour": 15, "x": 3, "z": 0, "layer": 7, "rot": 0, "region": "wall"},
+   {"part": "3005", "colour": 15, "x": 0, "z": 1, "layer": 7, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3004", "colour": 322, "x": 1, "z": 1, "layer": 7, "rot": 0, "region": "window"},
+   {"part": "3005", "colour": 15, "x": 3, "z": 1, "layer": 7, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3001", "colour": 15, "x": 0, "z": 0, "layer": 10, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3005", "colour": 15, "x": 0, "z": 0, "layer": 13, "rot": 0, "region": "wall"},
+   {"part": "3004", "colour": 322, "x": 1, "z": 0, "layer": 13, "rot": 0, "region": "window"},
+   {"part": "3005", "colour": 15, "x": 3, "z": 0, "layer": 13, "rot": 0, "region": "wall"},
+   {"part": "3005", "colour": 15, "x": 0, "z": 1, "layer": 13, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3004", "colour": 322, "x": 1, "z": 1, "layer": 13, "rot": 0, "region": "window"},
+   {"part": "3005", "colour": 15, "x": 3, "z": 1, "layer": 13, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3001", "colour": 15, "x": 0, "z": 0, "layer": 16, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3020", "colour": 72, "x": 0, "z": 0, "layer": 19, "rot": 0, "region": "roof-dgrey"}
+  ],
+  [
+   {"part": "3062", "colour": 72, "x": 2, "z": 0, "layer": 20, "rot": 0, "region": "roof-dgrey"}
+  ],
+  [
+   {"part": "6141", "colour": 4, "x": 2, "z": 0, "layer": 23, "rot": 0, "region": "roof-red"}
+  ]
+ ]
+}

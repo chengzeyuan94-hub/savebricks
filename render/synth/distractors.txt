@@ -1,0 +1,43 @@
+# Non-catalogue LDraw parts that commonly appear in real piles (distractors for synthetic data).
+# Format: <id> <ldraw file> <group> [colour hint: comma-separated LDraw codes, "any" = random]
+# Built into render/synth/distractors/ by:
+#   python3 tools/ldraw/build_catalog.py --distractors render/synth/distractors.txt --out render/synth/distractors
+# Files (and their closure) copied into ldraw/ by:
+#   python3 tools/ldraw/copy_subset.py --add render/synth/distractors.txt
+3626c     3626c.dat     minifig   14,14,14,78,15,0
+76382     76382.dat     minifig   any
+73200b-f1 73200b-f1.dat minifig   any
+3901      3901.dat      minifig   0,70,19,14,72,15
+62810     62810.dat     minifig   0,70,19,14,320
+3833      3833.dat      minifig   14,15,4,1,25
+4624      4624.dat      wheel     15,71,72,0,14
+3641      3641.dat      wheel     0
+6014b     6014b.dat     wheel     15,71,72,0
+6015      6015.dat      wheel     0
+55981     55981.dat     wheel     71,72,15,0
+56891     56891.dat     wheel     0
+32524     32524.dat     technic   71,72,0,15,4,1,14
+32316     32316.dat     technic   71,72,0,15,4,1,14
+32523     32523.dat     technic   71,72,0,15,4,1,14
+2780      2780.dat      technic   0,0,0,72
+43093     43093.dat     technic   1,1,73
+3705      3705.dat      technic   0,71,72
+4519      4519.dat      technic   71,72,0
+3700      3700.dat      technic   any
+60592     60592.dat     window    15,4,1,14,0,71
+60593     60593.dat     window    15,4,1,14,0,71
+60601     60601.dat     window    47,47,47,43
+4865b     4865b.dat     window    47,47,15,0,4,43
+3033      3033.dat      plate     any
+41539     41539.dat     plate     any
+3027      3027.dat      plate     any
+3958      3958.dat      plate     any
+3957a     3957a.dat     misc      0,71,72,15
+3742      3742.dat      plant     4,14,15,29,1,25
+2423      2423.dat      plant     2,2,27,288
+3794b     3794b.dat     misc      any
+2412b     2412b.dat     misc      0,71,72,15,1
+99780     99780.dat     misc      any
+4070      4070.dat      misc      any
+30374     30374.dat     misc      47,71,36,34,41
+30414     30414.dat     misc      any

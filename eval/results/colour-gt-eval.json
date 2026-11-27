@@ -1,0 +1,117 @@
+{
+  "test-spread": {
+    "correct": 2688,
+    "total": 3016,
+    "accuracy": 0.8912466843501327,
+    "confusions": [
+      {
+        "true": 71,
+        "predicted": 15,
+        "count": 40
+      },
+      {
+        "true": 72,
+        "predicted": 71,
+        "count": 36
+      },
+      {
+        "true": 0,
+        "predicted": 72,
+        "count": 26
+      },
+      {
+        "true": 15,
+        "predicted": 71,
+        "count": 25
+      },
+      {
+        "true": 71,
+        "predicted": 72,
+        "count": 20
+      },
+      {
+        "true": 1,
+        "predicted": 73,
+        "count": 20
+      },
+      {
+        "true": 72,
+        "predicted": 70,
+        "count": 18
+      },
+      {
+        "true": 19,
+        "predicted": 25,
+        "count": 16
+      },
+      {
+        "true": 71,
+        "predicted": 19,
+        "count": 15
+      },
+      {
+        "true": 71,
+        "predicted": 70,
+        "count": 13
+      }
+    ]
+  },
+  "test-crowded": {
+    "correct": 3417,
+    "total": 3941,
+    "accuracy": 0.8670388226338492,
+    "confusions": [
+      {
+        "true": 15,
+        "predicted": 71,
+        "count": 47
+      },
+      {
+        "true": 71,
+        "predicted": 72,
+        "count": 44
+      },
+      {
+        "true": 72,
+        "predicted": 70,
+        "count": 37
+      },
+      {
+        "true": 0,
+        "predicted": 72,
+        "count": 33
+      },
+      {
+        "true": 72,
+        "predicted": 71,
+        "count": 30
+      },
+      {
+        "true": 19,
+        "predicted": 25,
+        "count": 26
+      },
+      {
+        "true": 320,
+        "predicted": 4,
+        "count": 26
+      },
+      {
+        "true": 72,
+        "predicted": 0,
+        "count": 24
+      },
+      {
+        "true": 71,
+        "predicted": 15,
+        "count": 24
+      },
+      {
+        "true": 71,
+        "predicted": 19,
+        "count": 24
+      }
+    ]
+  },
+  "note": "final round-3 production colour pipeline: adaptive neutral-background WB, selective low-chroma application"
+}

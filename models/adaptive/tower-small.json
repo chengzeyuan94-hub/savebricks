@@ -1,0 +1,11 @@
+{
+  "id": "tower-small",
+  "name": "小塔楼",
+  "theme": "建筑",
+  "difficulty": 1,
+  "generator": "tower",
+  "params": [
+    {"footprint": ["2x2", "2x4", "4x4"], "height": [2, 3, 4, 6, 8], "unit": ["brick"], "base": ["none", "plate"]},
+    {"footprint": ["2x2", "2x4", "2x6", "4x4"], "height": [2, 3, 4, 6, 9, 12], "unit": ["plate"]}
+  ]
+}

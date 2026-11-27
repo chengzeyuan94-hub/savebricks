@@ -1,0 +1,31 @@
+{"id": "pyramid", "name": "金字塔", "theme": "建筑", "difficulty": 2, "steps": [
+  [
+   {"part": "3795", "colour": 19, "x": 0, "z": 0, "layer": 0, "rot": 90, "region": "stone"},
+   {"part": "3795", "colour": 19, "x": 2, "z": 0, "layer": 0, "rot": 90, "region": "stone"},
+   {"part": "3795", "colour": 19, "x": 4, "z": 0, "layer": 0, "rot": 90, "region": "stone"}
+  ],
+  [
+   {"part": "3001", "colour": 19, "x": 0, "z": 0, "layer": 1, "rot": 0, "region": "stone"},
+   {"part": "3003", "colour": 19, "x": 4, "z": 0, "layer": 1, "rot": 0, "region": "stone"},
+   {"part": "3003", "colour": 19, "x": 0, "z": 2, "layer": 1, "rot": 0, "region": "stone"},
+   {"part": "3001", "colour": 19, "x": 2, "z": 2, "layer": 1, "rot": 0, "region": "stone"}
+  ],
+  [
+   {"part": "3001", "colour": 19, "x": 0, "z": 4, "layer": 1, "rot": 0, "region": "stone"},
+   {"part": "3003", "colour": 19, "x": 4, "z": 4, "layer": 1, "rot": 0, "region": "stone"}
+  ],
+  [
+   {"part": "3001", "colour": 19, "x": 1, "z": 1, "layer": 4, "rot": 90, "region": "stone"},
+   {"part": "3001", "colour": 19, "x": 3, "z": 1, "layer": 4, "rot": 90, "region": "stone"}
+  ],
+  [
+   {"part": "3003", "colour": 19, "x": 2, "z": 2, "layer": 7, "rot": 0, "region": "stone"}
+  ],
+  [
+   {"part": "54200", "colour": 14, "x": 2, "z": 2, "layer": 10, "rot": 270, "region": "top"},
+   {"part": "54200", "colour": 14, "x": 3, "z": 2, "layer": 10, "rot": 0, "region": "top"},
+   {"part": "54200", "colour": 14, "x": 2, "z": 3, "layer": 10, "rot": 180, "region": "top"},
+   {"part": "54200", "colour": 14, "x": 3, "z": 3, "layer": 10, "rot": 90, "region": "top"}
+  ]
+ ]
+}

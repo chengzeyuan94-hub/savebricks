@@ -1,0 +1,23 @@
+{"id": "ship", "name": "轮船", "theme": "交通", "difficulty": 1, "steps": [
+  [
+   {"part": "3660", "colour": 1, "x": 0, "z": 0, "layer": 0, "rot": 270, "region": "hull"},
+   {"part": "3001", "colour": 1, "x": 2, "z": 0, "layer": 0, "rot": 0, "region": "hull"},
+   {"part": "3660", "colour": 1, "x": 6, "z": 0, "layer": 0, "rot": 90, "region": "hull"}
+  ],
+  [
+   {"part": "3034", "colour": 15, "x": 0, "z": 0, "layer": 3, "rot": 0, "region": "deck"}
+  ],
+  [
+   {"part": "6141", "colour": 322, "x": 1, "z": 0, "layer": 4, "rot": 0, "region": "window"},
+   {"part": "3001", "colour": 15, "x": 2, "z": 0, "layer": 4, "rot": 0, "region": "cabin"},
+   {"part": "6141", "colour": 322, "x": 1, "z": 1, "layer": 4, "rot": 0, "region": "window"}
+  ],
+  [
+   {"part": "3068", "colour": 15, "x": 2, "z": 0, "layer": 7, "rot": 0, "region": "cabin"},
+   {"part": "3941", "colour": 4, "x": 4, "z": 0, "layer": 7, "rot": 0, "region": "funnel-red"}
+  ],
+  [
+   {"part": "4032", "colour": 0, "x": 4, "z": 0, "layer": 10, "rot": 0, "region": "funnel-black"}
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "version": 1,
+ "colours": [
+  {"code":0,"name_zh":"黑","name_en":"Black","rgb":"#1B2A34","edge":"#808080"},
+  {"code":1,"name_zh":"蓝","name_en":"Blue","rgb":"#1E5AA8","edge":"#333333"},
+  {"code":2,"name_zh":"绿","name_en":"Green","rgb":"#00852B","edge":"#333333"},
+  {"code":4,"name_zh":"红","name_en":"Red","rgb":"#B40000","edge":"#333333"},
+  {"code":14,"name_zh":"黄","name_en":"Yellow","rgb":"#FAC80A","edge":"#333333"},
+  {"code":15,"name_zh":"白","name_en":"White","rgb":"#F4F4F4","edge":"#333333"},
+  {"code":19,"name_zh":"米色","name_en":"Tan","rgb":"#D7BA8C","edge":"#333333"},
+  {"code":25,"name_zh":"橙","name_en":"Orange","rgb":"#D67923","edge":"#333333"},
+  {"code":27,"name_zh":"草绿","name_en":"Lime","rgb":"#A5CA18","edge":"#333333"},
+  {"code":29,"name_zh":"粉","name_en":"Bright Pink","rgb":"#FF9ECD","edge":"#333333"},
+  {"code":70,"name_zh":"棕","name_en":"Reddish Brown","rgb":"#5F3109","edge":"#808080"},
+  {"code":71,"name_zh":"浅灰","name_en":"Light Bluish Grey","rgb":"#969696","edge":"#333333"},
+  {"code":72,"name_zh":"深灰","name_en":"Dark Bluish Grey","rgb":"#646464","edge":"#333333"},
+  {"code":73,"name_zh":"中蓝","name_en":"Medium Blue","rgb":"#7396C8","edge":"#333333"},
+  {"code":320,"name_zh":"深红","name_en":"Dark Red","rgb":"#720012","edge":"#333333"},
+  {"code":322,"name_zh":"天蓝","name_en":"Medium Azure","rgb":"#68C3E2","edge":"#333333"}
+ ]
+}

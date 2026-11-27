@@ -1,0 +1,46 @@
+{"id": "giraffe", "name": "长颈鹿", "theme": "动物", "difficulty": 2, "steps": [
+  [
+   {"part": "3023", "colour": 70, "x": 0, "z": 0, "layer": 0, "rot": 90, "region": "hoof"},
+   {"part": "3023", "colour": 70, "x": 3, "z": 0, "layer": 0, "rot": 90, "region": "hoof"}
+  ],
+  [
+   {"part": "3004", "colour": 14, "x": 0, "z": 0, "layer": 1, "rot": 90, "region": "body"},
+   {"part": "3004", "colour": 14, "x": 3, "z": 0, "layer": 1, "rot": 90, "region": "body"}
+  ],
+  [
+   {"part": "3004", "colour": 14, "x": 0, "z": 0, "layer": 4, "rot": 90, "region": "body"},
+   {"part": "3004", "colour": 14, "x": 3, "z": 0, "layer": 4, "rot": 90, "region": "body"}
+  ],
+  [
+   {"part": "3001", "colour": 14, "x": 0, "z": 0, "layer": 7, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "3004", "colour": 14, "x": 0, "z": 0, "layer": 10, "rot": 90, "region": "body"},
+   {"part": "6141", "colour": 70, "x": 1, "z": 0, "layer": 10, "rot": 0, "region": "spot"},
+   {"part": "6141", "colour": 70, "x": 3, "z": 0, "layer": 10, "rot": 0, "region": "spot"},
+   {"part": "6141", "colour": 70, "x": 1, "z": 1, "layer": 10, "rot": 0, "region": "spot"}
+  ],
+  [
+   {"part": "6141", "colour": 70, "x": 2, "z": 1, "layer": 10, "rot": 0, "region": "spot"},
+   {"part": "6141", "colour": 70, "x": 3, "z": 1, "layer": 10, "rot": 0, "region": "spot"}
+  ],
+  [
+   {"part": "3004", "colour": 14, "x": 0, "z": 0, "layer": 13, "rot": 90, "region": "body"}
+  ],
+  [
+   {"part": "3004", "colour": 14, "x": 0, "z": 0, "layer": 16, "rot": 90, "region": "body"}
+  ],
+  [
+   {"part": "3022", "colour": 14, "x": -1, "z": 0, "layer": 19, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "6141", "colour": 0, "x": -1, "z": 0, "layer": 20, "rot": 0, "region": "eye"},
+   {"part": "3004", "colour": 14, "x": 0, "z": 0, "layer": 20, "rot": 90, "region": "body"},
+   {"part": "6141", "colour": 0, "x": -1, "z": 1, "layer": 20, "rot": 0, "region": "eye"}
+  ],
+  [
+   {"part": "3062", "colour": 70, "x": 0, "z": 0, "layer": 23, "rot": 0, "region": "horn"},
+   {"part": "3062", "colour": 70, "x": 0, "z": 1, "layer": 23, "rot": 0, "region": "horn"}
+  ]
+ ]
+}

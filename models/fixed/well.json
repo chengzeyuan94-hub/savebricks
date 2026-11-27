@@ -1,0 +1,34 @@
+{"id": "well", "name": "水井", "theme": "建筑", "difficulty": 2, "steps": [
+  [
+   {"part": "3020", "colour": 1, "x": 0, "z": 0, "layer": 0, "rot": 90, "region": "water"},
+   {"part": "3020", "colour": 1, "x": 2, "z": 0, "layer": 0, "rot": 90, "region": "water"}
+  ],
+  [
+   {"part": "3010", "colour": 71, "x": 0, "z": 0, "layer": 1, "rot": 0, "region": "stone"},
+   {"part": "3004", "colour": 71, "x": 0, "z": 1, "layer": 1, "rot": 90, "region": "stone"},
+   {"part": "3004", "colour": 71, "x": 3, "z": 1, "layer": 1, "rot": 90, "region": "stone"},
+   {"part": "3010", "colour": 71, "x": 0, "z": 3, "layer": 1, "rot": 0, "region": "stone"}
+  ],
+  [
+   {"part": "3010", "colour": 71, "x": 0, "z": 0, "layer": 4, "rot": 90, "region": "stone"},
+   {"part": "3004", "colour": 71, "x": 1, "z": 0, "layer": 4, "rot": 0, "region": "stone"},
+   {"part": "3010", "colour": 71, "x": 3, "z": 0, "layer": 4, "rot": 90, "region": "stone"},
+   {"part": "3004", "colour": 71, "x": 1, "z": 3, "layer": 4, "rot": 0, "region": "stone"}
+  ],
+  [
+   {"part": "3005", "colour": 70, "x": 0, "z": 1, "layer": 7, "rot": 0, "region": "post"},
+   {"part": "3005", "colour": 70, "x": 3, "z": 1, "layer": 7, "rot": 0, "region": "post"}
+  ],
+  [
+   {"part": "3005", "colour": 70, "x": 0, "z": 1, "layer": 10, "rot": 0, "region": "post"},
+   {"part": "3005", "colour": 70, "x": 3, "z": 1, "layer": 10, "rot": 0, "region": "post"}
+  ],
+  [
+   {"part": "3020", "colour": 4, "x": 0, "z": 1, "layer": 13, "rot": 0, "region": "roof"}
+  ],
+  [
+   {"part": "3039", "colour": 4, "x": 0, "z": 1, "layer": 14, "rot": 270, "region": "roof"},
+   {"part": "3039", "colour": 4, "x": 2, "z": 1, "layer": 14, "rot": 90, "region": "roof"}
+  ]
+ ]
+}

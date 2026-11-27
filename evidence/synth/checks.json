@@ -1,0 +1,200 @@
+{
+ "train-spread": {
+  "inst_vis": [
+   {
+    "image": "000000",
+    "instances": 76,
+    "meta_vs_map_mismatch": 0,
+    "ids_in_map_not_in_meta": 0
+   },
+   {
+    "image": "000001",
+    "instances": 67,
+    "meta_vs_map_mismatch": 0,
+    "ids_in_map_not_in_meta": 0
+   }
+  ],
+  "stats": {
+   "images": 600,
+   "instances": 34210,
+   "inst_per_image_min_med_max": [
+    15,
+    46,
+    149
+   ],
+   "distractor_share": 0.128,
+   "families": {
+    "towelA": 194,
+    "weave": 91,
+    "wood": 67,
+    "paper": 69,
+    "bin": 103,
+    "plain": 76
+   },
+   "poses": {
+    "up": 18422,
+    "side": 7645,
+    "down": 8143
+   },
+   "px_per_1x2_min_med_max": [
+    17.5,
+    49.0,
+    70
+   ],
+   "visible_frac_lt_0.5": 0.002,
+   "fully_hidden": 7,
+   "distinct_parts": 88
+  },
+  "mask_vs_projected_bbox": {
+   "instances": 15,
+   "max_edge_err_px": 0.73
+  }
+ },
+ "train-crowded": {
+  "inst_vis": [
+   {
+    "image": "000000",
+    "instances": 333,
+    "meta_vs_map_mismatch": 0,
+    "ids_in_map_not_in_meta": 0
+   },
+   {
+    "image": "000001",
+    "instances": 92,
+    "meta_vs_map_mismatch": 0,
+    "ids_in_map_not_in_meta": 0
+   }
+  ],
+  "stats": {
+   "images": 600,
+   "instances": 98581,
+   "inst_per_image_min_med_max": [
+    44,
+    145,
+    368
+   ],
+   "distractor_share": 0.263,
+   "families": {
+    "plain": 90,
+    "bin": 103,
+    "towelA": 186,
+    "paper": 46,
+    "weave": 94,
+    "wood": 81
+   },
+   "poses": {
+    "up": 53157,
+    "side": 22113,
+    "down": 23311
+   },
+   "px_per_1x2_min_med_max": [
+    18,
+    43.1,
+    70
+   ],
+   "visible_frac_lt_0.5": 0.283,
+   "fully_hidden": 3551,
+   "distinct_parts": 88
+  },
+  "mask_vs_projected_bbox": {
+   "instances": 15,
+   "max_edge_err_px": 0.67
+  }
+ },
+ "test-spread": {
+  "inst_vis": [
+   {
+    "image": "000000",
+    "instances": 130,
+    "meta_vs_map_mismatch": 0,
+    "ids_in_map_not_in_meta": 0
+   },
+   {
+    "image": "000001",
+    "instances": 79,
+    "meta_vs_map_mismatch": 0,
+    "ids_in_map_not_in_meta": 0
+   }
+  ],
+  "stats": {
+   "images": 60,
+   "instances": 3440,
+   "inst_per_image_min_med_max": [
+    15,
+    47,
+    142
+   ],
+   "distractor_share": 0.119,
+   "families": {
+    "plain": 15,
+    "towelB": 26,
+    "carpet": 19
+   },
+   "poses": {
+    "up": 1848,
+    "down": 816,
+    "side": 776
+   },
+   "px_per_1x2_min_med_max": [
+    16.5,
+    47.95,
+    70
+   ],
+   "visible_frac_lt_0.5": 0.002,
+   "fully_hidden": 0,
+   "distinct_parts": 88
+  },
+  "mask_vs_projected_bbox": {
+   "instances": 15,
+   "max_edge_err_px": 0.8
+  }
+ },
+ "test-crowded": {
+  "inst_vis": [
+   {
+    "image": "000000",
+    "instances": 175,
+    "meta_vs_map_mismatch": 0,
+    "ids_in_map_not_in_meta": 0
+   },
+   {
+    "image": "000001",
+    "instances": 80,
+    "meta_vs_map_mismatch": 0,
+    "ids_in_map_not_in_meta": 0
+   }
+  ],
+  "stats": {
+   "images": 50,
+   "instances": 8449,
+   "inst_per_image_min_med_max": [
+    73,
+    150,
+    375
+   ],
+   "distractor_share": 0.265,
+   "families": {
+    "towelB": 30,
+    "carpet": 11,
+    "plain": 9
+   },
+   "poses": {
+    "side": 1929,
+    "up": 4547,
+    "down": 1973
+   },
+   "px_per_1x2_min_med_max": [
+    18.3,
+    53.0,
+    70
+   ],
+   "visible_frac_lt_0.5": 0.282,
+   "fully_hidden": 326,
+   "distinct_parts": 88
+  },
+  "mask_vs_projected_bbox": {
+   "instances": 15,
+   "max_edge_err_px": 0.8
+  }
+ }
+}

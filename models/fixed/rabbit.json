@@ -1,0 +1,42 @@
+{"id": "rabbit", "name": "小兔", "theme": "动物", "difficulty": 2, "steps": [
+  [
+   {"part": "3020", "colour": 15, "x": 0, "z": -1, "layer": 0, "rot": 90, "region": "body"},
+   {"part": "3020", "colour": 15, "x": 2, "z": -1, "layer": 0, "rot": 90, "region": "body"}
+  ],
+  [
+   {"part": "3001", "colour": 15, "x": 0, "z": 0, "layer": 1, "rot": 0, "region": "body"},
+   {"part": "3010", "colour": 15, "x": 0, "z": 2, "layer": 1, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "85984", "colour": 15, "x": 0, "z": 0, "layer": 4, "rot": 270, "region": "body"},
+   {"part": "3003", "colour": 15, "x": 1, "z": 0, "layer": 4, "rot": 0, "region": "body"},
+   {"part": "85984", "colour": 15, "x": 3, "z": 0, "layer": 4, "rot": 90, "region": "body"},
+   {"part": "54200", "colour": 15, "x": 0, "z": 2, "layer": 4, "rot": 270, "region": "body"}
+  ],
+  [
+   {"part": "4032", "colour": 15, "x": 1, "z": 2, "layer": 4, "rot": 0, "region": "tail"},
+   {"part": "54200", "colour": 15, "x": 3, "z": 2, "layer": 4, "rot": 90, "region": "body"}
+  ],
+  [
+   {"part": "3001", "colour": 15, "x": 0, "z": 0, "layer": 7, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "6141", "colour": 0, "x": 0, "z": 0, "layer": 10, "rot": 0, "region": "eye"},
+   {"part": "3069", "colour": 29, "x": 1, "z": 0, "layer": 10, "rot": 0, "region": "nose"},
+   {"part": "6141", "colour": 0, "x": 3, "z": 0, "layer": 10, "rot": 0, "region": "eye"},
+   {"part": "3005", "colour": 15, "x": 0, "z": 1, "layer": 10, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "3069", "colour": 15, "x": 1, "z": 1, "layer": 10, "rot": 0, "region": "body"},
+   {"part": "3005", "colour": 15, "x": 3, "z": 1, "layer": 10, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "3005", "colour": 15, "x": 0, "z": 1, "layer": 13, "rot": 0, "region": "body"},
+   {"part": "3005", "colour": 15, "x": 3, "z": 1, "layer": 13, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "54200", "colour": 29, "x": 0, "z": 1, "layer": 16, "rot": 0, "region": "ear-tip"},
+   {"part": "54200", "colour": 29, "x": 3, "z": 1, "layer": 16, "rot": 0, "region": "ear-tip"}
+  ]
+ ]
+}

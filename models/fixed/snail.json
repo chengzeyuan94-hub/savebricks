@@ -1,0 +1,41 @@
+{"id": "snail", "name": "蜗牛", "theme": "动物", "difficulty": 2, "steps": [
+  [
+   {"part": "3034", "colour": 27, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "3004", "colour": 27, "x": 0, "z": 0, "layer": 1, "rot": 90, "region": "body"},
+   {"part": "3004", "colour": 27, "x": 1, "z": 0, "layer": 1, "rot": 90, "region": "body"},
+   {"part": "3001", "colour": 25, "x": 2, "z": 0, "layer": 1, "rot": 0, "region": "shell-o"},
+   {"part": "85984", "colour": 27, "x": 7, "z": 0, "layer": 1, "rot": 90, "region": "body"}
+  ],
+  [
+   {"part": "3062", "colour": 27, "x": 0, "z": 0, "layer": 4, "rot": 0, "region": "body"},
+   {"part": "3660", "colour": 14, "x": 1, "z": 0, "layer": 4, "rot": 270, "region": "shell-y"},
+   {"part": "3003", "colour": 14, "x": 3, "z": 0, "layer": 4, "rot": 0, "region": "shell-y"},
+   {"part": "3660", "colour": 14, "x": 5, "z": 0, "layer": 4, "rot": 90, "region": "shell-y"}
+  ],
+  [
+   {"part": "3062", "colour": 27, "x": 0, "z": 1, "layer": 4, "rot": 0, "region": "body"},
+   {"part": "3062", "colour": 27, "x": 0, "z": 0, "layer": 7, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "3004", "colour": 25, "x": 1, "z": 0, "layer": 7, "rot": 90, "region": "shell-o"},
+   {"part": "3001", "colour": 25, "x": 2, "z": 0, "layer": 7, "rot": 0, "region": "shell-o"},
+   {"part": "3004", "colour": 25, "x": 6, "z": 0, "layer": 7, "rot": 90, "region": "shell-o"},
+   {"part": "3062", "colour": 27, "x": 0, "z": 1, "layer": 7, "rot": 0, "region": "body"}
+  ],
+  [
+   {"part": "6141", "colour": 0, "x": 0, "z": 0, "layer": 10, "rot": 0, "region": "eye"},
+   {"part": "15068", "colour": 14, "x": 1, "z": 0, "layer": 10, "rot": 270, "region": "shell-y"},
+   {"part": "3003", "colour": 14, "x": 3, "z": 0, "layer": 10, "rot": 0, "region": "shell-y"},
+   {"part": "15068", "colour": 14, "x": 5, "z": 0, "layer": 10, "rot": 90, "region": "shell-y"}
+  ],
+  [
+   {"part": "6141", "colour": 0, "x": 0, "z": 1, "layer": 10, "rot": 0, "region": "eye"},
+   {"part": "85984", "colour": 25, "x": 3, "z": 0, "layer": 13, "rot": 270, "region": "shell-o"}
+  ],
+  [
+   {"part": "85984", "colour": 25, "x": 4, "z": 0, "layer": 13, "rot": 90, "region": "shell-o"}
+  ]
+ ]
+}

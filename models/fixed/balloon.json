@@ -1,0 +1,39 @@
+{"id": "balloon", "name": "热气球", "theme": "交通", "difficulty": 2, "steps": [
+  [
+   {"part": "3003", "colour": 70, "x": 1, "z": 1, "layer": 0, "rot": 0, "region": "basket"}
+  ],
+  [
+   {"part": "3062", "colour": 0, "x": 1, "z": 1, "layer": 3, "rot": 0, "region": "rope"},
+   {"part": "3062", "colour": 0, "x": 2, "z": 1, "layer": 3, "rot": 0, "region": "rope"},
+   {"part": "3062", "colour": 0, "x": 1, "z": 2, "layer": 3, "rot": 0, "region": "rope"},
+   {"part": "3062", "colour": 0, "x": 2, "z": 2, "layer": 3, "rot": 0, "region": "rope"}
+  ],
+  [
+   {"part": "3660", "colour": 4, "x": 1, "z": 0, "layer": 6, "rot": 0, "region": "balloon-a"},
+   {"part": "3660", "colour": 4, "x": 1, "z": 2, "layer": 6, "rot": 180, "region": "balloon-a"}
+  ],
+  [
+   {"part": "3660", "colour": 14, "x": 0, "z": 0, "layer": 9, "rot": 270, "region": "balloon-b"},
+   {"part": "3660", "colour": 14, "x": 2, "z": 0, "layer": 9, "rot": 90, "region": "balloon-b"},
+   {"part": "3660", "colour": 14, "x": 0, "z": 2, "layer": 9, "rot": 270, "region": "balloon-b"},
+   {"part": "3660", "colour": 14, "x": 2, "z": 2, "layer": 9, "rot": 90, "region": "balloon-b"}
+  ],
+  [
+   {"part": "3001", "colour": 4, "x": 0, "z": 0, "layer": 12, "rot": 0, "region": "balloon-a"},
+   {"part": "3001", "colour": 4, "x": 0, "z": 2, "layer": 12, "rot": 0, "region": "balloon-a"}
+  ],
+  [
+   {"part": "3001", "colour": 14, "x": 0, "z": 0, "layer": 15, "rot": 90, "region": "balloon-b"},
+   {"part": "3001", "colour": 14, "x": 2, "z": 0, "layer": 15, "rot": 90, "region": "balloon-b"}
+  ],
+  [
+   {"part": "3039", "colour": 4, "x": 0, "z": 0, "layer": 18, "rot": 270, "region": "balloon-a"},
+   {"part": "3039", "colour": 4, "x": 2, "z": 0, "layer": 18, "rot": 0, "region": "balloon-a"},
+   {"part": "3039", "colour": 4, "x": 0, "z": 2, "layer": 18, "rot": 180, "region": "balloon-a"},
+   {"part": "3039", "colour": 4, "x": 2, "z": 2, "layer": 18, "rot": 90, "region": "balloon-a"}
+  ],
+  [
+   {"part": "4032", "colour": 4, "x": 1, "z": 1, "layer": 21, "rot": 0, "region": "balloon-a"}
+  ]
+ ]
+}

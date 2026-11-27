@@ -1,0 +1,171 @@
+[WebServer] W1127 04:38:41.923000 93164 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[WebServer] INFO:     Started server process [93164]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] [transformers] `memory_attention_rope_theta` is deprecated and will be removed in v5.0. Use `rope_parameters['rope_theta']` instead.
+[WebServer] Loading weights:   0%|          | 0/357 [00:00<?, ?it/s][WebServer] Loading weights: 100%|██████████| 357/357 [00:00<00:00, 7162.21it/s]
+[WebServer] Loading weights:   0%|          | 0/223 [00:00<?, ?it/s][WebServer] Loading weights: 100%|██████████| 223/223 [00:00<00:00, 7145.54it/s]
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8273 (Press CTRL+C to quit)
+
+Running 12 tests using 1 worker
+
+  ✓   1 [mobile] › e2e/mock.spec.ts:9:1 › mock: photo → recognised bricks → plans → build every step → finish (5.9s)
+[01-towel/mobile] recognised in 38.3 s · 认出了 202 块，其余没认出的不会用到 · uncertain cards shown 10 · inventory kinds shown 21 · 其他零件 304 块（用不上）▼
+[01-towel/mobile] plans: ready 3, almost 1, fill-up 0
+[01-towel/mobile] built 3 steps to the finish screen
+  ✓   2 [mobile] › e2e/real.spec.ts:21:3 › real: 01-towel (54.9s)
+[WebServer] Loading weights:   0%|          | 0/357 [00:00<?, ?it/s][WebServer] Loading weights: 100%|██████████| 357/357 [00:00<00:00, 6490.45it/s]
+[synth-spread-000000/mobile] recognised in 77.7 s · 认出了 74 块，其余没认出的不会用到 · uncertain cards shown 10 · inventory kinds shown 4 · 其他零件 51 块（用不上）▼
+[synth-spread-000000/mobile] plans: ready 0, almost 0, fill-up 5
+  ✘   3 [mobile] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 (1.4m)
+[synth-spread-000001/mobile] recognised in 35.6 s · 认出了 61 块，其余没认出的不会用到 · uncertain cards shown 10 · inventory kinds shown 19 · 其他零件 17 块（用不上）▼
+[synth-spread-000001/mobile] plans: ready 4, almost 0, fill-up 0
+[synth-spread-000001/mobile] built 3 steps to the finish screen
+  ✓   4 [mobile] › e2e/real.spec.ts:21:3 › real: synth-spread-000001 (52.0s)
+[02-heap/mobile] recognised in 53.2 s · 认出了 55 块，其余没认出的不会用到 · crowded true · uncertain cards shown 10 · inventory kinds shown 2
+[02-heap/mobile] plans: ready 0, almost 0, fill-up 5
+  ✓   5 [mobile] › e2e/robust.spec.ts:17:3 › robust: 02-heap (1.0m)
+[03-bin/mobile] recognised in 40.6 s · 认出了 126 块，其余没认出的不会用到 · crowded true · uncertain cards shown 10 · inventory kinds shown 9
+[03-bin/mobile] plans: ready 0, almost 0, fill-up 5
+  ✓   6 [mobile] › e2e/robust.spec.ts:17:3 › robust: 03-bin (49.3s)
+  ✓   7 [desktop] › e2e/mock.spec.ts:9:1 › mock: photo → recognised bricks → plans → build every step → finish (5.7s)
+[01-towel/desktop] recognised in 19.9 s · 认出了 202 块，其余没认出的不会用到 · uncertain cards shown 10 · inventory kinds shown 21 · 其他零件 304 块（用不上）▼
+[01-towel/desktop] plans: ready 3, almost 1, fill-up 0
+[01-towel/desktop] built 3 steps to the finish screen
+  ✓   8 [desktop] › e2e/real.spec.ts:21:3 › real: 01-towel (35.9s)
+[WebServer] INFO:     Shutting down
+[WebServer] INFO:     Waiting for application shutdown.
+[WebServer] INFO:     Application shutdown complete.
+[WebServer] INFO:     Finished server process [93164]
+[WebServer] /Users/chengzeyuan/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+[WebServer]   warnings.warn('resource_tracker: There appear to be %d '
+[synth-spread-000000/desktop] recognised in 25.5 s · 认出了 74 块，其余没认出的不会用到 · uncertain cards shown 10 · inventory kinds shown 4 · 其他零件 51 块（用不上）▼
+[synth-spread-000000/desktop] plans: ready 0, almost 0, fill-up 5
+  ✘   9 [desktop] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 (33.0s)
+  ✘  10 [desktop] › e2e/real.spec.ts:21:3 › real: synth-spread-000001 (6.0s)
+  ✘  11 [desktop] › e2e/robust.spec.ts:17:3 › robust: 02-heap (5.4s)
+  ✘  12 [desktop] › e2e/robust.spec.ts:17:3 › robust: 03-bin (5.4s)
+
+
+  1) [mobile] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 ──────────────────────────────────
+
+    Error: plan list shows ≥ 3 models that are buildable now or miss 1–3 bricks
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 3
+    Received:    0
+
+      75 |     const nFill = await page.locator("[data-testid=closest-list] [data-testid=plan-card]").count();
+      76 |     console.log(`[${photo.name}/${info.project.name}] plans: ready ${nReady}, almost ${nAlmost}, fill-up ${nFill}`);
+    > 77 |     expect(nReady + nAlmost, "plan list shows ≥ 3 models that are buildable now or miss 1–3 bricks").toBeGreaterThanOrEqual(3);
+         |                                                                                                      ^
+      78 |
+      79 |     await (nReady ? ready.first() : page.getByTestId("plan-card").first()).click();
+      80 |     await expect(page.getByTestId("start-build")).toBeVisible();
+        at /Users/chengzeyuan/Developer/pinsha/e2e/real.spec.ts:77:102
+
+    Error Context: test-results/real-real-synth-spread-000000-mobile/error-context.md
+
+  2) [desktop] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 ─────────────────────────────────
+
+    Error: plan list shows ≥ 3 models that are buildable now or miss 1–3 bricks
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 3
+    Received:    0
+
+      75 |     const nFill = await page.locator("[data-testid=closest-list] [data-testid=plan-card]").count();
+      76 |     console.log(`[${photo.name}/${info.project.name}] plans: ready ${nReady}, almost ${nAlmost}, fill-up ${nFill}`);
+    > 77 |     expect(nReady + nAlmost, "plan list shows ≥ 3 models that are buildable now or miss 1–3 bricks").toBeGreaterThanOrEqual(3);
+         |                                                                                                      ^
+      78 |
+      79 |     await (nReady ? ready.first() : page.getByTestId("plan-card").first()).click();
+      80 |     await expect(page.getByTestId("start-build")).toBeVisible();
+        at /Users/chengzeyuan/Developer/pinsha/e2e/real.spec.ts:77:102
+
+    Error Context: test-results/real-real-synth-spread-000000-desktop/error-context.md
+
+  3) [desktop] › e2e/real.spec.ts:21:3 › real: synth-spread-000001 ─────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('recognizing')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('recognizing') with timeout 5000ms
+      - waiting for getByTestId('recognizing')
+
+
+      40 |     if (photo.file) await page.getByTestId("file-input").setInputFiles(photo.file);
+      41 |     else await page.getByTestId(photo.sample!).click();
+    > 42 |     await expect(page.getByTestId("recognizing")).toBeVisible();
+         |                                                   ^
+      43 |     await shot("recognizing");
+      44 |
+      45 |     const t0 = Date.now();
+        at /Users/chengzeyuan/Developer/pinsha/e2e/real.spec.ts:42:51
+
+    Error Context: test-results/real-real-synth-spread-000001-desktop/error-context.md
+
+  4) [desktop] › e2e/robust.spec.ts:17:3 › robust: 02-heap ─────────────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('recognizing')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('recognizing') with timeout 5000ms
+      - waiting for getByTestId('recognizing')
+
+
+      37 |     await expect(page.getByTestId(photo.sample)).toBeVisible();
+      38 |     await page.getByTestId(photo.sample).click();
+    > 39 |     await expect(page.getByTestId("recognizing")).toBeVisible();
+         |                                                   ^
+      40 |     await shot("recognizing");
+      41 |
+      42 |     const t0 = Date.now();
+        at /Users/chengzeyuan/Developer/pinsha/e2e/robust.spec.ts:39:51
+
+    Error Context: test-results/robust-robust-02-heap-desktop/error-context.md
+
+  5) [desktop] › e2e/robust.spec.ts:17:3 › robust: 03-bin ──────────────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('recognizing')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('recognizing') with timeout 5000ms
+      - waiting for getByTestId('recognizing')
+
+
+      37 |     await expect(page.getByTestId(photo.sample)).toBeVisible();
+      38 |     await page.getByTestId(photo.sample).click();
+    > 39 |     await expect(page.getByTestId("recognizing")).toBeVisible();
+         |                                                   ^
+      40 |     await shot("recognizing");
+      41 |
+      42 |     const t0 = Date.now();
+        at /Users/chengzeyuan/Developer/pinsha/e2e/robust.spec.ts:39:51
+
+    Error Context: test-results/robust-robust-03-bin-desktop/error-context.md
+
+  5 failed
+    [mobile] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 ───────────────────────────────────
+    [desktop] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 ──────────────────────────────────
+    [desktop] › e2e/real.spec.ts:21:3 › real: synth-spread-000001 ──────────────────────────────────
+    [desktop] › e2e/robust.spec.ts:17:3 › robust: 02-heap ──────────────────────────────────────────
+    [desktop] › e2e/robust.spec.ts:17:3 › robust: 03-bin ───────────────────────────────────────────
+  7 passed (6.9m)

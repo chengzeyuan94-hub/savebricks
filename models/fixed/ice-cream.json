@@ -1,0 +1,26 @@
+{"id": "ice-cream", "name": "冰淇淋", "theme": "食物", "difficulty": 2, "steps": [
+  [
+   {"part": "3003", "colour": 19, "x": 1, "z": 1, "layer": 0, "rot": 0, "region": "cone"}
+  ],
+  [
+   {"part": "3660", "colour": 19, "x": 1, "z": 0, "layer": 3, "rot": 0, "region": "cone"},
+   {"part": "3660", "colour": 19, "x": 1, "z": 2, "layer": 3, "rot": 180, "region": "cone"}
+  ],
+  [
+   {"part": "3660", "colour": 19, "x": 0, "z": 0, "layer": 6, "rot": 270, "region": "cone"},
+   {"part": "3660", "colour": 19, "x": 2, "z": 0, "layer": 6, "rot": 90, "region": "cone"},
+   {"part": "3660", "colour": 19, "x": 0, "z": 2, "layer": 6, "rot": 270, "region": "cone"},
+   {"part": "3660", "colour": 19, "x": 2, "z": 2, "layer": 6, "rot": 90, "region": "cone"}
+  ],
+  [
+   {"part": "3001", "colour": 29, "x": 0, "z": 0, "layer": 9, "rot": 0, "region": "scoop"},
+   {"part": "3001", "colour": 29, "x": 0, "z": 2, "layer": 9, "rot": 0, "region": "scoop"}
+  ],
+  [
+   {"part": "15068", "colour": 29, "x": 0, "z": 0, "layer": 12, "rot": 0, "region": "scoop"},
+   {"part": "15068", "colour": 29, "x": 2, "z": 0, "layer": 12, "rot": 0, "region": "scoop"},
+   {"part": "15068", "colour": 29, "x": 0, "z": 2, "layer": 12, "rot": 180, "region": "scoop"},
+   {"part": "15068", "colour": 29, "x": 2, "z": 2, "layer": 12, "rot": 180, "region": "scoop"}
+  ]
+ ]
+}

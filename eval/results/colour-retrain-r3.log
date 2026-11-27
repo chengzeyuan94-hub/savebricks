@@ -1,0 +1,85 @@
+W1127 03:53:47.131000 85009 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+collected 37594 seconds 65.08979678153992
+trained seconds 77.85699677467346 info {
+  "accuracy": 0.9447094152976506,
+  "scene_accuracy": 0.9447094152976506,
+  "train_rows": 31933,
+  "val_rows": 5661,
+  "confusions": [
+    {
+      "true": 71,
+      "predicted": 72,
+      "count": 65
+    },
+    {
+      "true": 72,
+      "predicted": 71,
+      "count": 57
+    },
+    {
+      "true": 0,
+      "predicted": 72,
+      "count": 45
+    },
+    {
+      "true": 71,
+      "predicted": 15,
+      "count": 37
+    },
+    {
+      "true": 15,
+      "predicted": 71,
+      "count": 27
+    },
+    {
+      "true": 72,
+      "predicted": 0,
+      "count": 18
+    },
+    {
+      "true": 0,
+      "predicted": 71,
+      "count": 14
+    },
+    {
+      "true": 4,
+      "predicted": 320,
+      "count": 10
+    },
+    {
+      "true": 320,
+      "predicted": 4,
+      "count": 9
+    },
+    {
+      "true": 14,
+      "predicted": 19,
+      "count": 5
+    },
+    {
+      "true": 72,
+      "predicted": 15,
+      "count": 3
+    },
+    {
+      "true": 1,
+      "predicted": 73,
+      "count": 3
+    },
+    {
+      "true": 29,
+      "predicted": 320,
+      "count": 2
+    },
+    {
+      "true": 322,
+      "predicted": 15,
+      "count": 2
+    },
+    {
+      "true": 71,
+      "predicted": 19,
+      "count": 1
+    }
+  ]
+}

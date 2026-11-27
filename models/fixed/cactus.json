@@ -1,0 +1,29 @@
+{"id": "cactus", "name": "仙人掌", "theme": "植物", "difficulty": 1, "steps": [
+  [
+   {"part": "3001", "colour": 25, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "pot"}
+  ],
+  [
+   {"part": "3003", "colour": 2, "x": 1, "z": 0, "layer": 3, "rot": 0, "region": "cactus"}
+  ],
+  [
+   {"part": "3795", "colour": 2, "x": -1, "z": 0, "layer": 6, "rot": 0, "region": "cactus"}
+  ],
+  [
+   {"part": "3004", "colour": 2, "x": -1, "z": 0, "layer": 7, "rot": 90, "region": "cactus"},
+   {"part": "3003", "colour": 2, "x": 1, "z": 0, "layer": 7, "rot": 0, "region": "cactus"},
+   {"part": "3004", "colour": 2, "x": 4, "z": 0, "layer": 7, "rot": 90, "region": "cactus"}
+  ],
+  [
+   {"part": "3004", "colour": 2, "x": -1, "z": 0, "layer": 10, "rot": 90, "region": "cactus"},
+   {"part": "3003", "colour": 2, "x": 1, "z": 0, "layer": 10, "rot": 0, "region": "cactus"},
+   {"part": "3069", "colour": 2, "x": 4, "z": 0, "layer": 10, "rot": 90, "region": "cactus"}
+  ],
+  [
+   {"part": "3069", "colour": 2, "x": -1, "z": 0, "layer": 13, "rot": 90, "region": "cactus"},
+   {"part": "4032", "colour": 2, "x": 1, "z": 0, "layer": 13, "rot": 0, "region": "cactus"}
+  ],
+  [
+   {"part": "6141", "colour": 29, "x": 1, "z": 0, "layer": 14, "rot": 0, "region": "flower"}
+  ]
+ ]
+}

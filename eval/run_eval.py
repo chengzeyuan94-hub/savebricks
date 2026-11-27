@@ -1,0 +1,359 @@
+"""Run the full recognition pipeline on held-out synthetic test sets."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from PIL import Image
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from api.colour import ColourMatcher
+from api.segment import BrickSegmenter
+from api.server import public_detection
+from api.shape import OTHER, ShapeClassifier, load_parts
+
+
+def id_map_array(path: Path) -> np.ndarray:
+    arr = np.asarray(Image.open(path).convert("RGB"), dtype=np.uint32)
+    return arr[:, :, 0] + arr[:, :, 1] * 256 + arr[:, :, 2] * 65536
+
+
+def pipeline_recognize(image: Image.Image, segmenter: BrickSegmenter, shape: ShapeClassifier, colour: ColourMatcher) -> tuple[list[dict[str, Any]], dict[str, float], bool]:
+    total0 = time.perf_counter()
+    seg = segmenter.segment(image)
+    t1 = time.perf_counter()
+    shape.classify_detections(image, seg.detections)
+    colour.analyse(image, seg.detections)
+    classify_s = time.perf_counter() - t1
+    return seg.detections, {"segment_s": seg.elapsed_s, "classify_s": classify_s, "total_s": time.perf_counter() - total0}, seg.crowded
+
+
+def load_scene(setdir: Path, parts: dict[str, dict[str, Any]], subset: str) -> list[dict[str, Any]]:
+    rows = []
+    for meta_path in sorted((setdir / "meta").glob("*.json")):
+        stem = meta_path.stem
+        img = setdir / "img" / f"{stem}.jpg"
+        inst = setdir / "inst" / f"{stem}.png"
+        if img.exists() and inst.exists():
+            rows.append({"stem": stem, "meta_path": meta_path, "img": img, "inst": inst, "subset": subset})
+    return rows
+
+
+def build_gt(scene: dict[str, Any], parts: dict[str, dict[str, Any]]) -> tuple[np.ndarray, list[dict[str, Any]]]:
+    meta = json.loads(scene["meta_path"].read_text(encoding="utf-8"))
+    idmap = id_map_array(scene["inst"])
+    labels = np.full(idmap.shape, -1, dtype=np.int32)
+    infos: list[dict[str, Any]] = []
+    catalogue = set(parts)
+    for idx, inst in enumerate(meta.get("instances", [])):
+        iid = int(inst["id"])
+        mask = idmap == iid
+        area = int(mask.sum())
+        raw = str(inst.get("part", ""))
+        is_cat = raw in catalogue
+        distractor = raw.startswith("other")
+        if scene["subset"] == "test-spread":
+            target = is_cat and area > 0
+        else:
+            target = is_cat and area > 0 and float(inst.get("visible_frac", 0.0)) >= 0.6
+        info = {
+            "index": idx,
+            "instance_id": iid,
+            "part": raw,
+            "catalogue": is_cat,
+            "distractor": distractor,
+            "target": target,
+            "colour": inst.get("colour"),
+            "visible_frac": float(inst.get("visible_frac", 0.0)),
+            "area": area,
+            "mask": mask,
+        }
+        infos.append(info)
+        labels[mask] = idx
+    return labels, infos
+
+
+def match_detections(detections: list[dict[str, Any]], gt_labels: np.ndarray, gt_infos: list[dict[str, Any]]) -> tuple[dict[int, int], dict[int, float]]:
+    """Greedy one-to-one matching at IoU >= .5 using the disjoint GT id map."""
+    candidates: list[tuple[float, int, int]] = []
+    gt_areas = np.array([g["area"] for g in gt_infos], dtype=np.float32)
+    for di, det in enumerate(detections):
+        mask = det.get("mask")
+        if mask is None or not np.any(mask) or mask.shape != gt_labels.shape:
+            continue
+        labs = gt_labels[mask]
+        labs = labs[labs >= 0]
+        if not len(labs):
+            continue
+        counts = np.bincount(labs, minlength=len(gt_infos))
+        for gi in np.nonzero(counts)[0].tolist():
+            inter = float(counts[gi])
+            union = float(mask.sum()) + float(gt_areas[gi]) - inter
+            iou = inter / max(1.0, union)
+            if iou >= 0.5:
+                candidates.append((iou, di, gi))
+    candidates.sort(reverse=True)
+    used_d: set[int] = set()
+    used_g: set[int] = set()
+    matches: dict[int, int] = {}
+    ious: dict[int, float] = {}
+    for iou, di, gi in candidates:
+        if di in used_d or gi in used_g:
+            continue
+        used_d.add(di)
+        used_g.add(gi)
+        matches[di] = gi
+        ious[di] = iou
+    return matches, ious
+
+
+def public_shape(det: dict[str, Any]) -> tuple[str, list[str], bool]:
+    pub = public_detection(det)
+    return str(pub["part"]), [str(c["part"]) for c in pub["candidates"]], bool(pub["uncertain"])
+
+
+def evaluate_subset(rows: list[dict[str, Any]], segmenter: BrickSegmenter, shape: ShapeClassifier, colour: ColourMatcher, parts: dict[str, dict[str, Any]], subset: str) -> dict[str, Any]:
+    all_targets = 0
+    matched_targets: set[tuple[str, int]] = set()
+    raw_detection_count = 0
+    fp_counted = 0
+    fp_unmatched_other = 0
+    fp_unmatched_catalogue = 0
+    matched_total = 0
+    shape_top1_hits = 0
+    shape_top3_hits = 0
+    colour_hits = 0
+    uncertain_count = 0
+    nonuncertain_matched = 0
+    nonuncertain_correct = 0
+    confident_total = 0
+    confident_correct = 0
+    confusion: Counter[tuple[str, str]] = Counter()
+    colour_confusion: Counter[tuple[str, str]] = Counter()
+    timings: list[dict[str, float]] = []
+    part_counts: list[int] = []
+    per_image: list[dict[str, Any]] = []
+
+    for scene in rows:
+        image = Image.open(scene["img"]).convert("RGB")
+        detections, timing, crowded_flag = pipeline_recognize(image, segmenter, shape, colour)
+        timings.append(timing)
+        gt_labels, gt_infos = build_gt(scene, parts)
+        target_indices = {g["index"] for g in gt_infos if g["target"]}
+        targets_here = len(target_indices)
+        all_targets += targets_here
+        part_counts.append(targets_here)
+        matches, ious = match_detections(detections, gt_labels, gt_infos)
+        matched_detection_indices = set(matches)
+        raw_detection_count += len(detections)
+        image_confident_total = 0
+        image_confident_correct = 0
+
+        for di, det in enumerate(detections):
+            pred, pred_top3, uncertain = public_shape(det)
+            confident = (not uncertain) and pred != OTHER
+            if uncertain:
+                uncertain_count += 1
+            gi = matches.get(di)
+            matched_target = gi is not None and gi in target_indices
+            if confident:
+                confident_total += 1
+                image_confident_total += 1
+            if gi is None or not matched_target:
+                # Unmatched/distractor detections count as detection false positives only
+                # when the recogniser assigns them a catalogue part.
+                if pred != OTHER:
+                    fp_counted += 1
+                    fp_unmatched_catalogue += 1
+                else:
+                    fp_unmatched_other += 1
+                continue
+            gt = gt_infos[gi]
+            matched_targets.add((scene["stem"], gi))
+            matched_total += 1
+            true_part = str(gt["part"])
+            if pred == true_part:
+                shape_top1_hits += 1
+            if true_part in pred_top3[:3]:
+                shape_top3_hits += 1
+            true_colour = int(gt.get("colour", -2))
+            pred_colour = int(det.get("colour", -1))
+            if pred_colour == true_colour:
+                colour_hits += 1
+            else:
+                colour_confusion[(str(true_colour), str(pred_colour))] += 1
+            if not uncertain:
+                nonuncertain_matched += 1
+                nonuncertain_correct += int(pred == true_part)
+            if confident:
+                ok = int(pred == true_part)
+                confident_correct += ok
+                image_confident_correct += ok
+            if pred != true_part:
+                confusion[(true_part, pred)] += 1
+
+        per_image.append(
+            {
+                "image": scene["stem"],
+                "targets": targets_here,
+                "detections": len(detections),
+                "matches": sum(1 for di, gi in matches.items() if gi in target_indices),
+                "timings": timing,
+                "crowded": crowded_flag,
+                "confident_precision": image_confident_correct / max(1, image_confident_total),
+            }
+        )
+        print(
+            f"[eval] {subset} {scene['stem']}: {len(per_image)}/{len(rows)} "
+            f"det={len(detections)} match={sum(1 for di, gi in matches.items() if gi in target_indices)}/{targets_here} "
+            f"total_s={timing['total_s']:.2f}",
+            flush=True,
+        )
+
+    recall = len(matched_targets) / max(1, all_targets)
+    tp = len(matched_targets)
+    precision = tp / max(1, tp + fp_counted)
+    seconds = [t["total_s"] for t in timings]
+    result = {
+        "subset": subset,
+        "images": len(rows),
+        "gt_targets": all_targets,
+        "detection_recall": recall,
+        "detection_precision": precision,
+        "raw": {
+            "matched_targets": tp,
+            "matched_total": matched_total,
+            "detections": raw_detection_count,
+            "shape_top1_hits": shape_top1_hits,
+            "shape_top3_hits": shape_top3_hits,
+            "colour_hits": colour_hits,
+            "uncertain_count": uncertain_count,
+            "nonuncertain_matched": nonuncertain_matched,
+            "nonuncertain_correct": nonuncertain_correct,
+            "counted_false_positives": fp_counted,
+            "unmatched_or_distractor_other": fp_unmatched_other,
+            "unmatched_or_distractor_catalogue": fp_unmatched_catalogue,
+        },
+        "shape_top1_matched": shape_top1_hits / max(1, matched_total),
+        "shape_top3_matched": shape_top3_hits / max(1, matched_total),
+        "colour_accuracy_matched": colour_hits / max(1, matched_total),
+        "uncertain_share": uncertain_count / max(1, raw_detection_count),
+        "top1_nonuncertain_matched": nonuncertain_correct / max(1, nonuncertain_matched),
+        "confident_precision": confident_correct / max(1, confident_total),
+        "confident_total": confident_total,
+        "confident_correct": confident_correct,
+        "seconds_per_image_mean": float(np.mean(seconds)) if seconds else 0.0,
+        "seconds_per_image_max": float(np.max(seconds)) if seconds else 0.0,
+        "parts_per_image_mean": float(np.mean(part_counts)) if part_counts else 0.0,
+        "parts_per_image_max": int(max(part_counts)) if part_counts else 0,
+        "timings_mean": {
+            "segment_s": float(np.mean([t["segment_s"] for t in timings])) if timings else 0.0,
+            "classify_s": float(np.mean([t["classify_s"] for t in timings])) if timings else 0.0,
+            "total_s": float(np.mean(seconds)) if seconds else 0.0,
+        },
+        "confusions": [
+            {"true": t, "predicted": p, "count": c}
+            for (t, p), c in confusion.most_common(15)
+        ],
+        "colour_confusions": [
+            {"true": t, "predicted": p, "count": c}
+            for (t, p), c in colour_confusion.most_common(10)
+        ],
+        "per_image": per_image,
+    }
+    return result
+
+
+def markdown(results: dict[str, Any]) -> str:
+    lines = ["# Recognition evaluation", "", f"Generated: {results['timestamp']}", ""]
+    for subset, r in results["subsets"].items():
+        lines += [
+            f"## {subset}",
+            "",
+            f"- images: {r['images']}, GT targets: {r['gt_targets']}, mean parts/image: {r['parts_per_image_mean']:.1f}",
+            f"- detection recall: {r['detection_recall']:.4f}",
+            f"- detection precision: {r['detection_precision']:.4f}",
+            f"- raw counts: matched targets {r['raw']['matched_targets']}, detections {r['raw']['detections']}, counted false positives {r['raw']['counted_false_positives']}, unmatched/distractor other {r['raw']['unmatched_or_distractor_other']}, unmatched/distractor catalogue {r['raw']['unmatched_or_distractor_catalogue']}",
+            f"- shape top-1 matched: {r['shape_top1_matched']:.4f}",
+            f"- shape top-3 matched: {r['shape_top3_matched']:.4f}",
+            f"- colour accuracy matched: {r['colour_accuracy_matched']:.4f}",
+            f"- uncertain share: {r['uncertain_share']:.4f}",
+            f"- top-1 among non-uncertain matched: {r['top1_nonuncertain_matched']:.4f}",
+            f"- confident precision: {r['confident_precision']:.4f} ({r['confident_correct']}/{r['confident_total']})",
+            f"- seconds/image mean: {r['seconds_per_image_mean']:.3f}, max: {r['seconds_per_image_max']:.3f}",
+            "",
+            "Top confusions:",
+        ]
+        for c in r["confusions"]:
+            lines.append(f"- {c['true']} → {c['predicted']}: {c['count']}")
+        if r.get("colour_confusions"):
+            lines.append("Top colour confusions:")
+            for c in r["colour_confusions"][:5]:
+                lines.append(f"- colour {c['true']} → {c['predicted']}: {c['count']}")
+        lines.append("")
+        lines.append("Per-image: image, targets, detections, matched targets, total seconds")
+        for im in r.get("per_image", []):
+            lines.append(
+                f"- {im['image']}: targets {im['targets']}, detections {im['detections']}, "
+                f"matches {im['matches']}, total_s {im['timings']['total_s']:.3f}"
+            )
+        lines.append("")
+    return "\n".join(lines)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data", default="data/synth")
+    parser.add_argument("--out", default="eval/results")
+    parser.add_argument("--weights", default="api/artifacts")
+    parser.add_argument("--limit", type=int, default=0, help="debug only; full eval uses all images")
+    parser.add_argument("--offset", type=int, default=0, help="optional shard offset for parallel evaluation")
+    parser.add_argument("--stride", type=int, default=1, help="optional shard stride for parallel evaluation")
+    parser.add_argument("--sets", nargs="+", default=["test-spread", "test-crowded"])
+    args = parser.parse_args()
+    root = Path(".").resolve()
+    data = root / args.data
+    missing = [data / f"READY-{s}" for s in args.sets if not (data / f"READY-{s}").exists()]
+    if missing:
+        raise SystemExit(f"held-out data not ready; missing: {', '.join(str(x) for x in missing)}")
+    parts = load_parts(root)
+    segmenter = BrickSegmenter()
+    shape = ShapeClassifier(root, weights=args.weights)
+    colour = ColourMatcher(root)
+    results: dict[str, Any] = {"timestamp": datetime.now().isoformat(timespec="seconds"), "subsets": {}}
+    for subset in args.sets:
+        rows = load_scene(data / subset, parts, subset)
+        if args.stride > 1 or args.offset:
+            rows = rows[args.offset :: args.stride]
+        if args.limit:
+            rows = rows[: args.limit]
+        print(f"[eval] {subset}: {len(rows)} images", flush=True)
+        results["subsets"][subset] = evaluate_subset(rows, segmenter, shape, colour, parts, subset)
+        r = results["subsets"][subset]
+        print(
+            f"[eval] {subset}: recall={r['detection_recall']:.3f} top3={r['shape_top3_matched']:.3f} "
+            f"confident={r['confident_precision']:.3f} colour={r['colour_accuracy_matched']:.3f} "
+            f"mean_s={r['seconds_per_image_mean']:.2f}",
+            flush=True,
+        )
+    outdir = root / args.out
+    outdir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    json_path = outdir / f"{stamp}.json"
+    json_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
+    md = markdown(results)
+    (outdir / "latest.md").write_text(md, encoding="utf-8")
+    print(f"[eval] wrote {json_path} and {outdir / 'latest.md'}")
+
+
+if __name__ == "__main__":
+    main()

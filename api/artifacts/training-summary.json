@@ -1,0 +1,23 @@
+{
+  "chosen_backbone": "facebook/dinov2-base",
+  "chosen_classifier": "head",
+  "total_training_s": 649.475866207853,
+  "weights": "weights/shape",
+  "backbones": {
+    "facebook/dinov2-base": {
+      "rows": 30531,
+      "prototype_top1": 0.27450980392156865,
+      "prototype_top3": 0.48651960784313725,
+      "knn_top1": 0.5212418300653595,
+      "knn_top3": 0.7365196078431373,
+      "head_top1": 0.6872957516339869,
+      "head_top3": 0.8694852941176471,
+      "timings": {
+        "collect_embeddings_s": 545.9177493746392,
+        "prototype_s": 5.770037207752466,
+        "knn_s": 9.84439062466845,
+        "head_s": 14.411529041826725
+      }
+    }
+  }
+}

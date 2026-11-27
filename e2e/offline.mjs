@@ -1,0 +1,13 @@
+import { chromium } from "playwright";
+const b = await chromium.launch({ channel: "chrome", headless: true });
+const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })).newPage();
+const logs=[]; p.on("console", m => logs.push(m.text()));
+await p.goto("http://localhost:5273/");
+await p.evaluate(() => indexedDB.deleteDatabase("pinsha"));
+await p.goto("http://localhost:5273/");
+await p.getByTestId("sample-3").click();
+await p.getByTestId("recognize-error").waitFor({ timeout: 20000 });
+await p.screenshot({ path: "evidence/web/mobile-02b-service-offline.png" });
+console.log(await p.getByTestId("recognize-error").innerText());
+console.log(logs.join("\n"));
+await b.close();

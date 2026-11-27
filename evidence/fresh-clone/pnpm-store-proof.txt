@@ -1,0 +1,6 @@
+cold_pnpm_reinstall_start_epoch=1795727425
+global_pnpm_index_mtime_before=1795726404
+global_pnpm_index_mtime_after=1795726404
+clone_pnpm_store_size=144M
+node_modules_size=152M
+Done in 2.6s using pnpm v11.0.0

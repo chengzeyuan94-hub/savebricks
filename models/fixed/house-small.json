@@ -1,0 +1,39 @@
+{"id": "house-small", "name": "小房子", "theme": "建筑", "difficulty": 2, "steps": [
+  [
+   {"part": "3020", "colour": 2, "x": 0, "z": 0, "layer": 0, "rot": 90, "region": "ground"},
+   {"part": "3020", "colour": 2, "x": 2, "z": 0, "layer": 0, "rot": 90, "region": "ground"}
+  ],
+  [
+   {"part": "3005", "colour": 15, "x": 0, "z": 0, "layer": 1, "rot": 0, "region": "wall"},
+   {"part": "3004", "colour": 70, "x": 1, "z": 0, "layer": 1, "rot": 0, "region": "door"},
+   {"part": "3005", "colour": 15, "x": 3, "z": 0, "layer": 1, "rot": 0, "region": "wall"},
+   {"part": "3004", "colour": 15, "x": 0, "z": 1, "layer": 1, "rot": 90, "region": "wall"}
+  ],
+  [
+   {"part": "3004", "colour": 15, "x": 3, "z": 1, "layer": 1, "rot": 90, "region": "wall"},
+   {"part": "3010", "colour": 15, "x": 0, "z": 3, "layer": 1, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3010", "colour": 15, "x": 0, "z": 0, "layer": 4, "rot": 90, "region": "wall"},
+   {"part": "3004", "colour": 70, "x": 1, "z": 0, "layer": 4, "rot": 0, "region": "door"},
+   {"part": "3010", "colour": 15, "x": 3, "z": 0, "layer": 4, "rot": 90, "region": "wall"},
+   {"part": "3004", "colour": 15, "x": 1, "z": 3, "layer": 4, "rot": 0, "region": "wall"}
+  ],
+  [
+   {"part": "3039", "colour": 4, "x": 0, "z": 0, "layer": 7, "rot": 0, "region": "roof"},
+   {"part": "3039", "colour": 4, "x": 2, "z": 0, "layer": 7, "rot": 0, "region": "roof"},
+   {"part": "3039", "colour": 4, "x": 0, "z": 2, "layer": 7, "rot": 180, "region": "roof"},
+   {"part": "3039", "colour": 4, "x": 2, "z": 2, "layer": 7, "rot": 180, "region": "roof"}
+  ],
+  [
+   {"part": "3069", "colour": 4, "x": 0, "z": 1, "layer": 10, "rot": 0, "region": "roof"},
+   {"part": "3070", "colour": 4, "x": 2, "z": 1, "layer": 10, "rot": 0, "region": "roof"},
+   {"part": "3004", "colour": 72, "x": 3, "z": 1, "layer": 10, "rot": 90, "region": "chimney"},
+   {"part": "3069", "colour": 4, "x": 0, "z": 2, "layer": 10, "rot": 0, "region": "roof"}
+  ],
+  [
+   {"part": "3070", "colour": 4, "x": 2, "z": 2, "layer": 10, "rot": 0, "region": "roof"},
+   {"part": "3004", "colour": 72, "x": 3, "z": 1, "layer": 13, "rot": 90, "region": "chimney"}
+  ]
+ ]
+}

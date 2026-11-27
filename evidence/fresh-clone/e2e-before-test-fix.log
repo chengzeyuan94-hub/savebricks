@@ -1,0 +1,87 @@
+$ playwright test -c e2e
+
+Running 12 tests using 1 worker
+
+  ✓   1 [mobile] › e2e/mock.spec.ts:9:1 › mock: photo → recognised bricks → plans → build every step → finish (5.7s)
+[01-towel/mobile] recognised in 19.4 s · 认出了 202 块，其余没认出的不会用到 · uncertain cards shown 10 · inventory kinds shown 21 · 其他零件 304 块（用不上）▼
+[01-towel/mobile] plans: ready 3, almost 1, fill-up 0
+[01-towel/mobile] built 3 steps to the finish screen
+  ✓   2 [mobile] › e2e/real.spec.ts:21:3 › real: 01-towel (35.6s)
+[synth-spread-000000/mobile] recognised in 25.5 s · 认出了 74 块，其余没认出的不会用到 · uncertain cards shown 10 · inventory kinds shown 4 · 其他零件 51 块（用不上）▼
+[synth-spread-000000/mobile] plans: ready 0, almost 0, fill-up 5
+  ✘   3 [mobile] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 (33.2s)
+[synth-spread-000001/mobile] recognised in 14.4 s · 认出了 61 块，其余没认出的不会用到 · uncertain cards shown 10 · inventory kinds shown 19 · 其他零件 17 块（用不上）▼
+[synth-spread-000001/mobile] plans: ready 4, almost 0, fill-up 0
+[synth-spread-000001/mobile] built 3 steps to the finish screen
+  ✓   4 [mobile] › e2e/real.spec.ts:21:3 › real: synth-spread-000001 (30.6s)
+[02-heap/mobile] recognised in 25.0 s · 认出了 55 块，其余没认出的不会用到 · crowded true · uncertain cards shown 10 · inventory kinds shown 2
+[02-heap/mobile] plans: ready 0, almost 0, fill-up 5
+  ✓   5 [mobile] › e2e/robust.spec.ts:17:3 › robust: 02-heap (33.7s)
+[03-bin/mobile] recognised in 25.0 s · 认出了 126 块，其余没认出的不会用到 · crowded true · uncertain cards shown 10 · inventory kinds shown 9
+[03-bin/mobile] plans: ready 0, almost 0, fill-up 5
+  ✓   6 [mobile] › e2e/robust.spec.ts:17:3 › robust: 03-bin (33.7s)
+  ✓   7 [desktop] › e2e/mock.spec.ts:9:1 › mock: photo → recognised bricks → plans → build every step → finish (5.7s)
+[01-towel/desktop] recognised in 19.4 s · 认出了 202 块，其余没认出的不会用到 · uncertain cards shown 10 · inventory kinds shown 21 · 其他零件 304 块（用不上）▼
+[01-towel/desktop] plans: ready 3, almost 1, fill-up 0
+[01-towel/desktop] built 3 steps to the finish screen
+  ✓   8 [desktop] › e2e/real.spec.ts:21:3 › real: 01-towel (35.3s)
+[synth-spread-000000/desktop] recognised in 25.0 s · 认出了 74 块，其余没认出的不会用到 · uncertain cards shown 10 · inventory kinds shown 4 · 其他零件 51 块（用不上）▼
+[synth-spread-000000/desktop] plans: ready 0, almost 0, fill-up 5
+  ✘   9 [desktop] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 (32.4s)
+[synth-spread-000001/desktop] recognised in 14.4 s · 认出了 61 块，其余没认出的不会用到 · uncertain cards shown 10 · inventory kinds shown 19 · 其他零件 17 块（用不上）▼
+[synth-spread-000001/desktop] plans: ready 4, almost 0, fill-up 0
+[synth-spread-000001/desktop] built 3 steps to the finish screen
+  ✓  10 [desktop] › e2e/real.spec.ts:21:3 › real: synth-spread-000001 (30.3s)
+[02-heap/desktop] recognised in 25.0 s · 认出了 55 块，其余没认出的不会用到 · crowded true · uncertain cards shown 10 · inventory kinds shown 2
+[02-heap/desktop] plans: ready 0, almost 0, fill-up 5
+  ✓  11 [desktop] › e2e/robust.spec.ts:17:3 › robust: 02-heap (33.5s)
+[03-bin/desktop] recognised in 24.5 s · 认出了 126 块，其余没认出的不会用到 · crowded true · uncertain cards shown 10 · inventory kinds shown 9
+[03-bin/desktop] plans: ready 0, almost 0, fill-up 5
+  ✓  12 [desktop] › e2e/robust.spec.ts:17:3 › robust: 03-bin (32.9s)
+
+
+  1) [mobile] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 ──────────────────────────────────
+
+    Error: plan list shows ≥ 3 models that are buildable now or miss 1–3 bricks
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 3
+    Received:    0
+
+      75 |     const nFill = await page.locator("[data-testid=closest-list] [data-testid=plan-card]").count();
+      76 |     console.log(`[${photo.name}/${info.project.name}] plans: ready ${nReady}, almost ${nAlmost}, fill-up ${nFill}`);
+    > 77 |     expect(nReady + nAlmost, "plan list shows ≥ 3 models that are buildable now or miss 1–3 bricks").toBeGreaterThanOrEqual(3);
+         |                                                                                                      ^
+      78 |
+      79 |     await (nReady ? ready.first() : page.getByTestId("plan-card").first()).click();
+      80 |     await expect(page.getByTestId("start-build")).toBeVisible();
+        at /Users/chengzeyuan/Developer/pinsha/.tmp/fresh/e2e/real.spec.ts:77:102
+
+    Error Context: test-results/real-real-synth-spread-000000-mobile/error-context.md
+
+  2) [desktop] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 ─────────────────────────────────
+
+    Error: plan list shows ≥ 3 models that are buildable now or miss 1–3 bricks
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 3
+    Received:    0
+
+      75 |     const nFill = await page.locator("[data-testid=closest-list] [data-testid=plan-card]").count();
+      76 |     console.log(`[${photo.name}/${info.project.name}] plans: ready ${nReady}, almost ${nAlmost}, fill-up ${nFill}`);
+    > 77 |     expect(nReady + nAlmost, "plan list shows ≥ 3 models that are buildable now or miss 1–3 bricks").toBeGreaterThanOrEqual(3);
+         |                                                                                                      ^
+      78 |
+      79 |     await (nReady ? ready.first() : page.getByTestId("plan-card").first()).click();
+      80 |     await expect(page.getByTestId("start-build")).toBeVisible();
+        at /Users/chengzeyuan/Developer/pinsha/.tmp/fresh/e2e/real.spec.ts:77:102
+
+    Error Context: test-results/real-real-synth-spread-000000-desktop/error-context.md
+
+  2 failed
+    [mobile] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 ───────────────────────────────────
+    [desktop] › e2e/real.spec.ts:21:3 › real: synth-spread-000000 ──────────────────────────────────
+  10 passed (5.8m)
+ ELIFECYCLE  Command failed with exit code 1.

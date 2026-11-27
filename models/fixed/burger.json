@@ -1,0 +1,45 @@
+{"id": "burger", "name": "汉堡", "theme": "食物", "difficulty": 2, "steps": [
+  [
+   {"part": "3001", "colour": 19, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "bun"},
+   {"part": "3001", "colour": 19, "x": 0, "z": 2, "layer": 0, "rot": 0, "region": "bun"}
+  ],
+  [
+   {"part": "3020", "colour": 70, "x": 0, "z": 0, "layer": 3, "rot": 90, "region": "patty"},
+   {"part": "3020", "colour": 70, "x": 2, "z": 0, "layer": 3, "rot": 90, "region": "patty"}
+  ],
+  [
+   {"part": "3020", "colour": 70, "x": 0, "z": 0, "layer": 4, "rot": 0, "region": "patty"},
+   {"part": "3020", "colour": 70, "x": 0, "z": 2, "layer": 4, "rot": 0, "region": "patty"}
+  ],
+  [
+   {"part": "3020", "colour": 14, "x": 0, "z": 0, "layer": 5, "rot": 90, "region": "cheese"},
+   {"part": "3020", "colour": 14, "x": 2, "z": 0, "layer": 5, "rot": 90, "region": "cheese"}
+  ],
+  [
+   {"part": "3020", "colour": 27, "x": 0, "z": 0, "layer": 6, "rot": 0, "region": "lettuce"},
+   {"part": "3020", "colour": 27, "x": 0, "z": 2, "layer": 6, "rot": 0, "region": "lettuce"}
+  ],
+  [
+   {"part": "3020", "colour": 70, "x": 0, "z": 0, "layer": 7, "rot": 90, "region": "patty"},
+   {"part": "3020", "colour": 70, "x": 2, "z": 0, "layer": 7, "rot": 90, "region": "patty"}
+  ],
+  [
+   {"part": "3020", "colour": 70, "x": 0, "z": 0, "layer": 8, "rot": 0, "region": "patty"},
+   {"part": "3020", "colour": 70, "x": 0, "z": 2, "layer": 8, "rot": 0, "region": "patty"}
+  ],
+  [
+   {"part": "3020", "colour": 4, "x": 0, "z": 0, "layer": 9, "rot": 90, "region": "tomato"},
+   {"part": "3020", "colour": 4, "x": 2, "z": 0, "layer": 9, "rot": 90, "region": "tomato"}
+  ],
+  [
+   {"part": "3001", "colour": 19, "x": 0, "z": 0, "layer": 10, "rot": 90, "region": "bun"},
+   {"part": "3001", "colour": 19, "x": 2, "z": 0, "layer": 10, "rot": 90, "region": "bun"}
+  ],
+  [
+   {"part": "15068", "colour": 19, "x": 0, "z": 0, "layer": 13, "rot": 0, "region": "bun"},
+   {"part": "15068", "colour": 19, "x": 2, "z": 0, "layer": 13, "rot": 0, "region": "bun"},
+   {"part": "15068", "colour": 19, "x": 0, "z": 2, "layer": 13, "rot": 180, "region": "bun"},
+   {"part": "15068", "colour": 19, "x": 2, "z": 2, "layer": 13, "rot": 180, "region": "bun"}
+  ]
+ ]
+}

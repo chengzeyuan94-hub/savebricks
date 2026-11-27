@@ -1,0 +1,10 @@
+{
+  "id": "wall-small",
+  "name": "小围墙",
+  "theme": "建筑",
+  "difficulty": 1,
+  "generator": "wall",
+  "params": [
+    {"length": [4, 6, 8, 10, 12], "height": [2, 3, 4, 5], "width": [1, 2], "base": ["none", "plate"]}
+  ]
+}

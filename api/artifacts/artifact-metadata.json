@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "created_by": "uv run python -m api.train",
+  "backbone": "facebook/dinov2-base",
+  "classifier": "head",
+  "note": "Runtime artefact set; SAM2.1 and DINOv2 backbone weights are downloaded into weights/hf on first use. Shape recognition is grayscale/colour-free; colour model uses train-only luminance/chromaticity stress augmentation.",
+  "colour_model": {
+    "feature": "lab_lum_piecechroma_v4",
+    "validation_accuracy": 0.9447094152976506,
+    "validation_rows": 5661,
+    "train_rows": 31933,
+    "white_balance": "dominant low-saturation non-mask background; applied selectively to low-chroma piece pixels"
+  },
+  "geometry_gate": "round-2 footprint/stud consistency gate, tuned on train validation only",
+  "colour_confidence": "deltaE_far>=30 and close runner-up/low colour probability reduce colour score and confident flag; colour never changes part or blocks a build"
+}

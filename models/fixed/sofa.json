@@ -1,0 +1,33 @@
+{"id": "sofa", "name": "沙发", "theme": "家具", "difficulty": 2, "steps": [
+  [
+   {"part": "3795", "colour": 4, "x": 0, "z": 0, "layer": 0, "rot": 0, "region": "sofa"},
+   {"part": "3666", "colour": 4, "x": 0, "z": 2, "layer": 0, "rot": 0, "region": "sofa"}
+  ],
+  [
+   {"part": "3005", "colour": 4, "x": 0, "z": 0, "layer": 1, "rot": 0, "region": "sofa"},
+   {"part": "3001", "colour": 4, "x": 1, "z": 0, "layer": 1, "rot": 0, "region": "sofa"},
+   {"part": "3005", "colour": 4, "x": 5, "z": 0, "layer": 1, "rot": 0, "region": "sofa"},
+   {"part": "3004", "colour": 4, "x": 0, "z": 1, "layer": 1, "rot": 90, "region": "sofa"}
+  ],
+  [
+   {"part": "3004", "colour": 4, "x": 5, "z": 1, "layer": 1, "rot": 90, "region": "sofa"},
+   {"part": "3010", "colour": 4, "x": 1, "z": 2, "layer": 1, "rot": 0, "region": "sofa"}
+  ],
+  [
+   {"part": "3070", "colour": 4, "x": 0, "z": 0, "layer": 4, "rot": 0, "region": "sofa"},
+   {"part": "3068", "colour": 14, "x": 1, "z": 0, "layer": 4, "rot": 0, "region": "cushion"},
+   {"part": "3068", "colour": 14, "x": 3, "z": 0, "layer": 4, "rot": 0, "region": "cushion"},
+   {"part": "3070", "colour": 4, "x": 5, "z": 0, "layer": 4, "rot": 0, "region": "sofa"}
+  ],
+  [
+   {"part": "3070", "colour": 4, "x": 0, "z": 1, "layer": 4, "rot": 0, "region": "sofa"},
+   {"part": "3070", "colour": 4, "x": 5, "z": 1, "layer": 4, "rot": 0, "region": "sofa"},
+   {"part": "3010", "colour": 4, "x": 0, "z": 2, "layer": 4, "rot": 0, "region": "sofa"},
+   {"part": "3004", "colour": 4, "x": 4, "z": 2, "layer": 4, "rot": 0, "region": "sofa"}
+  ],
+  [
+   {"part": "2431", "colour": 4, "x": 0, "z": 2, "layer": 7, "rot": 0, "region": "sofa"},
+   {"part": "3069", "colour": 4, "x": 4, "z": 2, "layer": 7, "rot": 0, "region": "sofa"}
+  ]
+ ]
+}
