@@ -76,23 +76,29 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("jsons", nargs="+")
     ap.add_argument("--out", default="eval/results")
+    ap.add_argument("--tag", default="", help="name the merged file <stamp>-<tag>.json/.md instead of latest.md")
     args = ap.parse_args()
     by_subset = {}
     for name in args.jsons:
         data = json.loads(Path(name).read_text())
         for subset, result in data["subsets"].items():
             by_subset.setdefault(subset, []).append(result)
-    merged = {"timestamp": datetime.now().isoformat(timespec="seconds"), "subsets": {}}
+    first = json.loads(Path(args.jsons[0]).read_text())
+    merged = {"timestamp": datetime.now().isoformat(timespec="seconds"), "merged_from": list(args.jsons), "subsets": {}}
+    for key in ("data", "weights", "max_side", "classes"):
+        if key in first:
+            merged[key] = first[key]
     for subset, rows in by_subset.items():
         rows.sort(key=lambda r: min(x["image"] for x in r["per_image"]))
         merged["subsets"][subset] = merge_subset(rows)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    path = out / f"{stamp}.json"
+    path = out / f"{stamp}{('-' + args.tag) if args.tag else ''}.json"
     path.write_text(json.dumps(merged, indent=2), encoding="utf-8")
-    (out / "latest.md").write_text(markdown(merged), encoding="utf-8")
-    print(f"wrote {path} and {out / 'latest.md'}")
+    md = out / (f"{stamp}-{args.tag}.md" if args.tag else "latest.md")
+    md.write_text(markdown(merged), encoding="utf-8")
+    print(f"wrote {path} and {md}")
 
 
 if __name__ == "__main__":

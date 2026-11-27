@@ -195,3 +195,100 @@ Start time: Fri Nov 27 23:16:18 CST 2026 (`date`). Budget ≈ 8 h → no new wor
   23 classes), --tag. Defaults unchanged. eval/speed_v2.py = single-process timing + peak memory.
 - Background launcher refuses commands containing "eval"; jobs run through scripts/v2_jobs.sh.
 - make test 80/80; `npx playwright test -c e2e e2e/mock.spec.ts` 2/2 passed (00:42).
+
+## Decisions 00:50
+- D-M2-1 Training sets rendered at 300 + 300 (not 600 + 600) although 600 + 600 fit the 3.5 h
+  render cap. Reason: the GPU is shared with M6 evaluation (prototype and new recogniser on 7 test
+  sets, ~45 s per 2048 px image when shared) and the goal's priority order puts training-set size
+  last. Test sets kept at the full 60 + 50.
+- D-M5-1 New head trained with `--no-export`: weights go to weights/shape only; the runtime colour
+  model (api/artifacts/colour.pkl) stays the prototype's for both configurations, so colour numbers
+  compare shape/segmentation changes only. Old runtime weights copied to weights/shape-baseline/
+  (api/artifacts + knn.npz from weights/shape).
+- D-M6-1 Evaluation runs are sharded (offset/stride) and merged with eval/merge_results.py (same
+  metric definitions); Gdańsk tagged run writes a per-image JSONL so an interrupted run still gives
+  a fixed-seed random subset.
+- D-M6-2 Segmentation cache (env SEG_CACHE, used by scripts/v2_jobs.sh): segmentation does not
+  depend on shape weights, so the new recogniser on three.js test images (1024 px originals, sent
+  unchanged at max side 2048, and the size-scaled thresholds are identity at ≤1024 px) reuses the
+  prototype's segmentation; their reported seconds = cached segment time + measured classify time.
+  Blender (2048 px) and Gdańsk tagged photos are segmented separately per configuration.
+- Gdańsk masks precomputed once (data/real-public/masks/, 12 160 PNG, 76 MB, 114 s on 8 CPU procs);
+  the same mask is used by both configurations (resized nearest to the upload).
+
+## M3 tagged photos (01:30)
+- tagged1.zip (6.0 GB) finished 01:30; only `photos/` unzipped into data/real-public/tagged/
+  (2 933 photos + VOC xml, 5.7 GB); `renders/` skipped (not real photos, saves disk); zip deleted.
+  Free disk after: 51 GiB.
+- All boxes are labelled "lego" (no part id), so the tagged set measures detection only, for all
+  bricks (not just the 23 classes). EXIF orientation is 0/1 for the 300 sampled photos and VOC
+  sizes equal the stored sizes (checked; .tmp/tagged_check.jpg). Sample: fixed seed 20261128,
+  300 photos, 514 boxes; 245 photos contain a single brick (most of the dataset is photos/1).
+- Attribution: NOTICE.md and data/real-public/NOTICE.md; download script data/fetch/real-public.sh.
+
+## M2 batch done (01:53)
+- Rendered: test-spread 60, test-crowded 50 (00:14), train-spread 300 (≈01:00), train-crowded 300
+  (01:52); 0 post errors; data/synth-bl 448 MB. With 3 workers and the GPU shared with evaluation:
+  spread 6.05–7.6 s/img, crowded 8.3–11.8 s/img (data/synth-bl/throughput.jsonl).
+
+## M5 training started 01:58
+- `scripts/v2_jobs.sh train-23` = `python -m api.train --classes catalog/classes-23.json
+  --data-root data/synth --extra-data-roots data/synth-bl --real-public-other 3000
+  --max-other-refs 2500 --out weights/shape --no-export`.
+- D-M5-2 Data: refs (23 classes 4 416 crops + 2 500 of 7 152 "other" refs, fixed seed), three.js
+  train-spread/crowded and Blender train-spread/crowded (each ≤8 000 train / 1 600 val crops,
+  28 % other, validation = 15 % of scenes held out by image), Gdańsk train side: 5 733 target
+  photos + 3 000 random "other" photos (validation = 15 % of capture groups). Reason for capping
+  "other" refs/photos: with 64 non-target catalogue parts and 37 distractors, "other" would be
+  >60 % of rows; the head and thresholds would be biased to reject. Thresholds tuned by
+  api/train.py tune_thresholds on these train-derived validation rows only.
+- Old weights/shape kept in .tmp/weights-shape-old (identical to weights/shape-baseline + knn).
+
+## M5 done (02:27)
+- Training 1 759 s (29 min; embeddings 1 629 s). 53 610 rows (45 094 train / 8 516 val):
+  refs 6 916, scene crops 37 961, Gdańsk photos 8 733. Head (chosen, as before) val top-1 0.787,
+  top-3 0.937; by subset: real-public 0.898/0.978, refs 0.778/0.938, train-spread 0.818/0.970,
+  train-crowded 0.715/0.889 (weights/shape/training-metrics.json).
+- Tuned thresholds (validation only): reject 0.10, uncertain_prob 0.72 (was 0.86), margin 0.04;
+  validation confident precision 0.912 (spread 0.912, crowded 0.888, real 0.959), confident
+  recall 0.577 (weights/shape/config.json). `classes` and `data_sources` recorded in config.json.
+- Prototype (baseline) weights for comparison: weights/shape-baseline/ (= api/artifacts at start).
+  api/artifacts NOT replaced yet (runtime still prototype) — decided after M6.
+
+## M6 first results (02:45)
+- three.js and Gdańsk single-brick: new vs prototype in eval/results/*-tj-new.json,
+  *-gdansk-single-new.json. Gdańsk top-1 30.8 % → 84.7 %, confident accuracy 67.3 % → 94.1 %;
+  three.js top-3 81.0 → 90.9 % (spread) but confident precision 89.1 → 79.6 % (spread) and
+  76.8 → 60.1 % (crowded) because the new thresholds (uncertain_prob 0.72) were tuned on clean GT
+  crops, while pipeline detections include fragments / merged pieces / distractors.
+- D-M6-3 Added eval/tune_pipeline_val.py: re-tunes the same three thresholds with the same
+  criterion on the full pipeline, using only api/train.py's held-out *validation* scenes from the
+  train sets (10 per set, fixed seed). Disclosure: the motivation came from seeing the three.js
+  test numbers above; the threshold values come from validation only. Both variants are reported:
+  "new" (crop-validation thresholds, weights/shape) and "new+pipeline thresholds"
+  (weights/shape-pipethr). Nothing else is changed.
+- Disk 02:50: project 17 GB (start 5.8 GB → +11 GB new data); free 45 GiB (the rest of the drop
+  is macOS swap, 8 GB in use while 4 GPU jobs run).
+
+## M6 progress (04:08)
+- D-M6-4 Memory: at 03:10 and 03:53 swap reached 18–19 GB with 5 GPU processes and one image took
+  699 s. Each time I stopped the resumable Gdańsk-tagged run (new weights) and restarted it later
+  from its partial JSONL. Timings measured while the GPU was shared are inflated; the M4 speed
+  table is measured separately, single process.
+- D-M6-5 Gdańsk tagged precision: the box set labels *every* brick ("lego"), but the pipeline also
+  returns many fragment/sub-part masks (prototype: 5891 detections for 514 boxes), so
+  "every detection counts" precision is 4.1 %. I keep that number (the definition in the goal) and
+  add `detection_precision_run_eval_style` (false positives = unmatched detections labelled as one
+  of the 23 classes, the same rule as eval/run_eval.py for distractors), so the two test sets read
+  the same way. To get both fields the prototype run was repeated as tag `proto2` (segmentation
+  from the cache, so identical masks): eval/results/20261128-032307-gdansk-tagged-proto2.json —
+  recall 47.3 % (243/514), precision 4.1 % (all detections) / 58.8 % (run_eval style),
+  20.2 s/img (shared GPU). The first run (…-031733-gdansk-tagged-proto.json) gives the same
+  recall / precision.
+- Pipeline-threshold tuning done (D-M6-3): evidence/tune-pipeline/tune-pipe.log, weights/shape-pipethr.
+  On 40 validation scenes (10 per train set), the crop-validation thresholds give confident
+  precision 84.7 % spread / 73.1 % crowded (below 90 / 85). Chosen thresholds: reject 0.10,
+  uncertain_prob 0.94, margin 0.04 → 93.3 % / 87.4 %, confident recall 13.5 % (from 30.6 %).
+  This is the first threshold set in the grid that meets both precision targets with the highest
+  confident recall; no test images were used.
+- real-v2 overlays done: evidence/real-v2/counts-{proto,new}.json and overlays.

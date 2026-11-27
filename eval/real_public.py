@@ -116,6 +116,27 @@ def brick_mask(image: np.ndarray) -> np.ndarray:
     return m.astype(bool)
 
 
+def cached_brick_mask(rel: str, image: np.ndarray) -> np.ndarray:
+    """brick_mask of data/real-public/images/<rel>, cached in data/real-public/masks/<rel>.png.
+    Only valid for the stored image size (a downscaled upload is resized nearest)."""
+    cache = DATA / "masks" / (rel + ".png")
+    m = cv2.imread(str(cache), cv2.IMREAD_GRAYSCALE) if cache.exists() else None
+    if m is None:
+        full = cv2.cvtColor(cv2.imread(str(DATA / "images" / rel)), cv2.COLOR_BGR2RGB)
+        m = brick_mask(full).astype(np.uint8) * 255
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cv2.imwrite(str(cache), m)
+    if m.shape[:2] != image.shape[:2]:
+        m = cv2.resize(m, (image.shape[1], image.shape[0]), interpolation=cv2.INTER_NEAREST)
+    return m > 127
+
+
+def _precompute(rel: str) -> None:
+    cache = DATA / "masks" / (rel + ".png")
+    if not cache.exists():
+        cached_brick_mask(rel, np.zeros((1, 1, 3), np.uint8))
+
+
 def load_split(side: str, max_other: int, seed: int = 20261128) -> list[tuple[str, str, str]]:
     """All target-class rows of one side plus a fixed random sample of `max_other` other rows."""
     import random
@@ -210,4 +231,16 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    if len(sys.argv) > 1 and sys.argv[1] == "masks":
+        # precompute masks for the rows training and evaluation use
+        from multiprocessing import Pool
+
+        rels = [r[0] for r in load_split("train", 3000)] + [r[0] for r in load_split("test", 2000, seed=20261128)]
+        with Pool(8) as pool:
+            for i, _ in enumerate(pool.imap_unordered(_precompute, rels, chunksize=32)):
+                if i % 2000 == 0:
+                    print(i, len(rels), flush=True)
+    else:
+        main()

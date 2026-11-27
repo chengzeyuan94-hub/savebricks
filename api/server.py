@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import io
+import os
 import time
 from contextlib import asynccontextmanager
 from typing import Any
@@ -31,7 +32,10 @@ async def lifespan(app: FastAPI):
     # Loaded once here, not per request. The first inference is still a warmup on MPS.
     segmenter = BrickSegmenter()
     try:
-        shape_classifier = ShapeClassifier(".")
+        # Optional: SAVEBRICK_SHAPE_WEIGHTS=weights/shape-pipethr selects another shape head
+        # (e.g. the 23-class v2 head); default stays api/artifacts.
+        shape_weights = os.environ.get("SAVEBRICK_SHAPE_WEIGHTS")
+        shape_classifier = ShapeClassifier(".", weights=shape_weights) if shape_weights else ShapeClassifier(".")
     except Exception as exc:
         shape_load_error = str(exc)
         shape_classifier = None

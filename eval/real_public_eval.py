@@ -34,7 +34,7 @@ from api.colour import ColourMatcher
 from api.segment import BrickSegmenter
 from api.server import public_detection
 from api.shape import OTHER, ShapeClassifier
-from eval.real_public import DATA, TARGETS, brick_mask, load_split
+from eval.real_public import DATA, TARGETS, cached_brick_mask, load_split
 from eval.run_eval import pipeline_recognize, prepare_upload
 
 SEED = 20261128
@@ -59,7 +59,8 @@ def run_single(args: argparse.Namespace) -> dict[str, Any]:
     for i, (path, cls, group) in enumerate(rows):
         img = prepare_upload(Image.open(DATA / "images" / path).convert("RGB"), args.max_side)
         arr = np.asarray(img)
-        mask = brick_mask(arr)
+        # same mask for every configuration: computed once at stored resolution, resized to the upload
+        mask = cached_brick_mask(path, arr)
         ys, xs = np.nonzero(mask)
         bbox = [int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)]
         det = {"id": "d1", "bbox": bbox, "polygon": [], "mask": mask, "area": int(mask.sum()), "feature": {}, "mask_score": 1.0}
@@ -163,7 +164,24 @@ def run_tagged(args: argparse.Namespace) -> dict[str, Any]:
     colour = ColourMatcher(".")
     gt_total = tp = dets_total = 0
     per_image = []
+    # one JSON line per finished image, so an interrupted run still has usable (random-subset) results
+    partial = Path(args.out) / f"partial-gdansk-tagged-{args.tag or 'run'}-s{args.offset}of{args.stride}.jsonl"
+    partial.parent.mkdir(parents=True, exist_ok=True)
+    done = {}
+    if partial.exists():
+        for line in partial.read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                done[r["image"]] = r
     for i, (img_path, xml) in enumerate(items):
+        rel = img_path.relative_to(DATA).as_posix()
+        if rel in done:
+            r = done[rel]
+            per_image.append(r)
+            gt_total += r["gt"]
+            tp += r["matched"]
+            dets_total += r["detections"]
+            continue
         boxes, names, (w0, h0) = voc_boxes(xml)
         src = Image.open(img_path)
         from PIL import ImageOps
@@ -194,7 +212,14 @@ def run_tagged(args: argparse.Namespace) -> dict[str, Any]:
         gt_total += len(gts)
         tp += m
         dets_total += len(dboxes)
-        per_image.append({"image": img_path.relative_to(DATA).as_posix(), "size": list(img.size), "gt": len(gts), "detections": len(dboxes), "matched": m, "timings": timing})
+        pubs = [public_detection(d) for d in detections]
+        labels = [restricted(str(p["part"])) for p in pubs]
+        unmatched_cat = sum(1 for di, lab in enumerate(labels) if di not in ud and lab != OTHER)
+        unmatched_conf = sum(1 for di, (lab, p) in enumerate(zip(labels, pubs)) if di not in ud and lab != OTHER and not p["uncertain"])
+        row = {"image": rel, "size": list(img.size), "gt": len(gts), "detections": len(dboxes), "matched": m, "unmatched_catalogue": unmatched_cat, "unmatched_confident": unmatched_conf, "timings": timing}
+        per_image.append(row)
+        with partial.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(row) + "\n")
         print(f"[tagged] {i + 1}/{len(items)} {img_path.name} gt={len(gts)} det={len(dboxes)} match={m} t={timing['total_s']:.1f}s", flush=True)
     secs = [p["timings"]["total_s"] for p in per_image]
     return {
@@ -205,9 +230,12 @@ def run_tagged(args: argparse.Namespace) -> dict[str, Any]:
         "matched": tp,
         "detection_recall": tp / max(1, gt_total),
         "detection_precision": tp / max(1, dets_total),
+        "detection_precision_run_eval_style": tp / max(1, tp + sum(p.get("unmatched_catalogue", 0) for p in per_image)),
+        "unmatched_catalogue": sum(p.get("unmatched_catalogue", 0) for p in per_image),
+        "unmatched_confident": sum(p.get("unmatched_confident", 0) for p in per_image),
         "seconds_per_image_mean": float(np.mean(secs)) if secs else 0.0,
         "seconds_per_image_max": float(np.max(secs)) if secs else 0.0,
-        "definition": "greedy one-to-one match at box IoU >= 0.5; detection box = bounding box of the segmentation mask; precision counts every detection (incl. those labelled other)",
+        "definition": "greedy one-to-one match at box IoU >= 0.5; detection box = bounding box of the segmentation mask; detection_precision counts every detection (incl. those labelled other); detection_precision_run_eval_style counts as false positives only unmatched detections labelled as one of the 23 classes (as eval/run_eval.py does for unmatched/distractor detections)",
         "per_image": per_image,
     }
 

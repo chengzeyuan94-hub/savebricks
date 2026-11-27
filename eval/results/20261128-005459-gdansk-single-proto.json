@@ -1,0 +1,246 @@
+{
+  "set": "gdansk-single-test",
+  "images": 3427,
+  "target_photos": 1427,
+  "other_photos": 2000,
+  "top1": 0.30833917309039943,
+  "top3": 0.5872459705676244,
+  "other_false_accept_rate": 0.1145,
+  "other_confident_false_accept_rate": 0.0135,
+  "uncertain_share": 0.9145024803034725,
+  "confident_precision": 0.673202614379085,
+  "confident_total": 153,
+  "confident_correct": 103,
+  "per_class_top1": {
+    "2456": {
+      "correct": 3,
+      "n": 8,
+      "top1": 0.375
+    },
+    "3001": {
+      "correct": 74,
+      "n": 126,
+      "top1": 0.5873015873015873
+    },
+    "3002": {
+      "correct": 50,
+      "n": 145,
+      "top1": 0.3448275862068966
+    },
+    "3003": {
+      "correct": 62,
+      "n": 168,
+      "top1": 0.36904761904761907
+    },
+    "3004": {
+      "correct": 11,
+      "n": 131,
+      "top1": 0.08396946564885496
+    },
+    "3005": {
+      "correct": 10,
+      "n": 87,
+      "top1": 0.11494252873563218
+    },
+    "3008": {
+      "correct": 4,
+      "n": 14,
+      "top1": 0.2857142857142857
+    },
+    "3009": {
+      "correct": 34,
+      "n": 132,
+      "top1": 0.25757575757575757
+    },
+    "3010": {
+      "correct": 13,
+      "n": 123,
+      "top1": 0.10569105691056911
+    },
+    "3020": {
+      "correct": 13,
+      "n": 22,
+      "top1": 0.5909090909090909
+    },
+    "3021": {
+      "correct": 24,
+      "n": 67,
+      "top1": 0.3582089552238806
+    },
+    "3022": {
+      "correct": 2,
+      "n": 17,
+      "top1": 0.11764705882352941
+    },
+    "3023": {
+      "correct": 6,
+      "n": 8,
+      "top1": 0.75
+    },
+    "3024": {
+      "correct": 8,
+      "n": 22,
+      "top1": 0.36363636363636365
+    },
+    "3031": {
+      "correct": 10,
+      "n": 10,
+      "top1": 1.0
+    },
+    "3032": {
+      "correct": 5,
+      "n": 8,
+      "top1": 0.625
+    },
+    "3034": {
+      "correct": 54,
+      "n": 124,
+      "top1": 0.43548387096774194
+    },
+    "3460": {
+      "correct": 2,
+      "n": 6,
+      "top1": 0.3333333333333333
+    },
+    "3622": {
+      "correct": 6,
+      "n": 30,
+      "top1": 0.2
+    },
+    "3623": {
+      "correct": 2,
+      "n": 22,
+      "top1": 0.09090909090909091
+    },
+    "3666": {
+      "correct": 6,
+      "n": 13,
+      "top1": 0.46153846153846156
+    },
+    "3710": {
+      "correct": 36,
+      "n": 134,
+      "top1": 0.26865671641791045
+    },
+    "3795": {
+      "correct": 5,
+      "n": 10,
+      "top1": 0.5
+    }
+  },
+  "confusions": [
+    {
+      "true": "3004",
+      "predicted": "other",
+      "count": 100
+    },
+    {
+      "true": "3003",
+      "predicted": "other",
+      "count": 91
+    },
+    {
+      "true": "3005",
+      "predicted": "other",
+      "count": 70
+    },
+    {
+      "true": "3002",
+      "predicted": "other",
+      "count": 62
+    },
+    {
+      "true": "3009",
+      "predicted": "other",
+      "count": 43
+    },
+    {
+      "true": "3010",
+      "predicted": "3622",
+      "count": 39
+    },
+    {
+      "true": "3034",
+      "predicted": "other",
+      "count": 39
+    },
+    {
+      "true": "3010",
+      "predicted": "other",
+      "count": 33
+    },
+    {
+      "true": "3710",
+      "predicted": "2456",
+      "count": 31
+    },
+    {
+      "true": "3710",
+      "predicted": "other",
+      "count": 30
+    },
+    {
+      "true": "3010",
+      "predicted": "3001",
+      "count": 26
+    },
+    {
+      "true": "3001",
+      "predicted": "other",
+      "count": 24
+    },
+    {
+      "true": "3021",
+      "predicted": "3002",
+      "count": 24
+    },
+    {
+      "true": "3002",
+      "predicted": "3001",
+      "count": 22
+    },
+    {
+      "true": "3622",
+      "predicted": "other",
+      "count": 22
+    },
+    {
+      "true": "3710",
+      "predicted": "3010",
+      "count": 21
+    },
+    {
+      "true": "3009",
+      "predicted": "3010",
+      "count": 17
+    },
+    {
+      "true": "3009",
+      "predicted": "2456",
+      "count": 15
+    },
+    {
+      "true": "3623",
+      "predicted": "other",
+      "count": 14
+    },
+    {
+      "true": "3009",
+      "predicted": "3001",
+      "count": 13
+    }
+  ],
+  "seconds_total": 391.73817004077137,
+  "definitions": {
+    "top1/top3": "target-class photos; prediction restricted to the 23 classes (any other part = other)",
+    "other_false_accept_rate": "other photos predicted as one of the 23 classes (any confidence)",
+    "other_confident_false_accept_rate": "other photos predicted as a 23-class part and not uncertain",
+    "uncertain_share": "share of all photos marked uncertain (incl. rejected-as-other)",
+    "confident_precision": "not uncertain and predicted a 23-class part: share correct (other photos count as wrong)"
+  },
+  "weights": "weights/shape-baseline",
+  "max_side": 1024,
+  "timestamp": "2026-11-28T00:54:59",
+  "offset": 0,
+  "stride": 1
+}

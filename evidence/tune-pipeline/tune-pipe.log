@@ -1,0 +1,94 @@
+[tune] synth/train-spread 000374: dets=17 targets=10
+[tune] synth/train-spread 000084: dets=77 targets=26
+[tune] synth/train-spread 000072: dets=54 targets=26
+[tune] synth/train-spread 000005: dets=21 targets=14
+[tune] synth/train-spread 000521: dets=98 targets=49
+[tune] synth/train-spread 000302: dets=39 targets=9
+[tune] synth/train-spread 000299: dets=20 targets=5
+[tune] synth/train-spread 000275: dets=124 targets=53
+[tune] synth/train-spread 000445: dets=29 targets=14
+[tune] synth/train-spread 000579: dets=27 targets=12
+[tune] synth/train-crowded 000358: dets=114 targets=36
+[tune] synth/train-crowded 000097: dets=129 targets=42
+[tune] synth/train-crowded 000069: dets=101 targets=31
+[tune] synth/train-crowded 000013: dets=127 targets=37
+[tune] synth/train-crowded 000532: dets=89 targets=38
+[tune] synth/train-crowded 000315: dets=118 targets=24
+[tune] synth/train-crowded 000298: dets=51 targets=20
+[tune] synth/train-crowded 000270: dets=83 targets=24
+[tune] synth/train-crowded 000445: dets=64 targets=13
+[tune] synth/train-crowded 000580: dets=71 targets=35
+[tune] synth-bl/train-spread 000218: dets=57 targets=13
+[tune] synth-bl/train-spread 000065: dets=61 targets=8
+[tune] synth-bl/train-spread 000063: dets=50 targets=17
+[tune] synth-bl/train-spread 000013: dets=45 targets=18
+[tune] synth-bl/train-spread 000278: dets=45 targets=18
+[tune] synth-bl/train-spread 000197: dets=34 targets=20
+[tune] synth-bl/train-spread 000196: dets=31 targets=16
+[tune] synth-bl/train-spread 000194: dets=53 targets=16
+[tune] synth-bl/train-spread 000250: dets=66 targets=28
+[tune] synth-bl/train-spread 000057: dets=36 targets=14
+[tune] synth-bl/train-crowded 000204: dets=70 targets=21
+[tune] synth-bl/train-crowded 000041: dets=93 targets=38
+[tune] synth-bl/train-crowded 000026: dets=122 targets=41
+[tune] synth-bl/train-crowded 000010: dets=103 targets=32
+[tune] synth-bl/train-crowded 000274: dets=67 targets=31
+[tune] synth-bl/train-crowded 000176: dets=142 targets=40
+[tune] synth-bl/train-crowded 000163: dets=174 targets=44
+[tune] synth-bl/train-crowded 000154: dets=130 targets=41
+[tune] synth-bl/train-crowded 000252: dets=139 targets=46
+[tune] synth-bl/train-crowded 000020: dets=180 targets=62
+{
+ "crop_thresholds": {
+  "reject_catalog_below": 0.1,
+  "other_wins_margin": 0.0,
+  "uncertain_prob_below": 0.72,
+  "uncertain_margin_below": 0.04,
+  "uncertain_scale_disagreement": 0.42,
+  "ambiguity_confident_prob": 0.82,
+  "validation": {
+   "n": 8516,
+   "uncertain": 4762,
+   "other": 2698,
+   "confident": 3754,
+   "confident_correct": 3425,
+   "catalogue_total": 5933,
+   "confident_precision": 0.9123601491742142,
+   "confident_recall": 0.5772796224506995,
+   "refs_precision": 0.9146666666666666,
+   "train-spread_precision": 0.9122572002679169,
+   "train-crowded_precision": 0.8880895283772982,
+   "real-public_precision": 0.9590551181102362
+  },
+  "meets_targets": true
+ },
+ "crop_thresholds_pipeline_metrics": {
+  "spread_precision": 0.8465909090909091,
+  "spread_confident": 176,
+  "spread_correct": 149,
+  "spread_targets": 386,
+  "crowded_precision": 0.7309236947791165,
+  "crowded_confident": 249,
+  "crowded_correct": 182,
+  "crowded_targets": 696,
+  "confident_recall": 0.30591497227356745
+ },
+ "chosen": {
+  "reject_catalog_below": 0.1,
+  "uncertain_prob_below": 0.94,
+  "uncertain_margin_below": 0.04
+ },
+ "chosen_metrics": {
+  "spread_precision": 0.9333333333333333,
+  "spread_confident": 75,
+  "spread_correct": 70,
+  "spread_targets": 386,
+  "crowded_precision": 0.8735632183908046,
+  "crowded_confident": 87,
+  "crowded_correct": 76,
+  "crowded_targets": 696,
+  "confident_recall": 0.13493530499075784
+ },
+ "meets": true
+}
+wrote weights/shape-pipethr/config.json

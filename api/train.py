@@ -43,6 +43,8 @@ SEED = 20260312
 TRAIN_SETS = ["train-spread", "train-crowded"]
 # Optional class restriction (--classes): every catalogue part outside it is trained as `other`.
 CLASSES: set[str] | None = None
+# Share of `other` crops kept per scene set (train and train-derived validation).
+OTHER_SHARE = 0.28
 
 
 def head_catalogue(parts: dict[str, dict[str, Any]]) -> set[str]:
@@ -275,13 +277,13 @@ def scan_real_public(max_other: int) -> list[dict[str, Any]]:
 
 
 def embed_real_rows(rows: list[dict[str, Any]], writer: SampleWriter, split: str) -> None:
-    from eval.real_public import brick_mask
+    from eval.real_public import DATA, cached_brick_mask
 
     rng = random.Random(SEED + (20 if split == "train" else 21))
     for row in rows:
         try:
             image = np.asarray(Image.open(row["img"]).convert("RGB"))
-            mask = brick_mask(image)
+            mask = cached_brick_mask(Path(row["img"]).relative_to(DATA / "images").as_posix(), image)
             crop, geom = prepare_crop(image, mask, None)
         except Exception:
             continue
@@ -300,7 +302,7 @@ def split_scene_rows(rows: list[dict[str, Any]], rng: random.Random, max_train: 
     def cap(xs: list[dict[str, Any]], n: int) -> list[dict[str, Any]]:
         xs = list(xs)
         rng.shuffle(xs)
-        other_n = int(n * 0.28)
+        other_n = int(n * OTHER_SHARE)
         others = [x for x in xs if x["label"] == OTHER][:other_n]
         cats = [x for x in xs if x["label"] != OTHER][: n - len(others)]
         return cats + others
@@ -853,6 +855,7 @@ def train_backbone(root: Path, backbone: str, args: argparse.Namespace) -> dict[
             "scenes": [f"{r}/{s}" for r in [args.data_root] + list(args.extra_data_roots or []) for s in args.sets],
             "max_train_per_set": args.max_train_per_set,
             "max_val_per_set": args.max_val_per_set,
+            "other_share": args.other_share,
             "real_public": None if args.real_public_other < 0 else f"data/real-public SPLIT.json train side: all target-class photos + {args.real_public_other} random other photos; masks by eval/real_public.py brick_mask",
             "rows": {src: int(sum(1 for r in rows if r["source"] == src)) for src in ("refs", "scene", "real")},
         },
@@ -981,9 +984,11 @@ def main() -> None:
     parser.add_argument("--extra-data-roots", nargs="*", default=[], help="more scene roots with the same --sets (e.g. data/synth-bl)")
     parser.add_argument("--real-public-other", type=int, default=-1, help="add Gdańsk train photos with this many 'other' photos (-1 = off)")
     parser.add_argument("--max-other-refs", type=int, default=0, help="cap 'other' reference crops (0 = all)")
+    parser.add_argument("--other-share", type=float, default=0.28, help="share of 'other' scene crops per set")
     parser.add_argument("--export", action=argparse.BooleanOptionalAction, default=True, help="copy runtime artefacts to api/artifacts")
     args = parser.parse_args()
-    global CLASSES
+    global CLASSES, OTHER_SHARE
+    OTHER_SHARE = args.other_share
     if args.classes:
         CLASSES = set(json.loads(Path(args.classes).read_text(encoding="utf-8"))["classes"])
     root = Path(".").resolve()

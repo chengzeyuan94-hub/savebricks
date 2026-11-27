@@ -1,0 +1,4819 @@
+{
+  "set": "gdansk-tagged-photos",
+  "images": 300,
+  "gt_boxes": 514,
+  "detections": 5891,
+  "matched": 243,
+  "detection_recall": 0.4727626459143969,
+  "detection_precision": 0.04124936343574945,
+  "seconds_per_image_mean": 20.466259495586467,
+  "seconds_per_image_max": 83.90859395917505,
+  "definition": "greedy one-to-one match at box IoU >= 0.5; detection box = bounding box of the segmentation mask; precision counts every detection (incl. those labelled other)",
+  "per_image": [
+    {
+      "image": "tagged/photos/1/0_pReh_original_1608917017828.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 17,
+      "matched": 0,
+      "timings": {
+        "segment_s": 57.324995666742325,
+        "classify_s": 0.7873346251435578,
+        "total_s": 58.11596699990332,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_w3Sy_original_1608915502235.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 5,
+      "matched": 0,
+      "timings": {
+        "segment_s": 78.11587891587988,
+        "classify_s": 0.3297512922435999,
+        "total_s": 78.44883833266795,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/3_T5ek_original-test_1609982346920.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 5,
+      "matched": 1,
+      "timings": {
+        "segment_s": 80.99623445793986,
+        "classify_s": 0.8854348747991025,
+        "total_s": 81.88528433302417,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_164342.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 20,
+      "matched": 0,
+      "timings": {
+        "segment_s": 41.14719466678798,
+        "classify_s": 1.303638624958694,
+        "total_s": 42.45655337488279,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_000439.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 51,
+      "matched": 0,
+      "timings": {
+        "segment_s": 61.74151466693729,
+        "classify_s": 7.255357417277992,
+        "total_s": 69.00604708306491,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201204_225458.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 7,
+      "matched": 1,
+      "timings": {
+        "segment_s": 70.61893387511373,
+        "classify_s": 0.6503196670673788,
+        "total_s": 71.27236941689625,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_NbXb_original_1608910660445.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 8,
+      "matched": 1,
+      "timings": {
+        "segment_s": 53.11708749970421,
+        "classify_s": 0.2651154580526054,
+        "total_s": 53.385315749794245,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_2zDN_original-test_1609971672310.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 25,
+      "matched": 0,
+      "timings": {
+        "segment_s": 49.266336916945875,
+        "classify_s": 2.190494750160724,
+        "total_s": 51.4622184173204,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_003501.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 14,
+      "matched": 0,
+      "timings": {
+        "segment_s": 52.514319125097245,
+        "classify_s": 1.8282152088358998,
+        "total_s": 54.34671183442697,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_015225.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 0,
+      "timings": {
+        "segment_s": 65.88851216621697,
+        "classify_s": 0.3427955424413085,
+        "total_s": 66.23382599977776,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201204_224650.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 22,
+      "matched": 0,
+      "timings": {
+        "segment_s": 62.86035779118538,
+        "classify_s": 0.9809390841983259,
+        "total_s": 63.84543258417398,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201207_001424.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 37,
+      "matched": 0,
+      "timings": {
+        "segment_s": 29.327386957593262,
+        "classify_s": 1.8090804172679782,
+        "total_s": 31.143123332876712,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201129_041635.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 3,
+      "matched": 2,
+      "timings": {
+        "segment_s": 63.65372545784339,
+        "classify_s": 0.2942087082192302,
+        "total_s": 63.9503240827471,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_165407.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 67,
+      "matched": 0,
+      "timings": {
+        "segment_s": 38.51953637460247,
+        "classify_s": 1.9865331249311566,
+        "total_s": 40.513424083124846,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_tttc_original_1608915726720.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 24,
+      "matched": 0,
+      "timings": {
+        "segment_s": 58.84814504114911,
+        "classify_s": 2.3018004591576755,
+        "total_s": 61.15413329238072,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_165320.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 152,
+      "matched": 0,
+      "timings": {
+        "segment_s": 75.86353708337992,
+        "classify_s": 7.041958708781749,
+        "total_s": 83.90859395917505,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_015445.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 22,
+      "matched": 0,
+      "timings": {
+        "segment_s": 41.42414154158905,
+        "classify_s": 0.49558658339083195,
+        "total_s": 41.92342291586101,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201206_234327.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 5,
+      "matched": 0,
+      "timings": {
+        "segment_s": 27.838801083620638,
+        "classify_s": 0.2154969167895615,
+        "total_s": 28.058202958200127,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_163110.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 55,
+      "matched": 0,
+      "timings": {
+        "segment_s": 31.59097525011748,
+        "classify_s": 1.0815431252121925,
+        "total_s": 32.678648500237614,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_f81F_original-test_1609971182391.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 1,
+      "timings": {
+        "segment_s": 18.074446458835155,
+        "classify_s": 0.20810304209589958,
+        "total_s": 18.285101999994367,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201206_235314.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 5,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.471491541713476,
+        "classify_s": 0.19505204213783145,
+        "total_s": 11.668924457859248,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201127_003547.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 14,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.310311458073556,
+        "classify_s": 0.28972474997863173,
+        "total_s": 16.603040624875575,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201127_003211.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 1,
+      "matched": 0,
+      "timings": {
+        "segment_s": 18.131960166152567,
+        "classify_s": 0.09492187481373549,
+        "total_s": 18.22896449966356,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_234309.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 12,
+      "matched": 0,
+      "timings": {
+        "segment_s": 14.140134292189032,
+        "classify_s": 0.292993790935725,
+        "total_s": 14.435887000057846,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_984H_original_1608914184174.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 10,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.063660792075098,
+        "classify_s": 0.31785416696220636,
+        "total_s": 11.384188792202622,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/3/1_A5Nw_original_1608550730640.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 3,
+      "detections": 4,
+      "matched": 2,
+      "timings": {
+        "segment_s": 14.597029374912381,
+        "classify_s": 0.14583320915699005,
+        "total_s": 14.745106374844909,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_d5vA_original_1609011335445.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 61,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.947487083263695,
+        "classify_s": 0.9260571249760687,
+        "total_s": 12.87957362504676,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201210_223131.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 10,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.165355999954045,
+        "classify_s": 0.2895576669834554,
+        "total_s": 17.45788966724649,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_171200.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 68,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.74490466620773,
+        "classify_s": 1.0819426667876542,
+        "total_s": 12.835423708893359,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201128_184634.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 0,
+      "timings": {
+        "segment_s": 14.67498837504536,
+        "classify_s": 0.17752070911228657,
+        "total_s": 14.85472400020808,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201210_225131.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 31,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.038899667095393,
+        "classify_s": 0.5182292922399938,
+        "total_s": 12.561181749682873,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201202_223259.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.705452458001673,
+        "classify_s": 0.11874149972572923,
+        "total_s": 15.826483208220452,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201127_235103.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 0,
+      "timings": {
+        "segment_s": 14.640277749858797,
+        "classify_s": 0.1738207913003862,
+        "total_s": 14.81647108308971,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_013114.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 39,
+      "matched": 0,
+      "timings": {
+        "segment_s": 13.224110125098377,
+        "classify_s": 0.6313856663182378,
+        "total_s": 13.861466499976814,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201204_223519.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 29,
+      "matched": 2,
+      "timings": {
+        "segment_s": 15.485335959121585,
+        "classify_s": 0.5489166667684913,
+        "total_s": 16.040645916946232,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_jbsa_original_1608910473610.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 22,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.36624599993229,
+        "classify_s": 0.4204635829664767,
+        "total_s": 12.790634916163981,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201204_225022.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 6,
+      "matched": 1,
+      "timings": {
+        "segment_s": 16.06582516571507,
+        "classify_s": 0.21226420905441046,
+        "total_s": 16.280713874846697,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201129_030403.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 22,
+      "matched": 2,
+      "timings": {
+        "segment_s": 12.116694000083953,
+        "classify_s": 0.3674629577435553,
+        "total_s": 12.487669374793768,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201210_223835.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 12,
+      "matched": 1,
+      "timings": {
+        "segment_s": 12.34649487491697,
+        "classify_s": 0.31102312495931983,
+        "total_s": 12.660622166935354,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201129_031357.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 25,
+      "matched": 1,
+      "timings": {
+        "segment_s": 12.288644625339657,
+        "classify_s": 0.4368019998073578,
+        "total_s": 12.731778417248279,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_Kbp3_original_60599_1609948723526.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 1,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.2351704579778,
+        "classify_s": 0.12042458401992917,
+        "total_s": 17.357711874879897,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/3/IMG_20201127_234235.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 3,
+      "detections": 17,
+      "matched": 2,
+      "timings": {
+        "segment_s": 14.532124958001077,
+        "classify_s": 0.6146262907423079,
+        "total_s": 15.151153959333897,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_T63a_original_60599_1609948757681.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 22,
+      "matched": 0,
+      "timings": {
+        "segment_s": 22.58158875023946,
+        "classify_s": 0.38188966596499085,
+        "total_s": 22.9671758338809,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/3/1_PjxZ_original_1608999088468.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 3,
+      "detections": 12,
+      "matched": 2,
+      "timings": {
+        "segment_s": 14.45008895918727,
+        "classify_s": 0.3068289998918772,
+        "total_s": 14.759557791985571,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/99206_no_flash_01.jpg",
+      "size": [
+        452,
+        464
+      ],
+      "gt": 1,
+      "detections": 6,
+      "matched": 0,
+      "timings": {
+        "segment_s": 18.997333750128746,
+        "classify_s": 0.19531229184940457,
+        "total_s": 19.193761208094656,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201204_232928.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 48,
+      "matched": 1,
+      "timings": {
+        "segment_s": 19.43262887513265,
+        "classify_s": 0.9256786252371967,
+        "total_s": 20.364404124673456,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201203_091408.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 1,
+      "timings": {
+        "segment_s": 19.008435542229563,
+        "classify_s": 0.104588707908988,
+        "total_s": 19.115225332789123,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201126_224027.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 1,
+      "timings": {
+        "segment_s": 16.851662250235677,
+        "classify_s": 0.18664475018158555,
+        "total_s": 17.04050908284262,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_H3Gr_original_1608913911787.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 21.604543542023748,
+        "classify_s": 0.2499104579910636,
+        "total_s": 21.858183125033975,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_O2RS_original-test_1609971614165.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 19,
+      "matched": 1,
+      "timings": {
+        "segment_s": 15.966281958390027,
+        "classify_s": 0.4589696666225791,
+        "total_s": 16.429606250021607,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/2_maXu_original-test_1609981317269.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 7,
+      "matched": 0,
+      "timings": {
+        "segment_s": 24.8607211667113,
+        "classify_s": 0.2458428330719471,
+        "total_s": 25.109140625223517,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/3031_no_flash_04.jpg",
+      "size": [
+        560,
+        528
+      ],
+      "gt": 1,
+      "detections": 12,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.509360124822706,
+        "classify_s": 0.260131707880646,
+        "total_s": 16.77106829173863,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/3/3_ymda_original_1609012474894.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 3,
+      "detections": 7,
+      "matched": 2,
+      "timings": {
+        "segment_s": 20.37245879182592,
+        "classify_s": 0.3080272078514099,
+        "total_s": 20.683119625318795,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_Z79e_original_1609011353100.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 39,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.368928959127516,
+        "classify_s": 0.734228334389627,
+        "total_s": 17.1089972499758,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/10/IMG_20201127_001831.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 10,
+      "detections": 26,
+      "matched": 7,
+      "timings": {
+        "segment_s": 21.35501770908013,
+        "classify_s": 0.8489225832745433,
+        "total_s": 22.209081083070487,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201204_223718.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 7,
+      "matched": 1,
+      "timings": {
+        "segment_s": 21.619683499913663,
+        "classify_s": 0.33675862522795796,
+        "total_s": 21.95898350002244,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_fHDi_original_1609001347000.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 9,
+      "matched": 0,
+      "timings": {
+        "segment_s": 22.985275582876056,
+        "classify_s": 0.23616520781069994,
+        "total_s": 23.224193540867418,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201204_225629.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 21,
+      "matched": 1,
+      "timings": {
+        "segment_s": 16.060332499910146,
+        "classify_s": 0.513306874781847,
+        "total_s": 16.5784152909182,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/30/IMG_20201127_001348.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 30,
+      "detections": 40,
+      "matched": 28,
+      "timings": {
+        "segment_s": 19.9727805419825,
+        "classify_s": 0.7744413749314845,
+        "total_s": 20.753461374901235,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/5_hfMv_original_1609017509022.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 6,
+      "matched": 2,
+      "timings": {
+        "segment_s": 21.26577533269301,
+        "classify_s": 0.19767124997451901,
+        "total_s": 21.465800165664405,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_dUJo_original_1608914162564.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 6,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.343975542113185,
+        "classify_s": 0.3253015000373125,
+        "total_s": 16.671783958096057,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201208_012928.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 11,
+      "matched": 0,
+      "timings": {
+        "segment_s": 18.487436041235924,
+        "classify_s": 0.302991499658674,
+        "total_s": 18.794358416926116,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201204_232816.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 0,
+      "timings": {
+        "segment_s": 20.431029833853245,
+        "classify_s": 0.193467375356704,
+        "total_s": 20.626740749925375,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/11399_flash_02.jpg",
+      "size": [
+        1024,
+        992
+      ],
+      "gt": 1,
+      "detections": 31,
+      "matched": 0,
+      "timings": {
+        "segment_s": 23.220662666019052,
+        "classify_s": 0.7147439592517912,
+        "total_s": 23.94181887479499,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_zxpE_original_60479_1609884580264.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 6,
+      "matched": 0,
+      "timings": {
+        "segment_s": 21.886510707903653,
+        "classify_s": 0.34676762530580163,
+        "total_s": 22.235775250010192,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201204_223411.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 6,
+      "matched": 2,
+      "timings": {
+        "segment_s": 21.522767500020564,
+        "classify_s": 0.3007104997523129,
+        "total_s": 21.826056000310928,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/1_tRs4_original-test_1609982547767.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 5,
+      "matched": 1,
+      "timings": {
+        "segment_s": 21.633838292211294,
+        "classify_s": 0.19563970807939768,
+        "total_s": 21.833070708904415,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_163418.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 30,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.664323542267084,
+        "classify_s": 0.4795265831053257,
+        "total_s": 16.14851462515071,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/0_gQUX_original_1609010475333.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 7,
+      "matched": 1,
+      "timings": {
+        "segment_s": 17.786211625207216,
+        "classify_s": 0.22049041697755456,
+        "total_s": 18.009629500098526,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/24/IMG_20201127_001553.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 24,
+      "detections": 30,
+      "matched": 22,
+      "timings": {
+        "segment_s": 23.377633874770254,
+        "classify_s": 0.886997708119452,
+        "total_s": 24.269807334057987,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_000624.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 44,
+      "matched": 1,
+      "timings": {
+        "segment_s": 12.676357209216803,
+        "classify_s": 0.9680962916463614,
+        "total_s": 13.650462625082582,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/10/IMG_20201127_003844.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 10,
+      "detections": 25,
+      "matched": 7,
+      "timings": {
+        "segment_s": 17.50897724973038,
+        "classify_s": 0.6735985828563571,
+        "total_s": 18.187794249970466,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_003919.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.97604183293879,
+        "classify_s": 0.20885970816016197,
+        "total_s": 16.187656790949404,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/2_bFUs_original-test_1609970997993.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 11,
+      "matched": 1,
+      "timings": {
+        "segment_s": 17.20466983364895,
+        "classify_s": 0.26009704172611237,
+        "total_s": 17.4688519584015,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/6/0_5WG9_original_1608912805106.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 6,
+      "detections": 11,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.49090424971655,
+        "classify_s": 0.43777504190802574,
+        "total_s": 15.932989208959043,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201202_223444.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 0,
+      "timings": {
+        "segment_s": 14.625324790831655,
+        "classify_s": 0.12210079096257687,
+        "total_s": 14.750688540749252,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_165339.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 23,
+      "matched": 0,
+      "timings": {
+        "segment_s": 14.423643125221133,
+        "classify_s": 0.4042878751643002,
+        "total_s": 14.833118458278477,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_XZHM_original_1608909211346.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 14,
+      "matched": 0,
+      "timings": {
+        "segment_s": 19.48929445911199,
+        "classify_s": 0.3038687091320753,
+        "total_s": 19.797769125085324,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/1_cJBE_original_1609010452026.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 5,
+      "matched": 1,
+      "timings": {
+        "segment_s": 16.293257917277515,
+        "classify_s": 0.20804291684180498,
+        "total_s": 16.503852541558444,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_galg_original_1609001247994.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 42,
+      "matched": 1,
+      "timings": {
+        "segment_s": 18.075340582989156,
+        "classify_s": 0.9481779169291258,
+        "total_s": 19.030026708263904,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_SBcJ_original_1609012167571.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 1,
+      "timings": {
+        "segment_s": 18.69586225040257,
+        "classify_s": 0.17882375000044703,
+        "total_s": 18.877058333251625,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201206_234658.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 12,
+      "matched": 1,
+      "timings": {
+        "segment_s": 10.300417917314917,
+        "classify_s": 0.41169183421880007,
+        "total_s": 10.716557709034532,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/3_wa3r_original-test_1609971546215.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 39,
+      "matched": 1,
+      "timings": {
+        "segment_s": 16.311150500085205,
+        "classify_s": 0.7848013336770236,
+        "total_s": 17.10140100028366,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/10/IMG_20201127_234039.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 10,
+      "detections": 11,
+      "matched": 4,
+      "timings": {
+        "segment_s": 23.777571791782975,
+        "classify_s": 0.26818654173985124,
+        "total_s": 24.04976816708222,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_n4Ys_original_1608998458439.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 27,
+      "matched": 1,
+      "timings": {
+        "segment_s": 17.15229779202491,
+        "classify_s": 0.4684203336946666,
+        "total_s": 17.624970625154674,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/99206_flash_04.jpg",
+      "size": [
+        847,
+        874
+      ],
+      "gt": 1,
+      "detections": 13,
+      "matched": 0,
+      "timings": {
+        "segment_s": 21.797219374682754,
+        "classify_s": 0.30040241684764624,
+        "total_s": 22.101993250194937,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201202_222901.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 5,
+      "matched": 0,
+      "timings": {
+        "segment_s": 19.933006374631077,
+        "classify_s": 0.14759979210793972,
+        "total_s": 20.082925875205547,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_032824.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 15,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.919078458100557,
+        "classify_s": 0.3413628749549389,
+        "total_s": 16.264870416373014,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201206_235925.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 5,
+      "matched": 1,
+      "timings": {
+        "segment_s": 17.321702833287418,
+        "classify_s": 0.21290479227900505,
+        "total_s": 17.537300209049135,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_033321.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 7,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.129555915948004,
+        "classify_s": 0.2341283750720322,
+        "total_s": 15.366211208049208,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201203_091541.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 0,
+      "timings": {
+        "segment_s": 21.18661995884031,
+        "classify_s": 0.19866274995729327,
+        "total_s": 21.388556542340666,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/4_tW3K_original-test_1609971100883.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 8,
+      "matched": 1,
+      "timings": {
+        "segment_s": 15.899540333077312,
+        "classify_s": 0.21524279192090034,
+        "total_s": 16.1185516663827,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_020607.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 10,
+      "matched": 1,
+      "timings": {
+        "segment_s": 16.376349249854684,
+        "classify_s": 0.28793062502518296,
+        "total_s": 16.668387666344643,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_004435.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 8,
+      "matched": 0,
+      "timings": {
+        "segment_s": 14.220117207616568,
+        "classify_s": 0.26115508330985904,
+        "total_s": 14.485286916140467,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_8NKD_original_1608913111552.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 8,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.883884124923497,
+        "classify_s": 0.20328933326527476,
+        "total_s": 16.09148699976504,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_PLkA_original_1608917687883.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 1,
+      "timings": {
+        "segment_s": 17.490712750237435,
+        "classify_s": 0.13541337475180626,
+        "total_s": 17.628264791797847,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_Xkbr_original-test_1609971681460.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 28,
+      "matched": 0,
+      "timings": {
+        "segment_s": 13.357812832575291,
+        "classify_s": 0.5879507497884333,
+        "total_s": 13.951362875290215,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201129_041526.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 5,
+      "matched": 1,
+      "timings": {
+        "segment_s": 16.407391333021224,
+        "classify_s": 0.21376541582867503,
+        "total_s": 16.625002207700163,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_171120.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 22,
+      "matched": 1,
+      "timings": {
+        "segment_s": 12.948338834103197,
+        "classify_s": 0.4190503330901265,
+        "total_s": 13.372196207754314,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_JrQf_original_1609011119716.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 10,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.82782020792365,
+        "classify_s": 0.4072026670910418,
+        "total_s": 17.237978084012866,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_aAYw_original_4150_1609888299202.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 1,
+      "timings": {
+        "segment_s": 19.044885832816362,
+        "classify_s": 0.11938929185271263,
+        "total_s": 19.166548375040293,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_020121.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 17,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.595010582823306,
+        "classify_s": 0.4573631249368191,
+        "total_s": 18.055765500292182,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_031438.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 9,
+      "matched": 0,
+      "timings": {
+        "segment_s": 21.2466879170388,
+        "classify_s": 0.31911137513816357,
+        "total_s": 21.568519417196512,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_EQwj_original_60479_1609884613634.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 1,
+      "matched": 0,
+      "timings": {
+        "segment_s": 20.25454383296892,
+        "classify_s": 0.12389587517827749,
+        "total_s": 20.38057304220274,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_032835.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 14,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.88686279207468,
+        "classify_s": 0.3125963341444731,
+        "total_s": 13.203639375045896,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_020209.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 7,
+      "matched": 0,
+      "timings": {
+        "segment_s": 14.558428999967873,
+        "classify_s": 0.2500078333541751,
+        "total_s": 14.811058916151524,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_5p0r_original_1608914109952.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 26,
+      "matched": 1,
+      "timings": {
+        "segment_s": 12.889022292103618,
+        "classify_s": 0.5809269580058753,
+        "total_s": 13.475254541262984,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_171322.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 13,
+      "matched": 1,
+      "timings": {
+        "segment_s": 14.727750999853015,
+        "classify_s": 0.46686137514188886,
+        "total_s": 15.198617209214717,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_234220.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 10,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.615495165809989,
+        "classify_s": 0.3050726247020066,
+        "total_s": 12.92328237509355,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_T123_original_3460_1609896039750.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 21.94135466683656,
+        "classify_s": 0.15194245800375938,
+        "total_s": 22.095543875359,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_030919.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 78,
+      "matched": 0,
+      "timings": {
+        "segment_s": 14.14588399976492,
+        "classify_s": 1.2081231246702373,
+        "total_s": 15.363397333305329,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201207_000506.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 14,
+      "matched": 0,
+      "timings": {
+        "segment_s": 13.471706416923553,
+        "classify_s": 0.2633728329092264,
+        "total_s": 13.739502124954015,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_f21c_original-test_1609971436969.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 17,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.22507654223591,
+        "classify_s": 0.45386945828795433,
+        "total_s": 17.683874582871795,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_170028.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 13,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.58944504102692,
+        "classify_s": 0.35510974982753396,
+        "total_s": 15.947971333283931,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201202_223122.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 9,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.266539709176868,
+        "classify_s": 0.20776791730895638,
+        "total_s": 16.476990917231888,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201204_225127.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 24,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.395532417111099,
+        "classify_s": 0.393653417006135,
+        "total_s": 12.792682667262852,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_165358.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 10,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.739395500160754,
+        "classify_s": 0.2651087921112776,
+        "total_s": 12.007026416249573,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201128_170749.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 1,
+      "timings": {
+        "segment_s": 15.199164875317365,
+        "classify_s": 0.15554799977689981,
+        "total_s": 15.357181125320494,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_163153.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 147,
+      "matched": 0,
+      "timings": {
+        "segment_s": 26.67238524975255,
+        "classify_s": 2.639593916013837,
+        "total_s": 29.339982457924634,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_163219.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 146,
+      "matched": 0,
+      "timings": {
+        "segment_s": 32.567238042131066,
+        "classify_s": 2.9495194582268596,
+        "total_s": 35.55336675001308,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_020306.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 12,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.16206825012341,
+        "classify_s": 0.30794833274558187,
+        "total_s": 17.47479616617784,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201202_223214.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 1,
+      "timings": {
+        "segment_s": 14.15612620767206,
+        "classify_s": 0.14030937477946281,
+        "total_s": 14.298989708069712,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_onXR_original_1609011376990.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 52,
+      "matched": 0,
+      "timings": {
+        "segment_s": 8.4380465419963,
+        "classify_s": 0.7813195828348398,
+        "total_s": 9.227855957578868,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/2_pHvt_original-test_1609981237231.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 4,
+      "matched": 2,
+      "timings": {
+        "segment_s": 11.99328145897016,
+        "classify_s": 0.16817258391529322,
+        "total_s": 12.1642254171893,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_37FI_original_1608916807351.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 62,
+      "matched": 0,
+      "timings": {
+        "segment_s": 9.767289749812335,
+        "classify_s": 0.9033992909826338,
+        "total_s": 10.677604582626373,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_UqH9_original_3460_1609895883296.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 8,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.343806665856391,
+        "classify_s": 0.21517254086211324,
+        "total_s": 11.561926875263453,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_021445.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 30,
+      "matched": 0,
+      "timings": {
+        "segment_s": 8.31963533302769,
+        "classify_s": 0.6526960828341544,
+        "total_s": 8.976974416989833,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_163611.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 7,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.644800583831966,
+        "classify_s": 0.21050274977460504,
+        "total_s": 11.857901667244732,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_9YSa_original_1608915558306.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 28,
+      "matched": 1,
+      "timings": {
+        "segment_s": 10.642630707938224,
+        "classify_s": 0.48209895798936486,
+        "total_s": 11.128707041963935,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201206_235532.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 7,
+      "matched": 0,
+      "timings": {
+        "segment_s": 9.355313332751393,
+        "classify_s": 0.20905754202976823,
+        "total_s": 9.566845041699708,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/54383_flash_02.jpg",
+      "size": [
+        1024,
+        997
+      ],
+      "gt": 1,
+      "detections": 17,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.052810958120972,
+        "classify_s": 0.45386791694909334,
+        "total_s": 12.51076433295384,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201204_224803.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 21,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.006099832709879,
+        "classify_s": 0.3787021250464022,
+        "total_s": 11.388555041048676,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_2FpS_original_60479_1609884579802.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 5,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.101225290913135,
+        "classify_s": 0.18152241734787822,
+        "total_s": 12.285161000210792,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/3_FQm2_original-test_1609981077560.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 5,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.27400670805946,
+        "classify_s": 0.18625787505879998,
+        "total_s": 12.462701541837305,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201210_224944.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 49,
+      "matched": 0,
+      "timings": {
+        "segment_s": 8.492967125028372,
+        "classify_s": 0.73885487485677,
+        "total_s": 9.238284165970981,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201128_170838.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 1,
+      "timings": {
+        "segment_s": 10.634328458923846,
+        "classify_s": 0.10683141695335507,
+        "total_s": 10.743428291752934,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/4070_flash_04.jpg",
+      "size": [
+        946,
+        918
+      ],
+      "gt": 1,
+      "detections": 6,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.526903042104095,
+        "classify_s": 0.20430112490430474,
+        "total_s": 11.73536020796746,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/1_dKZh_original-test_1609982669282.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 6,
+      "matched": 1,
+      "timings": {
+        "segment_s": 9.820244791917503,
+        "classify_s": 0.20219179103150964,
+        "total_s": 10.02555524976924,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201126_230921.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 0,
+      "timings": {
+        "segment_s": 10.51444899989292,
+        "classify_s": 0.15465283300727606,
+        "total_s": 10.671804709360003,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201210_224115.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 27,
+      "matched": 0,
+      "timings": {
+        "segment_s": 9.934756333939731,
+        "classify_s": 0.4424638752825558,
+        "total_s": 10.382603374775499,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_9F1q_original_1608917953488.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 1,
+      "timings": {
+        "segment_s": 11.301411624997854,
+        "classify_s": 0.1558565408922732,
+        "total_s": 11.459994916338474,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201210_223235.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 0,
+      "timings": {
+        "segment_s": 8.961797083728015,
+        "classify_s": 0.11744137527421117,
+        "total_s": 9.081448667217046,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_uhVM_original_1608910862227.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 17,
+      "matched": 0,
+      "timings": {
+        "segment_s": 9.027697707992047,
+        "classify_s": 0.3132546250708401,
+        "total_s": 9.34562174975872,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_020109.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 36,
+      "matched": 0,
+      "timings": {
+        "segment_s": 7.509111917112023,
+        "classify_s": 0.5640147919766605,
+        "total_s": 8.078469750005752,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/3_N4Ug_original_1609000850678.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 9,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.027095833793283,
+        "classify_s": 0.2105158749036491,
+        "total_s": 11.240559707861394,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/4070_flash_21.jpg",
+      "size": [
+        913,
+        979
+      ],
+      "gt": 1,
+      "detections": 7,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.553652208298445,
+        "classify_s": 0.21452962514013052,
+        "total_s": 11.771495084278286,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_SxzD_original_1608999307693.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 46,
+      "matched": 1,
+      "timings": {
+        "segment_s": 8.895358124747872,
+        "classify_s": 0.6977364998310804,
+        "total_s": 9.600058000069112,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_Sx6f_original_1608917957594.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 1,
+      "timings": {
+        "segment_s": 11.358792958781123,
+        "classify_s": 0.13430420821532607,
+        "total_s": 11.496674415655434,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/4/0_r6nW_original_1608550449812.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 4,
+      "detections": 6,
+      "matched": 4,
+      "timings": {
+        "segment_s": 10.034066915977746,
+        "classify_s": 0.1824214579537511,
+        "total_s": 10.220524583011866,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/2450_flash_02.jpg",
+      "size": [
+        1024,
+        972
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 10.677590417210013,
+        "classify_s": 0.16857654135674238,
+        "total_s": 10.850068916101009,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_234320.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.225865375250578,
+        "classify_s": 0.15590645791962743,
+        "total_s": 11.384284624829888,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_iS0J_original_1608999217663.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 70,
+      "matched": 1,
+      "timings": {
+        "segment_s": 9.343858750071377,
+        "classify_s": 1.0382659998722374,
+        "total_s": 10.39499008283019,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/3/IMG_20201127_234700.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 3,
+      "detections": 22,
+      "matched": 2,
+      "timings": {
+        "segment_s": 10.126438125036657,
+        "classify_s": 0.3654854171909392,
+        "total_s": 10.496137792244554,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201210_223635.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 20,
+      "matched": 0,
+      "timings": {
+        "segment_s": 8.1813795408234,
+        "classify_s": 0.34454287542030215,
+        "total_s": 8.53032858390361,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/44570_flash_03.jpg",
+      "size": [
+        1015,
+        1024
+      ],
+      "gt": 1,
+      "detections": 7,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.603333500213921,
+        "classify_s": 0.23488404229283333,
+        "total_s": 12.841293917037547,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_033313.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 7,
+      "matched": 0,
+      "timings": {
+        "segment_s": 9.417620665859431,
+        "classify_s": 0.17860833276063204,
+        "total_s": 9.60011358326301,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_031934.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 25,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.076799042057246,
+        "classify_s": 0.7659122077748179,
+        "total_s": 16.847668250091374,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/3/0_gKiA_original_1609010651994.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 3,
+      "detections": 21,
+      "matched": 3,
+      "timings": {
+        "segment_s": 25.394754874985665,
+        "classify_s": 0.48516262508928776,
+        "total_s": 25.883213167078793,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_164755.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 44,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.28181816637516,
+        "classify_s": 1.2032992499880493,
+        "total_s": 18.49190887529403,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/3_rMrU_original-test_1609981168911.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 2,
+      "matched": 2,
+      "timings": {
+        "segment_s": 42.154245000332594,
+        "classify_s": 0.47296058293432,
+        "total_s": 42.63339770771563,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/93274_flash_01.jpg",
+      "size": [
+        971,
+        1024
+      ],
+      "gt": 1,
+      "detections": 5,
+      "matched": 0,
+      "timings": {
+        "segment_s": 41.31816512485966,
+        "classify_s": 0.5455121658742428,
+        "total_s": 41.86811833269894,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/44570_no_flash_01.jpg",
+      "size": [
+        572,
+        448
+      ],
+      "gt": 1,
+      "detections": 25,
+      "matched": 0,
+      "timings": {
+        "segment_s": 37.3215270829387,
+        "classify_s": 0.7134322500787675,
+        "total_s": 38.04569170763716,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/99781_no_flash_06.jpg",
+      "size": [
+        424,
+        376
+      ],
+      "gt": 1,
+      "detections": 7,
+      "matched": 0,
+      "timings": {
+        "segment_s": 38.83340170793235,
+        "classify_s": 0.9639097079634666,
+        "total_s": 39.799362250138074,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/17/IMG_20201127_002232.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 17,
+      "detections": 42,
+      "matched": 11,
+      "timings": {
+        "segment_s": 52.07872720807791,
+        "classify_s": 1.95925366692245,
+        "total_s": 54.0499244579114,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_020133.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 14,
+      "matched": 0,
+      "timings": {
+        "segment_s": 21.244003791362047,
+        "classify_s": 0.47675754223018885,
+        "total_s": 21.725654541049153,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201202_222931.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.633486832957715,
+        "classify_s": 0.27774583315476775,
+        "total_s": 16.91400787467137,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_YwDZ_original_1608550677635.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 5,
+      "matched": 1,
+      "timings": {
+        "segment_s": 15.563951833173633,
+        "classify_s": 0.3855754998512566,
+        "total_s": 15.953695042058825,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/3_O0Lk_original-test_1609982430711.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 8,
+      "matched": 0,
+      "timings": {
+        "segment_s": 23.87019354198128,
+        "classify_s": 0.413973833899945,
+        "total_s": 24.288739417213947,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/0_tY89_original_92411_1609948885602.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 2,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.714660458266735,
+        "classify_s": 0.6232233750633895,
+        "total_s": 16.342883041128516,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_h2zc_original_35340_1609947565501.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.597882417030632,
+        "classify_s": 0.4280437077395618,
+        "total_s": 18.029520916286856,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_003324.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 240,
+      "matched": 0,
+      "timings": {
+        "segment_s": 29.74253695923835,
+        "classify_s": 7.40768437506631,
+        "total_s": 37.2812086250633,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/10/IMG_20201127_002906.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 10,
+      "detections": 19,
+      "matched": 7,
+      "timings": {
+        "segment_s": 18.623027458786964,
+        "classify_s": 0.8067577923648059,
+        "total_s": 19.435039166826755,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/99781_flash_05.jpg",
+      "size": [
+        935,
+        803
+      ],
+      "gt": 1,
+      "detections": 8,
+      "matched": 0,
+      "timings": {
+        "segment_s": 22.224150541704148,
+        "classify_s": 0.45444237533956766,
+        "total_s": 22.68451274977997,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201203_091358.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 0,
+      "timings": {
+        "segment_s": 19.52492062514648,
+        "classify_s": 0.5018575000576675,
+        "total_s": 20.030531416647136,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_zOc2_original_60479_1609884613380.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 1,
+      "matched": 0,
+      "timings": {
+        "segment_s": 21.46991354227066,
+        "classify_s": 0.4052488752640784,
+        "total_s": 21.88055816711858,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201203_091333.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 1,
+      "timings": {
+        "segment_s": 18.980713667348027,
+        "classify_s": 0.3549281246960163,
+        "total_s": 19.339967834297568,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_014607.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.222240625414997,
+        "classify_s": 0.5106849167495966,
+        "total_s": 17.735983417369425,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_x4O5_original_1608913297436.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 1,
+      "timings": {
+        "segment_s": 18.4363454580307,
+        "classify_s": 0.4386539999395609,
+        "total_s": 18.87742962501943,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_JMzP_original_35340_1609947571553.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 1,
+      "timings": {
+        "segment_s": 19.2124406658113,
+        "classify_s": 0.3561040828935802,
+        "total_s": 19.571649000048637,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_003443.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 13,
+      "matched": 0,
+      "timings": {
+        "segment_s": 14.741412959061563,
+        "classify_s": 0.3005287079140544,
+        "total_s": 15.04915983369574,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201203_091518.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.693309084046632,
+        "classify_s": 0.486114458180964,
+        "total_s": 17.184024290647358,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_fUlC_original_1608917160208.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 36,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.12882462469861,
+        "classify_s": 0.9092038748785853,
+        "total_s": 17.04904758417979,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/8/IMG_20201127_002953.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 8,
+      "detections": 24,
+      "matched": 5,
+      "timings": {
+        "segment_s": 26.213068458717316,
+        "classify_s": 0.7342411670833826,
+        "total_s": 26.953644833061844,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/30357_flash_11.jpg",
+      "size": [
+        1024,
+        1000
+      ],
+      "gt": 1,
+      "detections": 10,
+      "matched": 0,
+      "timings": {
+        "segment_s": 18.336678417399526,
+        "classify_s": 0.6264628753997386,
+        "total_s": 18.968209334183484,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_004037.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 13,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.14400108391419,
+        "classify_s": 0.48300600005313754,
+        "total_s": 15.636321583297104,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201128_170813.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.16040545795113,
+        "classify_s": 0.27099974965676665,
+        "total_s": 17.436298875138164,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_C18m_original_1608914999625.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 20,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.760357040911913,
+        "classify_s": 0.75864795781672,
+        "total_s": 18.5278643341735,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_000116.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 11,
+      "matched": 0,
+      "timings": {
+        "segment_s": 23.654447542037815,
+        "classify_s": 0.33259216602891684,
+        "total_s": 23.99209862528369,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_005126.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 12,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.01639254204929,
+        "classify_s": 0.539559124968946,
+        "total_s": 17.56037849979475,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201129_031410.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 31,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.823131707962602,
+        "classify_s": 0.7641262919642031,
+        "total_s": 17.59980300022289,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_BFTc_original-test_1609971136375.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 12,
+      "matched": 1,
+      "timings": {
+        "segment_s": 15.193585250061005,
+        "classify_s": 0.672707499936223,
+        "total_s": 15.869593541137874,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/2_0ZLw_original-test_1609970942744.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 50,
+      "matched": 1,
+      "timings": {
+        "segment_s": 16.59895862499252,
+        "classify_s": 1.275700083002448,
+        "total_s": 17.884256791323423,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_lYpN_original_1608911100964.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 0,
+      "timings": {
+        "segment_s": 21.977303000167012,
+        "classify_s": 0.34086833288893104,
+        "total_s": 22.32408962538466,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/3/IMG_20201129_030556.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 3,
+      "detections": 23,
+      "matched": 2,
+      "timings": {
+        "segment_s": 13.435666292440146,
+        "classify_s": 0.7257999167777598,
+        "total_s": 14.166932791937143,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_165346.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 21,
+      "matched": 0,
+      "timings": {
+        "segment_s": 21.97758683329448,
+        "classify_s": 1.321007083170116,
+        "total_s": 23.30892354203388,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_234557.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 13,
+      "matched": 0,
+      "timings": {
+        "segment_s": 20.884109958074987,
+        "classify_s": 0.38239629240706563,
+        "total_s": 21.274155625142157,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_7VP5_original-test_1609971159831.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 10,
+      "matched": 1,
+      "timings": {
+        "segment_s": 17.653461833950132,
+        "classify_s": 0.4509747917763889,
+        "total_s": 18.112617500126362,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_165516.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 300,
+      "matched": 0,
+      "timings": {
+        "segment_s": 40.88566191587597,
+        "classify_s": 8.475313249975443,
+        "total_s": 49.63872295897454,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/4070_no_flash_04.jpg",
+      "size": [
+        480,
+        400
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 0,
+      "timings": {
+        "segment_s": 26.286206915974617,
+        "classify_s": 0.2205339577049017,
+        "total_s": 26.508456124924123,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201203_091401.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.69791316613555,
+        "classify_s": 0.28536808397620916,
+        "total_s": 16.986456249840558,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_163141.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 63,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.079254584386945,
+        "classify_s": 2.8429643330164254,
+        "total_s": 18.94919208344072,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_165417.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 45,
+      "matched": 0,
+      "timings": {
+        "segment_s": 19.756331000011414,
+        "classify_s": 1.2021346669644117,
+        "total_s": 21.007295042276382,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201128_170351.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 6,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.192492125090212,
+        "classify_s": 0.45293400017544627,
+        "total_s": 12.648585125338286,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201210_161445.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 14,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.130645541008562,
+        "classify_s": 0.5437774579040706,
+        "total_s": 16.68150358274579,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_JQDg_original_1609012254509.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 19.001174916047603,
+        "classify_s": 0.4034215407446027,
+        "total_s": 19.41195045923814,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_020213.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 55,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.668430832680315,
+        "classify_s": 1.537721207831055,
+        "total_s": 19.218117916956544,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_170610.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 30,
+      "matched": 1,
+      "timings": {
+        "segment_s": 10.689885499887168,
+        "classify_s": 1.0971479997970164,
+        "total_s": 11.79749079188332,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_003813.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 29,
+      "matched": 0,
+      "timings": {
+        "segment_s": 19.07668749988079,
+        "classify_s": 0.7391505832783878,
+        "total_s": 19.835673375055194,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/2_sO5E_original-test_1609970933184.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 51,
+      "matched": 0,
+      "timings": {
+        "segment_s": 14.16138945799321,
+        "classify_s": 1.4266849579289556,
+        "total_s": 15.609672666992992,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_ndfy_original_1608913293942.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.994421707931906,
+        "classify_s": 0.5584196671843529,
+        "total_s": 16.56886391667649,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201207_001311.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 14,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.088273874949664,
+        "classify_s": 0.6522408328019083,
+        "total_s": 15.745797084178776,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_Pfe4_original_1608911128914.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 22,
+      "matched": 0,
+      "timings": {
+        "segment_s": 9.187611000146717,
+        "classify_s": 0.9007164584472775,
+        "total_s": 10.12171333283186,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201202_223132.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 1,
+      "timings": {
+        "segment_s": 12.721304750069976,
+        "classify_s": 0.5078547499142587,
+        "total_s": 13.234260166995227,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_015459.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 10,
+      "matched": 1,
+      "timings": {
+        "segment_s": 12.146102833095938,
+        "classify_s": 0.5211703749373555,
+        "total_s": 12.671926707960665,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_155511.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 37,
+      "matched": 0,
+      "timings": {
+        "segment_s": 13.840854667127132,
+        "classify_s": 0.6602745000272989,
+        "total_s": 14.52169237518683,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/93274_flash_03.jpg",
+      "size": [
+        1024,
+        939
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.838594292290509,
+        "classify_s": 0.33776716608554125,
+        "total_s": 16.182194749824703,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/3/2_v2bB_original_1609010205354.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 3,
+      "detections": 15,
+      "matched": 0,
+      "timings": {
+        "segment_s": 13.50547174969688,
+        "classify_s": 1.7091215420514345,
+        "total_s": 15.219922791235149,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201127_003204.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 6,
+      "matched": 0,
+      "timings": {
+        "segment_s": 20.858950958121568,
+        "classify_s": 0.749543874990195,
+        "total_s": 21.612192834261805,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/2_pDDk_original_1608915398569.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 34,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.723581332713366,
+        "classify_s": 1.320025000255555,
+        "total_s": 17.062581416685134,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_uKGP_original_1608917419347.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 17,
+      "matched": 1,
+      "timings": {
+        "segment_s": 18.714758041780442,
+        "classify_s": 0.9073132076300681,
+        "total_s": 19.628338834270835,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201203_091344.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 1,
+      "timings": {
+        "segment_s": 19.355168250389397,
+        "classify_s": 0.34503395901992917,
+        "total_s": 19.706271207891405,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/30/IMG_20201127_003916.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 30,
+      "detections": 34,
+      "matched": 29,
+      "timings": {
+        "segment_s": 12.508799416944385,
+        "classify_s": 1.4425597498193383,
+        "total_s": 13.965579417068511,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_000828.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 29,
+      "matched": 0,
+      "timings": {
+        "segment_s": 19.559220250230283,
+        "classify_s": 1.9306709580123425,
+        "total_s": 21.51541875023395,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_165923.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 94,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.798169374931604,
+        "classify_s": 2.62488841637969,
+        "total_s": 19.445048917084932,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_163605.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 19,
+      "matched": 0,
+      "timings": {
+        "segment_s": 19.412433041259646,
+        "classify_s": 0.9390610419213772,
+        "total_s": 20.357044208794832,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_020319.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 0,
+      "timings": {
+        "segment_s": 13.356855541933328,
+        "classify_s": 0.28578204195946455,
+        "total_s": 13.649193084333092,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/54384_flash_04.jpg",
+      "size": [
+        1024,
+        839
+      ],
+      "gt": 1,
+      "detections": 21,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.071009832900017,
+        "classify_s": 0.5501279593445361,
+        "total_s": 15.630763499997556,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201207_000106.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 8,
+      "matched": 0,
+      "timings": {
+        "segment_s": 19.45106920786202,
+        "classify_s": 0.39298474974930286,
+        "total_s": 19.84747137501836,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_Fy7m_original_1608917766482.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 1,
+      "timings": {
+        "segment_s": 17.876390791963786,
+        "classify_s": 0.6643790830858052,
+        "total_s": 18.543897583149374,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_omjy_original-test_1609971290435.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 8,
+      "matched": 1,
+      "timings": {
+        "segment_s": 16.867310834117234,
+        "classify_s": 0.38572491705417633,
+        "total_s": 17.25650666700676,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201204_225638.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 17,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.0796727091074,
+        "classify_s": 0.5845317500643432,
+        "total_s": 17.670847915578634,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_004641.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 17,
+      "matched": 1,
+      "timings": {
+        "segment_s": 10.783331625163555,
+        "classify_s": 0.6847236668691039,
+        "total_s": 11.474532875232399,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201210_223340.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 19,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.02024924987927,
+        "classify_s": 1.4598250002600253,
+        "total_s": 13.492642083670944,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_032255.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 16,
+      "matched": 0,
+      "timings": {
+        "segment_s": 33.174989708233625,
+        "classify_s": 3.1358778746798635,
+        "total_s": 36.31834795838222,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_234303.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 14,
+      "matched": 0,
+      "timings": {
+        "segment_s": 27.14892916707322,
+        "classify_s": 2.682330708950758,
+        "total_s": 29.842549707740545,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_L1qC_original_1608915139354.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 15,
+      "matched": 1,
+      "timings": {
+        "segment_s": 23.019118249882013,
+        "classify_s": 2.3079290417954326,
+        "total_s": 25.399008166976273,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/4070_flash_03.jpg",
+      "size": [
+        831,
+        869
+      ],
+      "gt": 1,
+      "detections": 7,
+      "matched": 0,
+      "timings": {
+        "segment_s": 24.783364333212376,
+        "classify_s": 2.3944175420328975,
+        "total_s": 27.181266624946147,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/5/2_iELa_original_1609011092462.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 5,
+      "detections": 5,
+      "matched": 3,
+      "timings": {
+        "segment_s": 22.52335666725412,
+        "classify_s": 0.8183755413629115,
+        "total_s": 23.388573708944023,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201128_170827.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 21.588264707941562,
+        "classify_s": 1.6215635417029262,
+        "total_s": 23.21368395909667,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201202_223119.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.567749083042145,
+        "classify_s": 0.5276104588992894,
+        "total_s": 17.10091279214248,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/64799_no_flash_04.jpg",
+      "size": [
+        472,
+        440
+      ],
+      "gt": 1,
+      "detections": 24,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.860875375103205,
+        "classify_s": 1.0255784173496068,
+        "total_s": 16.90577183291316,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_021407.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 14,
+      "matched": 0,
+      "timings": {
+        "segment_s": 31.608583125285804,
+        "classify_s": 4.61877420777455,
+        "total_s": 36.23549341596663,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_000101.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 5,
+      "matched": 1,
+      "timings": {
+        "segment_s": 33.29333074996248,
+        "classify_s": 2.6986721246503294,
+        "total_s": 35.99744516611099,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_013546.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 33,
+      "matched": 1,
+      "timings": {
+        "segment_s": 20.40109979128465,
+        "classify_s": 1.8305074581876397,
+        "total_s": 22.244291082955897,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_015654.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 14,
+      "matched": 0,
+      "timings": {
+        "segment_s": 71.75675241695717,
+        "classify_s": 2.848837874829769,
+        "total_s": 74.61347049986944,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_020042.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 18,
+      "matched": 0,
+      "timings": {
+        "segment_s": 32.75076795881614,
+        "classify_s": 4.728506582789123,
+        "total_s": 37.48562308307737,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/3022_flash_10.jpg",
+      "size": [
+        792,
+        772
+      ],
+      "gt": 1,
+      "detections": 6,
+      "matched": 0,
+      "timings": {
+        "segment_s": 22.75710191577673,
+        "classify_s": 2.2608472499996424,
+        "total_s": 25.024772417265922,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_030911.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 160,
+      "matched": 0,
+      "timings": {
+        "segment_s": 38.75655445829034,
+        "classify_s": 7.264171542134136,
+        "total_s": 46.06332320906222,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_234535.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 0,
+      "timings": {
+        "segment_s": 44.655847209040076,
+        "classify_s": 2.0754985827952623,
+        "total_s": 46.73951854091138,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_170413.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 17,
+      "matched": 0,
+      "timings": {
+        "segment_s": 19.843603500165045,
+        "classify_s": 3.790979292243719,
+        "total_s": 23.644605374895036,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_o5WM_original_1608910855300.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 18,
+      "matched": 0,
+      "timings": {
+        "segment_s": 21.850594125222415,
+        "classify_s": 0.7778073330409825,
+        "total_s": 22.637199082877487,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/2_kMcq_original_1609010215988.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 9,
+      "matched": 2,
+      "timings": {
+        "segment_s": 12.530078084208071,
+        "classify_s": 2.4126289999112487,
+        "total_s": 14.94794154074043,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201206_234805.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 14,
+      "matched": 0,
+      "timings": {
+        "segment_s": 21.181429790798575,
+        "classify_s": 0.521266957744956,
+        "total_s": 21.709479291923344,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_n5wd_original_1608917870363.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 1,
+      "timings": {
+        "segment_s": 15.103915374726057,
+        "classify_s": 0.40664845798164606,
+        "total_s": 15.515815082937479,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_2Ny9_original_1608914171668.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 10,
+      "matched": 1,
+      "timings": {
+        "segment_s": 15.872192417271435,
+        "classify_s": 2.481118083000183,
+        "total_s": 18.35873716697097,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_000130.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 12,
+      "matched": 0,
+      "timings": {
+        "segment_s": 13.45447316672653,
+        "classify_s": 1.8249467499554157,
+        "total_s": 15.289144000038505,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_MH5A_original_15254_1609945106623.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 18.123904166277498,
+        "classify_s": 2.0853382078930736,
+        "total_s": 20.212732458952814,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201210_224747.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 18,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.902726959437132,
+        "classify_s": 1.0286436663009226,
+        "total_s": 13.99912262475118,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_dmhx_original_1609010166131.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 6,
+      "matched": 0,
+      "timings": {
+        "segment_s": 13.938597834203392,
+        "classify_s": 1.2990996246226132,
+        "total_s": 15.246013707946986,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_000108.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 10,
+      "matched": 1,
+      "timings": {
+        "segment_s": 20.90172158414498,
+        "classify_s": 0.7305280002765357,
+        "total_s": 21.646646708250046,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_155307.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 41,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.65730308322236,
+        "classify_s": 1.0502068330533803,
+        "total_s": 13.718171999789774,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_DYyo_original_1608914629563.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 7,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.000005125068128,
+        "classify_s": 0.5050220410339534,
+        "total_s": 17.509413165971637,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_163314.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 81,
+      "matched": 0,
+      "timings": {
+        "segment_s": 13.753253042232245,
+        "classify_s": 4.035259916912764,
+        "total_s": 17.8077952908352,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_233443.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 19,
+      "matched": 0,
+      "timings": {
+        "segment_s": 21.634717875160277,
+        "classify_s": 2.246966707985848,
+        "total_s": 23.898995792027563,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_005051.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 27,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.43899287469685,
+        "classify_s": 2.8380256658419967,
+        "total_s": 20.30248949956149,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/7/IMG_20201127_234257.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 7,
+      "detections": 13,
+      "matched": 7,
+      "timings": {
+        "segment_s": 36.747316292021424,
+        "classify_s": 2.3170347502455115,
+        "total_s": 39.08112258417532,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_2WXe_original_1608914385293.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 9,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.984669084195048,
+        "classify_s": 0.9964794591069221,
+        "total_s": 13.98583458410576,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_003336.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 15,
+      "matched": 0,
+      "timings": {
+        "segment_s": 9.476106249727309,
+        "classify_s": 0.5704312077723444,
+        "total_s": 10.050753333140165,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_KtgT_original_60479_1609884580728.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 5,
+      "matched": 0,
+      "timings": {
+        "segment_s": 13.569840458221734,
+        "classify_s": 0.6830125828273594,
+        "total_s": 14.258882166352123,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201202_222915.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.22572745801881,
+        "classify_s": 0.3118042089045048,
+        "total_s": 15.542262084316462,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_165625.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 35,
+      "matched": 0,
+      "timings": {
+        "segment_s": 10.15963404206559,
+        "classify_s": 0.6795821660198271,
+        "total_s": 10.859220792073756,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_gg0W_original_1609011060680.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 13,
+      "matched": 0,
+      "timings": {
+        "segment_s": 8.494046332780272,
+        "classify_s": 0.2921042498201132,
+        "total_s": 8.7935247910209,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201203_091523.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 13.137144749984145,
+        "classify_s": 0.6681570410728455,
+        "total_s": 13.80784066580236,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201204_225016.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 15,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.27030908409506,
+        "classify_s": 0.6301631671376526,
+        "total_s": 17.906581916846335,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201128_170425.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 10,
+      "matched": 0,
+      "timings": {
+        "segment_s": 13.840120542328805,
+        "classify_s": 0.6376464171335101,
+        "total_s": 14.481971540953964,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201129_041539.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 1,
+      "timings": {
+        "segment_s": 13.316137208137661,
+        "classify_s": 0.524894124828279,
+        "total_s": 13.844699167180806,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201203_091552.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 2,
+      "matched": 1,
+      "timings": {
+        "segment_s": 12.748945124913007,
+        "classify_s": 0.46848349971696734,
+        "total_s": 13.22159079182893,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201208_013025.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 7,
+      "matched": 0,
+      "timings": {
+        "segment_s": 14.68346891598776,
+        "classify_s": 0.3288616673089564,
+        "total_s": 15.015764832962304,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/3_Iaox_original_1609000847973.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 6,
+      "matched": 0,
+      "timings": {
+        "segment_s": 17.57765749981627,
+        "classify_s": 0.6058735838159919,
+        "total_s": 18.18720000004396,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_FEpp_original_1608914625851.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 4,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.20113395806402,
+        "classify_s": 0.5789617500267923,
+        "total_s": 15.786339958198369,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201129_041507.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 1,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.427570624742657,
+        "classify_s": 0.3071027500554919,
+        "total_s": 15.737567875068635,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201127_234244.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 4,
+      "matched": 1,
+      "timings": {
+        "segment_s": 13.125416999682784,
+        "classify_s": 0.32745829224586487,
+        "total_s": 13.457789999898523,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_164852.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 47,
+      "matched": 0,
+      "timings": {
+        "segment_s": 9.805628791917115,
+        "classify_s": 1.1722687920555472,
+        "total_s": 10.98740104213357,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201208_013559.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 38,
+      "matched": 0,
+      "timings": {
+        "segment_s": 10.302108416799456,
+        "classify_s": 0.7704757079482079,
+        "total_s": 11.083157500252128,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201211_163410.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 28,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.446352542378008,
+        "classify_s": 0.6270217918790877,
+        "total_s": 12.080182458739728,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201127_003601.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 15,
+      "matched": 0,
+      "timings": {
+        "segment_s": 14.720928625203669,
+        "classify_s": 0.6761345826089382,
+        "total_s": 15.403326875064522,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/1_9LqL_original_1608915285604.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 6,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.423515541944653,
+        "classify_s": 0.6263314159587026,
+        "total_s": 17.058155541308224,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_015705.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 16,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.0224792920053,
+        "classify_s": 0.4941660831682384,
+        "total_s": 15.52106870803982,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/1_lcDu_original-test_1609982419015.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 2,
+      "matched": 2,
+      "timings": {
+        "segment_s": 16.022867790888995,
+        "classify_s": 0.5336661674082279,
+        "total_s": 16.560574625153095,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/4/3_XcsC_original_1609012772341.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 4,
+      "detections": 7,
+      "matched": 4,
+      "timings": {
+        "segment_s": 14.980398250278085,
+        "classify_s": 0.4709568340331316,
+        "total_s": 15.455050083808601,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201207_000450.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 16,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.990990709047765,
+        "classify_s": 0.7188458750024438,
+        "total_s": 12.718199749942869,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/6/IMG_20201203_091752.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 6,
+      "detections": 10,
+      "matched": 5,
+      "timings": {
+        "segment_s": 14.495374999940395,
+        "classify_s": 0.5858743330463767,
+        "total_s": 15.087172999978065,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201209_003924.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 8,
+      "matched": 0,
+      "timings": {
+        "segment_s": 12.80561999976635,
+        "classify_s": 0.6108617917634547,
+        "total_s": 13.419942999724299,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201206_234959.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 21,
+      "matched": 2,
+      "timings": {
+        "segment_s": 10.812240917235613,
+        "classify_s": 0.4029707498848438,
+        "total_s": 11.22990179201588,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201206_234448.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "gt": 1,
+      "detections": 13,
+      "matched": 0,
+      "timings": {
+        "segment_s": 11.695845666807145,
+        "classify_s": 0.6761591252870858,
+        "total_s": 12.377325708046556,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/2/IMG_20201127_234302.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 2,
+      "detections": 8,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.000515250023454,
+        "classify_s": 0.5253780828788877,
+        "total_s": 15.550837584305555,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/3_50Jw_original_1609011831177.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 24,
+      "matched": 0,
+      "timings": {
+        "segment_s": 10.48544633295387,
+        "classify_s": 0.9727288340218365,
+        "total_s": 11.463742500171065,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/2419_flash_04.jpg",
+      "size": [
+        1009,
+        1024
+      ],
+      "gt": 1,
+      "detections": 21,
+      "matched": 0,
+      "timings": {
+        "segment_s": 16.330028042197227,
+        "classify_s": 1.0768566252663732,
+        "total_s": 17.412585916928947,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/0_pbTZ_original_1609001189441.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 20,
+      "matched": 0,
+      "timings": {
+        "segment_s": 15.10484725004062,
+        "classify_s": 0.6192550831474364,
+        "total_s": 15.735026667360216,
+        "segment_cached": false
+      }
+    },
+    {
+      "image": "tagged/photos/1/IMG_20201129_031703.jpg",
+      "size": [
+        768,
+        1024
+      ],
+      "gt": 1,
+      "detections": 3,
+      "matched": 0,
+      "timings": {
+        "segment_s": 14.706120416987687,
+        "classify_s": 0.554261582903564,
+        "total_s": 15.262727499939501,
+        "segment_cached": false
+      }
+    }
+  ],
+  "weights": "weights/shape-baseline",
+  "max_side": 1024,
+  "timestamp": "2026-11-28T03:17:33",
+  "offset": 0,
+  "stride": 1
+}

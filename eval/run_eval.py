@@ -29,14 +29,47 @@ def id_map_array(path: Path) -> np.ndarray:
     return arr[:, :, 0] + arr[:, :, 1] * 256 + arr[:, :, 2] * 65536
 
 
+def _seg_cached(image: Image.Image, segmenter: BrickSegmenter) -> tuple[Any, bool]:
+    """Segmentation, optionally cached in $SEG_CACHE (key = pixels + segmenter settings).
+
+    Segmentation does not depend on the shape weights, so two configurations that send the
+    same pixels (three.js 1024 px images under max side 1024 and 2048) can share it. A cached
+    result keeps the segment time measured when it was computed.
+    """
+    import copy
+    import hashlib
+    import os
+    import pickle
+
+    cache_dir = os.environ.get("SEG_CACHE")
+    if not cache_dir:
+        return segmenter.segment(image), False
+    settings = (segmenter.model_id, segmenter.points_per_crop, segmenter.grid_cols, segmenter.grid_rows, segmenter.overlap, segmenter.pred_iou_thresh, segmenter.stability_score_thresh, getattr(segmenter, "tile_target", 0))
+    key = hashlib.sha1(np.asarray(image).tobytes() + repr(settings).encode()).hexdigest()
+    path = Path(cache_dir) / f"{key}.pkl"
+    if path.exists():
+        seg = pickle.loads(path.read_bytes())
+        for d in seg.detections:
+            shp, bits = d["mask"]
+            d["mask"] = np.unpackbits(bits, count=shp[0] * shp[1]).reshape(shp).astype(bool)
+        return seg, True
+    seg = segmenter.segment(image)
+    packed = copy.copy(seg)
+    packed.detections = [dict(d, mask=(d["mask"].shape, np.packbits(d["mask"]))) for d in seg.detections]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(pickle.dumps(packed))
+    return seg, False
+
+
 def pipeline_recognize(image: Image.Image, segmenter: BrickSegmenter, shape: ShapeClassifier, colour: ColourMatcher) -> tuple[list[dict[str, Any]], dict[str, float], bool]:
     total0 = time.perf_counter()
-    seg = segmenter.segment(image)
+    seg, cached = _seg_cached(image, segmenter)
     t1 = time.perf_counter()
     shape.classify_detections(image, seg.detections)
     colour.analyse(image, seg.detections)
     classify_s = time.perf_counter() - t1
-    return seg.detections, {"segment_s": seg.elapsed_s, "classify_s": classify_s, "total_s": time.perf_counter() - total0}, seg.crowded
+    total = (seg.elapsed_s + classify_s) if cached else time.perf_counter() - total0
+    return seg.detections, {"segment_s": seg.elapsed_s, "classify_s": classify_s, "total_s": total, "segment_cached": cached}, seg.crowded
 
 
 def load_scene(setdir: Path, parts: dict[str, dict[str, Any]], subset: str) -> list[dict[str, Any]]:

@@ -1,0 +1,66 @@
+{
+  "weights": "weights/shape-pipethr",
+  "max_side": 2048,
+  "version": "pinsha-recogniser/0.2+sam2.1-hiera-small+dinov2-shape",
+  "photos": {
+    "01": {
+      "image": "photos/real/01_spread_on_towel.jpg",
+      "size": [
+        965,
+        1024
+      ],
+      "detections": 508,
+      "other": 365,
+      "uncertain": 134,
+      "confident": 9,
+      "confident_parts": [
+        "3001",
+        "3002",
+        "3003",
+        "3004",
+        "3031",
+        "3034"
+      ],
+      "segment_s": 19.66,
+      "classify_s": 10.9,
+      "total_s": 28.24
+    },
+    "02": {
+      "image": "photos/real/02_dense_heap_closeup.jpg",
+      "size": [
+        1024,
+        682
+      ],
+      "detections": 258,
+      "other": 237,
+      "uncertain": 21,
+      "confident": 0,
+      "confident_parts": [],
+      "segment_s": 28.74,
+      "classify_s": 4.73,
+      "total_s": 33.46
+    },
+    "03": {
+      "image": "photos/real/03_bin_with_baseplates.jpg",
+      "size": [
+        1024,
+        768
+      ],
+      "detections": 304,
+      "other": 230,
+      "uncertain": 66,
+      "confident": 8,
+      "confident_parts": [
+        "3001",
+        "3003",
+        "3020",
+        "3031",
+        "3034",
+        "3666"
+      ],
+      "segment_s": 28.12,
+      "classify_s": 5.73,
+      "total_s": 32.71
+    }
+  }
+}

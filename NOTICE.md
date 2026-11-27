@@ -52,3 +52,17 @@ compatibility of the data formats and parts.
   (<https://polyhaven.com>) and ambientCG (<https://ambientcg.com>), all CC0 1.0 (public domain).
   They are downloaded by `render/blender/fetch_assets.py` into `render/blender/assets/` (not committed);
   `render/blender/assets/MANIFEST.json` lists every asset with its source URL, author(s) and licence.
+
+## Gdańsk University of Technology LEGO photo datasets — CC BY 4.0 (evaluation / training data, not committed)
+
+Downloaded by `data/fetch/real-public.sh` into `data/real-public/` (gitignored); attribution also in
+`data/real-public/NOTICE.md`.
+
+- "Images of LEGO bricks", v1.0, Tomasz Maria Boiński, Gdańsk University of Technology, Bridge of
+  Knowledge (mostwiedzy.pl), DOI 10.34808/3gzd-gm31, licence CC BY 4.0.
+  <https://mostwiedzy.pl/pl/open-research-data/images-of-lego-bricks,621102628628263-0>
+- "Tagged images with LEGO bricks", v1.1, Konrad Zawora, Sławomir Zaraziński, Bartosz Śledź,
+  Bogusław Łobacz, Tomasz Maria Boiński, Gdańsk University of Technology, DOI 10.34808/anq4-rn44,
+  licence CC BY 4.0.
+- Changes: images unzipped unchanged; we derive class mappings, train/test splits and foreground
+  masks (`eval/real_public.py`). No image is redistributed in this repository.
