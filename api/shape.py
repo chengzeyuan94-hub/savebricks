@@ -117,7 +117,9 @@ def same_colour_ring(image: np.ndarray, mask: np.ndarray) -> dict[str, float | b
         return {"ring_same_colour": False, "ring_same_frac": 0.0, "ring_median_delta": 999.0, "ring_pixels": 0}
     x0, x1 = int(xs.min()), int(xs.max()) + 1
     y0, y1 = int(ys.min()), int(ys.max()) + 1
-    pad = 8
+    # ring widths were tuned at a 1024 px long side; keep them proportional for larger uploads
+    px = max(1.0, max(image.shape[:2]) / 1024)
+    pad = int(round(8 * px))
     gx0, gy0 = max(0, x0 - pad), max(0, y0 - pad)
     gx1, gy1 = min(image.shape[1], x1 + pad), min(image.shape[0], y1 + pad)
     im = image[gy0:gy1, gx0:gx1]
@@ -125,7 +127,7 @@ def same_colour_ring(image: np.ndarray, mask: np.ndarray) -> dict[str, float | b
     inner = cv2.erode(m, np.ones((3, 3), dtype=np.uint8), iterations=1).astype(bool)
     if inner.sum() < 4:
         inner = m.astype(bool)
-    dilated = cv2.dilate(m, np.ones((5, 5), dtype=np.uint8), iterations=2).astype(bool)
+    dilated = cv2.dilate(m, np.ones((5, 5), dtype=np.uint8), iterations=max(2, int(round(2 * px)))).astype(bool)
     ring = dilated & ~m.astype(bool)
     if int(inner.sum()) < 3 or int(ring.sum()) < 8:
         return {"ring_same_colour": False, "ring_same_frac": 0.0, "ring_median_delta": 999.0, "ring_pixels": int(ring.sum())}
@@ -299,6 +301,14 @@ class ShapeClassifier:
         self.config = json.loads(config_path.read_text(encoding="utf-8"))
         self.labels: list[str] = list(self.config["labels"])
         self.label_index = {x: i for i, x in enumerate(self.labels)}
+        # A head trained on a class subset can only name its own labels; same-footprint
+        # alternatives outside it would be appended with score 0, so drop them
+        # (no-op for the full-catalogue head).
+        self.ambiguity = {
+            pid: [x for x in ids if x in self.label_index]
+            for pid, ids in self.ambiguity.items()
+            if pid in self.label_index and sum(1 for x in ids if x in self.label_index) > 1
+        }
         self.kind = self.config.get("classifier", "prototype")
         self.thresholds = dict(self.config.get("thresholds", {}))
         self.size_config = dict(self.config.get("size_voting", {"enabled": False}))

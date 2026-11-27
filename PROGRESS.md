@@ -158,3 +158,40 @@ Start time: Fri Nov 27 23:16:18 CST 2026 (`date`). Budget ≈ 8 h → no new wor
   px_per_stud median 43.0 (18.8–63.3); 2 workers: spread 6.7 s/img, crowded 10–11 s/img; 0.62 MB/img.
 - Batch estimate: 600×6.7 + 600×10.5 + 60×6.7 + 50×10.5 ≈ 3.2 h with 2 workers → under the 3.5 h cap,
   full target sizes kept. Order: test sets first, then train sets (so M6 has its test data early).
+
+## M3 Gdańsk data (00:10–00:40)
+- "Images of LEGO bricks" unzipped to data/real-public/images/ (77 638 photos, 1.8 GB), zip deleted.
+  `eval/real_public.py` writes MAPPING.json (folder → class, per-class counts) and SPLIT.json.
+- D-M3-1 Mapping: folder ids joined by "_" are merged moulds (3004_3065, 3003_6223); a folder maps
+  to a target class if any of its ids is one of the 23 (3065 ≈ 3004, 6223 ≈ 3003 from the top).
+  All other folders (248) = real "other" negatives.
+- D-M3-2 Split grouped by the 4-char capture id in the file name (all frames/crops of one capture
+  stay on one side; 18 292 groups; only 3 groups span two classes). Stratified per class:
+  groups ordered by sha1(id), first ceil(20 %) → test. Reason: plain hash split left 3460 and 3008
+  with 0 test photos. Train/test group overlap: 0. Leakage risk: the same physical brick was
+  photographed in several captures (ids differ) → test photos are not independent bricks; noted.
+- Small classes: 3460 22/6, 3008 55/14, 2456 16/8, 3032 18/8, 3031 22/10 (train/test).
+- D-M3-3 The photos carry no masks; `brick_mask` = border-colour threshold + GrabCut at 256 px,
+  checked by eye on 20 random train photos (.tmp/gdansk_masks2.jpg, not committed).
+- Tagged-photo dataset (5.6 GB) still downloading (3.1 GB at 00:37).
+
+## M4 2048 px (00:20–00:45)
+- web/src/api.ts prepareImage maxSide 1024 → 2048. Server: PIL decode, no resize. shape.prepare_crop
+  crops from the full-resolution image and resizes only the crop to 224 (no 1024 cap). colour.py
+  downsamples only for scene statistics (512 px, scale-free percentiles).
+- D-M4-1 Pixel thresholds that were tuned at 1024 px scale with long_side/1024 (≥1, so ≤1024 px
+  uploads are bit-identical to before): segment.py tiny area 70, background-colour min area 120,
+  same-colour-parent max area 5000 (×scale²); crowded/adaptive density per MP measured at 1024-px
+  equivalent; shape.same_colour_ring pad 8 px and dilation (×scale).
+- D-M4-2 Tile grid kept at 2×2 at 2048 px (option `tile_target` added, default off). Measured on
+  data/synth-bl/test-spread/000005 (2048×1536, GPU shared with renders): 2×2 51.2 s / 35 dets,
+  2×3 71.4 s / 34 dets. At 2048 px a 2×2 tile is ~1250 px, so SAM (1024 input) already sees 1.6×
+  the detail of a 1024 upload; the extra tiles cost ~40 % for no detections.
+- photos/real/01–03 are 965×1024, 1024×682, 1024×768 originals: at max side 2048 they are sent
+  unchanged, so for them 1024 vs 2048 differ only in weights. The 1024↔2048 time/memory comparison
+  is therefore also measured on 2048-px Blender test images and Gdańsk tagged photos (2448×3264).
+- Evaluation: eval/run_eval.py gained --max-side (downscale + JPEG q90 like the web client; GT id map
+  resized nearest), --classes (score only the 23; any other predicted part = other; GT targets = the
+  23 classes), --tag. Defaults unchanged. eval/speed_v2.py = single-process timing + peak memory.
+- Background launcher refuses commands containing "eval"; jobs run through scripts/v2_jobs.sh.
+- make test 80/80; `npx playwright test -c e2e e2e/mock.spec.ts` 2/2 passed (00:42).

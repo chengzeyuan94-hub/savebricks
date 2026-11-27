@@ -10,6 +10,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+import io
+
 import numpy as np
 from PIL import Image
 
@@ -48,9 +50,24 @@ def load_scene(setdir: Path, parts: dict[str, dict[str, Any]], subset: str) -> l
     return rows
 
 
-def build_gt(scene: dict[str, Any], parts: dict[str, dict[str, Any]]) -> tuple[np.ndarray, list[dict[str, Any]]]:
+def prepare_upload(image: Image.Image, max_side: int) -> Image.Image:
+    """What the web client sends: downscale to <= max_side and re-encode as JPEG q=0.9."""
+    if not max_side or max(image.size) <= max_side:
+        return image
+    s = max_side / max(image.size)
+    small = image.resize((round(image.width * s), round(image.height * s)), Image.BILINEAR)
+    buf = io.BytesIO()
+    small.save(buf, format="JPEG", quality=90)
+    buf.seek(0)
+    return Image.open(buf).convert("RGB")
+
+
+def build_gt(scene: dict[str, Any], parts: dict[str, dict[str, Any]], size: tuple[int, int] | None = None) -> tuple[np.ndarray, list[dict[str, Any]]]:
+    """GT id map; when the image was downscaled for inference, the id map is resized (nearest) to it."""
     meta = json.loads(scene["meta_path"].read_text(encoding="utf-8"))
     idmap = id_map_array(scene["inst"])
+    if size is not None and (idmap.shape[1], idmap.shape[0]) != tuple(size):
+        idmap = np.asarray(Image.fromarray(idmap.astype(np.int32), mode="I").resize(size, Image.NEAREST), dtype=np.uint32)
     labels = np.full(idmap.shape, -1, dtype=np.int32)
     infos: list[dict[str, Any]] = []
     catalogue = set(parts)
@@ -116,12 +133,16 @@ def match_detections(detections: list[dict[str, Any]], gt_labels: np.ndarray, gt
     return matches, ious
 
 
-def public_shape(det: dict[str, Any]) -> tuple[str, list[str], bool]:
+def public_shape(det: dict[str, Any], classes: set[str] | None = None) -> tuple[str, list[str], bool]:
     pub = public_detection(det)
-    return str(pub["part"]), [str(c["part"]) for c in pub["candidates"]], bool(pub["uncertain"])
+    part = str(pub["part"])
+    if classes is not None and part not in classes:
+        # scoring restricted to the target classes: any other part is "other"
+        part = OTHER
+    return part, [str(c["part"]) for c in pub["candidates"]], bool(pub["uncertain"])
 
 
-def evaluate_subset(rows: list[dict[str, Any]], segmenter: BrickSegmenter, shape: ShapeClassifier, colour: ColourMatcher, parts: dict[str, dict[str, Any]], subset: str) -> dict[str, Any]:
+def evaluate_subset(rows: list[dict[str, Any]], segmenter: BrickSegmenter, shape: ShapeClassifier, colour: ColourMatcher, parts: dict[str, dict[str, Any]], subset: str, max_side: int = 0, classes: set[str] | None = None) -> dict[str, Any]:
     all_targets = 0
     matched_targets: set[tuple[str, int]] = set()
     raw_detection_count = 0
@@ -144,10 +165,11 @@ def evaluate_subset(rows: list[dict[str, Any]], segmenter: BrickSegmenter, shape
     per_image: list[dict[str, Any]] = []
 
     for scene in rows:
-        image = Image.open(scene["img"]).convert("RGB")
+        image = prepare_upload(Image.open(scene["img"]).convert("RGB"), max_side)
         detections, timing, crowded_flag = pipeline_recognize(image, segmenter, shape, colour)
         timings.append(timing)
-        gt_labels, gt_infos = build_gt(scene, parts)
+        gt_parts = {k: v for k, v in parts.items() if k in classes} if classes is not None else parts
+        gt_labels, gt_infos = build_gt(scene, gt_parts, image.size)
         target_indices = {g["index"] for g in gt_infos if g["target"]}
         targets_here = len(target_indices)
         all_targets += targets_here
@@ -159,7 +181,7 @@ def evaluate_subset(rows: list[dict[str, Any]], segmenter: BrickSegmenter, shape
         image_confident_correct = 0
 
         for di, det in enumerate(detections):
-            pred, pred_top3, uncertain = public_shape(det)
+            pred, pred_top3, uncertain = public_shape(det, classes)
             confident = (not uncertain) and pred != OTHER
             if uncertain:
                 uncertain_count += 1
@@ -204,6 +226,7 @@ def evaluate_subset(rows: list[dict[str, Any]], segmenter: BrickSegmenter, shape
         per_image.append(
             {
                 "image": scene["stem"],
+                "size": [image.width, image.height],
                 "targets": targets_here,
                 "detections": len(detections),
                 "matches": sum(1 for di, gi in matches.items() if gi in target_indices),
@@ -319,6 +342,9 @@ def main() -> None:
     parser.add_argument("--offset", type=int, default=0, help="optional shard offset for parallel evaluation")
     parser.add_argument("--stride", type=int, default=1, help="optional shard stride for parallel evaluation")
     parser.add_argument("--sets", nargs="+", default=["test-spread", "test-crowded"])
+    parser.add_argument("--max-side", type=int, default=0, help="downscale like the web client (0 = native size)")
+    parser.add_argument("--classes", default=None, help="JSON with a 'classes' list; score only these parts, the rest is other")
+    parser.add_argument("--tag", default="", help="suffix for the result file name")
     args = parser.parse_args()
     root = Path(".").resolve()
     data = root / args.data
@@ -329,7 +355,17 @@ def main() -> None:
     segmenter = BrickSegmenter()
     shape = ShapeClassifier(root, weights=args.weights)
     colour = ColourMatcher(root)
-    results: dict[str, Any] = {"timestamp": datetime.now().isoformat(timespec="seconds"), "subsets": {}}
+    classes = set(json.loads(Path(args.classes).read_text(encoding="utf-8"))["classes"]) if args.classes else None
+    results: dict[str, Any] = {
+        "timestamp": datetime.now().isoformat(timespec="seconds"),
+        "data": args.data,
+        "weights": args.weights,
+        "max_side": args.max_side,
+        "classes": sorted(classes) if classes else None,
+        "offset": args.offset,
+        "stride": args.stride,
+        "subsets": {},
+    }
     for subset in args.sets:
         rows = load_scene(data / subset, parts, subset)
         if args.stride > 1 or args.offset:
@@ -337,7 +373,7 @@ def main() -> None:
         if args.limit:
             rows = rows[: args.limit]
         print(f"[eval] {subset}: {len(rows)} images", flush=True)
-        results["subsets"][subset] = evaluate_subset(rows, segmenter, shape, colour, parts, subset)
+        results["subsets"][subset] = evaluate_subset(rows, segmenter, shape, colour, parts, subset, args.max_side, classes)
         r = results["subsets"][subset]
         print(
             f"[eval] {subset}: recall={r['detection_recall']:.3f} top3={r['shape_top3_matched']:.3f} "
@@ -348,11 +384,12 @@ def main() -> None:
     outdir = root / args.out
     outdir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    json_path = outdir / f"{stamp}.json"
+    json_path = outdir / f"{stamp}{('-' + args.tag) if args.tag else ''}.json"
     json_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     md = markdown(results)
-    (outdir / "latest.md").write_text(md, encoding="utf-8")
-    print(f"[eval] wrote {json_path} and {outdir / 'latest.md'}")
+    md_path = outdir / (f"{stamp}-{args.tag}.md" if args.tag else "latest.md")
+    md_path.write_text(md, encoding="utf-8")
+    print(f"[eval] wrote {json_path} and {md_path}")
 
 
 if __name__ == "__main__":

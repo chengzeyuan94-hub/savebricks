@@ -23,7 +23,7 @@ export class RecognizeError extends Error {
 }
 
 /** Downscale a picked/loaded image to ≤ maxSide px JPEG (the bytes we store and send). */
-export async function prepareImage(src: Blob, maxSide = 1024): Promise<{ blob: Blob; width: number; height: number }> {
+export async function prepareImage(src: Blob, maxSide = 2048): Promise<{ blob: Blob; width: number; height: number }> {
   const bmp = await createImageBitmap(src);
   const s = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
   const w = Math.round(bmp.width * s), h = Math.round(bmp.height * s);

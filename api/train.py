@@ -41,6 +41,12 @@ from api.shape import (
 
 SEED = 20260312
 TRAIN_SETS = ["train-spread", "train-crowded"]
+# Optional class restriction (--classes): every catalogue part outside it is trained as `other`.
+CLASSES: set[str] | None = None
+
+
+def head_catalogue(parts: dict[str, dict[str, Any]]) -> set[str]:
+    return set(parts) if CLASSES is None else {p for p in parts if p in CLASSES}
 
 
 def read_index(path: Path) -> list[dict[str, Any]]:
@@ -64,6 +70,8 @@ def instance_label(inst: dict[str, Any], catalogue: set[str]) -> str | None:
         return raw
     if raw.startswith("other") or frac < 0.5:
         return OTHER
+    if raw not in catalogue and frac >= 0.6:
+        return OTHER  # catalogue part outside the --classes restriction
     return None  # 0.5–0.6 catalogue fragments are neither clean positives nor negatives
 
 
@@ -229,9 +237,9 @@ def split_refs(rows: list[dict[str, Any]], rng: random.Random) -> tuple[list[dic
     return rows[:cut], rows[cut:]
 
 
-def scan_scene_candidates(data_root: Path, setname: str, parts: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+def scan_scene_candidates(data_root: Path, setname: str, parts: dict[str, dict[str, Any]], tag: str = "") -> list[dict[str, Any]]:
     base = data_root / setname
-    catalogue = set(parts)
+    catalogue = head_catalogue(parts)
     rows: list[dict[str, Any]] = []
     for meta_path in sorted((base / "meta").glob("*.json")):
         stem = meta_path.stem
@@ -249,10 +257,37 @@ def scan_scene_candidates(data_root: Path, setname: str, parts: dict[str, dict[s
                     "meta": meta,
                     "inst": inst,
                     "label": label,
-                    "group": f"{setname}/{stem}",
+                    "group": f"{tag}{setname}/{stem}",
                 }
             )
     return rows
+
+
+def scan_real_public(max_other: int) -> list[dict[str, Any]]:
+    """Train side of the Gdańsk single-brick photos (eval/real_public.py SPLIT.json)."""
+    from eval.real_public import DATA, load_split
+
+    rows = []
+    for path, cls, group in load_split("train", max_other):
+        label = cls if (cls != "other" and (CLASSES is None or cls in CLASSES)) else OTHER
+        rows.append({"img": DATA / "images" / path, "label": label, "true_part": cls, "group": f"real/{group}"})
+    return rows
+
+
+def embed_real_rows(rows: list[dict[str, Any]], writer: SampleWriter, split: str) -> None:
+    from eval.real_public import brick_mask
+
+    rng = random.Random(SEED + (20 if split == "train" else 21))
+    for row in rows:
+        try:
+            image = np.asarray(Image.open(row["img"]).convert("RGB"))
+            mask = brick_mask(image)
+            crop, geom = prepare_crop(image, mask, None)
+        except Exception:
+            continue
+        if split == "train":
+            crop = augment_shape_crop(crop, rng)
+        writer.add(crop, geom, label=row["label"], source="real", split=split, group=row["group"], area=float(mask.sum()), true_part=row["true_part"], subset="real-public", colour_feature=None, colour_true=-1)
 
 
 def split_scene_rows(rows: list[dict[str, Any]], rng: random.Random, max_train: int, max_val: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -339,7 +374,7 @@ def embed_scene_rows(rows: list[dict[str, Any]], writer: SampleWriter, split: st
             )
 
 
-def collect_embeddings(root: Path, data_root: Path, backbone: str, max_train_per_set: int, max_val_per_set: int, device: str | None = None, setnames: list[str] | None = None) -> tuple[list[dict[str, Any]], float]:
+def collect_embeddings(root: Path, data_root: Path, backbone: str, max_train_per_set: int, max_val_per_set: int, device: str | None = None, setnames: list[str] | None = None, extra_roots: list[str] | None = None, real_public_other: int = -1, max_other_refs: int = 0) -> tuple[list[dict[str, Any]], float]:
     start = time.perf_counter()
     rng = random.Random(SEED)
     parts = load_parts(root)
@@ -348,22 +383,41 @@ def collect_embeddings(root: Path, data_root: Path, backbone: str, max_train_per
         raise FileNotFoundError(f"missing {refs_index}; wait for the refs dataset marker")
     ref_rows = read_index(refs_index)
     # Normalize non-catalogue reference labels to `other`.
+    head_cat = head_catalogue(parts)
     for row in ref_rows:
         part = str(row.get("part", OTHER))
-        if part not in parts:
+        if part not in head_cat:
             row["part"] = OTHER
+    if max_other_refs:
+        others = [r for r in ref_rows if r["part"] == OTHER]
+        random.Random(SEED + 5).shuffle(others)
+        keep = {id(r) for r in others[:max_other_refs]}
+        ref_rows = [r for r in ref_rows if r["part"] != OTHER or id(r) in keep]
     ref_train, ref_val = split_refs(ref_rows, rng)
     embedder = DinoEmbedder(backbone, device=device)
     writer = SampleWriter(embedder, batch_size=64)
     embed_refs(data_root, ref_train, writer, "train")
     embed_refs(data_root, ref_val, writer, "val")
-    for setname in (setnames or TRAIN_SETS):
-        scanned = scan_scene_candidates(data_root, setname, parts)
-        if not scanned:
-            raise FileNotFoundError(f"no usable scene instances for {setname}")
-        train_rows, val_rows = split_scene_rows(scanned, rng, max_train_per_set, max_val_per_set)
-        embed_scene_rows(train_rows, writer, "train")
-        embed_scene_rows(val_rows, writer, "val")
+    roots = [(data_root, "")] + [(Path(r), Path(r).name + ":") for r in (extra_roots or [])]
+    for root_dir, tag in roots:
+        for setname in (setnames or TRAIN_SETS):
+            scanned = scan_scene_candidates(root_dir, setname, parts, tag)
+            if not scanned:
+                raise FileNotFoundError(f"no usable scene instances for {root_dir}/{setname}")
+            train_rows, val_rows = split_scene_rows(scanned, rng, max_train_per_set, max_val_per_set)
+            print(f"[train] {root_dir}/{setname}: {len(train_rows)} train / {len(val_rows)} val crops", flush=True)
+            embed_scene_rows(train_rows, writer, "train")
+            embed_scene_rows(val_rows, writer, "val")
+    if real_public_other >= 0:
+        real = scan_real_public(real_public_other)
+        groups = sorted({r["group"] for r in real})
+        random.Random(SEED + 9).shuffle(groups)
+        val_groups = set(groups[: max(1, int(len(groups) * 0.15))])
+        rtrain = [r for r in real if r["group"] not in val_groups]
+        rval = [r for r in real if r["group"] in val_groups]
+        print(f"[train] real-public: {len(rtrain)} train / {len(rval)} val photos", flush=True)
+        embed_real_rows(rtrain, writer, "train")
+        embed_real_rows(rval, writer, "val")
     rows = writer.finish()
     return rows, time.perf_counter() - start
 
@@ -564,7 +618,7 @@ def threshold_metrics(probs: np.ndarray, labels: list[str], y: np.ndarray, subse
             subset_stats[str(subsets[i])][1] += 1
     out["confident_precision"] = out["confident_correct"] / max(1, out["confident"])
     out["confident_recall"] = out["confident_correct"] / max(1, out["catalogue_total"])
-    for ss, (corr, total) in subset_stats.items():
+    for ss, (corr, total) in list(subset_stats.items()):
         out[f"{ss}_precision"] = corr / max(1, total)
     return out
 
@@ -726,9 +780,9 @@ def train_colour_model(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
 
 
 def train_backbone(root: Path, backbone: str, args: argparse.Namespace) -> dict[str, Any]:
-    rows, collect_s = collect_embeddings(root, Path(args.data_root), backbone, args.max_train_per_set, args.max_val_per_set, device=args.device, setnames=args.sets)
+    rows, collect_s = collect_embeddings(root, Path(args.data_root), backbone, args.max_train_per_set, args.max_val_per_set, device=args.device, setnames=args.sets, extra_roots=args.extra_data_roots, real_public_other=args.real_public_other, max_other_refs=args.max_other_refs)
     parts = load_parts(root)
-    labels = list(parts.keys()) + [OTHER]
+    labels = [p for p in parts if p in head_catalogue(parts)] + [OTHER]
     xtr, gtr, ytr, train_rows = arrays(rows, "train")
     xva, gva, yva, val_rows = arrays(rows, "val")
     geom_mean = gtr.mean(axis=0)
@@ -793,6 +847,15 @@ def train_backbone(root: Path, backbone: str, args: argparse.Namespace) -> dict[
         "prototype_eval": proto_eval,
         "head_eval": head_eval,
         "timings": timings,
+        "classes": sorted(CLASSES) if CLASSES is not None else None,
+        "data_sources": {
+            "refs": str(Path(args.data_root) / "refs") + (f" (other capped at {args.max_other_refs})" if args.max_other_refs else ""),
+            "scenes": [f"{r}/{s}" for r in [args.data_root] + list(args.extra_data_roots or []) for s in args.sets],
+            "max_train_per_set": args.max_train_per_set,
+            "max_val_per_set": args.max_val_per_set,
+            "real_public": None if args.real_public_other < 0 else f"data/real-public SPLIT.json train side: all target-class photos + {args.real_public_other} random other photos; masks by eval/real_public.py brick_mask",
+            "rows": {src: int(sum(1 for r in rows if r["source"] == src)) for src in ("refs", "scene", "real")},
+        },
     }
 
 
@@ -836,6 +899,8 @@ def save_artifacts(result: dict[str, Any], classifier: str, outdir: Path) -> Non
         "batch_size": 64,
         "thresholds": result[eval_key]["thresholds"],
         "size_voting": result[eval_key]["size_voting"],
+        "classes": result.get("classes"),
+        "data_sources": result.get("data_sources"),
         "geometry_gate": {
             "enabled": True,
             "aspect_tolerance": 0.32,
@@ -912,7 +977,15 @@ def main() -> None:
     parser.add_argument("--out", default="weights/shape")
     parser.add_argument("--device", default=None)
     parser.add_argument("--sets", nargs="+", default=list(TRAIN_SETS))
+    parser.add_argument("--classes", default=None, help="JSON file with a 'classes' list; other catalogue parts become 'other'")
+    parser.add_argument("--extra-data-roots", nargs="*", default=[], help="more scene roots with the same --sets (e.g. data/synth-bl)")
+    parser.add_argument("--real-public-other", type=int, default=-1, help="add Gdańsk train photos with this many 'other' photos (-1 = off)")
+    parser.add_argument("--max-other-refs", type=int, default=0, help="cap 'other' reference crops (0 = all)")
+    parser.add_argument("--export", action=argparse.BooleanOptionalAction, default=True, help="copy runtime artefacts to api/artifacts")
     args = parser.parse_args()
+    global CLASSES
+    if args.classes:
+        CLASSES = set(json.loads(Path(args.classes).read_text(encoding="utf-8"))["classes"])
     root = Path(".").resolve()
     overall = time.perf_counter()
     results: dict[str, Any] = {}
@@ -968,7 +1041,8 @@ def main() -> None:
     }
     Path(args.out).mkdir(parents=True, exist_ok=True)
     (Path(args.out) / "training-summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    export_artifacts(res, classifier, Path(args.out), Path("api/artifacts"))
+    if args.export:
+        export_artifacts(res, classifier, Path(args.out), Path("api/artifacts"))
     print(json.dumps(summary, indent=2), flush=True)
 
 

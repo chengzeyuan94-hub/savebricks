@@ -22,6 +22,14 @@ except Exception:  # pragma: no cover - import error is reported when loading
 
 DEFAULT_MODEL = "facebook/sam2.1-hiera-small"
 VERSION = "pinsha-recogniser/0.2+sam2.1-hiera-small+dinov2-shape"
+# Pixel thresholds below were tuned on uploads with a 1024 px long side. Larger uploads
+# (up to 2048 px) scale them by long_side / REFERENCE_SIDE (never below 1, so <= 1024 px
+# images behave exactly as before).
+REFERENCE_SIDE = 1024
+
+
+def pixel_scale(height: int, width: int) -> float:
+    return max(1.0, max(height, width) / REFERENCE_SIDE)
 
 
 @dataclass
@@ -75,6 +83,7 @@ class BrickSegmenter:
         stability_score_thresh: float = 0.85,
         dtype: torch.dtype | None = None,
         adaptive_dense: bool = True,
+        tile_target: int = 0,
     ) -> None:
         if pipeline is None:
             raise RuntimeError("transformers pipeline is unavailable")
@@ -91,6 +100,12 @@ class BrickSegmenter:
         self.stability_score_thresh = stability_score_thresh
         self.dtype = dtype
         self.adaptive_dense = adaptive_dense
+        # SAM resizes every tile to 1024 px. Optional: for uploads larger than ~1280 px the
+        # grid grows until a tile (with overlap) is about `tile_target` px. Off by default
+        # (0): at 2048 px a 2x2 tile is ~1250 px, i.e. SAM already sees 1.6x the detail of
+        # a 1024 px upload, and a 2x3 grid cost ~40 % more time for the same detections
+        # (PROGRESS.md, v2 decision M4-2).
+        self.tile_target = tile_target
         self._fine_segmenter: BrickSegmenter | None = None
         kwargs = {"dtype": dtype} if dtype is not None else {}
         self.pipe = pipeline("mask-generation", model=model_id, device=device, **kwargs)
@@ -106,14 +121,22 @@ class BrickSegmenter:
 
             self.pipe.image_processor.post_process_for_mask_generation = post_process_with_float_scores
 
+    def grid_for(self, width: int, height: int) -> tuple[int, int]:
+        cols, rows = self.grid_cols, self.grid_rows
+        if self.tile_target and max(width, height) > REFERENCE_SIDE * 1.25:
+            cols = max(cols, int(np.ceil(width * (1 + self.overlap) / self.tile_target)))
+            rows = max(rows, int(np.ceil(height * (1 + self.overlap) / self.tile_target)))
+        return cols, rows
+
     def tiles(self, width: int, height: int) -> list[tuple[int, int, int, int]]:
         out: list[tuple[int, int, int, int]] = []
-        tw = width / self.grid_cols
-        th = height / self.grid_rows
+        cols, rows = self.grid_for(width, height)
+        tw = width / cols
+        th = height / rows
         ox = tw * self.overlap
         oy = th * self.overlap
-        for row in range(self.grid_rows):
-            for col in range(self.grid_cols):
+        for row in range(rows):
+            for col in range(cols):
                 x0 = max(0, int(np.floor(col * tw - ox)))
                 y0 = max(0, int(np.floor(row * th - oy)))
                 x1 = min(width, int(np.ceil((col + 1) * tw + ox)))
@@ -285,6 +308,7 @@ class BrickSegmenter:
     def filter_items(self, items: list[MaskItem], image: np.ndarray) -> tuple[list[MaskItem], list[dict[str, Any]]]:
         h, w = image.shape[:2]
         img_area = float(h * w)
+        area_scale = pixel_scale(h, w) ** 2
         bg, bg_spread = self.background_stats(image)
         raw_meta: list[dict[str, Any]] = []
         for item in items:
@@ -308,7 +332,7 @@ class BrickSegmenter:
             area = float(item.area)
             bx, by, bw0, bh0 = item.bbox
             reject = None
-            if area < 70:
+            if area < 70 * area_scale:
                 reject = "tiny"
             elif area > img_area * 0.012:
                 reject = "huge"
@@ -334,7 +358,7 @@ class BrickSegmenter:
                 reject = "mixed_colours"
             if reject is None and bg_spread < 28:
                 dist = float(np.linalg.norm(np.asarray(feat.get("mean_rgb", [0, 0, 0]), dtype=float) - bg))
-                if dist < 10.5 and area > 120:
+                if dist < 10.5 and area > 120 * area_scale:
                     reject = "background_colour"
             info = dict(feat)
             info["reject"] = reject
@@ -344,7 +368,7 @@ class BrickSegmenter:
         for item in kept:
             feat = item.feature
             area = float(feat.get("area", 0.0))
-            if area <= 0 or area > 5000:
+            if area <= 0 or area > 5000 * area_scale:
                 continue
             ox, oy = item.origin
             mh, mw = item.mask.shape
@@ -441,7 +465,9 @@ class BrickSegmenter:
         gray = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY)
         dark_fraction = float((gray < 35).mean())
         union_share = float(union.mean())
-        density = len(detections) / max(0.2, arr.shape[0] * arr.shape[1] / 1_000_000)
+        # density per megapixel of a 1024 px upload (scale-free for larger uploads)
+        ref_mp = arr.shape[0] * arr.shape[1] / 1_000_000 / pixel_scale(*arr.shape[:2]) ** 2
+        density = len(detections) / max(0.2, ref_mp)
         overlap_ratio = float(max(0, int((coverage > 1).sum()))) / max(1.0, float(union.sum()))
         crowded = bool(union_share > 0.20 or overlap_ratio > 0.08 or density > 260 or dark_fraction > 0.24)
         elapsed = time.perf_counter() - start
@@ -450,7 +476,7 @@ class BrickSegmenter:
         # crowded-image budget on a finer 3x3 pass. Extremely high density usually
         # means the first pass is already fragmenting studs/texture, where the fine
         # pass adds little useful recall but doubles runtime.
-        density_trigger = len(detections) / max(0.2, arr.shape[0] * arr.shape[1] / 1_000_000)
+        density_trigger = len(detections) / max(0.2, ref_mp)
         if self.adaptive_dense and self.grid_cols == 2 and self.grid_rows == 2 and 120 < density_trigger < 400:
             if self._fine_segmenter is None:
                 self._fine_segmenter = BrickSegmenter(
@@ -460,6 +486,7 @@ class BrickSegmenter:
                     points_per_batch=self.points_per_batch,
                     grid_cols=3,
                     grid_rows=3,
+                    tile_target=int(self.tile_target * 2 / 3) if self.tile_target else 0,
                     overlap=self.overlap,
                     pred_iou_thresh=self.pred_iou_thresh,
                     stability_score_thresh=self.stability_score_thresh,
@@ -482,7 +509,7 @@ class BrickSegmenter:
             settings={
                 "model": self.model_id,
                 "device": self.device,
-                "grid": [self.grid_cols, self.grid_rows],
+                "grid": list(self.grid_for(arr.shape[1], arr.shape[0])),
                 "overlap": self.overlap,
                 "points_per_crop": self.points_per_crop,
                 "points_per_batch": self.points_per_batch,
