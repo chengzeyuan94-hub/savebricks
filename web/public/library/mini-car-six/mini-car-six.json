@@ -1,0 +1,56 @@
+{
+ "id": "mini-car-six",
+ "name": "口袋小汽车",
+ "theme": "交通",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "mini-car-six",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "口袋款",
+ "family": "mini-car-six",
+ "size": "pocket",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 8,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "mini-car-six/mini-car-six.ldr",
+ "image": "mini-car-six/mini-car-six.png",
+ "csv": "mini-car-six/mini-car-six.csv",
+ "metadata": "mini-car-six/mini-car-six.json",
+ "recognition": "mvp23",
+ "pieces": 6,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "wheels": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "glass": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "wheels",
+    "wheels"
+   ],
+   [
+    "body"
+   ],
+   [
+    "glass",
+    "body"
+   ],
+   [
+    "body"
+   ]
+  ]
+ }
+}

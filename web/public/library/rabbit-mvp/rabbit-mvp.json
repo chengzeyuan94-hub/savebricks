@@ -1,0 +1,76 @@
+{
+ "id": "rabbit-mvp",
+ "name": "长耳白兔",
+ "theme": "动物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "rabbit-mvp",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "方块造型",
+ "family": "rabbit",
+ "size": "standard",
+ "width": 4,
+ "depth": 5,
+ "maxPieces": 30,
+ "features": {
+  "source": "rabbit"
+ },
+ "ldr": "rabbit-mvp/rabbit-mvp.ldr",
+ "image": "rabbit-mvp/rabbit-mvp.png",
+ "csv": "rabbit-mvp/rabbit-mvp.csv",
+ "metadata": "rabbit-mvp/rabbit-mvp.json",
+ "recognition": "mvp23",
+ "pieces": 15,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "body": {
+    "colourImportant": false
+   },
+   "eye": {
+    "colourImportant": true
+   },
+   "nose": {
+    "colourImportant": true
+   },
+   "ear-tip": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "body",
+    "body"
+   ],
+   [
+    "body",
+    "body"
+   ],
+   [
+    "body"
+   ],
+   [
+    "body"
+   ],
+   [
+    "eye",
+    "nose",
+    "eye",
+    "body"
+   ],
+   [
+    "body",
+    "body"
+   ],
+   [
+    "body",
+    "ear-tip"
+   ],
+   [
+    "ear-tip"
+   ]
+  ]
+ }
+}

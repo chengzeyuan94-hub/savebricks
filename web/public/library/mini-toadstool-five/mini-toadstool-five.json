@@ -1,0 +1,60 @@
+{
+ "id": "mini-toadstool-five",
+ "name": "红伞小蘑菇",
+ "theme": "植物",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "mini-toadstool-five",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "口袋款",
+ "family": "mini-toadstool-five",
+ "size": "pocket",
+ "width": 3,
+ "depth": 2,
+ "maxPieces": 8,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "mini-toadstool-five/mini-toadstool-five.ldr",
+ "image": "mini-toadstool-five/mini-toadstool-five.png",
+ "csv": "mini-toadstool-five/mini-toadstool-five.csv",
+ "metadata": "mini-toadstool-five/mini-toadstool-five.json",
+ "recognition": "mvp23",
+ "pieces": 5,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "ground": {
+    "colourImportant": false
+   },
+   "stem": {
+    "colourImportant": false
+   },
+   "scarlet-cap": {
+    "colourImportant": true
+   },
+   "dot": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "ground"
+   ],
+   [
+    "stem"
+   ],
+   [
+    "scarlet-cap"
+   ],
+   [
+    "scarlet-cap"
+   ],
+   [
+    "dot"
+   ]
+  ]
+ }
+}

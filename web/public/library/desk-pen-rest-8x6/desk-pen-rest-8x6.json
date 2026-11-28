@@ -1,0 +1,71 @@
+{
+ "id": "desk-pen-rest-8x6",
+ "name": "三笔小栅栏",
+ "theme": "桌面小物",
+ "difficulty": 1,
+ "category": "desk",
+ "size": "8x6",
+ "family": "desk-pen-rest",
+ "series": "B",
+ "style": "pen-rest",
+ "variant": "standard",
+ "variantLabel": "3 支笔 · 支点间距 4 凸点",
+ "width": 8,
+ "depth": 6,
+ "maxPieces": 60,
+ "features": {
+  "slots": 3,
+  "slotWidthsStuds": [
+   1,
+   2,
+   1
+  ],
+  "contactRows": [
+   0,
+   4
+  ]
+ },
+ "ldr": "desk-pen-rest-8x6/desk-pen-rest-8x6.ldr",
+ "image": "desk-pen-rest-8x6/desk-pen-rest-8x6.png",
+ "csv": "desk-pen-rest-8x6/desk-pen-rest-8x6.csv",
+ "metadata": "desk-pen-rest-8x6/desk-pen-rest-8x6.json",
+ "recognition": "mvp23",
+ "pieces": 12,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "seat": {
+    "colourImportant": false
+   },
+   "posts": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor"
+   ],
+   [
+    "seat",
+    "seat"
+   ],
+   [
+    "posts",
+    "posts",
+    "posts",
+    "posts"
+   ],
+   [
+    "posts",
+    "posts",
+    "posts",
+    "posts"
+   ]
+  ]
+ }
+}

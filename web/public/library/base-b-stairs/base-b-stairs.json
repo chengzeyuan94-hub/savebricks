@@ -1,0 +1,78 @@
+{
+ "id": "base-b-stairs",
+ "name": "三人彩虹台阶冰箱贴底座",
+ "theme": "冰箱贴底座",
+ "difficulty": 1,
+ "category": "base",
+ "size": "B",
+ "style": "stairs",
+ "variant": "3p-low-warm",
+ "figures": 3,
+ "width": 12,
+ "depth": 4,
+ "maxPieces": 20,
+ "wallDepth": 1,
+ "magnet": {
+  "face": "maxZ",
+  "x": 4,
+  "layer": 1,
+  "widthStuds": 3,
+  "heightPlates": 6,
+  "suggestion": "建议直径 10 毫米钕磁片，规格与粘接待验证",
+  "verification": "待验证"
+ },
+ "loadVerification": "待验证",
+ "ldr": "base-b-stairs/base-b-stairs.ldr",
+ "image": "base-b-stairs/base-b-stairs.png",
+ "csv": "base-b-stairs/base-b-stairs.csv",
+ "metadata": "base-b-stairs/base-b-stairs.json",
+ "family": "base-stairs",
+ "variantLabel": "3 人 · 12×4",
+ "recognition": "mvp23",
+ "pieces": 10,
+ "steps": 4,
+ "待实物试拼": true,
+ "magnetLocation": "面对背墙外侧，从右往左数第 5–7 列，从底面向上数第 2–7 层板。",
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "deck-bridge": {
+    "colourImportant": false
+   },
+   "step-0": {
+    "colourImportant": true
+   },
+   "treads": {
+    "colourImportant": false
+   },
+   "step-1": {
+    "colourImportant": true
+   },
+   "step-2": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "deck",
+    "deck"
+   ],
+   [
+    "deck-bridge",
+    "deck-bridge",
+    "step-0",
+    "step-0"
+   ],
+   [
+    "treads",
+    "step-1"
+   ],
+   [
+    "treads",
+    "step-2"
+   ]
+  ]
+ }
+}

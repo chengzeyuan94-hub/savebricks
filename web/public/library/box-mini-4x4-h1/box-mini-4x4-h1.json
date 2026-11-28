@@ -1,0 +1,56 @@
+{
+ "id": "box-mini-4x4-h1",
+ "name": "薄荷纽扣碟",
+ "theme": "收纳盒",
+ "difficulty": 1,
+ "category": "box",
+ "size": "small",
+ "style": "solid",
+ "variant": "4x4-h1-t1-p0-c27",
+ "width": 4,
+ "depth": 4,
+ "layers": 1,
+ "wallThickness": 1,
+ "maxPieces": 30,
+ "cavityCm": {
+  "width": 1.6,
+  "depth": 1.6,
+  "height": 0.96
+ },
+ "family": "box-mini",
+ "series": "C",
+ "variantLabel": "4×4 · 1 层",
+ "features": {
+  "plateWall": false
+ },
+ "ldr": "box-mini-4x4-h1/box-mini-4x4-h1.ldr",
+ "image": "box-mini-4x4-h1/box-mini-4x4-h1.png",
+ "csv": "box-mini-4x4-h1/box-mini-4x4-h1.csv",
+ "metadata": "box-mini-4x4-h1/box-mini-4x4-h1.json",
+ "recognition": "mvp23",
+ "pieces": 6,
+ "steps": 2,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ]
+  ]
+ }
+}

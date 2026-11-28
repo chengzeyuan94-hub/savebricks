@@ -1,0 +1,98 @@
+{
+ "id": "mosaic-cat-8",
+ "name": "猫咪杯垫",
+ "theme": "像素画",
+ "difficulty": 2,
+ "category": "mosaic",
+ "style": "cat",
+ "size": "9x8",
+ "width": 9,
+ "depth": 8,
+ "family": "mosaic-cat",
+ "variant": "panels",
+ "variantLabel": "9×8 凸点",
+ "series": "A",
+ "maxPieces": 76,
+ "colourImportant": true,
+ "anyColourPieces": 10,
+ "ldr": "mosaic-cat-8/mosaic-cat-8.ldr",
+ "image": "mosaic-cat-8/mosaic-cat-8.png",
+ "csv": "mosaic-cat-8/mosaic-cat-8.csv",
+ "metadata": "mosaic-cat-8/mosaic-cat-8.json",
+ "recognition": "mvp23",
+ "pieces": 40,
+ "steps": 10,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "backing": {
+    "colourImportant": false
+   },
+   "picture": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "backing",
+    "backing",
+    "backing",
+    "backing"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ]
+  ]
+ }
+}

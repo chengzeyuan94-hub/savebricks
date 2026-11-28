@@ -1,0 +1,15 @@
+0 FILE display-steps-3p-3tier.ldr
+0 三层小看台
+0 Name: display-steps-3p-3tier.ldr
+0 Author: 拼啥 model library
+1 15 40 -8 60 0 0 -1 0 1 0 1 0 0 3032.dat
+0 STEP
+1 322 40 -16 20 1 0 0 0 1 0 0 0 1 3020.dat
+1 73 40 -32 60 1 0 0 0 1 0 0 0 1 3001.dat
+1 1 40 -32 100 1 0 0 0 1 0 0 0 1 3001.dat
+0 STEP
+1 73 40 -40 60 1 0 0 0 1 0 0 0 1 3020.dat
+1 1 40 -56 100 1 0 0 0 1 0 0 0 1 3001.dat
+0 STEP
+1 1 40 -64 100 1 0 0 0 1 0 0 0 1 3020.dat
+0 STEP

@@ -1,0 +1,68 @@
+{
+ "id": "desk-pen-rest-6x8",
+ "name": "双笔长桥",
+ "theme": "桌面小物",
+ "difficulty": 1,
+ "category": "desk",
+ "size": "6x8",
+ "family": "desk-pen-rest",
+ "series": "B",
+ "style": "pen-rest",
+ "variant": "standard",
+ "variantLabel": "2 支笔 · 支点间距 6 凸点",
+ "width": 6,
+ "depth": 8,
+ "maxPieces": 60,
+ "features": {
+  "slots": 2,
+  "slotWidthsStuds": [
+   1,
+   2
+  ],
+  "contactRows": [
+   0,
+   6
+  ]
+ },
+ "ldr": "desk-pen-rest-6x8/desk-pen-rest-6x8.ldr",
+ "image": "desk-pen-rest-6x8/desk-pen-rest-6x8.png",
+ "csv": "desk-pen-rest-6x8/desk-pen-rest-6x8.csv",
+ "metadata": "desk-pen-rest-6x8/desk-pen-rest-6x8.json",
+ "recognition": "mvp23",
+ "pieces": 10,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "seat": {
+    "colourImportant": false
+   },
+   "posts": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor"
+   ],
+   [
+    "seat",
+    "seat"
+   ],
+   [
+    "posts",
+    "posts",
+    "posts",
+    "posts"
+   ],
+   [
+    "posts",
+    "posts"
+   ]
+  ]
+ }
+}

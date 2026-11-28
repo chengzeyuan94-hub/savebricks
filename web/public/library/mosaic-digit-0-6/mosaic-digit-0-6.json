@@ -1,0 +1,63 @@
+{
+ "id": "mosaic-digit-0-6",
+ "name": "数字零杯垫",
+ "theme": "像素画",
+ "difficulty": 1,
+ "category": "mosaic",
+ "style": "digit-0",
+ "size": "6x8",
+ "width": 6,
+ "depth": 8,
+ "family": "mosaic-numbers",
+ "variant": "panels",
+ "variantLabel": "数字 0 · 6×8",
+ "series": "A",
+ "maxPieces": 52,
+ "colourImportant": true,
+ "anyColourPieces": 6,
+ "ldr": "mosaic-digit-0-6/mosaic-digit-0-6.ldr",
+ "image": "mosaic-digit-0-6/mosaic-digit-0-6.png",
+ "csv": "mosaic-digit-0-6/mosaic-digit-0-6.csv",
+ "metadata": "mosaic-digit-0-6/mosaic-digit-0-6.json",
+ "recognition": "mvp23",
+ "pieces": 15,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "backing": {
+    "colourImportant": false
+   },
+   "picture": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "backing",
+    "backing"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "id": "box-medium-bond",
+ "name": "小砖墙收纳盒",
+ "theme": "收纳盒",
+ "difficulty": 3,
+ "category": "box",
+ "size": "medium",
+ "style": "bond",
+ "variant": "6x8-h4-t1-p0-c320-19-25",
+ "width": 6,
+ "depth": 8,
+ "layers": 4,
+ "wallThickness": 1,
+ "maxPieces": 45,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 4.8,
+  "height": 3.84
+ },
+ "ldr": "box-medium-bond/box-medium-bond.ldr",
+ "image": "box-medium-bond/box-medium-bond.png",
+ "csv": "box-medium-bond/box-medium-bond.csv",
+ "metadata": "box-medium-bond/box-medium-bond.json",
+ "family": "box-bond",
+ "variantLabel": "6×8 · 4 层",
+ "recognition": "mvp23",
+ "pieces": 36,
+ "steps": 9,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "colour-320": {
+    "colourImportant": true
+   },
+   "colour-19": {
+    "colourImportant": true
+   },
+   "colour-25": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "colour-320",
+    "colour-320",
+    "colour-19",
+    "colour-25"
+   ],
+   [
+    "colour-320",
+    "colour-19",
+    "colour-25",
+    "colour-320"
+   ],
+   [
+    "colour-19",
+    "colour-25",
+    "colour-19",
+    "colour-25"
+   ],
+   [
+    "colour-25",
+    "colour-320",
+    "colour-25",
+    "colour-320"
+   ],
+   [
+    "colour-25",
+    "colour-25",
+    "colour-320",
+    "colour-19"
+   ],
+   [
+    "colour-25",
+    "colour-320",
+    "colour-19",
+    "colour-25"
+   ],
+   [
+    "colour-320",
+    "colour-19",
+    "colour-320",
+    "colour-19"
+   ],
+   [
+    "colour-19",
+    "colour-25",
+    "colour-19",
+    "colour-25"
+   ]
+  ]
+ }
+}

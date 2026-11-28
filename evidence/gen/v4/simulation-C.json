@@ -1,0 +1,49 @@
+{
+  "stage": "C",
+  "seed": 20261128,
+  "mvpModels": 96,
+  "platePieces": 7880,
+  "totalPieces": 11799,
+  "all": {
+    "range": [
+      15,
+      80
+    ],
+    "samples": 300,
+    "buildable": 127,
+    "hit": 269,
+    "percent": 89.67
+  },
+  "groups": [
+    {
+      "range": [
+        15,
+        25
+      ],
+      "samples": 100,
+      "buildable": 4,
+      "hit": 75,
+      "percent": 75
+    },
+    {
+      "range": [
+        26,
+        45
+      ],
+      "samples": 100,
+      "buildable": 37,
+      "hit": 94,
+      "percent": 94
+    },
+    {
+      "range": [
+        46,
+        80
+      ],
+      "samples": 100,
+      "buildable": 86,
+      "hit": 100,
+      "percent": 100
+    }
+  ]
+}

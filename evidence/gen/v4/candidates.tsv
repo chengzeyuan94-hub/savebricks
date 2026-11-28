@@ -1,0 +1,247 @@
+图纸ID	参数组合	件数	步数	得分	结果	原因
+box-small-solid	6x6-h2-t1-p0-c73	11	3	74.949	selected	保留上一轮选定的发布参数
+box-small-solid	6x6-h2-t1-p1-c73	19	5	65.706	alternate	同款已选 6x6-h2-t1-p0-c73（得分 74.949）
+box-small-solid	6x6-h3-t1-p0-c73	15	4	70.449	alternate	同款已选 6x6-h2-t1-p0-c73（得分 74.949）
+box-small-solid	6x6-h3-t1-p1-c73	23	6	61.206	alternate	同款已选 6x6-h2-t1-p0-c73（得分 74.949）
+box-small-stripe	6x6-h2-t1-p1-c29-15-322	19	5	46.169	selected	保留上一轮选定的发布参数
+box-small-stripe	6x6-h2-t1-p2-c29-15-322	27	7	36.305	alternate	同款已选 6x6-h2-t1-p1-c29-15-322（得分 46.169）
+box-small-stripe	6x6-h3-t1-p1-c29-15-322	23	6	46.669	alternate	同款已选 6x6-h2-t1-p1-c29-15-322（得分 46.169）
+box-small-stripe	6x6-h3-t1-p3-c29-15-322	39	10		failed	piece_limit: 图纸共 39 件，件数上限为 30
+box-small-bond	6x6-h2-t1-p0-c19-70-25	15	5	49.768	selected	保留上一轮选定的发布参数
+box-small-bond	6x6-h2-t1-p1-c19-70-25	27	9	36.403	alternate	同款已选 6x6-h2-t1-p0-c19-70-25（得分 49.768）
+box-small-bond	6x6-h3-t1-p0-c19-70-25	21	7	47.768	alternate	同款已选 6x6-h2-t1-p0-c19-70-25（得分 49.768）
+box-small-bond	6x6-h3-t1-p1-c19-70-25	33	11		failed	piece_limit: 图纸共 33 件，件数上限为 30
+box-small-divider	6x6-h2-t1-p0-c322-14-15	14	5	45.924	selected	保留上一轮选定的发布参数
+box-small-divider	6x6-h2-t1-p1-c322-14-15	25	9	34.513	alternate	同款已选 6x6-h2-t1-p0-c322-14-15（得分 45.924）
+box-small-divider	6x6-h3-t1-p0-c322-14-15	19	7	44.507	alternate	同款已选 6x6-h2-t1-p0-c322-14-15（得分 45.924）
+box-small-divider	6x6-h3-t1-p1-c322-14-15	30	11	32.34	alternate	同款已选 6x6-h2-t1-p0-c322-14-15（得分 45.924）
+box-small-notch	6x6-h2-t1-p0-c29-15	12	4	42.948	selected	保留上一轮选定的发布参数
+box-small-notch	6x6-h2-t1-p1-c29-15	22	8	33.594	alternate	同款已选 6x6-h2-t1-p0-c29-15（得分 42.948）
+box-small-notch	6x6-h3-t1-p0-c29-15	16	5	42.092	alternate	同款已选 6x6-h2-t1-p0-c29-15（得分 42.948）
+box-small-notch	6x6-h3-t1-p1-c29-15	26	9	33.03	alternate	同款已选 6x6-h2-t1-p0-c29-15（得分 42.948）
+box-medium-solid	6x8-h4-t1-p0-c322	20	5	71.746	selected	保留上一轮选定的发布参数
+box-medium-solid	6x8-h4-t1-p1-c322	28	7	67.339	alternate	同款已选 6x8-h4-t1-p0-c322（得分 71.746）
+box-medium-solid	6x8-h5-t1-p0-c322	24	6	68.746	alternate	同款已选 6x8-h4-t1-p0-c322（得分 71.746）
+box-medium-solid	6x8-h5-t1-p1-c322	32	8	64.339	alternate	同款已选 6x8-h4-t1-p0-c322（得分 71.746）
+box-medium-stripe	6x8-h4-t1-p0-c1-322-15	20	5	47.611	selected	保留上一轮选定的发布参数
+box-medium-stripe	6x8-h4-t1-p1-c1-322-15	28	7	44.118	alternate	同款已选 6x8-h4-t1-p0-c1-322-15（得分 47.611）
+box-medium-stripe	6x8-h5-t1-p0-c1-322-15	24	6	47.787	alternate	同款已选 6x8-h4-t1-p0-c1-322-15（得分 47.611）
+box-medium-stripe	6x8-h5-t1-p1-c1-322-15	32	8	44.295	alternate	同款已选 6x8-h4-t1-p0-c1-322-15（得分 47.611）
+box-medium-bond	6x8-h4-t1-p0-c320-19-25	36	9	37.263	selected	保留上一轮选定的发布参数
+box-medium-bond	6x8-h4-t1-p1-c320-19-25	50	13		failed	piece_limit: 图纸共 50 件，件数上限为 45
+box-medium-bond	6x8-h5-t1-p0-c320-19-25	42	11	35.773	alternate	同款已选 6x8-h4-t1-p0-c320-19-25（得分 37.263）
+box-medium-bond	6x8-h5-t1-p1-c320-19-25	56	15		failed	piece_limit: 图纸共 56 件，件数上限为 45
+box-medium-divider	6x8-h4-t1-p0-c73-15-25	26	9	45.308	selected	保留上一轮选定的发布参数
+box-medium-divider	6x8-h4-t1-p1-c73-15-25	37	13	39.627	alternate	同款已选 6x8-h4-t1-p0-c73-15-25（得分 45.308）
+box-medium-divider	6x8-h5-t1-p0-c73-15-25	32	11	43.549	alternate	同款已选 6x8-h4-t1-p0-c73-15-25（得分 45.308）
+box-medium-divider	6x8-h5-t1-p1-c73-15-25	43	15	37.867	alternate	同款已选 6x8-h4-t1-p0-c73-15-25（得分 45.308）
+box-medium-notch	6x8-h4-t1-p0-c27-19	21	6	45.417	selected	保留上一轮选定的发布参数
+box-medium-notch	6x8-h4-t1-p1-c27-19	31	10	41.655	alternate	同款已选 6x8-h4-t1-p0-c27-19（得分 45.417）
+box-medium-notch	6x8-h5-t1-p0-c27-19	25	7	45.272	alternate	同款已选 6x8-h4-t1-p0-c27-19（得分 45.417）
+box-medium-notch	6x8-h5-t1-p1-c27-19	35	11	41.288	alternate	同款已选 6x8-h4-t1-p0-c27-19（得分 45.417）
+box-large-solid	6x6-h8-t1-p0-c27	35	9	61.269	selected	保留上一轮选定的发布参数
+box-large-solid	6x6-h8-t1-p1-c27	43	11	58.639	alternate	同款已选 6x6-h8-t1-p0-c27（得分 61.269）
+box-large-solid	6x6-h9-t1-p0-c27	39	10	59.019	alternate	同款已选 6x6-h8-t1-p0-c27（得分 61.269）
+box-large-solid	6x6-h9-t1-p1-c27	47	12	56.389	alternate	同款已选 6x6-h8-t1-p0-c27（得分 61.269）
+box-large-solid	6x6-h10-t1-p0-c27	43	11	56.769	alternate	同款已选 6x6-h8-t1-p0-c27（得分 61.269）
+box-large-solid	6x6-h10-t1-p1-c27	51	13	54.139	alternate	同款已选 6x6-h8-t1-p0-c27（得分 61.269）
+box-large-stripe	6x6-h8-t1-p0-c320-25-14-27-322-73	35	9	41.067	selected	保留上一轮选定的发布参数
+box-large-stripe	6x6-h8-t1-p1-c320-25-14-27-322-73	43	11	38.518	alternate	同款已选 6x6-h8-t1-p0-c320-25-14-27-322-73（得分 41.067）
+box-large-stripe	6x6-h9-t1-p0-c320-25-14-27-322-73	39	10	40.692	alternate	同款已选 6x6-h8-t1-p0-c320-25-14-27-322-73（得分 41.067）
+box-large-stripe	6x6-h9-t1-p1-c320-25-14-27-322-73	47	12	38.143	alternate	同款已选 6x6-h8-t1-p0-c320-25-14-27-322-73（得分 41.067）
+box-large-stripe	6x6-h10-t1-p0-c320-25-14-27-322-73	43	11	39.963	alternate	同款已选 6x6-h8-t1-p0-c320-25-14-27-322-73（得分 41.067）
+box-large-stripe	6x6-h10-t1-p1-c320-25-14-27-322-73	51	13	37.414	alternate	同款已选 6x6-h8-t1-p0-c320-25-14-27-322-73（得分 41.067）
+box-large-bond	6x6-h8-t1-p0-c320-25-19	51	17	30.002	selected	保留上一轮选定的发布参数
+box-large-bond	6x6-h8-t1-p1-c320-25-19	63	21		failed	piece_limit: 图纸共 63 件，件数上限为 60
+box-large-bond	6x6-h9-t1-p0-c320-25-19	57	19	28.377	alternate	同款已选 6x6-h8-t1-p0-c320-25-19（得分 30.002）
+box-large-bond	6x6-h9-t1-p1-c320-25-19	69	23		failed	piece_limit: 图纸共 69 件，件数上限为 60
+box-large-bond	6x6-h10-t1-p0-c320-25-19	63	21		failed	piece_limit: 图纸共 63 件，件数上限为 60
+box-large-bond	6x6-h10-t1-p1-c320-25-19	75	25		failed	piece_limit: 图纸共 75 件，件数上限为 60
+box-large-divider	6x6-h8-t1-p0-c1-322-14	47	17	34.239	selected	保留上一轮选定的发布参数
+box-large-divider	6x6-h8-t1-p1-c1-322-14	58	21	30.06	alternate	同款已选 6x6-h8-t1-p0-c1-322-14（得分 34.239）
+box-large-divider	6x6-h9-t1-p0-c1-322-14	52	19	32.898	alternate	同款已选 6x6-h8-t1-p0-c1-322-14（得分 34.239）
+box-large-divider	6x6-h9-t1-p1-c1-322-14	63	23		failed	piece_limit: 图纸共 63 件，件数上限为 60
+box-large-divider	6x6-h10-t1-p0-c1-322-14	58	21	30.742	alternate	同款已选 6x6-h8-t1-p0-c1-322-14（得分 34.239）
+box-large-divider	6x6-h10-t1-p1-c1-322-14	69	25		failed	piece_limit: 图纸共 69 件，件数上限为 60
+box-large-notch	6x6-h8-t1-p0-c19-70	36	10	39.111	selected	保留上一轮选定的发布参数
+box-large-notch	6x6-h8-t1-p1-c19-70	46	14	36.57	alternate	同款已选 6x6-h8-t1-p0-c19-70（得分 39.111）
+box-large-notch	6x6-h9-t1-p0-c19-70	40	11	38.039	alternate	同款已选 6x6-h8-t1-p0-c19-70（得分 39.111）
+box-large-notch	6x6-h9-t1-p1-c19-70	50	15	35.816	alternate	同款已选 6x6-h8-t1-p0-c19-70（得分 39.111）
+box-large-notch	6x6-h10-t1-p0-c19-70	44	12	37.659	alternate	同款已选 6x6-h8-t1-p0-c19-70（得分 39.111）
+box-large-notch	6x6-h10-t1-p1-c19-70	54	16	35.118	alternate	同款已选 6x6-h8-t1-p0-c19-70（得分 39.111）
+base-a-arch	1p-low-warm	13	7	60.481	selected	保留上一轮选定的发布参数
+base-a-arch	1p-low-cool	13	7	60.481	alternate	同款已选 1p-low-warm（得分 60.481）
+base-a-arch	1p-tall-warm	15	8	56.731	alternate	同款已选 1p-low-warm（得分 60.481）
+base-a-arch	1p-tall-cool	15	8	56.731	alternate	同款已选 1p-low-warm（得分 60.481）
+base-b-arch	2p-low-warm	15	7	57.889	selected	保留上一轮选定的发布参数
+base-b-arch	2p-low-cool	15	7	57.889	alternate	同款已选 2p-low-warm（得分 57.889）
+base-b-arch	2p-tall-warm	17	8	54.139	alternate	同款已选 2p-low-warm（得分 57.889）
+base-b-arch	2p-tall-cool	17	8	54.139	alternate	同款已选 2p-low-warm（得分 57.889）
+base-a-garden	1p-low-warm	16	9	50.346	alternate	同款已选 1p-low-cool（得分 50.918）
+base-a-garden	1p-low-cool	16	9	50.918	selected	保留上一轮选定的发布参数
+base-a-garden	1p-tall-warm	16	9	50.346	alternate	同款已选 1p-low-cool（得分 50.918）
+base-a-garden	1p-tall-cool	16	9	50.918	alternate	同款已选 1p-low-cool（得分 50.918）
+base-b-garden	2p-low-warm	19	10	42.751	alternate	同款已选 2p-low-cool（得分 43.323）
+base-b-garden	2p-low-cool	19	10	43.323	selected	保留上一轮选定的发布参数
+base-b-garden	2p-tall-warm	19	10	42.751	alternate	同款已选 2p-low-cool（得分 43.323）
+base-b-garden	2p-tall-cool	19	10	43.323	alternate	同款已选 2p-low-cool（得分 43.323）
+base-a-stairs	1p-low-warm	6	4	60.769	selected	保留上一轮选定的发布参数
+base-a-stairs	1p-low-cool	6	4	60.769	alternate	同款已选 1p-low-warm（得分 60.769）
+base-a-stairs	1p-tall-warm	9	5	53.592	alternate	同款已选 1p-low-warm（得分 60.769）
+base-a-stairs	1p-tall-cool	9	5	53.592	alternate	同款已选 1p-low-warm（得分 60.769）
+base-b-stairs	3p-low-warm	10	4	58.731	selected	保留上一轮选定的发布参数
+base-b-stairs	3p-low-cool	10	4	58.731	alternate	同款已选 3p-low-warm（得分 58.731）
+base-b-stairs	3p-tall-warm	13	5	52.152	alternate	同款已选 3p-low-warm（得分 58.731）
+base-b-stairs	3p-tall-cool	13	5	52.152	alternate	同款已选 3p-low-warm（得分 58.731）
+base-a-frame	1p-low-warm	10	7	46.254	alternate	同款已选 1p-low-cool（得分 49.054）
+base-a-frame	1p-low-cool	10	7	49.054	selected	保留上一轮选定的发布参数
+base-a-frame	1p-tall-warm	12	8	44.119	alternate	同款已选 1p-low-cool（得分 49.054）
+base-a-frame	1p-tall-cool	12	8	46.404	alternate	同款已选 1p-low-cool（得分 49.054）
+base-b-frame	2p-low-warm	12	7	44.797	alternate	同款已选 2p-low-cool（得分 47.597）
+base-b-frame	2p-low-cool	12	7	47.597	selected	保留上一轮选定的发布参数
+base-b-frame	2p-tall-warm	14	8	42.82	alternate	同款已选 2p-low-cool（得分 47.597）
+base-b-frame	2p-tall-cool	14	8	45.62	alternate	同款已选 2p-low-cool（得分 47.597）
+base-a-eaves	1p-low-warm	8	6	50.081	selected	保留上一轮选定的发布参数
+base-a-eaves	1p-low-cool	8	6	44.732	alternate	同款已选 1p-low-warm（得分 50.081）
+base-a-eaves	1p-tall-warm	8	6	50.009	alternate	同款已选 1p-low-warm（得分 50.081）
+base-a-eaves	1p-tall-cool	8	6	45.309	alternate	同款已选 1p-low-warm（得分 50.081）
+base-b-eaves	2p-low-warm	11	6	46.892	selected	保留上一轮选定的发布参数
+base-b-eaves	2p-low-cool	11	6	46.296	alternate	同款已选 2p-low-warm（得分 46.892）
+base-b-eaves	2p-tall-warm	11	6	46.553	alternate	同款已选 2p-low-warm（得分 46.892）
+base-b-eaves	2p-tall-cool	11	6	46.437	alternate	同款已选 2p-low-warm（得分 46.892）
+mosaic-heart-8	panels	27	7	71.167	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-heart-8	strips	28	7	69.862	alternate	同款已选 panels（得分 71.167）
+mosaic-star-8	panels	24	7	53.684	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-star-8	strips	26	7	52.862	alternate	同款已选 panels（得分 53.684）
+mosaic-smile-6	panels	19	6	66.216	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-smile-6	strips	20	6	65.434	alternate	同款已选 panels（得分 66.216）
+mosaic-melon-8	panels	32	9	47.534	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-melon-8	strips	33	9	47.228	alternate	同款已选 panels（得分 47.534）
+mosaic-berry-8	panels	29	8	42.538	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-berry-8	strips	30	8	42.182	alternate	同款已选 panels（得分 42.538）
+mosaic-rainbow-6	panels	23	7	38.944	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-rainbow-6	strips	24	7	38.131	alternate	同款已选 panels（得分 38.944）
+mosaic-moon-8	panels	23	6	46.684	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-moon-8	strips	24	6	46.302	alternate	同款已选 panels（得分 46.684）
+mosaic-cloud-8	panels	22	6	51.071	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-cloud-8	strips	23	6	50.761	alternate	同款已选 panels（得分 51.071）
+mosaic-flower-8	panels	25	7	46.136	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-flower-8	strips	26	7	45.795	alternate	同款已选 panels（得分 46.136）
+mosaic-fish-8	panels	26	7	46.739	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-fish-8	strips	27	7	46.396	alternate	同款已选 panels（得分 46.739）
+mosaic-cat-8	panels	27	7	44.722	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-cat-8	strips	28	7	44.342	alternate	同款已选 panels（得分 44.722）
+mosaic-bear-8	panels	28	8	42.717	alternate	同款已选 strips（得分 43.395）
+mosaic-bear-8	strips	27	7	43.395	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-0-6	panels	9	3	54.264	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-0-6	strips	10	3	53.365	alternate	同款已选 panels（得分 54.264）
+mosaic-digit-1-6	panels	12	4	49.031	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-1-6	strips	13	4	48.272	alternate	同款已选 panels（得分 49.031）
+mosaic-digit-2-6	panels	14	4	46.846	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-2-6	strips	15	4	46.152	alternate	同款已选 panels（得分 46.846）
+mosaic-digit-3-6	panels	12	4	47.954	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-3-6	strips	13	4	47.222	alternate	同款已选 panels（得分 47.954）
+mosaic-digit-4-6	panels	9	3	50.253	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-4-6	strips	10	3	49.489	alternate	同款已选 panels（得分 50.253）
+mosaic-digit-5-6	panels	11	4	48.698	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-5-6	strips	12	4	47.998	alternate	同款已选 panels（得分 48.698）
+mosaic-digit-6-6	panels	13	4	47.106	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-6-6	strips	14	4	46.407	alternate	同款已选 panels（得分 47.106）
+mosaic-digit-7-6	panels	13	4	46.371	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-7-6	strips	14	4	45.565	alternate	同款已选 panels（得分 46.371）
+mosaic-digit-8-6	panels	11	4	40.077	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-8-6	strips	12	4	39.331	alternate	同款已选 panels（得分 40.077）
+mosaic-digit-9-6	panels	13	4	38.861	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-9-6	strips	14	4	38.166	alternate	同款已选 panels（得分 38.861）
+desk-phone-4x6-3	standard	6	4	78.644	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-phone-8x6-2	standard	8	3	78.174	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-phone-6x8-3	standard	11	5	77.878	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-phone-6x6-4	standard	11	6	75.547	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-cable-2-slots	standard	9	3	74.869	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-cable-3-slots	standard	17	5	72.397	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-cable-4-slots	standard	16	6	70.151	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-cable-5-slots	standard	24	8	67.304	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-pen-rest-4x6	standard	8	3	68.614	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-pen-rest-6x8	standard	10	4	66.895	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-pen-rest-8x6	standard	12	4	67.531	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-pen-cups-7x4-3-5	standard	35	10	60.107	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-pen-cups-10x6-2-4-6	standard	46	13	54.139	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-pen-cups-8x8-3-4-6	standard	45	12	55.153	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-tray-4x6	standard	15	4	56.387	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-tray-6x6	standard	9	3	67.899	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-tray-5x6	standard	19	6	68.504	selected	本款综合得分最高，同分按参数枚举顺序选首款
+desk-tray-6x8	standard	12	3	58.609	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-mini-4x4-h1	4x4-h1-t1-p0-c27	6	2	67.783	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-mini-4x4-h2	4x4-h2-t1-p0-c29-15	9	3	51.455	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-mini-4x4-h3	4x4-h3-t1-p0-c19-70-25	14	4	46.029	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-pencil-slot-4x8-h1	4x8-h1-t1-p0-c19-70-25	12	3	49.122	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-pencil-slot-4x8-h2	4x8-h2-t1-p0-c322-1-15	12	3	55.43	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-pencil-slot-4x8-h4	4x8-h4-t1-p0-c73-15	21	6	47.116	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-long-6x10-h1	6x10-h1-t1-p0-c322	10	3	56.752	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-long-6x10-h3	6x10-h3-t1-p0-c29-15-320	25	7	49.127	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-long-6x10-h4	6x10-h4-t1-p0-c19-70	25	8	44.411	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-plate-wall-4x4-h1	4x4-h1-t1-p1-c29-15-322	14	4	43.664	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-plate-wall-4x8-h2	4x8-h2-t1-p2-c322-15-73	28	7	27.126	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-plate-wall-6x10-h2	6x10-h2-t1-p2-c320-25-14	34	10	38.893	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-four-grid-8x8-h1	long-bond	13	4	52.286	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-four-grid-8x8-h1	short-bond	19	5	45.422	alternate	同款已选 long-bond（得分 52.286）
+box-four-grid-8x8-h2	long-bond	22	7	46.057	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-four-grid-8x8-h2	short-bond	34	9	36.786	alternate	同款已选 long-bond（得分 46.057）
+box-four-grid-8x8-h4	long-bond	40	13	44.605	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-four-grid-8x8-h4	short-bond	64	17		failed	piece_limit: 图纸共 64 件，件数上限为 60
+box-stepped-4x8-h1-3	long-bond	19	6	38.191	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-stepped-4x8-h1-3	short-bond	23	7	33.351	alternate	同款已选 long-bond（得分 38.191）
+box-stepped-6x8-h2-4	long-bond	26	8	38.222	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-stepped-6x8-h2-4	short-bond	35	11	30.732	alternate	同款已选 long-bond（得分 38.222）
+box-stepped-6x10-h3-5	long-bond	33	9	43.798	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-stepped-6x10-h3-5	short-bond	44	14	36.659	alternate	同款已选 long-bond（得分 43.798）
+base-podium-6x4	classic	10	5	49.47	alternate	同款已选 alternate（得分 50.959）
+base-podium-12x4	classic	13	6	45.352	alternate	同款已选 alternate（得分 45.567）
+base-bench-6x4	classic	12	7	44.261	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-bench-8x4	classic	13	7	45.513	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-stage-6x4	classic	14	8	40.744	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-stage-8x4	classic	18	8	34.667	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-window-6x4	classic	11	8	38.786	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-window-8x4	classic	15	8	34.472	alternate	同款已选 alternate（得分 37.197）
+base-tree-6x4	classic	10	8	48.029	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-tree-8x4	classic	16	8	38.652	selected	本款综合得分最高，同分按参数枚举顺序选首款
+display-steps-2p-2tier	ocean	4	3	74.42	selected	本款综合得分最高，同分按参数枚举顺序选首款
+display-steps-3p-3tier	ocean	7	4	69.625	selected	本款综合得分最高，同分按参数枚举顺序选首款
+display-steps-4p-2tier	ocean	6	3	73.413	selected	本款综合得分最高，同分按参数枚举顺序选首款
+display-steps-5p-3tier	ocean	9	4	68.451	selected	本款综合得分最高，同分按参数枚举顺序选首款
+display-cabinet-2x1	sky	28	10	62.741	selected	本款综合得分最高，同分按参数枚举顺序选首款
+display-cabinet-2x2	sky	52	19	48.412	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-podium-6x4	alternate	10	5	50.959	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-podium-12x4	alternate	13	6	45.567	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-bench-6x4	alternate	12	7	43.661	alternate	同款已选 classic（得分 44.261）
+base-bench-8x4	alternate	13	7	44.913	alternate	同款已选 classic（得分 45.513）
+base-stage-6x4	alternate	14	8	40.744	alternate	同款已选 classic（得分 40.744）
+base-stage-8x4	alternate	18	8	34.667	alternate	同款已选 classic（得分 34.667）
+base-window-6x4	alternate	11	8	38.37	alternate	同款已选 classic（得分 38.786）
+base-window-8x4	alternate	15	8	37.197	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-tree-6x4	alternate	10	8	47.174	alternate	同款已选 classic（得分 48.029）
+base-tree-8x4	alternate	16	8	36.652	alternate	同款已选 classic（得分 38.652）
+display-steps-2p-2tier	sunset	4	3	74.42	alternate	同款已选 ocean（得分 74.42）
+display-steps-3p-3tier	sunset	7	4	69.625	alternate	同款已选 ocean（得分 69.625）
+display-steps-4p-2tier	sunset	6	3	73.413	alternate	同款已选 ocean（得分 73.413）
+display-steps-5p-3tier	sunset	9	4	68.451	alternate	同款已选 ocean（得分 68.451）
+display-cabinet-2x1	wood	28	10	62.741	alternate	同款已选 sky（得分 62.741）
+display-cabinet-2x2	wood	52	19	48.412	alternate	同款已选 sky（得分 48.412）
+mini-duckling-seven	block	7	4	46.687	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mini-tortoise-eight	block	8	5	34.138	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mini-toadstool-five	block	5	5	43.255	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mini-car-six	block	6	4	40.791	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mini-rocket-eight	block	8	6	19.319	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mini-fir-six	block	6	6	28.115	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mini-dinghy-five	block	5	5	38.964	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mini-bench-four	block	4	3	46.359	selected	本款综合得分最高，同分按参数枚举顺序选首款
+giraffe-mvp	block	19	11	54.308	selected	本款综合得分最高，同分按参数枚举顺序选首款
+rabbit-mvp	block	15	8	55.226	selected	本款综合得分最高，同分按参数枚举顺序选首款
+dog-mvp	block	15	8	49.206	selected	本款综合得分最高，同分按参数枚举顺序选首款
+snail-mvp	block	18	9	50.013	selected	本款综合得分最高，同分按参数枚举顺序选首款
+elephant-mvp	block	16	6	51.271	selected	本款综合得分最高，同分按参数枚举顺序选首款
+turtle-mvp	block	14	5	54.754	selected	本款综合得分最高，同分按参数枚举顺序选首款
+plane-mvp	block	11	4	59.141	selected	本款综合得分最高，同分按参数枚举顺序选首款
+sailboat-mvp	block	15	8	48.386	selected	本款综合得分最高，同分按参数枚举顺序选首款
+submarine-mvp	block	12	7	51.521	selected	本款综合得分最高，同分按参数枚举顺序选首款
+rocket-mvp	block	11	8	51.43	selected	本款综合得分最高，同分按参数枚举顺序选首款

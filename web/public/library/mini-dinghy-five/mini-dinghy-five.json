@@ -1,0 +1,60 @@
+{
+ "id": "mini-dinghy-five",
+ "name": "小红帆",
+ "theme": "交通",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "mini-dinghy-five",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "口袋款",
+ "family": "mini-dinghy-five",
+ "size": "pocket",
+ "width": 6,
+ "depth": 2,
+ "maxPieces": 8,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "mini-dinghy-five/mini-dinghy-five.ldr",
+ "image": "mini-dinghy-five/mini-dinghy-five.png",
+ "csv": "mini-dinghy-five/mini-dinghy-five.csv",
+ "metadata": "mini-dinghy-five/mini-dinghy-five.json",
+ "recognition": "mvp23",
+ "pieces": 5,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "hull": {
+    "colourImportant": false
+   },
+   "deck": {
+    "colourImportant": false
+   },
+   "red-sail": {
+    "colourImportant": true
+   },
+   "flag": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "hull"
+   ],
+   [
+    "deck"
+   ],
+   [
+    "red-sail"
+   ],
+   [
+    "red-sail"
+   ],
+   [
+    "flag"
+   ]
+  ]
+ }
+}

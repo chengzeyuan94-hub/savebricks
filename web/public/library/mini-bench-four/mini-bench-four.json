@@ -1,0 +1,52 @@
+{
+ "id": "mini-bench-four",
+ "name": "公园长椅",
+ "theme": "家具",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "mini-bench-four",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "口袋款",
+ "family": "mini-bench-four",
+ "size": "pocket",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 8,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "mini-bench-four/mini-bench-four.ldr",
+ "image": "mini-bench-four/mini-bench-four.png",
+ "csv": "mini-bench-four/mini-bench-four.csv",
+ "metadata": "mini-bench-four/mini-bench-four.json",
+ "recognition": "mvp23",
+ "pieces": 4,
+ "steps": 3,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "feet": {
+    "colourImportant": false
+   },
+   "seat": {
+    "colourImportant": false
+   },
+   "backrest": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "feet",
+    "feet"
+   ],
+   [
+    "seat"
+   ],
+   [
+    "backrest"
+   ]
+  ]
+ }
+}

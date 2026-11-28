@@ -1,0 +1,75 @@
+{
+ "id": "rocket-mvp",
+ "name": "红翼飞天火箭",
+ "theme": "交通",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "rocket-mvp",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "方块造型",
+ "family": "rocket",
+ "size": "standard",
+ "width": 4,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "rocket"
+ },
+ "ldr": "rocket-mvp/rocket-mvp.ldr",
+ "image": "rocket-mvp/rocket-mvp.png",
+ "csv": "rocket-mvp/rocket-mvp.csv",
+ "metadata": "rocket-mvp/rocket-mvp.json",
+ "recognition": "mvp23",
+ "pieces": 11,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "red-fin": {
+    "colourImportant": true
+   },
+   "band": {
+    "colourImportant": true
+   },
+   "rocket-tip": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base",
+    "base"
+   ],
+   [
+    "body",
+    "red-fin",
+    "red-fin"
+   ],
+   [
+    "body"
+   ],
+   [
+    "band"
+   ],
+   [
+    "body"
+   ],
+   [
+    "rocket-tip"
+   ],
+   [
+    "rocket-tip"
+   ],
+   [
+    "rocket-tip"
+   ]
+  ]
+ }
+}

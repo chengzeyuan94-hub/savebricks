@@ -1,0 +1,79 @@
+{
+ "id": "mosaic-star-8",
+ "name": "星星杯垫",
+ "theme": "像素画",
+ "difficulty": 2,
+ "category": "mosaic",
+ "style": "star",
+ "size": "9x8",
+ "width": 9,
+ "depth": 8,
+ "family": "mosaic-star",
+ "variant": "panels",
+ "variantLabel": "9×8 凸点",
+ "series": "A",
+ "maxPieces": 76,
+ "colourImportant": true,
+ "anyColourPieces": 10,
+ "ldr": "mosaic-star-8/mosaic-star-8.ldr",
+ "image": "mosaic-star-8/mosaic-star-8.png",
+ "csv": "mosaic-star-8/mosaic-star-8.csv",
+ "metadata": "mosaic-star-8/mosaic-star-8.json",
+ "recognition": "mvp23",
+ "pieces": 27,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "backing": {
+    "colourImportant": false
+   },
+   "picture": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "backing",
+    "backing",
+    "backing",
+    "backing"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture"
+   ]
+  ]
+ }
+}

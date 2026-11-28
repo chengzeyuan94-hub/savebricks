@@ -1,0 +1,70 @@
+{
+ "id": "box-small-divider",
+ "name": "分格宝物盒",
+ "theme": "收纳盒",
+ "difficulty": 2,
+ "category": "box",
+ "size": "small",
+ "style": "divider",
+ "variant": "6x6-h2-t1-p0-c322-14-15",
+ "width": 6,
+ "depth": 6,
+ "layers": 2,
+ "wallThickness": 1,
+ "maxPieces": 30,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 3.2,
+  "height": 1.92
+ },
+ "ldr": "box-small-divider/box-small-divider.ldr",
+ "image": "box-small-divider/box-small-divider.png",
+ "csv": "box-small-divider/box-small-divider.csv",
+ "metadata": "box-small-divider/box-small-divider.json",
+ "family": "box-divider",
+ "variantLabel": "6×6 · 2 层",
+ "recognition": "mvp23",
+ "pieces": 14,
+ "steps": 5,
+ "待实物试拼": true,
+ "cavityNote": "宽和深按两侧内壁之间的距离计算，隔板占用部分空间。",
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "divider": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "divider"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "divider"
+   ]
+  ]
+ }
+}

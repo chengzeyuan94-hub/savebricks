@@ -1,0 +1,62 @@
+{
+ "id": "box-long-6x10-h1",
+ "name": "浅蓝长托盒",
+ "theme": "收纳盒",
+ "difficulty": 1,
+ "category": "box",
+ "size": "small",
+ "style": "solid",
+ "variant": "6x10-h1-t1-p0-c322",
+ "width": 6,
+ "depth": 10,
+ "layers": 1,
+ "wallThickness": 1,
+ "maxPieces": 30,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 6.4,
+  "height": 0.96
+ },
+ "family": "box-long",
+ "series": "C",
+ "variantLabel": "6×10 · 1 层",
+ "features": {
+  "plateWall": false
+ },
+ "ldr": "box-long-6x10-h1/box-long-6x10-h1.ldr",
+ "image": "box-long-6x10-h1/box-long-6x10-h1.png",
+ "csv": "box-long-6x10-h1/box-long-6x10-h1.csv",
+ "metadata": "box-long-6x10-h1/box-long-6x10-h1.json",
+ "recognition": "mvp23",
+ "pieces": 10,
+ "steps": 3,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall"
+   ]
+  ]
+ }
+}

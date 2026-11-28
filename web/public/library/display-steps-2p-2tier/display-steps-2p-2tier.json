@@ -1,0 +1,57 @@
+{
+ "id": "display-steps-2p-2tier",
+ "name": "双人小看台",
+ "theme": "桌面展示",
+ "difficulty": 1,
+ "category": "display",
+ "series": "D",
+ "family": "display-steps",
+ "style": "steps",
+ "size": "2人",
+ "variantLabel": "2 人 · 2 级",
+ "variant": "ocean",
+ "width": 4,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "figures": 2,
+  "tierCapacity": [
+   1,
+   1
+  ],
+  "loadVerification": "待验证"
+ },
+ "ldr": "display-steps-2p-2tier/display-steps-2p-2tier.ldr",
+ "image": "display-steps-2p-2tier/display-steps-2p-2tier.png",
+ "csv": "display-steps-2p-2tier/display-steps-2p-2tier.csv",
+ "metadata": "display-steps-2p-2tier/display-steps-2p-2tier.json",
+ "recognition": "mvp23",
+ "pieces": 4,
+ "steps": 3,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "display-deck": {
+    "colourImportant": false
+   },
+   "riser-1": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck"
+   ],
+   [
+    "display-deck",
+    "riser-1"
+   ],
+   [
+    "display-deck"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "id": "handful-canal-boat",
+ "name": "运河小轮船",
+ "theme": "交通",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "handful-canal-boat",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "小堆款",
+ "family": "handful-canal-boat",
+ "size": "handful",
+ "width": 6,
+ "depth": 2,
+ "maxPieces": 15,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "handful-canal-boat/handful-canal-boat.ldr",
+ "image": "handful-canal-boat/handful-canal-boat.png",
+ "csv": "handful-canal-boat/handful-canal-boat.csv",
+ "metadata": "handful-canal-boat/handful-canal-boat.json",
+ "recognition": "mvp23",
+ "pieces": 9,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "hull": {
+    "colourImportant": false
+   },
+   "deck": {
+    "colourImportant": false
+   },
+   "funnel": {
+    "colourImportant": false
+   },
+   "cabin": {
+    "colourImportant": false
+   },
+   "bench": {
+    "colourImportant": false
+   },
+   "roof": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "hull",
+    "hull"
+   ],
+   [
+    "deck",
+    "deck"
+   ],
+   [
+    "funnel",
+    "cabin",
+    "bench"
+   ],
+   [
+    "funnel",
+    "roof"
+   ]
+  ]
+ }
+}

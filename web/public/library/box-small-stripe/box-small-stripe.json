@@ -1,0 +1,77 @@
+{
+ "id": "box-small-stripe",
+ "name": "糖果条纹盒",
+ "theme": "收纳盒",
+ "difficulty": 2,
+ "category": "box",
+ "size": "small",
+ "style": "stripe",
+ "variant": "6x6-h2-t1-p1-c29-15-322",
+ "width": 6,
+ "depth": 6,
+ "layers": 2,
+ "wallThickness": 1,
+ "maxPieces": 30,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 3.2,
+  "height": 1.92
+ },
+ "ldr": "box-small-stripe/box-small-stripe.ldr",
+ "image": "box-small-stripe/box-small-stripe.png",
+ "csv": "box-small-stripe/box-small-stripe.csv",
+ "metadata": "box-small-stripe/box-small-stripe.json",
+ "family": "box-stripe",
+ "variantLabel": "6×6 · 2 层",
+ "recognition": "mvp23",
+ "pieces": 19,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "colour-29": {
+    "colourImportant": true
+   },
+   "colour-15": {
+    "colourImportant": true
+   },
+   "colour-322": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "colour-29",
+    "colour-29",
+    "colour-29",
+    "colour-29"
+   ],
+   [
+    "colour-15",
+    "colour-15",
+    "colour-15",
+    "colour-15"
+   ],
+   [
+    "colour-322",
+    "colour-322",
+    "colour-322",
+    "colour-322"
+   ],
+   [
+    "colour-29",
+    "colour-29",
+    "colour-29",
+    "colour-29"
+   ]
+  ]
+ }
+}

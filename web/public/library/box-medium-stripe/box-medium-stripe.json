@@ -1,0 +1,78 @@
+{
+ "id": "box-medium-stripe",
+ "name": "海浪条纹盒",
+ "theme": "收纳盒",
+ "difficulty": 2,
+ "category": "box",
+ "size": "medium",
+ "style": "stripe",
+ "variant": "6x8-h4-t1-p0-c1-322-15",
+ "width": 6,
+ "depth": 8,
+ "layers": 4,
+ "wallThickness": 1,
+ "maxPieces": 45,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 4.8,
+  "height": 3.84
+ },
+ "ldr": "box-medium-stripe/box-medium-stripe.ldr",
+ "image": "box-medium-stripe/box-medium-stripe.png",
+ "csv": "box-medium-stripe/box-medium-stripe.csv",
+ "metadata": "box-medium-stripe/box-medium-stripe.json",
+ "family": "box-stripe",
+ "variantLabel": "6×8 · 4 层",
+ "recognition": "mvp23",
+ "pieces": 20,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "colour-1": {
+    "colourImportant": true
+   },
+   "colour-322": {
+    "colourImportant": true
+   },
+   "colour-15": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "colour-1",
+    "colour-1",
+    "colour-1",
+    "colour-1"
+   ],
+   [
+    "colour-322",
+    "colour-322",
+    "colour-322",
+    "colour-322"
+   ],
+   [
+    "colour-15",
+    "colour-15",
+    "colour-15",
+    "colour-15"
+   ],
+   [
+    "colour-1",
+    "colour-1",
+    "colour-1",
+    "colour-1"
+   ]
+  ]
+ }
+}

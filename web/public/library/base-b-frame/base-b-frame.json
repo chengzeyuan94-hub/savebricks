@@ -1,0 +1,83 @@
+{
+ "id": "base-b-frame",
+ "name": "双人小相框冰箱贴底座",
+ "theme": "冰箱贴底座",
+ "difficulty": 1,
+ "category": "base",
+ "size": "B",
+ "style": "frame",
+ "variant": "2p-low-cool",
+ "figures": 2,
+ "width": 8,
+ "depth": 4,
+ "maxPieces": 20,
+ "wallDepth": 1,
+ "magnet": {
+  "face": "maxZ",
+  "x": 2,
+  "layer": 1,
+  "widthStuds": 3,
+  "heightPlates": 6,
+  "suggestion": "建议直径 10 毫米钕磁片，规格与粘接待验证",
+  "verification": "待验证"
+ },
+ "loadVerification": "待验证",
+ "ldr": "base-b-frame/base-b-frame.ldr",
+ "image": "base-b-frame/base-b-frame.png",
+ "csv": "base-b-frame/base-b-frame.csv",
+ "metadata": "base-b-frame/base-b-frame.json",
+ "family": "base-frame",
+ "variantLabel": "2 人 · 8×4",
+ "recognition": "mvp23",
+ "pieces": 12,
+ "steps": 7,
+ "待实物试拼": true,
+ "magnetLocation": "面对背墙外侧，从右往左数第 3–5 列，从底面向上数第 2–7 层板。",
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "deck-bridge": {
+    "colourImportant": false
+   },
+   "sill": {
+    "colourImportant": false
+   },
+   "frame": {
+    "colourImportant": false
+   },
+   "corners": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck",
+    "deck"
+   ],
+   [
+    "deck-bridge",
+    "sill"
+   ],
+   [
+    "sill"
+   ],
+   [
+    "frame",
+    "frame"
+   ],
+   [
+    "frame",
+    "frame"
+   ],
+   [
+    "frame"
+   ],
+   [
+    "corners",
+    "corners"
+   ]
+  ]
+ }
+}

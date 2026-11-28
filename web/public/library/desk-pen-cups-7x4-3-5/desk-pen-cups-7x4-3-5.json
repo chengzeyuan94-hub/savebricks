@@ -1,0 +1,123 @@
+{
+ "id": "desk-pen-cups-7x4-3-5",
+ "name": "蓝色双塔笔筒",
+ "theme": "桌面小物",
+ "difficulty": 3,
+ "category": "desk",
+ "size": "7x4",
+ "family": "desk-pen-cups",
+ "series": "B",
+ "style": "pen-cups",
+ "variant": "standard",
+ "variantLabel": "2 格 · 3/5 层",
+ "width": 7,
+ "depth": 4,
+ "maxPieces": 60,
+ "features": {
+  "cupCount": 2,
+  "cupX": [
+   1,
+   4
+  ],
+  "cupZ": [
+   1,
+   1
+  ],
+  "cupWidthsStuds": [
+   2,
+   2
+  ],
+  "cupDepthsStuds": [
+   2,
+   2
+  ],
+  "cupHeightsBricks": [
+   3,
+   5
+  ]
+ },
+ "ldr": "desk-pen-cups-7x4-3-5/desk-pen-cups-7x4-3-5.ldr",
+ "image": "desk-pen-cups-7x4-3-5/desk-pen-cups-7x4-3-5.png",
+ "csv": "desk-pen-cups-7x4-3-5/desk-pen-cups-7x4-3-5.csv",
+ "metadata": "desk-pen-cups-7x4-3-5/desk-pen-cups-7x4-3-5.json",
+ "recognition": "mvp23",
+ "pieces": 35,
+ "steps": 10,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "divider": {
+    "colourImportant": false
+   },
+   "rim-0": {
+    "colourImportant": false
+   },
+   "rim-1": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "divider",
+    "wall"
+   ],
+   [
+    "wall",
+    "divider",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "rim-0",
+    "rim-0",
+    "wall",
+    "rim-0"
+   ],
+   [
+    "rim-0",
+    "wall",
+    "rim-0",
+    "rim-0"
+   ],
+   [
+    "wall"
+   ],
+   [
+    "divider",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "rim-1",
+    "rim-1",
+    "rim-1",
+    "rim-1"
+   ]
+  ]
+ }
+}

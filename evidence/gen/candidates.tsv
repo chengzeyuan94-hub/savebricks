@@ -1,0 +1,111 @@
+图纸ID	参数组合	件数	步数	得分	结果	原因
+box-small-solid	6x6-h2-t1-p0-c73	11	3	82.833	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-small-solid	6x6-h2-t1-p1-c73	19	5	70.5	alternate	同款已选 6x6-h2-t1-p0-c73（得分 82.833）
+box-small-solid	6x6-h3-t1-p0-c73	15	4	76.667	alternate	同款已选 6x6-h2-t1-p0-c73（得分 82.833）
+box-small-solid	6x6-h3-t1-p1-c73	23	6	64.333	alternate	同款已选 6x6-h2-t1-p0-c73（得分 82.833）
+box-small-stripe	6x6-h2-t1-p1-c29-15-322	19	5	49.5	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-small-stripe	6x6-h2-t1-p2-c29-15-322	27	7	37.167	alternate	同款已选 6x6-h2-t1-p1-c29-15-322（得分 49.5）
+box-small-stripe	6x6-h3-t1-p1-c29-15-322	23	6	49.167	alternate	同款已选 6x6-h2-t1-p1-c29-15-322（得分 49.5）
+box-small-stripe	6x6-h3-t1-p3-c29-15-322	39	10		failed	piece_limit: 图纸共 39 件，件数上限为 30
+box-small-bond	6x6-h2-t1-p0-c19-70-25	15	5	54.833	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-small-bond	6x6-h2-t1-p1-c19-70-25	27	9	35.5	alternate	同款已选 6x6-h2-t1-p0-c19-70-25（得分 54.833）
+box-small-bond	6x6-h3-t1-p0-c19-70-25	21	7	51	alternate	同款已选 6x6-h2-t1-p0-c19-70-25（得分 54.833）
+box-small-bond	6x6-h3-t1-p1-c19-70-25	33	11		failed	piece_limit: 图纸共 33 件，件数上限为 30
+box-small-divider	6x6-h2-t1-p0-c322-14-15	14	5	51.339	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-small-divider	6x6-h2-t1-p1-c322-14-15	25	9	33.339	alternate	同款已选 6x6-h2-t1-p0-c322-14-15（得分 51.339）
+box-small-divider	6x6-h3-t1-p0-c322-14-15	19	7	48.352	alternate	同款已选 6x6-h2-t1-p0-c322-14-15（得分 51.339）
+box-small-divider	6x6-h3-t1-p1-c322-14-15	30	11	30.352	alternate	同款已选 6x6-h2-t1-p0-c322-14-15（得分 51.339）
+box-small-notch	6x6-h2-t1-p0-c29-15	12	4	51.141	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-small-notch	6x6-h2-t1-p1-c29-15	22	8	34.474	alternate	同款已选 6x6-h2-t1-p0-c29-15（得分 51.141）
+box-small-notch	6x6-h3-t1-p0-c29-15	16	5	49.567	alternate	同款已选 6x6-h2-t1-p0-c29-15（得分 51.141）
+box-small-notch	6x6-h3-t1-p1-c29-15	26	9	32.9	alternate	同款已选 6x6-h2-t1-p0-c29-15（得分 51.141）
+box-medium-solid	6x8-h4-t1-p0-c322	20	5	79.444	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-medium-solid	6x8-h4-t1-p1-c322	28	7	71.222	alternate	同款已选 6x8-h4-t1-p0-c322（得分 79.444）
+box-medium-solid	6x8-h5-t1-p0-c322	24	6	75.333	alternate	同款已选 6x8-h4-t1-p0-c322（得分 79.444）
+box-medium-solid	6x8-h5-t1-p1-c322	32	8	67.111	alternate	同款已选 6x8-h4-t1-p0-c322（得分 79.444）
+box-medium-stripe	6x8-h4-t1-p0-c1-322-15	20	5	53.778	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-medium-stripe	6x8-h4-t1-p1-c1-322-15	28	7	45.556	alternate	同款已选 6x8-h4-t1-p0-c1-322-15（得分 53.778）
+box-medium-stripe	6x8-h5-t1-p0-c1-322-15	24	6	53.373	alternate	同款已选 6x8-h4-t1-p0-c1-322-15（得分 53.778）
+box-medium-stripe	6x8-h5-t1-p1-c1-322-15	32	8	45.15	alternate	同款已选 6x8-h4-t1-p0-c1-322-15（得分 53.778）
+box-medium-bond	6x8-h4-t1-p0-c320-19-25	36	9	42	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-medium-bond	6x8-h4-t1-p1-c320-19-25	50	13		failed	piece_limit: 图纸共 50 件，件数上限为 45
+box-medium-bond	6x8-h5-t1-p0-c320-19-25	42	11	39.261	alternate	同款已选 6x8-h4-t1-p0-c320-19-25（得分 42）
+box-medium-bond	6x8-h5-t1-p1-c320-19-25	56	15		failed	piece_limit: 图纸共 56 件，件数上限为 45
+box-medium-divider	6x8-h4-t1-p0-c73-15-25	26	9	50.121	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-medium-divider	6x8-h4-t1-p1-c73-15-25	37	13	38.121	alternate	同款已选 6x8-h4-t1-p0-c73-15-25（得分 50.121）
+box-medium-divider	6x8-h5-t1-p0-c73-15-25	32	11	47.068	alternate	同款已选 6x8-h4-t1-p0-c73-15-25（得分 50.121）
+box-medium-divider	6x8-h5-t1-p1-c73-15-25	43	15	35.068	alternate	同款已选 6x8-h4-t1-p0-c73-15-25（得分 50.121）
+box-medium-notch	6x8-h4-t1-p0-c27-19	21	6	53.875	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-medium-notch	6x8-h4-t1-p1-c27-19	31	10	42.764	alternate	同款已选 6x8-h4-t1-p0-c27-19（得分 53.875）
+box-medium-notch	6x8-h5-t1-p0-c27-19	25	7	52.837	alternate	同款已选 6x8-h4-t1-p0-c27-19（得分 53.875）
+box-medium-notch	6x8-h5-t1-p1-c27-19	35	11	41.726	alternate	同款已选 6x8-h4-t1-p0-c27-19（得分 53.875）
+box-large-solid	6x6-h8-t1-p0-c27	35	9	72.917	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-large-solid	6x6-h8-t1-p1-c27	43	11	66.75	alternate	同款已选 6x6-h8-t1-p0-c27（得分 72.917）
+box-large-solid	6x6-h9-t1-p0-c27	39	10	69.833	alternate	同款已选 6x6-h8-t1-p0-c27（得分 72.917）
+box-large-solid	6x6-h9-t1-p1-c27	47	12	63.667	alternate	同款已选 6x6-h8-t1-p0-c27（得分 72.917）
+box-large-solid	6x6-h10-t1-p0-c27	43	11	66.75	alternate	同款已选 6x6-h8-t1-p0-c27（得分 72.917）
+box-large-solid	6x6-h10-t1-p1-c27	51	13	60.583	alternate	同款已选 6x6-h8-t1-p0-c27（得分 72.917）
+box-large-stripe	6x6-h8-t1-p0-c320-25-14-27-322-73	35	9	49.583	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-large-stripe	6x6-h8-t1-p1-c320-25-14-27-322-73	43	11	43.417	alternate	同款已选 6x6-h8-t1-p0-c320-25-14-27-322-73（得分 49.583）
+box-large-stripe	6x6-h9-t1-p0-c320-25-14-27-322-73	39	10	48.688	alternate	同款已选 6x6-h8-t1-p0-c320-25-14-27-322-73（得分 49.583）
+box-large-stripe	6x6-h9-t1-p1-c320-25-14-27-322-73	47	12	42.521	alternate	同款已选 6x6-h8-t1-p0-c320-25-14-27-322-73（得分 49.583）
+box-large-stripe	6x6-h10-t1-p0-c320-25-14-27-322-73	43	11	47.379	alternate	同款已选 6x6-h8-t1-p0-c320-25-14-27-322-73（得分 49.583）
+box-large-stripe	6x6-h10-t1-p1-c320-25-14-27-322-73	51	13	41.212	alternate	同款已选 6x6-h8-t1-p0-c320-25-14-27-322-73（得分 49.583）
+box-large-bond	6x6-h8-t1-p0-c320-25-19	51	17	33.917	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-large-bond	6x6-h8-t1-p1-c320-25-19	63	21		failed	piece_limit: 图纸共 63 件，件数上限为 60
+box-large-bond	6x6-h9-t1-p0-c320-25-19	57	19	31.271	alternate	同款已选 6x6-h8-t1-p0-c320-25-19（得分 33.917）
+box-large-bond	6x6-h9-t1-p1-c320-25-19	69	23		failed	piece_limit: 图纸共 69 件，件数上限为 60
+box-large-bond	6x6-h10-t1-p0-c320-25-19	63	21		failed	piece_limit: 图纸共 63 件，件数上限为 60
+box-large-bond	6x6-h10-t1-p1-c320-25-19	75	25		failed	piece_limit: 图纸共 75 件，件数上限为 60
+box-large-divider	6x6-h8-t1-p0-c1-322-14	47	17	39.155	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-large-divider	6x6-h8-t1-p1-c1-322-14	58	21	30.155	alternate	同款已选 6x6-h8-t1-p0-c1-322-14（得分 39.155）
+box-large-divider	6x6-h9-t1-p0-c1-322-14	52	19	36.924	alternate	同款已选 6x6-h8-t1-p0-c1-322-14（得分 39.155）
+box-large-divider	6x6-h9-t1-p1-c1-322-14	63	23		failed	piece_limit: 图纸共 63 件，件数上限为 60
+box-large-divider	6x6-h10-t1-p0-c1-322-14	58	21	33.658	alternate	同款已选 6x6-h8-t1-p0-c1-322-14（得分 39.155）
+box-large-divider	6x6-h10-t1-p1-c1-322-14	69	25		failed	piece_limit: 图纸共 69 件，件数上限为 60
+box-large-notch	6x6-h8-t1-p0-c19-70	36	10	47.578	selected	本款综合得分最高，同分按参数枚举顺序选首款
+box-large-notch	6x6-h8-t1-p1-c19-70	46	14	39.244	alternate	同款已选 6x6-h8-t1-p0-c19-70（得分 47.578）
+box-large-notch	6x6-h9-t1-p0-c19-70	40	11	46.239	alternate	同款已选 6x6-h8-t1-p0-c19-70（得分 47.578）
+box-large-notch	6x6-h9-t1-p1-c19-70	50	15	37.906	alternate	同款已选 6x6-h8-t1-p0-c19-70（得分 47.578）
+box-large-notch	6x6-h10-t1-p0-c19-70	44	12	44.967	alternate	同款已选 6x6-h8-t1-p0-c19-70（得分 47.578）
+box-large-notch	6x6-h10-t1-p1-c19-70	54	16	36.633	alternate	同款已选 6x6-h8-t1-p0-c19-70（得分 47.578）
+base-a-arch	1p-low-warm	13	7	65.25	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-a-arch	1p-low-cool	13	7	65.25	alternate	同款已选 1p-low-warm（得分 65.25）
+base-a-arch	1p-tall-warm	15	8	60	alternate	同款已选 1p-low-warm（得分 65.25）
+base-a-arch	1p-tall-cool	15	8	60	alternate	同款已选 1p-low-warm（得分 65.25）
+base-b-arch	2p-low-warm	14	7	63.25	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-b-arch	2p-low-cool	14	7	63.25	alternate	同款已选 2p-low-warm（得分 63.25）
+base-b-arch	2p-tall-warm	16	8	58	alternate	同款已选 2p-low-warm（得分 63.25）
+base-b-arch	2p-tall-cool	16	8	58	alternate	同款已选 2p-low-warm（得分 63.25）
+base-a-garden	1p-low-warm	16	9	49.34	alternate	同款已选 1p-low-cool（得分 50.006）
+base-a-garden	1p-low-cool	16	9	50.006	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-a-garden	1p-tall-warm	16	9	49.34	alternate	同款已选 1p-low-cool（得分 50.006）
+base-a-garden	1p-tall-cool	16	9	50.006	alternate	同款已选 1p-low-cool（得分 50.006）
+base-b-garden	2p-low-warm	19	10	42.341	alternate	同款已选 2p-low-cool（得分 43.007）
+base-b-garden	2p-low-cool	19	10	43.007	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-b-garden	2p-tall-warm	19	10	42.341	alternate	同款已选 2p-low-cool（得分 43.007）
+base-b-garden	2p-tall-cool	19	10	43.007	alternate	同款已选 2p-low-cool（得分 43.007）
+base-a-stairs	1p-low-warm	6	4	72.5	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-a-stairs	1p-low-cool	6	4	72.5	alternate	同款已选 1p-low-warm（得分 72.5）
+base-a-stairs	1p-tall-warm	9	5	61.029	alternate	同款已选 1p-low-warm（得分 72.5）
+base-a-stairs	1p-tall-cool	9	5	61.029	alternate	同款已选 1p-low-warm（得分 72.5）
+base-b-stairs	3p-low-warm	8	4	72.329	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-b-stairs	3p-low-cool	8	4	72.329	alternate	同款已选 3p-low-warm（得分 72.329）
+base-b-stairs	3p-tall-warm	11	5	62.865	alternate	同款已选 3p-low-warm（得分 72.329）
+base-b-stairs	3p-tall-cool	11	5	62.865	alternate	同款已选 3p-low-warm（得分 72.329）
+base-a-frame	1p-low-warm	10	7	52.9	alternate	同款已选 1p-low-cool（得分 56.167）
+base-a-frame	1p-low-cool	10	7	56.167	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-a-frame	1p-tall-warm	12	8	49.533	alternate	同款已选 1p-low-cool（得分 56.167）
+base-a-frame	1p-tall-cool	12	8	52.2	alternate	同款已选 1p-low-cool（得分 56.167）
+base-b-frame	2p-low-warm	11	7	51.78	alternate	同款已选 2p-low-cool（得分 55.047）
+base-b-frame	2p-low-cool	11	7	55.047	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-b-frame	2p-tall-warm	13	8	48.729	alternate	同款已选 2p-low-cool（得分 55.047）
+base-b-frame	2p-tall-cool	13	8	51.996	alternate	同款已选 2p-low-cool（得分 55.047）
+base-a-eaves	1p-low-warm	8	6	59.732	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-a-eaves	1p-low-cool	8	6	53.491	alternate	同款已选 1p-low-warm（得分 59.732）
+base-a-eaves	1p-tall-warm	8	6	59.583	alternate	同款已选 1p-low-warm（得分 59.732）
+base-a-eaves	1p-tall-cool	8	6	54.1	alternate	同款已选 1p-low-warm（得分 59.732）
+base-b-eaves	2p-low-warm	10	6	55.987	selected	本款综合得分最高，同分按参数枚举顺序选首款
+base-b-eaves	2p-low-cool	10	6	55.032	alternate	同款已选 2p-low-warm（得分 55.987）
+base-b-eaves	2p-tall-warm	10	6	55.758	alternate	同款已选 2p-low-warm（得分 55.987）
+base-b-eaves	2p-tall-cool	10	6	55.426	alternate	同款已选 2p-low-warm（得分 55.987）

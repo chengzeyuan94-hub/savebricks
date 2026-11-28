@@ -1,0 +1,71 @@
+{
+ "id": "handful-fruit-stall",
+ "name": "彩棚水果摊",
+ "theme": "建筑",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "handful-fruit-stall",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "小堆款",
+ "family": "handful-fruit-stall",
+ "size": "handful",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 15,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "handful-fruit-stall/handful-fruit-stall.ldr",
+ "image": "handful-fruit-stall/handful-fruit-stall.png",
+ "csv": "handful-fruit-stall/handful-fruit-stall.csv",
+ "metadata": "handful-fruit-stall/handful-fruit-stall.json",
+ "recognition": "mvp23",
+ "pieces": 11,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "counter": {
+    "colourImportant": false
+   },
+   "post": {
+    "colourImportant": false
+   },
+   "fruit": {
+    "colourImportant": true
+   },
+   "awning-pattern": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "counter",
+    "counter"
+   ],
+   [
+    "counter",
+    "post",
+    "post"
+   ],
+   [
+    "fruit",
+    "fruit"
+   ],
+   [
+    "awning-pattern"
+   ],
+   [
+    "awning-pattern",
+    "awning-pattern"
+   ]
+  ]
+ }
+}

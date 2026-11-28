@@ -1,0 +1,92 @@
+{
+ "id": "giraffe-mvp",
+ "name": "花斑长颈鹿",
+ "theme": "动物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "giraffe-mvp",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "方块造型",
+ "family": "giraffe",
+ "size": "standard",
+ "width": 5,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "giraffe"
+ },
+ "ldr": "giraffe-mvp/giraffe-mvp.ldr",
+ "image": "giraffe-mvp/giraffe-mvp.png",
+ "csv": "giraffe-mvp/giraffe-mvp.csv",
+ "metadata": "giraffe-mvp/giraffe-mvp.json",
+ "recognition": "mvp23",
+ "pieces": 19,
+ "steps": 11,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "hoof": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "spot": {
+    "colourImportant": true
+   },
+   "muzzle": {
+    "colourImportant": false
+   },
+   "eye": {
+    "colourImportant": true
+   },
+   "horn": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "hoof",
+    "hoof"
+   ],
+   [
+    "body",
+    "body"
+   ],
+   [
+    "body",
+    "body"
+   ],
+   [
+    "body"
+   ],
+   [
+    "body",
+    "spot",
+    "spot"
+   ],
+   [
+    "spot"
+   ],
+   [
+    "body"
+   ],
+   [
+    "body"
+   ],
+   [
+    "muzzle"
+   ],
+   [
+    "eye",
+    "body",
+    "eye"
+   ],
+   [
+    "horn",
+    "horn"
+   ]
+  ]
+ }
+}

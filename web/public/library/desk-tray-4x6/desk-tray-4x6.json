@@ -1,0 +1,69 @@
+{
+ "id": "desk-tray-4x6",
+ "name": "海风零钱盘",
+ "theme": "桌面小物",
+ "difficulty": 2,
+ "category": "desk",
+ "size": "4x6",
+ "family": "desk-tray",
+ "series": "B",
+ "style": "tray",
+ "variant": "standard",
+ "variantLabel": "4×6 · 一砖高",
+ "width": 4,
+ "depth": 6,
+ "maxPieces": 60,
+ "features": {
+  "wallHeightPlates": 3,
+  "plateWall": true
+ },
+ "ldr": "desk-tray-4x6/desk-tray-4x6.ldr",
+ "image": "desk-tray-4x6/desk-tray-4x6.png",
+ "csv": "desk-tray-4x6/desk-tray-4x6.csv",
+ "metadata": "desk-tray-4x6/desk-tray-4x6.json",
+ "recognition": "mvp23",
+ "pieces": 15,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "colour-322": {
+    "colourImportant": true
+   },
+   "colour-15": {
+    "colourImportant": true
+   },
+   "colour-73": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "colour-322",
+    "colour-322",
+    "colour-322",
+    "colour-322"
+   ],
+   [
+    "colour-15",
+    "colour-15",
+    "colour-15",
+    "colour-15"
+   ],
+   [
+    "colour-73",
+    "colour-73",
+    "colour-73",
+    "colour-73"
+   ]
+  ]
+ }
+}

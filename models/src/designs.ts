@@ -628,3 +628,156 @@ add("t-rex", "霸王龙", "动物", [
   reg("teeth", [p("P12", W, 0, 1, 15, "z")]),
   reg("eye", [p("R11", K, 1, 1, 19), p("R11", K, 1, 2, 19)]),
 ]);
+
+// The prototype builder retains its 8–40-piece policy. The expansion publisher includes
+// its own 4–8-piece pocket range while using the same placement helpers and auto-stepper.
+export const expansionDesigns: Design[] = [];
+const addExpansion = (id: string, name: string, theme: string, pieces: ReturnType<typeof p>[]) =>
+  expansionDesigns.push({ id, name, theme, pieces });
+
+// Pocket-sized originals. Each sculpture has an identifiable silhouette in 4–8 rectangular pieces.
+addExpansion("mini-duckling-seven", "池塘小鸭", "动物", [
+  p("B23", Y, 0, 0, 0), p("P22", O, -1, 0, 3), p("P12", Y, 1, 0, 3, "z"), p("P12", Y, 2, 0, 3, "z"),
+  p("B22", Y, 0, 0, 4), p("P11", K, 0, 0, 7), p("P11", K, 0, 1, 7),
+]);
+addExpansion("mini-tortoise-eight", "草地龟宝宝", "动物", [
+  p("P14", LI, 0, 0, 0, "z"), p("P14", LI, 3, 0, 0, "z"), p("P24", LI, 0, 1, 1),
+  p("P22", LI, -1, 1, 2), p("B12", LI, -1, 1, 3, "z"), p("P11", K, -1, 1, 6),
+  p("B22", G, 1, 1, 2), p("P12", G, 2, 1, 5, "z"),
+]);
+addExpansion("mini-toadstool-five", "红伞小蘑菇", "植物", [
+  p("P22", G, 0, 0, 0), p("B12", TN, 0, 0, 1, "z"), p("P23", R, -1, 0, 4),
+  p("P22", R, 0, 0, 5), p("P11", W, 0, 0, 6),
+]);
+addExpansion("mini-car-six", "口袋小汽车", "交通", [
+  p("B12", K, 0, 0, 0, "z"), p("B12", K, 3, 0, 0, "z"), p("P24", R, 0, 0, 3),
+  p("B12", AZ, 1, 0, 4, "z"), p("B12", R, 2, 0, 4, "z"), p("P22", R, 1, 0, 7),
+]);
+addExpansion("mini-rocket-eight", "口袋小火箭", "交通", [
+  p("P24", R, 0, 0, 0), p("B22", W, 1, 0, 1), p("B12", R, 0, 0, 1, "z"), p("B12", R, 3, 0, 1, "z"),
+  p("P22", AZ, 1, 0, 4), p("B22", W, 1, 0, 5), p("P12", R, 1, 0, 8, "z"), p("B11", R, 1, 0, 9),
+]);
+addExpansion("mini-fir-six", "小小松树", "植物", [
+  p("P22", TN, 0, 0, 0), p("B12", BR, 0, 0, 1, "z"), p("P24", G, -1, 0, 4),
+  p("P22", LI, 0, 0, 5), p("B12", G, 0, 0, 6, "z"), p("P11", LI, 0, 0, 9),
+]);
+addExpansion("mini-dinghy-five", "小红帆", "交通", [
+  p("P26", BL, 0, 0, 0), p("P24", W, 1, 0, 1), p("B13", R, 1, 1, 2),
+  p("B12", R, 2, 1, 5), p("B11", Y, 3, 1, 8),
+]);
+addExpansion("mini-bench-four", "公园长椅", "家具", [
+  p("B12", DG, 0, 0, 0, "z"), p("B12", DG, 3, 0, 0, "z"), p("P24", TN, 0, 0, 3), p("B14", BR, 0, 1, 4),
+]);
+
+// Rectangular reconstructions of silhouettes in the original review sheets. The muzzle,
+// ears, feet, windows, fins or sail are built into the geometry from bottom to top.
+addExpansion("giraffe-mvp", "花斑长颈鹿", "动物", [
+  p("P12", BR, 0, 0, 0, "z"), p("P12", BR, 3, 0, 0, "z"),
+  p("B12", Y, 0, 0, 1, "z"), p("B12", Y, 3, 0, 1, "z"),
+  p("B12", Y, 0, 0, 4, "z"), p("B12", Y, 3, 0, 4, "z"), p("B24", Y, 0, 0, 7),
+  p("B12", Y, 0, 0, 10, "z"), p("P12", BR, 0, 0, 13, "z"), p("B12", Y, 0, 0, 14, "z"),
+  p("B12", Y, 0, 0, 17, "z"), p("P22", TN, -1, 0, 20), p("B12", Y, 0, 0, 21, "z"),
+  p("P11", K, -1, 0, 21), p("P11", K, -1, 1, 21), p("P11", BR, 0, 0, 24), p("P11", BR, 0, 1, 24),
+  p("P11", BR, 2, 0, 10), p("P11", BR, 3, 1, 10),
+]);
+addExpansion("rabbit-mvp", "长耳白兔", "动物", [
+  p("P24", W, 0, 0, 0, "z"), p("P24", W, 2, 0, 0, "z"), p("B24", W, 0, 1, 1),
+  p("P22", W, 1, 3, 1), p("B22", W, 1, 1, 4), p("B24", W, 0, 1, 7),
+  p("B11", W, 0, 2, 10), p("B11", W, 3, 2, 10), p("B11", W, 0, 2, 13), p("B11", W, 3, 2, 13),
+  p("P11", PK, 0, 2, 16), p("P11", PK, 3, 2, 16), p("P11", K, 0, 1, 10), p("P11", K, 3, 1, 10),
+  p("P12", PK, 1, 1, 10),
+]);
+addExpansion("dog-mvp", "垂耳小狗", "动物", [
+  p("B12", TN, 0, 0, 0, "z"), p("B12", TN, 4, 0, 0, "z"), p("B26", TN, 0, 0, 3),
+  p("B12", BR, 5, 0, 6, "z"), p("P12", W, 5, 0, 9, "z"),
+  p("P22", R, 0, 0, 6), p("P23", TN, -1, 0, 7), p("B22", TN, 0, 0, 8), p("P12", K, -1, 0, 8, "z"),
+  p("P24", TN, 0, -1, 11, "z"), p("B22", TN, 0, 0, 12), p("P11", BR, 1, -1, 12),
+  p("P11", BR, 1, 2, 12), p("P11", K, 0, -1, 12), p("P11", K, 0, 2, 12),
+]);
+addExpansion("snail-mvp", "背着花壳的蜗牛", "动物", [
+  p("P28", LI, 0, 0, 0), p("P14", LI, 0, -1, 1, "z"), p("B11", LI, 0, -1, 2), p("B11", LI, 0, 2, 2),
+  p("P11", K, 0, -1, 5), p("P11", K, 0, 2, 5),
+  p("B26", O, 1, 0, 1), p("B22", O, 1, 0, 4), p("B23", Y, 3, 0, 4), p("B12", O, 6, 0, 4, "z"),
+  p("P26", Y, 1, 0, 7), p("B12", O, 1, 0, 8, "z"), p("B12", Y, 2, 0, 8, "z"),
+  p("B22", O, 3, 0, 8), p("B12", Y, 5, 0, 8, "z"), p("B12", O, 6, 0, 8, "z"),
+  p("B24", O, 2, 0, 11), p("P22", O, 3, 0, 14),
+]);
+addExpansion("elephant-mvp", "长鼻大象", "动物", [
+  p("B22", LG, 1, 0, 0), p("B22", LG, 5, 0, 0), p("B23", DG, -4, 0, 0), p("B12", LG, -3, 0, 3, "z"),
+  p("B26", LG, 1, 0, 3), p("P26", LG, -3, 0, 6), p("B12", LG, -3, 0, 7, "z"),
+  p("B24", LG, 3, 0, 6), p("B22", LG, 1, 0, 7), p("P24", LG, -1, -1, 7, "z"),
+  p("B22", LG, -1, 0, 8), p("B12", DG, -1, -1, 8), p("B12", DG, -1, 2, 8),
+  p("B12", LG, -2, 0, 7, "z"), p("P11", K, -2, 0, 10), p("P11", K, -2, 1, 10),
+]);
+addExpansion("turtle-mvp", "花纹龟壳", "动物", [
+  p("B11", LI, 0, 0, 0), p("B11", LI, 3, 0, 0), p("B11", LI, 0, 3, 0), p("B11", LI, 3, 3, 0),
+  p("P24", LI, 0, 0, 3, "z"), p("P24", LI, 2, 0, 3, "z"), p("P26", LI, 1, -2, 4, "z"),
+  p("P14", G, 0, 0, 4, "z"), p("P14", G, 3, 0, 4, "z"), p("B24", G, 1, 0, 5, "z"),
+  p("P22", LI, 1, 1, 8), p("B12", LI, 1, -2, 5), p("P11", K, 1, -2, 8), p("P11", K, 2, -2, 8),
+]);
+addExpansion("plane-mvp", "蓝翼小飞机", "交通", [
+  p("P26", W, 0, 0, 0), p("P28", MB, 1, -3, 1, "z"), p("P12", AZ, 0, 0, 1, "z"), p("P14", MB, 5, -1, 1, "z"),
+  p("B12", AZ, 0, 0, 2, "z"), p("B22", W, 1, 0, 2), p("P22", BL, 3, 0, 1), p("B12", R, 5, 0, 2, "z"),
+  p("P12", AZ, 1, 0, 5, "z"), p("P12", BL, 1, -2, 2), p("P12", BL, 1, 3, 2),
+]);
+addExpansion("sailboat-mvp", "迎风大三角帆", "交通", [
+  p("P28", BL, 0, 0, 0), p("B26", TN, 1, 0, 1), p("P12", BL, 0, 0, 1, "z"), p("P12", BL, 7, 0, 1, "z"),
+  p("P18", W, 0, 0, 4), p("P18", W, 0, 1, 4),
+  p("B11", BR, 2, 1, 5), p("B14", W, 3, 1, 5), p("B11", BR, 2, 1, 8), p("B13", W, 3, 1, 8),
+  p("B11", BR, 2, 1, 11), p("B12", W, 3, 1, 11), p("B11", BR, 2, 1, 14), p("B11", W, 3, 1, 14),
+  p("P13", R, 2, 1, 17),
+]);
+addExpansion("submarine-mvp", "黄潜水艇", "交通", [
+  p("P28", DG, 0, 0, 0), p("B26", Y, 1, 0, 1), p("P12", Y, 0, 0, 1, "z"), p("P12", Y, 7, 0, 1, "z"),
+  p("P26", Y, 1, 0, 4), p("B12", AZ, 2, 0, 5, "z"), p("B12", Y, 3, 0, 5, "z"), p("B12", AZ, 4, 0, 5, "z"),
+  p("P26", Y, 1, 0, 8), p("B12", LG, 3, 0, 9), p("P13", DG, 3, 0, 12), p("B12", Y, 7, 0, 2, "z"),
+]);
+addExpansion("rocket-mvp", "红翼飞天火箭", "交通", [
+  p("P24", DG, 0, 0, 0), p("P24", DG, 0, 2, 0), p("B24", W, 1, 0, 1, "z"),
+  p("B12", R, 0, 1, 1, "z"), p("B12", R, 3, 1, 1, "z"),
+  p("B22", W, 1, 1, 4), p("P22", BL, 1, 1, 7), p("B22", W, 1, 1, 8),
+  p("P22", R, 1, 1, 11), p("B12", R, 1, 1, 12), p("P11", R, 1, 1, 15),
+]);
+
+// Miniatures for mixed bricks and plates, each built from 9–15 parts.
+export const handfulDesigns: Design[] = [
+  { id: "handful-armchair", name: "扶手软沙发", theme: "家具", pieces: [
+    p("B12", BR, 0, 0, 0, "z"), p("B22", BR, 2, 0, 0),
+    p("P24", LI, 0, 0, 3), p("P22", G, 1, 0, 4), p("P12", LI, 0, 0, 4, "z"),
+    p("P12", LI, 3, 0, 4, "z"), p("B14", G, 0, 1, 5),
+    p("P11", Y, 0, 0, 5), p("P11", Y, 3, 0, 5),
+  ] },
+  { id: "handful-goal", name: "草地小球门", theme: "玩具", pieces: [
+    p("P23", LI, 0, 0, 0, "z"), p("P22", LI, 3, 0, 0),
+    p("P14", G, 0, 1, 1), p("B11", W, 0, 1, 2), p("B11", W, 3, 1, 2),
+    p("P14", W, 0, 1, 5), p("P12", R, 1, 1, 6), p("P11", Y, 1, 0, 1), p("P12", G, 3, 0, 1),
+  ] },
+  { id: "handful-canal-boat", name: "运河小轮船", theme: "交通", pieces: [
+    p("P24", BL, 0, 0, 0), p("P22", BL, 4, 0, 0), p("P16", W, 0, 0, 1),
+    p("P14", W, 1, 1, 1), p("B22", W, 2, 0, 2), p("P23", AZ, 2, 0, 5),
+    p("B11", K, 0, 0, 2), p("P11", R, 0, 0, 5), p("P12", TN, 4, 0, 2),
+  ] },
+  { id: "handful-piano", name: "玩偶小钢琴", theme: "家具", pieces: [
+    p("B12", BR, 0, 0, 0, "z"), p("B22", BR, 2, 0, 0),
+    p("P24", K, 0, 0, 3), p("P14", W, 0, 0, 4), p("B14", K, 0, 1, 4),
+    p("P12", TN, 1, 1, 7), p("P13", W, 0, 1, 8), p("P11", K, 1, 0, 5), p("P11", K, 3, 0, 5),
+  ] },
+  { id: "handful-desk-lamp", name: "弯脖小台灯", theme: "家具", pieces: [
+    p("P23", MB, 0, 0, 0), p("P22", AZ, 0, 0, 1), p("B12", MB, 0, 0, 2, "z"),
+    p("B12", AZ, 0, 0, 5, "z"), p("B12", MB, 0, 0, 8, "z"), p("P23", MB, 0, 0, 11),
+    p("P12", Y, 1, 1, 12), p("P12", W, 1, 0, 12), p("P22", Y, 1, 0, 13), p("P11", O, 2, 0, 1),
+  ] },
+  { id: "handful-fruit-stall", name: "彩棚水果摊", theme: "建筑", pieces: [
+    p("P24", TN, 0, 0, 0), p("B12", O, 0, 0, 1, "z"), p("B12", O, 3, 0, 1, "z"),
+    p("B11", BR, 0, 1, 4), p("B11", BR, 3, 1, 4), p("P14", R, 0, 1, 7),
+    p("P22", W, 0, 0, 8), p("P22", R, 2, 0, 8), p("P14", TN, 0, 0, 4),
+    p("P12", Y, 1, 0, 5), p("P11", R, 3, 0, 5),
+  ] },
+  { id: "handful-castle-gate", name: "小城堡门楼", theme: "建筑", pieces: [
+    p("P24", TN, 0, 0, 0), p("B12", LG, 0, 0, 1, "z"), p("B12", LG, 3, 0, 1, "z"),
+    p("B12", LG, 0, 0, 4, "z"), p("B12", LG, 3, 0, 4, "z"), p("B24", LG, 0, 0, 7),
+    p("P24", DG, 0, -1, 10), p("P24", DG, 0, 1, 10),
+    p("B11", LG, 0, -1, 11), p("B11", LG, 3, -1, 11),
+    p("B11", LG, 0, 2, 11), p("B11", LG, 3, 2, 11),
+  ] },
+];

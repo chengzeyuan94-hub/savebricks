@@ -1,0 +1,74 @@
+{
+ "id": "box-plate-wall-4x4-h1",
+ "name": "糖果板叠小碟",
+ "theme": "收纳盒",
+ "difficulty": 2,
+ "category": "box",
+ "size": "small",
+ "style": "stripe",
+ "variant": "4x4-h1-t1-p1-c29-15-322",
+ "width": 4,
+ "depth": 4,
+ "layers": 1,
+ "wallThickness": 1,
+ "maxPieces": 30,
+ "cavityCm": {
+  "width": 1.6,
+  "depth": 1.6,
+  "height": 0.96
+ },
+ "family": "box-plate-wall",
+ "series": "C",
+ "variantLabel": "4×4 · 全薄板",
+ "features": {
+  "plateWall": true
+ },
+ "ldr": "box-plate-wall-4x4-h1/box-plate-wall-4x4-h1.ldr",
+ "image": "box-plate-wall-4x4-h1/box-plate-wall-4x4-h1.png",
+ "csv": "box-plate-wall-4x4-h1/box-plate-wall-4x4-h1.csv",
+ "metadata": "box-plate-wall-4x4-h1/box-plate-wall-4x4-h1.json",
+ "recognition": "mvp23",
+ "pieces": 14,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "colour-29": {
+    "colourImportant": true
+   },
+   "colour-15": {
+    "colourImportant": true
+   },
+   "colour-322": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor"
+   ],
+   [
+    "colour-29",
+    "colour-29",
+    "colour-29",
+    "colour-29"
+   ],
+   [
+    "colour-15",
+    "colour-15",
+    "colour-15",
+    "colour-15"
+   ],
+   [
+    "colour-322",
+    "colour-322",
+    "colour-322",
+    "colour-322"
+   ]
+  ]
+ }
+}

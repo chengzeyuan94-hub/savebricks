@@ -1,0 +1,116 @@
+{
+ "id": "box-four-grid-8x8-h2",
+ "name": "果冻四格盒",
+ "theme": "收纳盒",
+ "difficulty": 2,
+ "category": "box",
+ "series": "C",
+ "family": "box-four-grid",
+ "variantLabel": "8×8 · 4 格 · 最高 2 层",
+ "style": "four-grid",
+ "size": "medium",
+ "maxPieces": 45,
+ "width": 8,
+ "depth": 8,
+ "wallThickness": 1,
+ "layers": 2,
+ "cavityCm": {
+  "width": 2.4,
+  "depth": 2.4,
+  "height": 1.92
+ },
+ "compartments": [
+  {
+   "x": 1,
+   "z": 1,
+   "width": 3,
+   "depth": 2,
+   "layers": 2
+  },
+  {
+   "x": 1,
+   "z": 4,
+   "width": 3,
+   "depth": 3,
+   "layers": 2
+  },
+  {
+   "x": 5,
+   "z": 1,
+   "width": 2,
+   "depth": 2,
+   "layers": 2
+  },
+  {
+   "x": 5,
+   "z": 4,
+   "width": 2,
+   "depth": 3,
+   "layers": 2
+  }
+ ],
+ "features": {
+  "cavityReference": "按容积最大的单格计",
+  "compartmentCount": 4
+ },
+ "variant": "long-bond",
+ "ldr": "box-four-grid-8x8-h2/box-four-grid-8x8-h2.ldr",
+ "image": "box-four-grid-8x8-h2/box-four-grid-8x8-h2.png",
+ "csv": "box-four-grid-8x8-h2/box-four-grid-8x8-h2.csv",
+ "metadata": "box-four-grid-8x8-h2/box-four-grid-8x8-h2.json",
+ "recognition": "mvp23",
+ "pieces": 22,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "divider": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "divider",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "divider",
+    "divider",
+    "wall"
+   ],
+   [
+    "wall"
+   ],
+   [
+    "wall",
+    "divider",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "divider",
+    "divider",
+    "wall"
+   ],
+   [
+    "wall"
+   ]
+  ]
+ }
+}

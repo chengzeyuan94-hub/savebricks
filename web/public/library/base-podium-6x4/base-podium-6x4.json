@@ -1,0 +1,78 @@
+{
+ "id": "base-podium-6x4",
+ "name": "迷你领奖台冰箱贴底座",
+ "theme": "冰箱贴底座",
+ "difficulty": 1,
+ "category": "base",
+ "style": "podium",
+ "size": "A",
+ "series": "D",
+ "family": "base-podium",
+ "variantLabel": "6×4 · 1 人",
+ "figures": 1,
+ "width": 6,
+ "depth": 4,
+ "variant": "alternate",
+ "maxPieces": 20,
+ "wallDepth": 2,
+ "magnet": {
+  "face": "maxZ",
+  "x": 2,
+  "layer": 1,
+  "widthStuds": 2,
+  "heightPlates": 9,
+  "suggestion": "建议直径 10 毫米钕磁片，规格与粘接待验证",
+  "verification": "待验证"
+ },
+ "loadVerification": "待验证",
+ "ldr": "base-podium-6x4/base-podium-6x4.ldr",
+ "image": "base-podium-6x4/base-podium-6x4.png",
+ "csv": "base-podium-6x4/base-podium-6x4.csv",
+ "metadata": "base-podium-6x4/base-podium-6x4.json",
+ "recognition": "mvp23",
+ "pieces": 10,
+ "steps": 5,
+ "待实物试拼": true,
+ "magnetLocation": "面对背墙外侧，从右往左数第 3–4 列，从底面向上数第 2–10 层板。",
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "place-0": {
+    "colourImportant": true
+   },
+   "place-1": {
+    "colourImportant": true
+   },
+   "place-2": {
+    "colourImportant": true
+   },
+   "caps": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck"
+   ],
+   [
+    "place-0",
+    "place-1",
+    "place-2"
+   ],
+   [
+    "place-0",
+    "place-1",
+    "caps"
+   ],
+   [
+    "caps",
+    "place-1"
+   ],
+   [
+    "caps"
+   ]
+  ]
+ }
+}

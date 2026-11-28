@@ -1,0 +1,59 @@
+{
+ "id": "handful-armchair",
+ "name": "扶手软沙发",
+ "theme": "家具",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "handful-armchair",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "小堆款",
+ "family": "handful-armchair",
+ "size": "handful",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 15,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "handful-armchair/handful-armchair.ldr",
+ "image": "handful-armchair/handful-armchair.png",
+ "csv": "handful-armchair/handful-armchair.csv",
+ "metadata": "handful-armchair/handful-armchair.json",
+ "recognition": "mvp23",
+ "pieces": 9,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "feet": {
+    "colourImportant": false
+   },
+   "upholstery": {
+    "colourImportant": false
+   },
+   "arm-tips": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "feet",
+    "feet"
+   ],
+   [
+    "upholstery"
+   ],
+   [
+    "upholstery",
+    "upholstery",
+    "upholstery"
+   ],
+   [
+    "arm-tips",
+    "arm-tips",
+    "upholstery"
+   ]
+  ]
+ }
+}

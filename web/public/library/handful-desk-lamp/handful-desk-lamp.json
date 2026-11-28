@@ -1,0 +1,71 @@
+{
+ "id": "handful-desk-lamp",
+ "name": "弯脖小台灯",
+ "theme": "家具",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "handful-desk-lamp",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "小堆款",
+ "family": "handful-desk-lamp",
+ "size": "handful",
+ "width": 3,
+ "depth": 2,
+ "maxPieces": 15,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "handful-desk-lamp/handful-desk-lamp.ldr",
+ "image": "handful-desk-lamp/handful-desk-lamp.png",
+ "csv": "handful-desk-lamp/handful-desk-lamp.csv",
+ "metadata": "handful-desk-lamp/handful-desk-lamp.json",
+ "recognition": "mvp23",
+ "pieces": 10,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "switch": {
+    "colourImportant": false
+   },
+   "arm": {
+    "colourImportant": false
+   },
+   "bulb": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "base",
+    "switch"
+   ],
+   [
+    "arm"
+   ],
+   [
+    "arm"
+   ],
+   [
+    "arm"
+   ],
+   [
+    "arm"
+   ],
+   [
+    "bulb",
+    "bulb"
+   ],
+   [
+    "bulb"
+   ]
+  ]
+ }
+}

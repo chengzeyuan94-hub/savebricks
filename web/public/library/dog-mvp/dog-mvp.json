@@ -1,0 +1,85 @@
+{
+ "id": "dog-mvp",
+ "name": "垂耳小狗",
+ "theme": "动物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "dog-mvp",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "方块造型",
+ "family": "dog",
+ "size": "standard",
+ "width": 7,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "dog"
+ },
+ "ldr": "dog-mvp/dog-mvp.ldr",
+ "image": "dog-mvp/dog-mvp.png",
+ "csv": "dog-mvp/dog-mvp.csv",
+ "metadata": "dog-mvp/dog-mvp.json",
+ "recognition": "mvp23",
+ "pieces": 15,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "body": {
+    "colourImportant": false
+   },
+   "collar": {
+    "colourImportant": false
+   },
+   "tail": {
+    "colourImportant": false
+   },
+   "tail-tip": {
+    "colourImportant": false
+   },
+   "nose": {
+    "colourImportant": true
+   },
+   "eye": {
+    "colourImportant": true
+   },
+   "ear": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "body",
+    "body"
+   ],
+   [
+    "body"
+   ],
+   [
+    "collar",
+    "tail"
+   ],
+   [
+    "body",
+    "tail-tip"
+   ],
+   [
+    "nose",
+    "body"
+   ],
+   [
+    "body"
+   ],
+   [
+    "eye",
+    "ear",
+    "body",
+    "eye"
+   ],
+   [
+    "ear"
+   ]
+  ]
+ }
+}

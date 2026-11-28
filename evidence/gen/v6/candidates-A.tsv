@@ -1,0 +1,45 @@
+图纸ID	参数组合	件数	步数	得分	结果	原因
+mosaic-heart-8	panels	21	6	73.205	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-heart-8	strips	22	6	72.757	alternate	同款已选 panels（得分 73.205）
+mosaic-star-8	panels	27	7	72.333	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-star-8	strips	27	7	71.748	alternate	同款已选 panels（得分 72.333）
+mosaic-smile-6	panels	19	6	66.489	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-smile-6	strips	20	6	65.753	alternate	同款已选 panels（得分 66.489）
+mosaic-melon-8	panels	29	8	46.279	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-melon-8	strips	30	8	46.022	alternate	同款已选 panels（得分 46.279）
+mosaic-berry-8	panels	29	8	42.613	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-berry-8	strips	30	8	42.258	alternate	同款已选 panels（得分 42.613）
+mosaic-rainbow-6	panels	36	9	67.569	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-rainbow-6	strips	36	9	67.569	alternate	同款已选 panels（得分 67.569）
+mosaic-moon-8	panels	23	6	48.756	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-moon-8	strips	24	6	48.383	alternate	同款已选 panels（得分 48.756）
+mosaic-cloud-8	panels	18	5	50.856	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-cloud-8	strips	19	5	50.471	alternate	同款已选 panels（得分 50.856）
+mosaic-flower-8	panels	28	8	41.758	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-flower-8	strips	29	8	41.421	alternate	同款已选 panels（得分 41.758）
+mosaic-fish-8	panels	29	8	46.836	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-fish-8	strips	30	8	46.476	alternate	同款已选 panels（得分 46.836）
+mosaic-cat-8	panels	40	10	45.647	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-cat-8	strips	40	10	45.647	alternate	同款已选 panels（得分 45.647）
+mosaic-bear-8	panels	38	10	46.574	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-bear-8	strips	38	10	46.574	alternate	同款已选 panels（得分 46.574）
+mosaic-digit-0-6	panels	15	5	70.515	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-0-6	strips	17	5	69.106	alternate	同款已选 panels（得分 70.515）
+mosaic-digit-1-6	panels	16	5	40.144	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-1-6	strips	18	5	39.042	alternate	同款已选 panels（得分 40.144）
+mosaic-digit-2-6	panels	20	6	37.487	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-2-6	strips	22	6	36.112	alternate	同款已选 panels（得分 37.487）
+mosaic-digit-3-6	panels	17	5	39.575	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-3-6	strips	19	5	38.248	alternate	同款已选 panels（得分 39.575）
+mosaic-digit-4-6	panels	19	6	37.972	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-4-6	strips	19	5	37.831	alternate	同款已选 panels（得分 37.972）
+mosaic-digit-5-6	panels	15	5	40.421	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-5-6	strips	17	5	39.125	alternate	同款已选 panels（得分 40.421）
+mosaic-digit-6-6	panels	17	5	39.187	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-6-6	strips	19	5	37.905	alternate	同款已选 panels（得分 39.187）
+mosaic-digit-7-6	panels	16	5	39.447	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-7-6	strips	17	5	39.104	alternate	同款已选 panels（得分 39.447）
+mosaic-digit-8-6	panels	21	6	36.252	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-8-6	strips	23	6	34.97	alternate	同款已选 panels（得分 36.252）
+mosaic-digit-9-6	panels	17	5	38.869	selected	本款综合得分最高，同分按参数枚举顺序选首款
+mosaic-digit-9-6	strips	19	5	37.617	alternate	同款已选 panels（得分 38.869）

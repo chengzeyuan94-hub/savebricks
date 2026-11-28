@@ -1,0 +1,96 @@
+{
+ "id": "mosaic-bear-8",
+ "name": "小熊杯垫",
+ "theme": "像素画",
+ "difficulty": 2,
+ "category": "mosaic",
+ "style": "bear",
+ "size": "10x8",
+ "width": 10,
+ "depth": 8,
+ "family": "mosaic-bear",
+ "variant": "panels",
+ "variantLabel": "10×8 凸点",
+ "series": "A",
+ "maxPieces": 84,
+ "colourImportant": true,
+ "anyColourPieces": 11,
+ "ldr": "mosaic-bear-8/mosaic-bear-8.ldr",
+ "image": "mosaic-bear-8/mosaic-bear-8.png",
+ "csv": "mosaic-bear-8/mosaic-bear-8.csv",
+ "metadata": "mosaic-bear-8/mosaic-bear-8.json",
+ "recognition": "mvp23",
+ "pieces": 38,
+ "steps": 10,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "backing": {
+    "colourImportant": false
+   },
+   "picture": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "backing",
+    "backing",
+    "backing",
+    "backing"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture"
+   ]
+  ]
+ }
+}

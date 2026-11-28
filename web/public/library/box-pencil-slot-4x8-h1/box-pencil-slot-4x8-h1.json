@@ -1,0 +1,70 @@
+{
+ "id": "box-pencil-slot-4x8-h1",
+ "name": "彩格粉笔槽",
+ "theme": "收纳盒",
+ "difficulty": 1,
+ "category": "box",
+ "size": "small",
+ "style": "bond",
+ "variant": "4x8-h1-t1-p0-c19-70-25",
+ "width": 4,
+ "depth": 8,
+ "layers": 1,
+ "wallThickness": 1,
+ "maxPieces": 30,
+ "cavityCm": {
+  "width": 1.6,
+  "depth": 4.8,
+  "height": 0.96
+ },
+ "family": "box-pencil-slot",
+ "series": "C",
+ "variantLabel": "4×8 · 1 层",
+ "features": {
+  "plateWall": false
+ },
+ "ldr": "box-pencil-slot-4x8-h1/box-pencil-slot-4x8-h1.ldr",
+ "image": "box-pencil-slot-4x8-h1/box-pencil-slot-4x8-h1.png",
+ "csv": "box-pencil-slot-4x8-h1/box-pencil-slot-4x8-h1.csv",
+ "metadata": "box-pencil-slot-4x8-h1/box-pencil-slot-4x8-h1.json",
+ "recognition": "mvp23",
+ "pieces": 12,
+ "steps": 3,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "colour-19": {
+    "colourImportant": true
+   },
+   "colour-70": {
+    "colourImportant": true
+   },
+   "colour-25": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "colour-19",
+    "colour-19",
+    "colour-70",
+    "colour-25"
+   ],
+   [
+    "colour-19",
+    "colour-70",
+    "colour-25",
+    "colour-19"
+   ]
+  ]
+ }
+}

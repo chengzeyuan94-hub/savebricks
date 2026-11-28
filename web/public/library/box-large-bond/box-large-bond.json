@@ -1,0 +1,133 @@
+{
+ "id": "box-large-bond",
+ "name": "红砖小笔筒",
+ "theme": "收纳盒",
+ "difficulty": 3,
+ "category": "box",
+ "size": "large",
+ "style": "bond",
+ "variant": "6x6-h8-t1-p0-c320-25-19",
+ "width": 6,
+ "depth": 6,
+ "layers": 8,
+ "wallThickness": 1,
+ "maxPieces": 60,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 3.2,
+  "height": 7.68
+ },
+ "ldr": "box-large-bond/box-large-bond.ldr",
+ "image": "box-large-bond/box-large-bond.png",
+ "csv": "box-large-bond/box-large-bond.csv",
+ "metadata": "box-large-bond/box-large-bond.json",
+ "family": "box-bond",
+ "variantLabel": "6×6 · 8 层",
+ "recognition": "mvp23",
+ "pieces": 51,
+ "steps": 17,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "colour-320": {
+    "colourImportant": true
+   },
+   "colour-25": {
+    "colourImportant": true
+   },
+   "colour-19": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "colour-320",
+    "colour-25",
+    "colour-320",
+    "colour-25"
+   ],
+   [
+    "colour-25",
+    "colour-25"
+   ],
+   [
+    "colour-25",
+    "colour-25",
+    "colour-19",
+    "colour-320"
+   ],
+   [
+    "colour-19",
+    "colour-320"
+   ],
+   [
+    "colour-19",
+    "colour-320",
+    "colour-19",
+    "colour-320"
+   ],
+   [
+    "colour-320",
+    "colour-320"
+   ],
+   [
+    "colour-320",
+    "colour-320",
+    "colour-25",
+    "colour-19"
+   ],
+   [
+    "colour-25",
+    "colour-19"
+   ],
+   [
+    "colour-25",
+    "colour-19",
+    "colour-25",
+    "colour-19"
+   ],
+   [
+    "colour-19",
+    "colour-19"
+   ],
+   [
+    "colour-19",
+    "colour-19",
+    "colour-320",
+    "colour-25"
+   ],
+   [
+    "colour-320",
+    "colour-25"
+   ],
+   [
+    "colour-320",
+    "colour-25",
+    "colour-320",
+    "colour-25"
+   ],
+   [
+    "colour-25",
+    "colour-25"
+   ],
+   [
+    "colour-25",
+    "colour-25",
+    "colour-19",
+    "colour-320"
+   ],
+   [
+    "colour-19",
+    "colour-320"
+   ]
+  ]
+ }
+}

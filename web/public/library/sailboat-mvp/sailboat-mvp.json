@@ -1,0 +1,79 @@
+{
+ "id": "sailboat-mvp",
+ "name": "迎风大三角帆",
+ "theme": "交通",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "sailboat-mvp",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "方块造型",
+ "family": "sailboat",
+ "size": "standard",
+ "width": 8,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "sailboat"
+ },
+ "ldr": "sailboat-mvp/sailboat-mvp.ldr",
+ "image": "sailboat-mvp/sailboat-mvp.png",
+ "csv": "sailboat-mvp/sailboat-mvp.csv",
+ "metadata": "sailboat-mvp/sailboat-mvp.json",
+ "recognition": "mvp23",
+ "pieces": 15,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "hull": {
+    "colourImportant": false
+   },
+   "deck": {
+    "colourImportant": false
+   },
+   "mast": {
+    "colourImportant": false
+   },
+   "sail": {
+    "colourImportant": false
+   },
+   "flag": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "hull"
+   ],
+   [
+    "hull",
+    "hull",
+    "hull"
+   ],
+   [
+    "deck",
+    "deck"
+   ],
+   [
+    "mast",
+    "sail"
+   ],
+   [
+    "mast",
+    "sail"
+   ],
+   [
+    "mast",
+    "sail"
+   ],
+   [
+    "mast",
+    "sail"
+   ],
+   [
+    "flag"
+   ]
+  ]
+ }
+}

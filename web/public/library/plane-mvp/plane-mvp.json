@@ -1,0 +1,67 @@
+{
+ "id": "plane-mvp",
+ "name": "蓝翼小飞机",
+ "theme": "交通",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "plane-mvp",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "方块造型",
+ "family": "plane",
+ "size": "standard",
+ "width": 6,
+ "depth": 8,
+ "maxPieces": 30,
+ "features": {
+  "source": "plane"
+ },
+ "ldr": "plane-mvp/plane-mvp.ldr",
+ "image": "plane-mvp/plane-mvp.png",
+ "csv": "plane-mvp/plane-mvp.csv",
+ "metadata": "plane-mvp/plane-mvp.json",
+ "recognition": "mvp23",
+ "pieces": 11,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "body": {
+    "colourImportant": false
+   },
+   "blue-wing": {
+    "colourImportant": true
+   },
+   "glass": {
+    "colourImportant": false
+   },
+   "wing-stripe": {
+    "colourImportant": true
+   },
+   "fin": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "body"
+   ],
+   [
+    "blue-wing",
+    "blue-wing",
+    "glass",
+    "body"
+   ],
+   [
+    "wing-stripe",
+    "glass",
+    "body",
+    "fin"
+   ],
+   [
+    "wing-stripe",
+    "glass"
+   ]
+  ]
+ }
+}

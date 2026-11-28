@@ -1,0 +1,66 @@
+{
+ "id": "turtle-mvp",
+ "name": "花纹龟壳",
+ "theme": "动物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "turtle-mvp",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "方块造型",
+ "family": "turtle",
+ "size": "standard",
+ "width": 4,
+ "depth": 6,
+ "maxPieces": 30,
+ "features": {
+  "source": "turtle"
+ },
+ "ldr": "turtle-mvp/turtle-mvp.ldr",
+ "image": "turtle-mvp/turtle-mvp.png",
+ "csv": "turtle-mvp/turtle-mvp.csv",
+ "metadata": "turtle-mvp/turtle-mvp.json",
+ "recognition": "mvp23",
+ "pieces": 14,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "body": {
+    "colourImportant": false
+   },
+   "shell-pattern": {
+    "colourImportant": true
+   },
+   "eye": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "body",
+    "body",
+    "body",
+    "body"
+   ],
+   [
+    "body",
+    "body"
+   ],
+   [
+    "body",
+    "shell-pattern",
+    "shell-pattern"
+   ],
+   [
+    "body",
+    "shell-pattern"
+   ],
+   [
+    "eye",
+    "eye",
+    "shell-pattern"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "handful-goal",
+ "name": "草地小球门",
+ "theme": "玩具",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "handful-goal",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "小堆款",
+ "family": "handful-goal",
+ "size": "handful",
+ "width": 5,
+ "depth": 3,
+ "maxPieces": 15,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "handful-goal/handful-goal.ldr",
+ "image": "handful-goal/handful-goal.png",
+ "csv": "handful-goal/handful-goal.csv",
+ "metadata": "handful-goal/handful-goal.json",
+ "recognition": "mvp23",
+ "pieces": 9,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "ground": {
+    "colourImportant": false
+   },
+   "ball": {
+    "colourImportant": false
+   },
+   "frame": {
+    "colourImportant": false
+   },
+   "flag": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "ground",
+    "ground"
+   ],
+   [
+    "ball",
+    "ground",
+    "ground"
+   ],
+   [
+    "frame",
+    "frame"
+   ],
+   [
+    "frame"
+   ],
+   [
+    "flag"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "id": "mini-rocket-eight",
+ "name": "口袋小火箭",
+ "theme": "交通",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "mini-rocket-eight",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "口袋款",
+ "family": "mini-rocket-eight",
+ "size": "pocket",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 8,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "mini-rocket-eight/mini-rocket-eight.ldr",
+ "image": "mini-rocket-eight/mini-rocket-eight.png",
+ "csv": "mini-rocket-eight/mini-rocket-eight.csv",
+ "metadata": "mini-rocket-eight/mini-rocket-eight.json",
+ "recognition": "mvp23",
+ "pieces": 8,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "fin": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "band": {
+    "colourImportant": true
+   },
+   "rocket-tip": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "fin"
+   ],
+   [
+    "fin",
+    "body",
+    "fin"
+   ],
+   [
+    "band"
+   ],
+   [
+    "body"
+   ],
+   [
+    "rocket-tip"
+   ],
+   [
+    "rocket-tip"
+   ]
+  ]
+ }
+}

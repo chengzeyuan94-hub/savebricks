@@ -1,0 +1,66 @@
+{
+ "id": "box-mini-4x4-h2",
+ "name": "草莓耳钉盒",
+ "theme": "收纳盒",
+ "difficulty": 1,
+ "category": "box",
+ "size": "small",
+ "style": "notch",
+ "variant": "4x4-h2-t1-p0-c29-15",
+ "width": 4,
+ "depth": 4,
+ "layers": 2,
+ "wallThickness": 1,
+ "maxPieces": 30,
+ "cavityCm": {
+  "width": 1.6,
+  "depth": 1.6,
+  "height": 0.96
+ },
+ "notch": {
+  "x": 1,
+  "width": 2,
+  "bottomLayer": 4
+ },
+ "family": "box-mini",
+ "series": "C",
+ "variantLabel": "4×4 · 2 层",
+ "features": {
+  "plateWall": false
+ },
+ "ldr": "box-mini-4x4-h2/box-mini-4x4-h2.ldr",
+ "image": "box-mini-4x4-h2/box-mini-4x4-h2.png",
+ "csv": "box-mini-4x4-h2/box-mini-4x4-h2.csv",
+ "metadata": "box-mini-4x4-h2/box-mini-4x4-h2.json",
+ "recognition": "mvp23",
+ "pieces": 9,
+ "steps": 3,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall"
+   ]
+  ]
+ }
+}

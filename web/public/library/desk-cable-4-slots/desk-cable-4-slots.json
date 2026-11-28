@@ -1,0 +1,73 @@
+{
+ "id": "desk-cable-4-slots",
+ "name": "莓果四槽线梳",
+ "theme": "桌面小物",
+ "difficulty": 2,
+ "category": "desk",
+ "size": "9x2",
+ "family": "desk-cable",
+ "series": "B",
+ "style": "cable",
+ "variant": "standard",
+ "variantLabel": "4 个线槽 · 深 2 凸点",
+ "width": 9,
+ "depth": 2,
+ "maxPieces": 60,
+ "features": {
+  "slots": 4,
+  "gapStuds": 1,
+  "gapCm": 0.8,
+  "cableGrip": "待验证"
+ },
+ "ldr": "desk-cable-4-slots/desk-cable-4-slots.ldr",
+ "image": "desk-cable-4-slots/desk-cable-4-slots.png",
+ "csv": "desk-cable-4-slots/desk-cable-4-slots.csv",
+ "metadata": "desk-cable-4-slots/desk-cable-4-slots.json",
+ "recognition": "mvp23",
+ "pieces": 16,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "posts": {
+    "colourImportant": false
+   },
+   "caps": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor"
+   ],
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "posts",
+    "posts",
+    "posts",
+    "posts"
+   ],
+   [
+    "posts"
+   ],
+   [
+    "caps",
+    "caps",
+    "caps",
+    "caps"
+   ],
+   [
+    "caps"
+   ]
+  ]
+ }
+}

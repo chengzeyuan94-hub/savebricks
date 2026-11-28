@@ -1,0 +1,18 @@
+0 FILE mini-rocket-eight.ldr
+0 口袋小火箭
+0 Name: mini-rocket-eight.ldr
+0 Author: 拼啥 model library
+1 4 40 -8 20 1 0 0 0 1 0 0 0 1 3020.dat
+0 STEP
+1 4 10 -32 20 0 0 -1 0 1 0 1 0 0 3004.dat
+1 15 40 -32 20 1 0 0 0 1 0 0 0 1 3003.dat
+1 4 70 -32 20 0 0 -1 0 1 0 1 0 0 3004.dat
+0 STEP
+1 322 40 -40 20 1 0 0 0 1 0 0 0 1 3022.dat
+0 STEP
+1 15 40 -64 20 1 0 0 0 1 0 0 0 1 3003.dat
+0 STEP
+1 4 30 -72 20 0 0 -1 0 1 0 1 0 0 3023b.dat
+0 STEP
+1 4 30 -96 10 1 0 0 0 1 0 0 0 1 3005.dat
+0 STEP

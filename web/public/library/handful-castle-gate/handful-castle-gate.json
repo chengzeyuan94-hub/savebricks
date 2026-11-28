@@ -1,0 +1,66 @@
+{
+ "id": "handful-castle-gate",
+ "name": "小城堡门楼",
+ "theme": "建筑",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "handful-castle-gate",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "小堆款",
+ "family": "handful-castle-gate",
+ "size": "handful",
+ "width": 4,
+ "depth": 4,
+ "maxPieces": 15,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "handful-castle-gate/handful-castle-gate.ldr",
+ "image": "handful-castle-gate/handful-castle-gate.png",
+ "csv": "handful-castle-gate/handful-castle-gate.csv",
+ "metadata": "handful-castle-gate/handful-castle-gate.json",
+ "recognition": "mvp23",
+ "pieces": 12,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "ground": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "roof": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "ground"
+   ],
+   [
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall"
+   ],
+   [
+    "wall"
+   ],
+   [
+    "roof",
+    "roof"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ]
+  ]
+ }
+}

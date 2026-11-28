@@ -1,0 +1,95 @@
+{
+ "id": "box-large-solid",
+ "name": "青苹果笔筒",
+ "theme": "收纳盒",
+ "difficulty": 3,
+ "category": "box",
+ "size": "large",
+ "style": "solid",
+ "variant": "6x6-h8-t1-p0-c27",
+ "width": 6,
+ "depth": 6,
+ "layers": 8,
+ "wallThickness": 1,
+ "maxPieces": 60,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 3.2,
+  "height": 7.68
+ },
+ "ldr": "box-large-solid/box-large-solid.ldr",
+ "image": "box-large-solid/box-large-solid.png",
+ "csv": "box-large-solid/box-large-solid.csv",
+ "metadata": "box-large-solid/box-large-solid.json",
+ "family": "box-solid",
+ "variantLabel": "6×6 · 8 层",
+ "recognition": "mvp23",
+ "pieces": 35,
+ "steps": 9,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ]
+  ]
+ }
+}

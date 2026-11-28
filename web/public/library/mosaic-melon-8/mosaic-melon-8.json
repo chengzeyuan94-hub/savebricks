@@ -1,0 +1,83 @@
+{
+ "id": "mosaic-melon-8",
+ "name": "西瓜杯垫",
+ "theme": "像素画",
+ "difficulty": 2,
+ "category": "mosaic",
+ "style": "melon",
+ "size": "8x8",
+ "width": 8,
+ "depth": 8,
+ "family": "mosaic-melon",
+ "variant": "panels",
+ "variantLabel": "8×8 凸点",
+ "series": "A",
+ "maxPieces": 68,
+ "colourImportant": true,
+ "anyColourPieces": 8,
+ "ldr": "mosaic-melon-8/mosaic-melon-8.ldr",
+ "image": "mosaic-melon-8/mosaic-melon-8.png",
+ "csv": "mosaic-melon-8/mosaic-melon-8.csv",
+ "metadata": "mosaic-melon-8/mosaic-melon-8.json",
+ "recognition": "mvp23",
+ "pieces": 29,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "backing": {
+    "colourImportant": false
+   },
+   "picture": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "backing",
+    "backing",
+    "backing"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture"
+   ]
+  ]
+ }
+}

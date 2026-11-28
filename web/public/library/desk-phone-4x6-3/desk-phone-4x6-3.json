@@ -1,0 +1,63 @@
+{
+ "id": "desk-phone-4x6-3",
+ "name": "蜂蜜小支架",
+ "theme": "桌面小物",
+ "difficulty": 1,
+ "category": "desk",
+ "size": "4x6",
+ "family": "desk-phone",
+ "series": "B",
+ "style": "phone",
+ "variant": "standard",
+ "variantLabel": "4×6 · 3 级靠背",
+ "width": 4,
+ "depth": 6,
+ "maxPieces": 60,
+ "features": {
+  "frontStopHeightPlates": 3,
+  "backrestSteps": 3,
+  "riserPositionsStuds": [
+   3,
+   4,
+   5
+  ],
+  "stability": "待验证"
+ },
+ "ldr": "desk-phone-4x6-3/desk-phone-4x6-3.ldr",
+ "image": "desk-phone-4x6-3/desk-phone-4x6-3.png",
+ "csv": "desk-phone-4x6-3/desk-phone-4x6-3.csv",
+ "metadata": "desk-phone-4x6-3/desk-phone-4x6-3.json",
+ "recognition": "mvp23",
+ "pieces": 6,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "front-stop": {
+    "colourImportant": false
+   },
+   "backrest": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor"
+   ],
+   [
+    "front-stop",
+    "backrest",
+    "backrest"
+   ],
+   [
+    "backrest"
+   ],
+   [
+    "backrest"
+   ]
+  ]
+ }
+}

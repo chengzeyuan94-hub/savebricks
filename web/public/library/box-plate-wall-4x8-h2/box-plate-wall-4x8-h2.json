@@ -1,0 +1,94 @@
+{
+ "id": "box-plate-wall-4x8-h2",
+ "name": "海盐板叠笔槽",
+ "theme": "收纳盒",
+ "difficulty": 3,
+ "category": "box",
+ "size": "small",
+ "style": "stripe",
+ "variant": "4x8-h2-t1-p2-c322-15-73",
+ "width": 4,
+ "depth": 8,
+ "layers": 2,
+ "wallThickness": 1,
+ "maxPieces": 30,
+ "cavityCm": {
+  "width": 1.6,
+  "depth": 4.8,
+  "height": 1.92
+ },
+ "family": "box-plate-wall",
+ "series": "C",
+ "variantLabel": "4×8 · 全薄板",
+ "features": {
+  "plateWall": true
+ },
+ "ldr": "box-plate-wall-4x8-h2/box-plate-wall-4x8-h2.ldr",
+ "image": "box-plate-wall-4x8-h2/box-plate-wall-4x8-h2.png",
+ "csv": "box-plate-wall-4x8-h2/box-plate-wall-4x8-h2.csv",
+ "metadata": "box-plate-wall-4x8-h2/box-plate-wall-4x8-h2.json",
+ "recognition": "mvp23",
+ "pieces": 28,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "colour-322": {
+    "colourImportant": true
+   },
+   "colour-15": {
+    "colourImportant": true
+   },
+   "colour-73": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "colour-322",
+    "colour-322",
+    "colour-322",
+    "colour-322"
+   ],
+   [
+    "colour-15",
+    "colour-15",
+    "colour-15",
+    "colour-15"
+   ],
+   [
+    "colour-73",
+    "colour-73",
+    "colour-73",
+    "colour-73"
+   ],
+   [
+    "colour-322",
+    "colour-322",
+    "colour-322",
+    "colour-322"
+   ],
+   [
+    "colour-15",
+    "colour-15",
+    "colour-15",
+    "colour-15"
+   ],
+   [
+    "colour-73",
+    "colour-73",
+    "colour-73",
+    "colour-73"
+   ]
+  ]
+ }
+}

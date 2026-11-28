@@ -1,0 +1,89 @@
+{
+ "id": "box-long-6x10-h3",
+ "name": "双色长格盒",
+ "theme": "收纳盒",
+ "difficulty": 3,
+ "category": "box",
+ "size": "medium",
+ "style": "divider",
+ "variant": "6x10-h3-t1-p0-c29-15-320",
+ "width": 6,
+ "depth": 10,
+ "layers": 3,
+ "wallThickness": 1,
+ "maxPieces": 45,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 6.4,
+  "height": 2.88
+ },
+ "family": "box-long",
+ "series": "C",
+ "variantLabel": "6×10 · 3 层",
+ "features": {
+  "plateWall": false
+ },
+ "ldr": "box-long-6x10-h3/box-long-6x10-h3.ldr",
+ "image": "box-long-6x10-h3/box-long-6x10-h3.png",
+ "csv": "box-long-6x10-h3/box-long-6x10-h3.csv",
+ "metadata": "box-long-6x10-h3/box-long-6x10-h3.json",
+ "recognition": "mvp23",
+ "pieces": 25,
+ "steps": 7,
+ "待实物试拼": true,
+ "cavityNote": "宽和深按两侧内壁之间的距离计算，隔板占用部分空间。",
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "divider": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "divider"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "divider"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "divider"
+   ]
+  ]
+ }
+}

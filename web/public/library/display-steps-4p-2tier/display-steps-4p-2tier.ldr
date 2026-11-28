@@ -1,0 +1,13 @@
+0 FILE display-steps-4p-2tier.ldr
+0 四人观众席
+0 Name: display-steps-4p-2tier.ldr
+0 Author: 拼啥 model library
+1 15 40 -8 40 1 0 0 0 1 0 0 0 1 3031.dat
+1 15 120 -8 40 1 0 0 0 1 0 0 0 1 3031.dat
+0 STEP
+1 322 80 -16 20 1 0 0 0 1 0 0 0 1 3034.dat
+1 73 60 -32 60 1 0 0 0 1 0 0 0 1 2456.dat
+1 73 140 -32 60 1 0 0 0 1 0 0 0 1 3003.dat
+0 STEP
+1 73 80 -40 60 1 0 0 0 1 0 0 0 1 3034.dat
+0 STEP

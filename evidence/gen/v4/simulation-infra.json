@@ -1,0 +1,49 @@
+{
+  "stage": "infra",
+  "seed": 20261128,
+  "mvpModels": 38,
+  "platePieces": 7880,
+  "totalPieces": 11799,
+  "all": {
+    "range": [
+      15,
+      80
+    ],
+    "samples": 300,
+    "buildable": 65,
+    "hit": 251,
+    "percent": 83.67
+  },
+  "groups": [
+    {
+      "range": [
+        15,
+        25
+      ],
+      "samples": 100,
+      "buildable": 3,
+      "hit": 66,
+      "percent": 66
+    },
+    {
+      "range": [
+        26,
+        45
+      ],
+      "samples": 100,
+      "buildable": 14,
+      "hit": 86,
+      "percent": 86
+    },
+    {
+      "range": [
+        46,
+        80
+      ],
+      "samples": 100,
+      "buildable": 48,
+      "hit": 99,
+      "percent": 99
+    }
+  ]
+}

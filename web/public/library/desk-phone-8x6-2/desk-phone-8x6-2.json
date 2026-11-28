@@ -1,0 +1,62 @@
+{
+ "id": "desk-phone-8x6-2",
+ "name": "宽屏海浪架",
+ "theme": "桌面小物",
+ "difficulty": 1,
+ "category": "desk",
+ "size": "8x6",
+ "family": "desk-phone",
+ "series": "B",
+ "style": "phone",
+ "variant": "standard",
+ "variantLabel": "8×6 · 2 级靠背",
+ "width": 8,
+ "depth": 6,
+ "maxPieces": 60,
+ "features": {
+  "frontStopHeightPlates": 3,
+  "backrestSteps": 2,
+  "riserPositionsStuds": [
+   2,
+   4
+  ],
+  "stability": "待验证"
+ },
+ "ldr": "desk-phone-8x6-2/desk-phone-8x6-2.ldr",
+ "image": "desk-phone-8x6-2/desk-phone-8x6-2.png",
+ "csv": "desk-phone-8x6-2/desk-phone-8x6-2.csv",
+ "metadata": "desk-phone-8x6-2/desk-phone-8x6-2.json",
+ "recognition": "mvp23",
+ "pieces": 8,
+ "steps": 3,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "front-stop": {
+    "colourImportant": false
+   },
+   "backrest": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor"
+   ],
+   [
+    "front-stop",
+    "backrest",
+    "backrest",
+    "backrest"
+   ],
+   [
+    "backrest",
+    "backrest"
+   ]
+  ]
+ }
+}

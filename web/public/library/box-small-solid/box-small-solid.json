@@ -1,0 +1,59 @@
+{
+ "id": "box-small-solid",
+ "name": "蓝莓小物盒",
+ "theme": "收纳盒",
+ "difficulty": 1,
+ "category": "box",
+ "size": "small",
+ "style": "solid",
+ "variant": "6x6-h2-t1-p0-c73",
+ "width": 6,
+ "depth": 6,
+ "layers": 2,
+ "wallThickness": 1,
+ "maxPieces": 30,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 3.2,
+  "height": 1.92
+ },
+ "ldr": "box-small-solid/box-small-solid.ldr",
+ "image": "box-small-solid/box-small-solid.png",
+ "csv": "box-small-solid/box-small-solid.csv",
+ "metadata": "box-small-solid/box-small-solid.json",
+ "family": "box-solid",
+ "variantLabel": "6×6 · 2 层",
+ "recognition": "mvp23",
+ "pieces": 11,
+ "steps": 3,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ]
+  ]
+ }
+}

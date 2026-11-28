@@ -1,0 +1,71 @@
+{
+ "id": "mosaic-heart-8",
+ "name": "桃心杯垫",
+ "theme": "像素画",
+ "difficulty": 2,
+ "category": "mosaic",
+ "style": "heart",
+ "size": "8x8",
+ "width": 8,
+ "depth": 8,
+ "family": "mosaic-heart",
+ "variant": "panels",
+ "variantLabel": "8×8 凸点",
+ "series": "A",
+ "maxPieces": 68,
+ "colourImportant": true,
+ "anyColourPieces": 8,
+ "ldr": "mosaic-heart-8/mosaic-heart-8.ldr",
+ "image": "mosaic-heart-8/mosaic-heart-8.png",
+ "csv": "mosaic-heart-8/mosaic-heart-8.csv",
+ "metadata": "mosaic-heart-8/mosaic-heart-8.json",
+ "recognition": "mvp23",
+ "pieces": 21,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "backing": {
+    "colourImportant": false
+   },
+   "picture": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "backing",
+    "backing",
+    "backing"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture"
+   ]
+  ]
+ }
+}

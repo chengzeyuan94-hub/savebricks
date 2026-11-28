@@ -1,0 +1,74 @@
+{
+ "id": "box-mini-4x4-h3",
+ "name": "饼干宝石盒",
+ "theme": "收纳盒",
+ "difficulty": 2,
+ "category": "box",
+ "size": "small",
+ "style": "bond",
+ "variant": "4x4-h3-t1-p0-c19-70-25",
+ "width": 4,
+ "depth": 4,
+ "layers": 3,
+ "wallThickness": 1,
+ "maxPieces": 30,
+ "cavityCm": {
+  "width": 1.6,
+  "depth": 1.6,
+  "height": 2.88
+ },
+ "family": "box-mini",
+ "series": "C",
+ "variantLabel": "4×4 · 3 层",
+ "features": {
+  "plateWall": false
+ },
+ "ldr": "box-mini-4x4-h3/box-mini-4x4-h3.ldr",
+ "image": "box-mini-4x4-h3/box-mini-4x4-h3.png",
+ "csv": "box-mini-4x4-h3/box-mini-4x4-h3.csv",
+ "metadata": "box-mini-4x4-h3/box-mini-4x4-h3.json",
+ "recognition": "mvp23",
+ "pieces": 14,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "colour-19": {
+    "colourImportant": true
+   },
+   "colour-70": {
+    "colourImportant": true
+   },
+   "colour-25": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor"
+   ],
+   [
+    "colour-19",
+    "colour-19",
+    "colour-70",
+    "colour-70"
+   ],
+   [
+    "colour-70",
+    "colour-70",
+    "colour-25",
+    "colour-25"
+   ],
+   [
+    "colour-25",
+    "colour-25",
+    "colour-19",
+    "colour-19"
+   ]
+  ]
+ }
+}

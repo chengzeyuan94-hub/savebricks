@@ -1,0 +1,68 @@
+{
+ "id": "display-steps-5p-3tier",
+ "name": "冠军合影台",
+ "theme": "桌面展示",
+ "difficulty": 1,
+ "category": "display",
+ "series": "D",
+ "family": "display-steps",
+ "style": "steps",
+ "size": "5人",
+ "variantLabel": "5 人 · 3 级",
+ "variant": "ocean",
+ "width": 8,
+ "depth": 6,
+ "maxPieces": 30,
+ "features": {
+  "figures": 5,
+  "tierCapacity": [
+   2,
+   2,
+   1
+  ],
+  "loadVerification": "待验证"
+ },
+ "ldr": "display-steps-5p-3tier/display-steps-5p-3tier.ldr",
+ "image": "display-steps-5p-3tier/display-steps-5p-3tier.png",
+ "csv": "display-steps-5p-3tier/display-steps-5p-3tier.csv",
+ "metadata": "display-steps-5p-3tier/display-steps-5p-3tier.json",
+ "recognition": "mvp23",
+ "pieces": 9,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "display-deck": {
+    "colourImportant": false
+   },
+   "riser-1": {
+    "colourImportant": false
+   },
+   "riser-2": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck",
+    "deck"
+   ],
+   [
+    "display-deck",
+    "riser-1",
+    "riser-1",
+    "riser-2"
+   ],
+   [
+    "display-deck",
+    "riser-2"
+   ],
+   [
+    "display-deck"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "id": "desk-pen-rest-4x6",
+ "name": "单笔小桥",
+ "theme": "桌面小物",
+ "difficulty": 1,
+ "category": "desk",
+ "size": "4x6",
+ "family": "desk-pen-rest",
+ "series": "B",
+ "style": "pen-rest",
+ "variant": "standard",
+ "variantLabel": "1 支笔 · 支点间距 4 凸点",
+ "width": 4,
+ "depth": 6,
+ "maxPieces": 60,
+ "features": {
+  "slots": 1,
+  "slotWidthsStuds": [
+   2
+  ],
+  "contactRows": [
+   0,
+   4
+  ]
+ },
+ "ldr": "desk-pen-rest-4x6/desk-pen-rest-4x6.ldr",
+ "image": "desk-pen-rest-4x6/desk-pen-rest-4x6.png",
+ "csv": "desk-pen-rest-4x6/desk-pen-rest-4x6.csv",
+ "metadata": "desk-pen-rest-4x6/desk-pen-rest-4x6.json",
+ "recognition": "mvp23",
+ "pieces": 8,
+ "steps": 3,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "seat": {
+    "colourImportant": false
+   },
+   "posts": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor"
+   ],
+   [
+    "seat",
+    "seat"
+   ],
+   [
+    "posts",
+    "posts",
+    "posts",
+    "posts"
+   ]
+  ]
+ }
+}

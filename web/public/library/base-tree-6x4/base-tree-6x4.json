@@ -1,0 +1,93 @@
+{
+ "id": "base-tree-6x4",
+ "name": "苹果树下冰箱贴底座",
+ "theme": "冰箱贴底座",
+ "difficulty": 1,
+ "category": "base",
+ "style": "tree",
+ "size": "A",
+ "series": "D",
+ "family": "base-tree",
+ "variantLabel": "6×4 · 1 人",
+ "figures": 1,
+ "width": 6,
+ "depth": 4,
+ "variant": "classic",
+ "maxPieces": 20,
+ "wallDepth": 1,
+ "magnet": {
+  "face": "maxZ",
+  "x": 2,
+  "layer": 1,
+  "widthStuds": 2,
+  "heightPlates": 9,
+  "suggestion": "建议直径 10 毫米钕磁片，规格与粘接待验证",
+  "verification": "待验证"
+ },
+ "loadVerification": "待验证",
+ "ldr": "base-tree-6x4/base-tree-6x4.ldr",
+ "image": "base-tree-6x4/base-tree-6x4.png",
+ "csv": "base-tree-6x4/base-tree-6x4.csv",
+ "metadata": "base-tree-6x4/base-tree-6x4.json",
+ "recognition": "mvp23",
+ "pieces": 10,
+ "steps": 8,
+ "待实物试拼": true,
+ "magnetLocation": "面对背墙外侧，从右往左数第 3–4 列，从底面向上数第 2–10 层板。",
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "trunk": {
+    "colourImportant": false
+   },
+   "fork": {
+    "colourImportant": false
+   },
+   "branches": {
+    "colourImportant": false
+   },
+   "canopy": {
+    "colourImportant": false
+   },
+   "crown": {
+    "colourImportant": false
+   },
+   "fruit": {
+    "colourImportant": true
+   },
+   "treetop": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck"
+   ],
+   [
+    "trunk"
+   ],
+   [
+    "trunk"
+   ],
+   [
+    "fork"
+   ],
+   [
+    "branches"
+   ],
+   [
+    "canopy"
+   ],
+   [
+    "crown",
+    "fruit",
+    "fruit"
+   ],
+   [
+    "treetop"
+   ]
+  ]
+ }
+}

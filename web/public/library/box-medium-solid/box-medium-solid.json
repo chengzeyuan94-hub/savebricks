@@ -1,0 +1,72 @@
+{
+ "id": "box-medium-solid",
+ "name": "晴空收纳盒",
+ "theme": "收纳盒",
+ "difficulty": 2,
+ "category": "box",
+ "size": "medium",
+ "style": "solid",
+ "variant": "6x8-h4-t1-p0-c322",
+ "width": 6,
+ "depth": 8,
+ "layers": 4,
+ "wallThickness": 1,
+ "maxPieces": 45,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 4.8,
+  "height": 3.84
+ },
+ "ldr": "box-medium-solid/box-medium-solid.ldr",
+ "image": "box-medium-solid/box-medium-solid.png",
+ "csv": "box-medium-solid/box-medium-solid.csv",
+ "metadata": "box-medium-solid/box-medium-solid.json",
+ "family": "box-solid",
+ "variantLabel": "6×8 · 4 层",
+ "recognition": "mvp23",
+ "pieces": 20,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ]
+  ]
+ }
+}

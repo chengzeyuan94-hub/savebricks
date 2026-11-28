@@ -1,0 +1,92 @@
+{
+ "id": "mosaic-rainbow-6",
+ "name": "彩虹杯垫",
+ "theme": "像素画",
+ "difficulty": 2,
+ "category": "mosaic",
+ "style": "rainbow",
+ "size": "10x8",
+ "width": 10,
+ "depth": 8,
+ "family": "mosaic-rainbow",
+ "variant": "panels",
+ "variantLabel": "10×8 凸点",
+ "series": "A",
+ "maxPieces": 84,
+ "colourImportant": true,
+ "anyColourPieces": 11,
+ "ldr": "mosaic-rainbow-6/mosaic-rainbow-6.ldr",
+ "image": "mosaic-rainbow-6/mosaic-rainbow-6.png",
+ "csv": "mosaic-rainbow-6/mosaic-rainbow-6.csv",
+ "metadata": "mosaic-rainbow-6/mosaic-rainbow-6.json",
+ "recognition": "mvp23",
+ "pieces": 36,
+ "steps": 9,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "backing": {
+    "colourImportant": false
+   },
+   "picture": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "backing",
+    "backing",
+    "backing",
+    "backing"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "id": "base-a-frame",
+ "name": "小相框冰箱贴底座",
+ "theme": "冰箱贴底座",
+ "difficulty": 1,
+ "category": "base",
+ "size": "A",
+ "style": "frame",
+ "variant": "1p-low-cool",
+ "figures": 1,
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 20,
+ "wallDepth": 1,
+ "magnet": {
+  "face": "maxZ",
+  "x": 1,
+  "layer": 1,
+  "widthStuds": 3,
+  "heightPlates": 6,
+  "suggestion": "建议直径 10 毫米钕磁片，规格与粘接待验证",
+  "verification": "待验证"
+ },
+ "loadVerification": "待验证",
+ "ldr": "base-a-frame/base-a-frame.ldr",
+ "image": "base-a-frame/base-a-frame.png",
+ "csv": "base-a-frame/base-a-frame.csv",
+ "metadata": "base-a-frame/base-a-frame.json",
+ "family": "base-frame",
+ "variantLabel": "1 人 · 6×4",
+ "recognition": "mvp23",
+ "pieces": 10,
+ "steps": 7,
+ "待实物试拼": true,
+ "magnetLocation": "面对背墙外侧，从右往左数第 2–4 列，从底面向上数第 2–7 层板。",
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "sill": {
+    "colourImportant": false
+   },
+   "frame": {
+    "colourImportant": false
+   },
+   "corners": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck"
+   ],
+   [
+    "sill"
+   ],
+   [
+    "sill"
+   ],
+   [
+    "frame",
+    "frame"
+   ],
+   [
+    "frame",
+    "frame"
+   ],
+   [
+    "frame"
+   ],
+   [
+    "corners",
+    "corners"
+   ]
+  ]
+ }
+}

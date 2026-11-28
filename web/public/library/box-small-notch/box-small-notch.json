@@ -1,0 +1,67 @@
+{
+ "id": "box-small-notch",
+ "name": "月牙首饰盒",
+ "theme": "收纳盒",
+ "difficulty": 1,
+ "category": "box",
+ "size": "small",
+ "style": "notch",
+ "variant": "6x6-h2-t1-p0-c29-15",
+ "width": 6,
+ "depth": 6,
+ "layers": 2,
+ "wallThickness": 1,
+ "maxPieces": 30,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 3.2,
+  "height": 0.96
+ },
+ "notch": {
+  "x": 2,
+  "width": 2,
+  "bottomLayer": 4
+ },
+ "ldr": "box-small-notch/box-small-notch.ldr",
+ "image": "box-small-notch/box-small-notch.png",
+ "csv": "box-small-notch/box-small-notch.csv",
+ "metadata": "box-small-notch/box-small-notch.json",
+ "family": "box-notch",
+ "variantLabel": "6×6 · 2 层",
+ "recognition": "mvp23",
+ "pieces": 12,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "id": "box-large-notch",
+ "name": "月牙口笔筒",
+ "theme": "收纳盒",
+ "difficulty": 3,
+ "category": "box",
+ "size": "large",
+ "style": "notch",
+ "variant": "6x6-h8-t1-p0-c19-70",
+ "width": 6,
+ "depth": 6,
+ "layers": 8,
+ "wallThickness": 1,
+ "maxPieces": 60,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 3.2,
+  "height": 6.72
+ },
+ "notch": {
+  "x": 2,
+  "width": 2,
+  "bottomLayer": 22
+ },
+ "ldr": "box-large-notch/box-large-notch.ldr",
+ "image": "box-large-notch/box-large-notch.png",
+ "csv": "box-large-notch/box-large-notch.csv",
+ "metadata": "box-large-notch/box-large-notch.json",
+ "family": "box-notch",
+ "variantLabel": "6×6 · 8 层",
+ "recognition": "mvp23",
+ "pieces": 36,
+ "steps": 10,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "id": "box-plate-wall-6x10-h2",
+ "name": "夕阳板叠长盒",
+ "theme": "收纳盒",
+ "difficulty": 3,
+ "category": "box",
+ "size": "medium",
+ "style": "stripe",
+ "variant": "6x10-h2-t1-p2-c320-25-14",
+ "width": 6,
+ "depth": 10,
+ "layers": 2,
+ "wallThickness": 1,
+ "maxPieces": 45,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 6.4,
+  "height": 1.92
+ },
+ "family": "box-plate-wall",
+ "series": "C",
+ "variantLabel": "6×10 · 全薄板",
+ "features": {
+  "plateWall": true
+ },
+ "ldr": "box-plate-wall-6x10-h2/box-plate-wall-6x10-h2.ldr",
+ "image": "box-plate-wall-6x10-h2/box-plate-wall-6x10-h2.png",
+ "csv": "box-plate-wall-6x10-h2/box-plate-wall-6x10-h2.csv",
+ "metadata": "box-plate-wall-6x10-h2/box-plate-wall-6x10-h2.json",
+ "recognition": "mvp23",
+ "pieces": 34,
+ "steps": 10,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "colour-320": {
+    "colourImportant": true
+   },
+   "colour-25": {
+    "colourImportant": true
+   },
+   "colour-14": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "colour-320",
+    "colour-320",
+    "colour-320",
+    "colour-320"
+   ],
+   [
+    "colour-320",
+    "colour-320"
+   ],
+   [
+    "colour-25",
+    "colour-25",
+    "colour-25",
+    "colour-25"
+   ],
+   [
+    "colour-14",
+    "colour-14",
+    "colour-14",
+    "colour-14"
+   ],
+   [
+    "colour-14",
+    "colour-14"
+   ],
+   [
+    "colour-320",
+    "colour-320",
+    "colour-320",
+    "colour-320"
+   ],
+   [
+    "colour-25",
+    "colour-25",
+    "colour-25",
+    "colour-25"
+   ],
+   [
+    "colour-25",
+    "colour-25"
+   ],
+   [
+    "colour-14",
+    "colour-14",
+    "colour-14",
+    "colour-14"
+   ]
+  ]
+ }
+}

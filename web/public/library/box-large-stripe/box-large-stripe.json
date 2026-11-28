@@ -1,0 +1,110 @@
+{
+ "id": "box-large-stripe",
+ "name": "彩虹条纹笔筒",
+ "theme": "收纳盒",
+ "difficulty": 3,
+ "category": "box",
+ "size": "large",
+ "style": "stripe",
+ "variant": "6x6-h8-t1-p0-c320-25-14-27-322-73",
+ "width": 6,
+ "depth": 6,
+ "layers": 8,
+ "wallThickness": 1,
+ "maxPieces": 60,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 3.2,
+  "height": 7.68
+ },
+ "ldr": "box-large-stripe/box-large-stripe.ldr",
+ "image": "box-large-stripe/box-large-stripe.png",
+ "csv": "box-large-stripe/box-large-stripe.csv",
+ "metadata": "box-large-stripe/box-large-stripe.json",
+ "family": "box-stripe",
+ "variantLabel": "6×6 · 8 层",
+ "recognition": "mvp23",
+ "pieces": 35,
+ "steps": 9,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "colour-320": {
+    "colourImportant": true
+   },
+   "colour-25": {
+    "colourImportant": true
+   },
+   "colour-14": {
+    "colourImportant": true
+   },
+   "colour-27": {
+    "colourImportant": true
+   },
+   "colour-322": {
+    "colourImportant": true
+   },
+   "colour-73": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "colour-320",
+    "colour-320",
+    "colour-320",
+    "colour-320"
+   ],
+   [
+    "colour-25",
+    "colour-25",
+    "colour-25",
+    "colour-25"
+   ],
+   [
+    "colour-14",
+    "colour-14",
+    "colour-14",
+    "colour-14"
+   ],
+   [
+    "colour-27",
+    "colour-27",
+    "colour-27",
+    "colour-27"
+   ],
+   [
+    "colour-322",
+    "colour-322",
+    "colour-322",
+    "colour-322"
+   ],
+   [
+    "colour-73",
+    "colour-73",
+    "colour-73",
+    "colour-73"
+   ],
+   [
+    "colour-320",
+    "colour-320",
+    "colour-320",
+    "colour-320"
+   ],
+   [
+    "colour-25",
+    "colour-25",
+    "colour-25",
+    "colour-25"
+   ]
+  ]
+ }
+}

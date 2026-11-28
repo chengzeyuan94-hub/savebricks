@@ -1,0 +1,92 @@
+{
+ "id": "box-long-6x10-h4",
+ "name": "小桥口长盒",
+ "theme": "收纳盒",
+ "difficulty": 3,
+ "category": "box",
+ "size": "medium",
+ "style": "notch",
+ "variant": "6x10-h4-t1-p0-c19-70",
+ "width": 6,
+ "depth": 10,
+ "layers": 4,
+ "wallThickness": 1,
+ "maxPieces": 45,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 6.4,
+  "height": 2.88
+ },
+ "notch": {
+  "x": 2,
+  "width": 2,
+  "bottomLayer": 10
+ },
+ "family": "box-long",
+ "series": "C",
+ "variantLabel": "6×10 · 4 层",
+ "features": {
+  "plateWall": false
+ },
+ "ldr": "box-long-6x10-h4/box-long-6x10-h4.ldr",
+ "image": "box-long-6x10-h4/box-long-6x10-h4.png",
+ "csv": "box-long-6x10-h4/box-long-6x10-h4.csv",
+ "metadata": "box-long-6x10-h4/box-long-6x10-h4.json",
+ "recognition": "mvp23",
+ "pieces": 25,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall"
+   ]
+  ]
+ }
+}

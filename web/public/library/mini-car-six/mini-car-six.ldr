@@ -1,0 +1,14 @@
+0 FILE mini-car-six.ldr
+0 口袋小汽车
+0 Name: mini-car-six.ldr
+0 Author: 拼啥 model library
+1 0 10 -24 20 0 0 -1 0 1 0 1 0 0 3004.dat
+1 0 70 -24 20 0 0 -1 0 1 0 1 0 0 3004.dat
+0 STEP
+1 4 40 -32 20 1 0 0 0 1 0 0 0 1 3020.dat
+0 STEP
+1 322 30 -56 20 0 0 -1 0 1 0 1 0 0 3004.dat
+1 4 50 -56 20 0 0 -1 0 1 0 1 0 0 3004.dat
+0 STEP
+1 4 40 -64 20 1 0 0 0 1 0 0 0 1 3022.dat
+0 STEP

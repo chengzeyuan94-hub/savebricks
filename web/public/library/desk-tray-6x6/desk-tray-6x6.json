@@ -1,0 +1,55 @@
+{
+ "id": "desk-tray-6x6",
+ "name": "饼干钥匙盘",
+ "theme": "桌面小物",
+ "difficulty": 1,
+ "category": "desk",
+ "size": "6x6",
+ "family": "desk-tray",
+ "series": "B",
+ "style": "tray",
+ "variant": "standard",
+ "variantLabel": "6×6 · 一砖高",
+ "width": 6,
+ "depth": 6,
+ "maxPieces": 60,
+ "features": {
+  "wallHeightPlates": 3,
+  "plateWall": false
+ },
+ "ldr": "desk-tray-6x6/desk-tray-6x6.ldr",
+ "image": "desk-tray-6x6/desk-tray-6x6.png",
+ "csv": "desk-tray-6x6/desk-tray-6x6.csv",
+ "metadata": "desk-tray-6x6/desk-tray-6x6.json",
+ "recognition": "mvp23",
+ "pieces": 9,
+ "steps": 3,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall"
+   ]
+  ]
+ }
+}

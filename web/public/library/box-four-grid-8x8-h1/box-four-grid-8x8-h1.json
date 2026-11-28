@@ -1,0 +1,101 @@
+{
+ "id": "box-four-grid-8x8-h1",
+ "name": "海星四格碟",
+ "theme": "收纳盒",
+ "difficulty": 2,
+ "category": "box",
+ "series": "C",
+ "family": "box-four-grid",
+ "variantLabel": "8×8 · 4 格 · 最高 1 层",
+ "style": "four-grid",
+ "size": "small",
+ "maxPieces": 30,
+ "width": 8,
+ "depth": 8,
+ "wallThickness": 1,
+ "layers": 1,
+ "cavityCm": {
+  "width": 2.4,
+  "depth": 2.4,
+  "height": 0.96
+ },
+ "compartments": [
+  {
+   "x": 1,
+   "z": 1,
+   "width": 2,
+   "depth": 2,
+   "layers": 1
+  },
+  {
+   "x": 1,
+   "z": 4,
+   "width": 2,
+   "depth": 3,
+   "layers": 1
+  },
+  {
+   "x": 4,
+   "z": 1,
+   "width": 3,
+   "depth": 2,
+   "layers": 1
+  },
+  {
+   "x": 4,
+   "z": 4,
+   "width": 3,
+   "depth": 3,
+   "layers": 1
+  }
+ ],
+ "features": {
+  "cavityReference": "按容积最大的单格计",
+  "compartmentCount": 4
+ },
+ "variant": "long-bond",
+ "ldr": "box-four-grid-8x8-h1/box-four-grid-8x8-h1.ldr",
+ "image": "box-four-grid-8x8-h1/box-four-grid-8x8-h1.png",
+ "csv": "box-four-grid-8x8-h1/box-four-grid-8x8-h1.csv",
+ "metadata": "box-four-grid-8x8-h1/box-four-grid-8x8-h1.json",
+ "recognition": "mvp23",
+ "pieces": 13,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "divider": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "divider",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "divider",
+    "divider",
+    "wall"
+   ],
+   [
+    "wall"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "id": "submarine-mvp",
+ "name": "黄潜水艇",
+ "theme": "交通",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "submarine-mvp",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "方块造型",
+ "family": "submarine",
+ "size": "standard",
+ "width": 8,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "submarine"
+ },
+ "ldr": "submarine-mvp/submarine-mvp.ldr",
+ "image": "submarine-mvp/submarine-mvp.png",
+ "csv": "submarine-mvp/submarine-mvp.csv",
+ "metadata": "submarine-mvp/submarine-mvp.json",
+ "recognition": "mvp23",
+ "pieces": 12,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "hull": {
+    "colourImportant": false
+   },
+   "window": {
+    "colourImportant": false
+   },
+   "periscope": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "hull",
+    "hull",
+    "hull"
+   ],
+   [
+    "hull",
+    "hull"
+   ],
+   [
+    "window",
+    "hull",
+    "window"
+   ],
+   [
+    "hull"
+   ],
+   [
+    "periscope"
+   ],
+   [
+    "periscope"
+   ]
+  ]
+ }
+}

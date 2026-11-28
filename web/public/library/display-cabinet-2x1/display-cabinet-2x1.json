@@ -1,0 +1,109 @@
+{
+ "id": "display-cabinet-2x1",
+ "name": "双格宝贝屋",
+ "theme": "桌面展示",
+ "difficulty": 3,
+ "category": "display",
+ "series": "D",
+ "family": "display-cabinet",
+ "style": "cabinet",
+ "size": "2×1格",
+ "variantLabel": "2×1 格 · 开口朝前",
+ "variant": "sky",
+ "width": 12,
+ "depth": 6,
+ "maxPieces": 60,
+ "features": {
+  "columns": 2,
+  "rows": 1,
+  "clearanceStuds": [
+   4,
+   5
+  ],
+  "clearancePlateLayers": 12,
+  "loadVerification": "待验证"
+ },
+ "ldr": "display-cabinet-2x1/display-cabinet-2x1.ldr",
+ "image": "display-cabinet-2x1/display-cabinet-2x1.png",
+ "csv": "display-cabinet-2x1/display-cabinet-2x1.csv",
+ "metadata": "display-cabinet-2x1/display-cabinet-2x1.json",
+ "recognition": "mvp23",
+ "pieces": 28,
+ "steps": 10,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "jamb": {
+    "colourImportant": false
+   },
+   "mullion": {
+    "colourImportant": false
+   },
+   "back-0": {
+    "colourImportant": false
+   },
+   "back-1": {
+    "colourImportant": false
+   },
+   "shelf": {
+    "colourImportant": false
+   },
+   "cross-shelf": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck",
+    "deck",
+    "deck",
+    "deck"
+   ],
+   [
+    "jamb",
+    "jamb",
+    "mullion",
+    "back-0"
+   ],
+   [
+    "back-1"
+   ],
+   [
+    "jamb",
+    "jamb",
+    "mullion",
+    "back-0"
+   ],
+   [
+    "back-1"
+   ],
+   [
+    "jamb",
+    "jamb",
+    "mullion",
+    "back-0"
+   ],
+   [
+    "back-1"
+   ],
+   [
+    "jamb",
+    "jamb",
+    "mullion",
+    "back-0"
+   ],
+   [
+    "back-1"
+   ],
+   [
+    "shelf",
+    "shelf",
+    "cross-shelf",
+    "shelf"
+   ]
+  ]
+ }
+}

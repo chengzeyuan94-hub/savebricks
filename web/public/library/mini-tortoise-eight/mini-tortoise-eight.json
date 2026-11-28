@@ -1,0 +1,60 @@
+{
+ "id": "mini-tortoise-eight",
+ "name": "草地龟宝宝",
+ "theme": "动物",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "mini-tortoise-eight",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "口袋款",
+ "family": "mini-tortoise-eight",
+ "size": "pocket",
+ "width": 5,
+ "depth": 4,
+ "maxPieces": 8,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "mini-tortoise-eight/mini-tortoise-eight.ldr",
+ "image": "mini-tortoise-eight/mini-tortoise-eight.png",
+ "csv": "mini-tortoise-eight/mini-tortoise-eight.csv",
+ "metadata": "mini-tortoise-eight/mini-tortoise-eight.json",
+ "recognition": "mvp23",
+ "pieces": 8,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "body": {
+    "colourImportant": false
+   },
+   "shell": {
+    "colourImportant": false
+   },
+   "eye": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "body",
+    "body"
+   ],
+   [
+    "body"
+   ],
+   [
+    "body",
+    "shell"
+   ],
+   [
+    "body",
+    "shell"
+   ],
+   [
+    "eye"
+   ]
+  ]
+ }
+}

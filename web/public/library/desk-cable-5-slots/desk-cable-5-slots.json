@@ -1,0 +1,85 @@
+{
+ "id": "desk-cable-5-slots",
+ "name": "小草长线排",
+ "theme": "桌面小物",
+ "difficulty": 3,
+ "category": "desk",
+ "size": "13x4",
+ "family": "desk-cable",
+ "series": "B",
+ "style": "cable",
+ "variant": "standard",
+ "variantLabel": "5 个线槽 · 深 3 凸点",
+ "width": 13,
+ "depth": 4,
+ "maxPieces": 60,
+ "features": {
+  "slots": 5,
+  "gapStuds": 1,
+  "gapCm": 0.8,
+  "cableGrip": "待验证"
+ },
+ "ldr": "desk-cable-5-slots/desk-cable-5-slots.ldr",
+ "image": "desk-cable-5-slots/desk-cable-5-slots.png",
+ "csv": "desk-cable-5-slots/desk-cable-5-slots.csv",
+ "metadata": "desk-cable-5-slots/desk-cable-5-slots.json",
+ "recognition": "mvp23",
+ "pieces": 24,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "posts": {
+    "colourImportant": false
+   },
+   "caps": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "floor"
+   ],
+   [
+    "posts",
+    "posts",
+    "posts",
+    "posts"
+   ],
+   [
+    "posts",
+    "posts"
+   ],
+   [
+    "caps",
+    "caps",
+    "caps",
+    "caps"
+   ],
+   [
+    "caps",
+    "caps"
+   ]
+  ]
+ }
+}

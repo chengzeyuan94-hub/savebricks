@@ -1,0 +1,117 @@
+{
+ "id": "box-stepped-6x10-h3-5",
+ "name": "双层文具屋",
+ "theme": "收纳盒",
+ "difficulty": 3,
+ "category": "box",
+ "series": "C",
+ "family": "box-stepped",
+ "variantLabel": "6×10 · 2 格 · 最高 5 层",
+ "style": "stepped",
+ "size": "large",
+ "maxPieces": 60,
+ "width": 6,
+ "depth": 10,
+ "wallThickness": 1,
+ "layers": 5,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 3.2,
+  "height": 4.8
+ },
+ "compartments": [
+  {
+   "x": 1,
+   "z": 1,
+   "width": 4,
+   "depth": 3,
+   "layers": 3
+  },
+  {
+   "x": 1,
+   "z": 5,
+   "width": 4,
+   "depth": 4,
+   "layers": 5
+  }
+ ],
+ "features": {
+  "cavityReference": "按容积最大的单格计",
+  "compartmentCount": 2
+ },
+ "variant": "long-bond",
+ "ldr": "box-stepped-6x10-h3-5/box-stepped-6x10-h3-5.ldr",
+ "image": "box-stepped-6x10-h3-5/box-stepped-6x10-h3-5.png",
+ "csv": "box-stepped-6x10-h3-5/box-stepped-6x10-h3-5.csv",
+ "metadata": "box-stepped-6x10-h3-5/box-stepped-6x10-h3-5.json",
+ "recognition": "mvp23",
+ "pieces": 33,
+ "steps": 9,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "divider": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "divider",
+    "wall"
+   ],
+   [
+    "wall",
+    "divider",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "divider",
+    "wall"
+   ],
+   [
+    "divider",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "divider",
+    "wall"
+   ]
+  ]
+ }
+}

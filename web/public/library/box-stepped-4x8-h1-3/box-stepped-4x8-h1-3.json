@@ -1,0 +1,97 @@
+{
+ "id": "box-stepped-4x8-h1-3",
+ "name": "小台阶双格盒",
+ "theme": "收纳盒",
+ "difficulty": 2,
+ "category": "box",
+ "series": "C",
+ "family": "box-stepped",
+ "variantLabel": "4×8 · 2 格 · 最高 3 层",
+ "style": "stepped",
+ "size": "small",
+ "maxPieces": 30,
+ "width": 4,
+ "depth": 8,
+ "wallThickness": 1,
+ "layers": 3,
+ "cavityCm": {
+  "width": 1.6,
+  "depth": 2.4,
+  "height": 2.88
+ },
+ "compartments": [
+  {
+   "x": 1,
+   "z": 1,
+   "width": 2,
+   "depth": 2,
+   "layers": 1
+  },
+  {
+   "x": 1,
+   "z": 4,
+   "width": 2,
+   "depth": 3,
+   "layers": 3
+  }
+ ],
+ "features": {
+  "cavityReference": "按容积最大的单格计",
+  "compartmentCount": 2
+ },
+ "variant": "long-bond",
+ "ldr": "box-stepped-4x8-h1-3/box-stepped-4x8-h1-3.ldr",
+ "image": "box-stepped-4x8-h1-3/box-stepped-4x8-h1-3.png",
+ "csv": "box-stepped-4x8-h1-3/box-stepped-4x8-h1-3.csv",
+ "metadata": "box-stepped-4x8-h1-3/box-stepped-4x8-h1-3.json",
+ "recognition": "mvp23",
+ "pieces": 19,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "divider": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "divider"
+   ],
+   [
+    "wall"
+   ],
+   [
+    "divider",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "divider",
+    "wall"
+   ]
+  ]
+ }
+}

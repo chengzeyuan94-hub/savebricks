@@ -1,0 +1,100 @@
+{
+ "id": "base-stage-6x4",
+ "name": "红幕小舞台冰箱贴底座",
+ "theme": "冰箱贴底座",
+ "difficulty": 2,
+ "category": "base",
+ "style": "stage",
+ "size": "A",
+ "series": "D",
+ "family": "base-stage",
+ "variantLabel": "6×4 · 1 人",
+ "figures": 1,
+ "width": 6,
+ "depth": 4,
+ "variant": "classic",
+ "maxPieces": 20,
+ "wallDepth": 1,
+ "magnet": {
+  "face": "maxZ",
+  "x": 1,
+  "layer": 1,
+  "widthStuds": 3,
+  "heightPlates": 6,
+  "suggestion": "建议直径 10 毫米钕磁片，规格与粘接待验证",
+  "verification": "待验证"
+ },
+ "loadVerification": "待验证",
+ "ldr": "base-stage-6x4/base-stage-6x4.ldr",
+ "image": "base-stage-6x4/base-stage-6x4.png",
+ "csv": "base-stage-6x4/base-stage-6x4.csv",
+ "metadata": "base-stage-6x4/base-stage-6x4.json",
+ "recognition": "mvp23",
+ "pieces": 14,
+ "steps": 8,
+ "待实物试拼": true,
+ "magnetLocation": "面对背墙外侧，从右往左数第 2–4 列，从底面向上数第 2–7 层板。",
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "plinth": {
+    "colourImportant": false
+   },
+   "backdrop": {
+    "colourImportant": true
+   },
+   "display-deck": {
+    "colourImportant": false
+   },
+   "curtains": {
+    "colourImportant": true
+   },
+   "curtain-ties": {
+    "colourImportant": false
+   },
+   "curtain-folds": {
+    "colourImportant": true
+   },
+   "valance": {
+    "colourImportant": true
+   },
+   "bulbs": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck"
+   ],
+   [
+    "plinth",
+    "backdrop"
+   ],
+   [
+    "display-deck",
+    "backdrop"
+   ],
+   [
+    "curtains",
+    "curtains"
+   ],
+   [
+    "curtain-ties",
+    "curtain-ties"
+   ],
+   [
+    "curtain-folds",
+    "curtain-folds"
+   ],
+   [
+    "valance"
+   ],
+   [
+    "bulbs",
+    "bulbs"
+   ]
+  ]
+ }
+}

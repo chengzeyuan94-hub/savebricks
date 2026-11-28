@@ -1,0 +1,75 @@
+{
+ "id": "handful-seesaw",
+ "name": "游乐场跷跷板",
+ "theme": "运动",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "handful-seesaw",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "小堆款",
+ "family": "handful-seesaw",
+ "size": "handful",
+ "width": 6,
+ "depth": 2,
+ "maxPieces": 15,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "handful-seesaw/handful-seesaw.ldr",
+ "image": "handful-seesaw/handful-seesaw.png",
+ "csv": "handful-seesaw/handful-seesaw.csv",
+ "metadata": "handful-seesaw/handful-seesaw.json",
+ "recognition": "mvp23",
+ "pieces": 9,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "plinth": {
+    "colourImportant": false
+   },
+   "pier": {
+    "colourImportant": false
+   },
+   "frame": {
+    "colourImportant": false
+   },
+   "seat": {
+    "colourImportant": false
+   },
+   "cap": {
+    "colourImportant": false
+   },
+   "post": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "plinth"
+   ],
+   [
+    "pier"
+   ],
+   [
+    "frame"
+   ],
+   [
+    "seat",
+    "cap",
+    "seat"
+   ],
+   [
+    "post",
+    "post"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,3461 @@
+{
+  "seed": 20261128,
+  "source": "v8",
+  "candidates": 120,
+  "distribution": "independent",
+  "range": [
+    15,
+    25
+  ],
+  "minimumDrawingPieces": 9,
+  "strata": [
+    {
+      "keep": 1,
+      "limit": 0,
+      "samples": 100,
+      "shapePass": 11,
+      "webPass": 8,
+      "groupedPass": 0,
+      "lostToFixedColour": 3,
+      "lostToRegionColour": 8,
+      "lost": [
+        {
+          "pile": 8,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 10,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 16,
+          "reason": "fixedColour",
+          "eligibleModels": [
+            "plane-mvp"
+          ]
+        },
+        {
+          "pile": 34,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 50,
+          "reason": "fixedColour",
+          "eligibleModels": [
+            "plane-mvp"
+          ]
+        },
+        {
+          "pile": 71,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 76,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 79,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 89,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots"
+          ]
+        },
+        {
+          "pile": 94,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 99,
+          "reason": "fixedColour",
+          "eligibleModels": [
+            "handful-piano"
+          ]
+        }
+      ],
+      "top10": [
+        {
+          "part": "3024",
+          "colour": 4,
+          "pieces": 3,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3024",
+          "colour": 14,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3034",
+          "colour": 73,
+          "pieces": 2,
+          "model": "plane-mvp",
+          "reason": "fixedColour",
+          "cases": 2
+        },
+        {
+          "part": "3710",
+          "colour": 73,
+          "pieces": 2,
+          "model": "plane-mvp",
+          "reason": "fixedColour",
+          "cases": 2
+        },
+        {
+          "part": "3623",
+          "colour": 71,
+          "pieces": 2,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 0,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 14,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 1,
+          "pieces": 2,
+          "model": "plane-mvp",
+          "reason": "fixedColour",
+          "cases": 1
+        },
+        {
+          "part": "3004",
+          "colour": 4,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 71,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        }
+      ],
+      "top10ByReason": {
+        "fixedColour": [
+          {
+            "part": "3034",
+            "colour": 73,
+            "pieces": 2,
+            "model": "plane-mvp",
+            "reason": "fixedColour",
+            "cases": 2
+          },
+          {
+            "part": "3710",
+            "colour": 73,
+            "pieces": 2,
+            "model": "plane-mvp",
+            "reason": "fixedColour",
+            "cases": 2
+          },
+          {
+            "part": "3023",
+            "colour": 1,
+            "pieces": 2,
+            "model": "plane-mvp",
+            "reason": "fixedColour",
+            "cases": 1
+          },
+          {
+            "part": "3024",
+            "colour": 0,
+            "pieces": 1,
+            "model": "handful-piano",
+            "reason": "fixedColour",
+            "cases": 1
+          },
+          {
+            "part": "3710",
+            "colour": 15,
+            "pieces": 1,
+            "model": "handful-piano",
+            "reason": "fixedColour",
+            "cases": 1
+          }
+        ],
+        "regionColour": [
+          {
+            "part": "3024",
+            "colour": 4,
+            "pieces": 3,
+            "model": "handful-canal-boat",
+            "reason": "regionColour",
+            "cases": 3
+          },
+          {
+            "part": "3024",
+            "colour": 14,
+            "pieces": 2,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 2
+          },
+          {
+            "part": "3623",
+            "colour": 71,
+            "pieces": 2,
+            "model": "desk-cable-2-slots",
+            "reason": "regionColour",
+            "cases": 1
+          },
+          {
+            "part": "3023",
+            "colour": 0,
+            "pieces": 2,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 1
+          },
+          {
+            "part": "3023",
+            "colour": 14,
+            "pieces": 2,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 1
+          },
+          {
+            "part": "3004",
+            "colour": 4,
+            "pieces": 1,
+            "model": "desk-cable-2-slots",
+            "reason": "regionColour",
+            "cases": 1
+          },
+          {
+            "part": "3023",
+            "colour": 71,
+            "pieces": 1,
+            "model": "desk-cable-2-slots",
+            "reason": "regionColour",
+            "cases": 1
+          },
+          {
+            "part": "3003",
+            "colour": 0,
+            "pieces": 1,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 1
+          },
+          {
+            "part": "3004",
+            "colour": 1,
+            "pieces": 1,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 1
+          },
+          {
+            "part": "3010",
+            "colour": 1,
+            "pieces": 1,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 1
+          }
+        ]
+      }
+    },
+    {
+      "keep": 1,
+      "limit": 2,
+      "samples": 100,
+      "shapePass": 83,
+      "webPass": 77,
+      "groupedPass": 16,
+      "lostToFixedColour": 6,
+      "lostToRegionColour": 61,
+      "lost": [
+        {
+          "pile": 1,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 2,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 6,
+          "reason": "fixedColour",
+          "eligibleModels": [
+            "handful-fruit-stall"
+          ]
+        },
+        {
+          "pile": 7,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 8,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 10,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots",
+            "handful-armchair",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 12,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 13,
+          "reason": "fixedColour",
+          "eligibleModels": [
+            "handful-desk-lamp"
+          ]
+        },
+        {
+          "pile": 14,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 15,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 16,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 17,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 19,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 20,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 22,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 23,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 25,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "base-bench-6x4",
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 26,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 27,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots",
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 28,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 30,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots",
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 31,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots",
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 32,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 33,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 34,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots",
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 36,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-desk-lamp"
+          ]
+        },
+        {
+          "pile": 37,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 39,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots",
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 40,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 41,
+          "reason": "fixedColour",
+          "eligibleModels": [
+            "handful-piano"
+          ]
+        },
+        {
+          "pile": 42,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 43,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots"
+          ]
+        },
+        {
+          "pile": 44,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 47,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 48,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 49,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 50,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "plane-mvp",
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 51,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 55,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots",
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 56,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 59,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 61,
+          "reason": "fixedColour",
+          "eligibleModels": [
+            "plane-mvp"
+          ]
+        },
+        {
+          "pile": 62,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 63,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 64,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 66,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 67,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 69,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 70,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots"
+          ]
+        },
+        {
+          "pile": 71,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots",
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 72,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 73,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 76,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "box-mini-4x4-h2",
+            "base-bench-6x4",
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 78,
+          "reason": "fixedColour",
+          "eligibleModels": [
+            "handful-desk-lamp"
+          ]
+        },
+        {
+          "pile": 80,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 82,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots",
+            "base-bench-6x4",
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 84,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 85,
+          "reason": "fixedColour",
+          "eligibleModels": [
+            "handful-piano"
+          ]
+        },
+        {
+          "pile": 86,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 88,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 90,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 91,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 92,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 93,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 94,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "box-mini-4x4-h2",
+            "handful-armchair",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 95,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 97,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        }
+      ],
+      "top10": [
+        {
+          "part": "3024",
+          "colour": 14,
+          "pieces": 9,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 9
+        },
+        {
+          "part": "3023",
+          "colour": 0,
+          "pieces": 10,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 8
+        },
+        {
+          "part": "3020",
+          "colour": 0,
+          "pieces": 8,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 8
+        },
+        {
+          "part": "3024",
+          "colour": 4,
+          "pieces": 8,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 8
+        },
+        {
+          "part": "3005",
+          "colour": 15,
+          "pieces": 9,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 7
+        },
+        {
+          "part": "3022",
+          "colour": 2,
+          "pieces": 7,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 7
+        },
+        {
+          "part": "3022",
+          "colour": 27,
+          "pieces": 7,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 7
+        },
+        {
+          "part": "3710",
+          "colour": 0,
+          "pieces": 6,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 7
+        },
+        {
+          "part": "3023",
+          "colour": 14,
+          "pieces": 8,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 6
+        },
+        {
+          "part": "3022",
+          "colour": 0,
+          "pieces": 6,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 6
+        }
+      ],
+      "top10ByReason": {
+        "fixedColour": [
+          {
+            "part": "3023",
+            "colour": 15,
+            "pieces": 2,
+            "model": "handful-desk-lamp",
+            "reason": "fixedColour",
+            "cases": 2
+          },
+          {
+            "part": "3710",
+            "colour": 15,
+            "pieces": 2,
+            "model": "handful-piano",
+            "reason": "fixedColour",
+            "cases": 2
+          },
+          {
+            "part": "3023",
+            "colour": 1,
+            "pieces": 2,
+            "model": "plane-mvp",
+            "reason": "fixedColour",
+            "cases": 1
+          },
+          {
+            "part": "3023",
+            "colour": 14,
+            "pieces": 1,
+            "model": "handful-desk-lamp",
+            "reason": "fixedColour",
+            "cases": 1
+          },
+          {
+            "part": "3022",
+            "colour": 4,
+            "pieces": 1,
+            "model": "handful-fruit-stall",
+            "reason": "fixedColour",
+            "cases": 1
+          },
+          {
+            "part": "3022",
+            "colour": 15,
+            "pieces": 1,
+            "model": "handful-fruit-stall",
+            "reason": "fixedColour",
+            "cases": 1
+          },
+          {
+            "part": "3023",
+            "colour": 14,
+            "pieces": 1,
+            "model": "handful-fruit-stall",
+            "reason": "fixedColour",
+            "cases": 1
+          },
+          {
+            "part": "3024",
+            "colour": 4,
+            "pieces": 1,
+            "model": "handful-fruit-stall",
+            "reason": "fixedColour",
+            "cases": 1
+          },
+          {
+            "part": "3024",
+            "colour": 0,
+            "pieces": 1,
+            "model": "handful-piano",
+            "reason": "fixedColour",
+            "cases": 1
+          },
+          {
+            "part": "3034",
+            "colour": 73,
+            "pieces": 1,
+            "model": "plane-mvp",
+            "reason": "fixedColour",
+            "cases": 1
+          }
+        ],
+        "regionColour": [
+          {
+            "part": "3024",
+            "colour": 14,
+            "pieces": 9,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 9
+          },
+          {
+            "part": "3023",
+            "colour": 0,
+            "pieces": 10,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 8
+          },
+          {
+            "part": "3020",
+            "colour": 0,
+            "pieces": 8,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 8
+          },
+          {
+            "part": "3024",
+            "colour": 4,
+            "pieces": 8,
+            "model": "handful-canal-boat",
+            "reason": "regionColour",
+            "cases": 8
+          },
+          {
+            "part": "3005",
+            "colour": 15,
+            "pieces": 9,
+            "model": "handful-goal",
+            "reason": "regionColour",
+            "cases": 7
+          },
+          {
+            "part": "3022",
+            "colour": 2,
+            "pieces": 7,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 7
+          },
+          {
+            "part": "3022",
+            "colour": 27,
+            "pieces": 7,
+            "model": "handful-goal",
+            "reason": "regionColour",
+            "cases": 7
+          },
+          {
+            "part": "3710",
+            "colour": 0,
+            "pieces": 6,
+            "model": "handful-goal",
+            "reason": "regionColour",
+            "cases": 7
+          },
+          {
+            "part": "3023",
+            "colour": 14,
+            "pieces": 8,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 6
+          },
+          {
+            "part": "3022",
+            "colour": 0,
+            "pieces": 6,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 6
+          }
+        ]
+      }
+    },
+    {
+      "keep": 0.7,
+      "limit": 0,
+      "samples": 100,
+      "shapePass": 1,
+      "webPass": 1,
+      "groupedPass": 0,
+      "lostToFixedColour": 0,
+      "lostToRegionColour": 1,
+      "lost": [
+        {
+          "pile": 76,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-canal-boat"
+          ]
+        }
+      ],
+      "top10": [
+        {
+          "part": "3022",
+          "colour": 15,
+          "pieces": 1,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3024",
+          "colour": 4,
+          "pieces": 1,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3710",
+          "colour": 1,
+          "pieces": 1,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 1
+        }
+      ],
+      "top10ByReason": {
+        "fixedColour": [],
+        "regionColour": [
+          {
+            "part": "3022",
+            "colour": 15,
+            "pieces": 1,
+            "model": "handful-canal-boat",
+            "reason": "regionColour",
+            "cases": 1
+          },
+          {
+            "part": "3024",
+            "colour": 4,
+            "pieces": 1,
+            "model": "handful-canal-boat",
+            "reason": "regionColour",
+            "cases": 1
+          },
+          {
+            "part": "3710",
+            "colour": 1,
+            "pieces": 1,
+            "model": "handful-canal-boat",
+            "reason": "regionColour",
+            "cases": 1
+          }
+        ]
+      }
+    },
+    {
+      "keep": 0.7,
+      "limit": 2,
+      "samples": 100,
+      "shapePass": 42,
+      "webPass": 37,
+      "groupedPass": 4,
+      "lostToFixedColour": 5,
+      "lostToRegionColour": 33,
+      "lost": [
+        {
+          "pile": 3,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 7,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 10,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 11,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 14,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 19,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 27,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 28,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 30,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots",
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 31,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 33,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 34,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 41,
+          "reason": "fixedColour",
+          "eligibleModels": [
+            "handful-piano"
+          ]
+        },
+        {
+          "pile": 42,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 43,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots"
+          ]
+        },
+        {
+          "pile": 44,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 47,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 48,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 49,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 53,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 55,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots",
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 59,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 61,
+          "reason": "fixedColour",
+          "eligibleModels": [
+            "plane-mvp"
+          ]
+        },
+        {
+          "pile": 63,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 64,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 69,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 72,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 73,
+          "reason": "fixedColour",
+          "eligibleModels": [
+            "plane-mvp",
+            "handful-desk-lamp"
+          ]
+        },
+        {
+          "pile": 76,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "base-bench-6x4",
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 78,
+          "reason": "fixedColour",
+          "eligibleModels": [
+            "handful-desk-lamp"
+          ]
+        },
+        {
+          "pile": 80,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 82,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 84,
+          "reason": "fixedColour",
+          "eligibleModels": [
+            "handful-piano"
+          ]
+        },
+        {
+          "pile": 86,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        },
+        {
+          "pile": 92,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair"
+          ]
+        },
+        {
+          "pile": 94,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-armchair",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 95,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "desk-cable-2-slots",
+            "handful-goal",
+            "handful-canal-boat"
+          ]
+        },
+        {
+          "pile": 99,
+          "reason": "regionColour",
+          "eligibleModels": [
+            "handful-goal"
+          ]
+        }
+      ],
+      "top10": [
+        {
+          "part": "3024",
+          "colour": 4,
+          "pieces": 5,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 5
+        },
+        {
+          "part": "3023",
+          "colour": 0,
+          "pieces": 5,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3004",
+          "colour": 1,
+          "pieces": 4,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3024",
+          "colour": 14,
+          "pieces": 4,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3710",
+          "colour": 0,
+          "pieces": 3.5,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3710",
+          "colour": 2,
+          "pieces": 3.5,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3023",
+          "colour": 1,
+          "pieces": 4,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3023",
+          "colour": 15,
+          "pieces": 4,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3003",
+          "colour": 0,
+          "pieces": 3,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3010",
+          "colour": 0,
+          "pieces": 3,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 3
+        }
+      ],
+      "top10ByReason": {
+        "fixedColour": [
+          {
+            "part": "3023",
+            "colour": 1,
+            "pieces": 3,
+            "model": "plane-mvp",
+            "reason": "fixedColour",
+            "cases": 2
+          },
+          {
+            "part": "3023",
+            "colour": 14,
+            "pieces": 2,
+            "model": "handful-desk-lamp",
+            "reason": "fixedColour",
+            "cases": 2
+          },
+          {
+            "part": "3023",
+            "colour": 15,
+            "pieces": 2,
+            "model": "handful-desk-lamp",
+            "reason": "fixedColour",
+            "cases": 2
+          },
+          {
+            "part": "3024",
+            "colour": 0,
+            "pieces": 2,
+            "model": "handful-piano",
+            "reason": "fixedColour",
+            "cases": 2
+          },
+          {
+            "part": "3710",
+            "colour": 15,
+            "pieces": 2,
+            "model": "handful-piano",
+            "reason": "fixedColour",
+            "cases": 2
+          },
+          {
+            "part": "3034",
+            "colour": 73,
+            "pieces": 2,
+            "model": "plane-mvp",
+            "reason": "fixedColour",
+            "cases": 2
+          },
+          {
+            "part": "3710",
+            "colour": 73,
+            "pieces": 2,
+            "model": "plane-mvp",
+            "reason": "fixedColour",
+            "cases": 2
+          }
+        ],
+        "regionColour": [
+          {
+            "part": "3024",
+            "colour": 4,
+            "pieces": 5,
+            "model": "handful-canal-boat",
+            "reason": "regionColour",
+            "cases": 5
+          },
+          {
+            "part": "3023",
+            "colour": 0,
+            "pieces": 5,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 4
+          },
+          {
+            "part": "3004",
+            "colour": 1,
+            "pieces": 4,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 4
+          },
+          {
+            "part": "3024",
+            "colour": 14,
+            "pieces": 4,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 4
+          },
+          {
+            "part": "3710",
+            "colour": 0,
+            "pieces": 3.5,
+            "model": "handful-goal",
+            "reason": "regionColour",
+            "cases": 4
+          },
+          {
+            "part": "3710",
+            "colour": 2,
+            "pieces": 3.5,
+            "model": "handful-goal",
+            "reason": "regionColour",
+            "cases": 4
+          },
+          {
+            "part": "3023",
+            "colour": 1,
+            "pieces": 4,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 3
+          },
+          {
+            "part": "3023",
+            "colour": 15,
+            "pieces": 4,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 3
+          },
+          {
+            "part": "3003",
+            "colour": 0,
+            "pieces": 3,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 3
+          },
+          {
+            "part": "3010",
+            "colour": 0,
+            "pieces": 3,
+            "model": "handful-armchair",
+            "reason": "regionColour",
+            "cases": 3
+          }
+        ]
+      }
+    }
+  ],
+  "combined": [
+    {
+      "limit": 0,
+      "blockers": [
+        {
+          "part": "3024",
+          "colour": 4,
+          "pieces": 4,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3024",
+          "colour": 14,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3022",
+          "colour": 15,
+          "pieces": 2,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3710",
+          "colour": 1,
+          "pieces": 2,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3034",
+          "colour": 73,
+          "pieces": 2,
+          "model": "plane-mvp",
+          "reason": "fixedColour",
+          "cases": 2
+        },
+        {
+          "part": "3710",
+          "colour": 73,
+          "pieces": 2,
+          "model": "plane-mvp",
+          "reason": "fixedColour",
+          "cases": 2
+        },
+        {
+          "part": "3623",
+          "colour": 71,
+          "pieces": 2,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 0,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 14,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 1,
+          "pieces": 2,
+          "model": "plane-mvp",
+          "reason": "fixedColour",
+          "cases": 1
+        },
+        {
+          "part": "3004",
+          "colour": 4,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 71,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3003",
+          "colour": 0,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3004",
+          "colour": 1,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3010",
+          "colour": 1,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3020",
+          "colour": 0,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3020",
+          "colour": 1,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3020",
+          "colour": 2,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3022",
+          "colour": 2,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3022",
+          "colour": 14,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 1,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 2,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3005",
+          "colour": 0,
+          "pieces": 1,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3020",
+          "colour": 2,
+          "pieces": 1,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3020",
+          "colour": 14,
+          "pieces": 1,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3022",
+          "colour": 4,
+          "pieces": 1,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3666",
+          "colour": 15,
+          "pieces": 1,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3710",
+          "colour": 27,
+          "pieces": 1,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3024",
+          "colour": 0,
+          "pieces": 1,
+          "model": "handful-piano",
+          "reason": "fixedColour",
+          "cases": 1
+        },
+        {
+          "part": "3710",
+          "colour": 15,
+          "pieces": 1,
+          "model": "handful-piano",
+          "reason": "fixedColour",
+          "cases": 1
+        }
+      ]
+    },
+    {
+      "limit": 2,
+      "blockers": [
+        {
+          "part": "3024",
+          "colour": 14,
+          "pieces": 13,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 13
+        },
+        {
+          "part": "3024",
+          "colour": 4,
+          "pieces": 13,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 13
+        },
+        {
+          "part": "3023",
+          "colour": 0,
+          "pieces": 15,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 12
+        },
+        {
+          "part": "3020",
+          "colour": 0,
+          "pieces": 11,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 11
+        },
+        {
+          "part": "3710",
+          "colour": 0,
+          "pieces": 9.5,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 11
+        },
+        {
+          "part": "3022",
+          "colour": 2,
+          "pieces": 10,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 10
+        },
+        {
+          "part": "3710",
+          "colour": 2,
+          "pieces": 8.5,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 10
+        },
+        {
+          "part": "3005",
+          "colour": 15,
+          "pieces": 12,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 9
+        },
+        {
+          "part": "3024",
+          "colour": 0,
+          "pieces": 9,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 9
+        },
+        {
+          "part": "3023",
+          "colour": 1,
+          "pieces": 11,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 8
+        },
+        {
+          "part": "3004",
+          "colour": 1,
+          "pieces": 8,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 8
+        },
+        {
+          "part": "3022",
+          "colour": 27,
+          "pieces": 8,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 8
+        },
+        {
+          "part": "3010",
+          "colour": 0,
+          "pieces": 7,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 7
+        },
+        {
+          "part": "3020",
+          "colour": 1,
+          "pieces": 7,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 7
+        },
+        {
+          "part": "3022",
+          "colour": 0,
+          "pieces": 7,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 7
+        },
+        {
+          "part": "3005",
+          "colour": 0,
+          "pieces": 7,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 7
+        },
+        {
+          "part": "3023",
+          "colour": 14,
+          "pieces": 8,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 6
+        },
+        {
+          "part": "3023",
+          "colour": 15,
+          "pieces": 8,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 6
+        },
+        {
+          "part": "3003",
+          "colour": 0,
+          "pieces": 6,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 6
+        },
+        {
+          "part": "3022",
+          "colour": 2,
+          "pieces": 6,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 6
+        },
+        {
+          "part": "3666",
+          "colour": 15,
+          "pieces": 6,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 6
+        },
+        {
+          "part": "3710",
+          "colour": 1,
+          "pieces": 6,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 6
+        },
+        {
+          "part": "3710",
+          "colour": 15,
+          "pieces": 6,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 6
+        },
+        {
+          "part": "3710",
+          "colour": 15,
+          "pieces": 6,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 6
+        },
+        {
+          "part": "3005",
+          "colour": 1,
+          "pieces": 6,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 5
+        },
+        {
+          "part": "3022",
+          "colour": 1,
+          "pieces": 5,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 5
+        },
+        {
+          "part": "3022",
+          "colour": 15,
+          "pieces": 5,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 5
+        },
+        {
+          "part": "3020",
+          "colour": 14,
+          "pieces": 5,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 5
+        },
+        {
+          "part": "3005",
+          "colour": 0,
+          "pieces": 5,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 5
+        },
+        {
+          "part": "3022",
+          "colour": 0,
+          "pieces": 5,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 5
+        },
+        {
+          "part": "3023",
+          "colour": 2,
+          "pieces": 7,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3004",
+          "colour": 1,
+          "pieces": 6,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3623",
+          "colour": 15,
+          "pieces": 5,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3004",
+          "colour": 2,
+          "pieces": 4,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3004",
+          "colour": 0,
+          "pieces": 4,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3010",
+          "colour": 1,
+          "pieces": 4,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3022",
+          "colour": 4,
+          "pieces": 4,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3666",
+          "colour": 1,
+          "pieces": 4,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3710",
+          "colour": 0,
+          "pieces": 4,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3023",
+          "colour": 15,
+          "pieces": 4,
+          "model": "handful-desk-lamp",
+          "reason": "fixedColour",
+          "cases": 4
+        },
+        {
+          "part": "3005",
+          "colour": 4,
+          "pieces": 4,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3021",
+          "colour": 27,
+          "pieces": 4,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3022",
+          "colour": 4,
+          "pieces": 4,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3022",
+          "colour": 14,
+          "pieces": 4,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3022",
+          "colour": 15,
+          "pieces": 4,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3023",
+          "colour": 2,
+          "pieces": 4,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 4
+        },
+        {
+          "part": "3710",
+          "colour": 15,
+          "pieces": 4,
+          "model": "handful-piano",
+          "reason": "fixedColour",
+          "cases": 4
+        },
+        {
+          "part": "3004",
+          "colour": 71,
+          "pieces": 5,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3023",
+          "colour": 1,
+          "pieces": 5,
+          "model": "plane-mvp",
+          "reason": "fixedColour",
+          "cases": 3
+        },
+        {
+          "part": "3023",
+          "colour": 1,
+          "pieces": 4,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3005",
+          "colour": 19,
+          "pieces": 4,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3022",
+          "colour": 0,
+          "pieces": 3,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3022",
+          "colour": 322,
+          "pieces": 3,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3023",
+          "colour": 0,
+          "pieces": 3,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3623",
+          "colour": 71,
+          "pieces": 3,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3010",
+          "colour": 2,
+          "pieces": 3,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3020",
+          "colour": 4,
+          "pieces": 3,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3023",
+          "colour": 4,
+          "pieces": 3,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3023",
+          "colour": 27,
+          "pieces": 3,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3024",
+          "colour": 1,
+          "pieces": 3,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3020",
+          "colour": 1,
+          "pieces": 3,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3022",
+          "colour": 15,
+          "pieces": 3,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3024",
+          "colour": 2,
+          "pieces": 3,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3023",
+          "colour": 14,
+          "pieces": 3,
+          "model": "handful-desk-lamp",
+          "reason": "fixedColour",
+          "cases": 3
+        },
+        {
+          "part": "3021",
+          "colour": 0,
+          "pieces": 3,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 3
+        },
+        {
+          "part": "3024",
+          "colour": 0,
+          "pieces": 3,
+          "model": "handful-piano",
+          "reason": "fixedColour",
+          "cases": 3
+        },
+        {
+          "part": "3034",
+          "colour": 73,
+          "pieces": 3,
+          "model": "plane-mvp",
+          "reason": "fixedColour",
+          "cases": 3
+        },
+        {
+          "part": "3710",
+          "colour": 73,
+          "pieces": 3,
+          "model": "plane-mvp",
+          "reason": "fixedColour",
+          "cases": 3
+        },
+        {
+          "part": "3623",
+          "colour": 1,
+          "pieces": 3,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3004",
+          "colour": 15,
+          "pieces": 2,
+          "model": "base-bench-6x4",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3010",
+          "colour": 2,
+          "pieces": 2,
+          "model": "base-bench-6x4",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3022",
+          "colour": 1,
+          "pieces": 2,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3022",
+          "colour": 4,
+          "pieces": 2,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3023",
+          "colour": 71,
+          "pieces": 2,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3623",
+          "colour": 4,
+          "pieces": 2,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3003",
+          "colour": 1,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3003",
+          "colour": 2,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3003",
+          "colour": 15,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3003",
+          "colour": 71,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3004",
+          "colour": 2,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3004",
+          "colour": 70,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3010",
+          "colour": 14,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3020",
+          "colour": 14,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3020",
+          "colour": 27,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3022",
+          "colour": 71,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3024",
+          "colour": 4,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3024",
+          "colour": 71,
+          "pieces": 2,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3005",
+          "colour": 14,
+          "pieces": 2,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3020",
+          "colour": 0,
+          "pieces": 2,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3020",
+          "colour": 2,
+          "pieces": 2,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3022",
+          "colour": 0,
+          "pieces": 2,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3022",
+          "colour": 1,
+          "pieces": 2,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3024",
+          "colour": 15,
+          "pieces": 2,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3666",
+          "colour": 0,
+          "pieces": 2,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3710",
+          "colour": 71,
+          "pieces": 2,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3005",
+          "colour": 2,
+          "pieces": 2,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3005",
+          "colour": 71,
+          "pieces": 2,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3021",
+          "colour": 2,
+          "pieces": 2,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3021",
+          "colour": 14,
+          "pieces": 2,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3022",
+          "colour": 1,
+          "pieces": 2,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3022",
+          "colour": 2,
+          "pieces": 2,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3023",
+          "colour": 14,
+          "pieces": 2,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3710",
+          "colour": 1,
+          "pieces": 2,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3710",
+          "colour": 14,
+          "pieces": 2,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 2
+        },
+        {
+          "part": "3004",
+          "colour": 29,
+          "pieces": 2,
+          "model": "box-mini-4x4-h2",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3010",
+          "colour": 14,
+          "pieces": 2,
+          "model": "box-mini-4x4-h2",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3004",
+          "colour": 0,
+          "pieces": 2,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3004",
+          "colour": 19,
+          "pieces": 2,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 4,
+          "pieces": 2,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3623",
+          "colour": 0,
+          "pieces": 2,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3004",
+          "colour": 0,
+          "pieces": 2,
+          "model": "handful-desk-lamp",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3010",
+          "colour": 29,
+          "pieces": 1.3333,
+          "model": "box-mini-4x4-h2",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3004",
+          "colour": 2,
+          "pieces": 1,
+          "model": "base-bench-6x4",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3004",
+          "colour": 4,
+          "pieces": 1,
+          "model": "base-bench-6x4",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3005",
+          "colour": 2,
+          "pieces": 1,
+          "model": "base-bench-6x4",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3010",
+          "colour": 14,
+          "pieces": 1,
+          "model": "base-bench-6x4",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 0,
+          "pieces": 1,
+          "model": "base-bench-6x4",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 15,
+          "pieces": 1,
+          "model": "base-bench-6x4",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3004",
+          "colour": 14,
+          "pieces": 1,
+          "model": "box-mini-4x4-h2",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3020",
+          "colour": 29,
+          "pieces": 1,
+          "model": "box-mini-4x4-h2",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3004",
+          "colour": 4,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3004",
+          "colour": 14,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3021",
+          "colour": 0,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3021",
+          "colour": 4,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3021",
+          "colour": 71,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3021",
+          "colour": 72,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3021",
+          "colour": 322,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3022",
+          "colour": 15,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3022",
+          "colour": 71,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 15,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 72,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3623",
+          "colour": 72,
+          "pieces": 1,
+          "model": "desk-cable-2-slots",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3003",
+          "colour": 4,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3004",
+          "colour": 4,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3004",
+          "colour": 14,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3010",
+          "colour": 71,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3020",
+          "colour": 2,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3020",
+          "colour": 71,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3020",
+          "colour": 322,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3022",
+          "colour": 14,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3022",
+          "colour": 72,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 72,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3024",
+          "colour": 2,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3024",
+          "colour": 15,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3024",
+          "colour": 19,
+          "pieces": 1,
+          "model": "handful-armchair",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3005",
+          "colour": 1,
+          "pieces": 1,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3005",
+          "colour": 2,
+          "pieces": 1,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3020",
+          "colour": 25,
+          "pieces": 1,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3666",
+          "colour": 14,
+          "pieces": 1,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3710",
+          "colour": 27,
+          "pieces": 1,
+          "model": "handful-canal-boat",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3021",
+          "colour": 73,
+          "pieces": 1,
+          "model": "handful-desk-lamp",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3022",
+          "colour": 4,
+          "pieces": 1,
+          "model": "handful-fruit-stall",
+          "reason": "fixedColour",
+          "cases": 1
+        },
+        {
+          "part": "3022",
+          "colour": 15,
+          "pieces": 1,
+          "model": "handful-fruit-stall",
+          "reason": "fixedColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 14,
+          "pieces": 1,
+          "model": "handful-fruit-stall",
+          "reason": "fixedColour",
+          "cases": 1
+        },
+        {
+          "part": "3024",
+          "colour": 4,
+          "pieces": 1,
+          "model": "handful-fruit-stall",
+          "reason": "fixedColour",
+          "cases": 1
+        },
+        {
+          "part": "3005",
+          "colour": 14,
+          "pieces": 1,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3005",
+          "colour": 322,
+          "pieces": 1,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3021",
+          "colour": 1,
+          "pieces": 1,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3021",
+          "colour": 4,
+          "pieces": 1,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3021",
+          "colour": 15,
+          "pieces": 1,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3021",
+          "colour": 71,
+          "pieces": 1,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3022",
+          "colour": 71,
+          "pieces": 1,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 4,
+          "pieces": 1,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3710",
+          "colour": 71,
+          "pieces": 1,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3003",
+          "colour": 0,
+          "pieces": 1,
+          "model": "plane-mvp",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3023",
+          "colour": 4,
+          "pieces": 1,
+          "model": "plane-mvp",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3795",
+          "colour": 0,
+          "pieces": 1,
+          "model": "plane-mvp",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3010",
+          "colour": 15,
+          "pieces": 0.6667,
+          "model": "box-mini-4x4-h2",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3710",
+          "colour": 4,
+          "pieces": 0.5,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 1
+        },
+        {
+          "part": "3710",
+          "colour": 27,
+          "pieces": 0.5,
+          "model": "handful-goal",
+          "reason": "regionColour",
+          "cases": 1
+        }
+      ]
+    }
+  ],
+  "regionCounterfactuals": [
+    {
+      "model": "handful-desk-lamp",
+      "region": "bulb",
+      "evaluations": 22,
+      "missingPiecesAvoided": 41,
+      "rescuedModelCases": 21,
+      "rescuedPileCases": 4
+    },
+    {
+      "model": "handful-piano",
+      "region": "keys-white",
+      "evaluations": 38,
+      "missingPiecesAvoided": 38,
+      "rescuedModelCases": 11,
+      "rescuedPileCases": 1
+    },
+    {
+      "model": "handful-piano",
+      "region": "keys-black",
+      "evaluations": 51,
+      "missingPiecesAvoided": 74,
+      "rescuedModelCases": 28,
+      "rescuedPileCases": 0
+    },
+    {
+      "model": "handful-fruit-stall",
+      "region": "awning-pattern",
+      "evaluations": 16,
+      "missingPiecesAvoided": 31,
+      "rescuedModelCases": 2,
+      "rescuedPileCases": 0
+    },
+    {
+      "model": "plane-mvp",
+      "region": "blue-wing",
+      "evaluations": 19,
+      "missingPiecesAvoided": 31,
+      "rescuedModelCases": 7,
+      "rescuedPileCases": 0
+    },
+    {
+      "model": "plane-mvp",
+      "region": "wing-stripe",
+      "evaluations": 18,
+      "missingPiecesAvoided": 28,
+      "rescuedModelCases": 6,
+      "rescuedPileCases": 0
+    },
+    {
+      "model": "handful-fruit-stall",
+      "region": "fruit",
+      "evaluations": 16,
+      "missingPiecesAvoided": 26,
+      "rescuedModelCases": 1,
+      "rescuedPileCases": 0
+    },
+    {
+      "model": "rocket-mvp",
+      "region": "band",
+      "evaluations": 5,
+      "missingPiecesAvoided": 5,
+      "rescuedModelCases": 2,
+      "rescuedPileCases": 0
+    },
+    {
+      "model": "rocket-mvp",
+      "region": "red-fin",
+      "evaluations": 3,
+      "missingPiecesAvoided": 5,
+      "rescuedModelCases": 1,
+      "rescuedPileCases": 0
+    },
+    {
+      "model": "box-plate-wall-4x4-h1",
+      "region": "colour-29",
+      "evaluations": 1,
+      "missingPiecesAvoided": 4,
+      "rescuedModelCases": 0,
+      "rescuedPileCases": 0
+    },
+    {
+      "model": "box-plate-wall-4x4-h1",
+      "region": "colour-322",
+      "evaluations": 1,
+      "missingPiecesAvoided": 4,
+      "rescuedModelCases": 0,
+      "rescuedPileCases": 0
+    },
+    {
+      "model": "box-plate-wall-4x4-h1",
+      "region": "colour-15",
+      "evaluations": 1,
+      "missingPiecesAvoided": 3,
+      "rescuedModelCases": 0,
+      "rescuedPileCases": 0
+    },
+    {
+      "model": "base-b-stairs",
+      "region": "step-0",
+      "evaluations": 1,
+      "missingPiecesAvoided": 2,
+      "rescuedModelCases": 0,
+      "rescuedPileCases": 0
+    },
+    {
+      "model": "dog-mvp",
+      "region": "eye",
+      "evaluations": 1,
+      "missingPiecesAvoided": 2,
+      "rescuedModelCases": 0,
+      "rescuedPileCases": 0
+    },
+    {
+      "model": "base-b-stairs",
+      "region": "step-1",
+      "evaluations": 1,
+      "missingPiecesAvoided": 1,
+      "rescuedModelCases": 0,
+      "rescuedPileCases": 0
+    },
+    {
+      "model": "base-b-stairs",
+      "region": "step-2",
+      "evaluations": 1,
+      "missingPiecesAvoided": 1,
+      "rescuedModelCases": 0,
+      "rescuedPileCases": 0
+    },
+    {
+      "model": "dog-mvp",
+      "region": "nose",
+      "evaluations": 1,
+      "missingPiecesAvoided": 1,
+      "rescuedModelCases": 0,
+      "rescuedPileCases": 0
+    }
+  ],
+  "method": {
+    "strata": "One-based physical pile in the original v8 size bucket. Each lost pile is counted once at a threshold: shape passes with no web option, or web passes with no grouped option.",
+    "blockers": "On lost piles, enumerate every drawing passing the previous threshold. Rank by model/pile/recall cases, then incremental missing pieces. Each swatch gets a proportional share of its mould's incremental deficit; original shape shortages and fixed deficits cannot be credited twice. Group colour is from the v8 optimal allocation, with its existing deterministic ties.",
+    "combined": "100% and 70% recall are separate evaluations of the same 100 physical piles. Each threshold is ranked separately. A pile can have multiple blocked drawings, moulds or colours.",
+    "regionCounterfactuals": "For shape-near drawings (<=2) across both recalls, relax only the named fixed region and recompute the exact web gap by mould. Report avoided pieces, drawing crossings and whole-pile recoveries at <=2. Counterfactuals are alternatives and are not additive."
+  }
+}

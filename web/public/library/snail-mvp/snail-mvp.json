@@ -1,0 +1,78 @@
+{
+ "id": "snail-mvp",
+ "name": "背着花壳的蜗牛",
+ "theme": "动物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "snail-mvp",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "方块造型",
+ "family": "snail",
+ "size": "standard",
+ "width": 8,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "snail"
+ },
+ "ldr": "snail-mvp/snail-mvp.ldr",
+ "image": "snail-mvp/snail-mvp.png",
+ "csv": "snail-mvp/snail-mvp.csv",
+ "metadata": "snail-mvp/snail-mvp.json",
+ "recognition": "mvp23",
+ "pieces": 18,
+ "steps": 9,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "body": {
+    "colourImportant": false
+   },
+   "shell-pattern": {
+    "colourImportant": true
+   },
+   "eye": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "body"
+   ],
+   [
+    "body",
+    "shell-pattern"
+   ],
+   [
+    "body",
+    "body"
+   ],
+   [
+    "shell-pattern",
+    "shell-pattern",
+    "shell-pattern"
+   ],
+   [
+    "eye",
+    "eye"
+   ],
+   [
+    "shell-pattern"
+   ],
+   [
+    "shell-pattern",
+    "shell-pattern",
+    "shell-pattern",
+    "shell-pattern"
+   ],
+   [
+    "shell-pattern",
+    "shell-pattern"
+   ],
+   [
+    "shell-pattern"
+   ]
+  ]
+ }
+}

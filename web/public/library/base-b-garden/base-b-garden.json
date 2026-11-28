@@ -1,0 +1,113 @@
+{
+ "id": "base-b-garden",
+ "name": "双人小花坛冰箱贴底座",
+ "theme": "冰箱贴底座",
+ "difficulty": 2,
+ "category": "base",
+ "size": "B",
+ "style": "garden",
+ "variant": "2p-low-cool",
+ "figures": 2,
+ "width": 10,
+ "depth": 6,
+ "maxPieces": 20,
+ "wallDepth": 2,
+ "magnet": {
+  "face": "maxZ",
+  "x": 3,
+  "layer": 1,
+  "widthStuds": 3,
+  "heightPlates": 6,
+  "suggestion": "建议直径 10 毫米钕磁片，规格与粘接待验证",
+  "verification": "待验证"
+ },
+ "loadVerification": "待验证",
+ "figureFootprintCm": {
+  "width": 6.4,
+  "depth": 2.4
+ },
+ "ldr": "base-b-garden/base-b-garden.ldr",
+ "image": "base-b-garden/base-b-garden.png",
+ "csv": "base-b-garden/base-b-garden.csv",
+ "metadata": "base-b-garden/base-b-garden.json",
+ "family": "base-garden",
+ "variantLabel": "2 人 · 10×6",
+ "recognition": "mvp23",
+ "pieces": 19,
+ "steps": 10,
+ "待实物试拼": true,
+ "figureFit": "适合底面不超过 6.4×2.4 厘米的公仔",
+ "magnetLocation": "面对背墙外侧，从右往左数第 4–6 列，从底面向上数第 2–7 层板。",
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "sill": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "stalks": {
+    "colourImportant": false
+   },
+   "bud": {
+    "colourImportant": false
+   },
+   "leaves": {
+    "colourImportant": false
+   },
+   "petals-0": {
+    "colourImportant": false
+   },
+   "pollen": {
+    "colourImportant": false
+   },
+   "petals-1": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck",
+    "deck",
+    "deck"
+   ],
+   [
+    "sill",
+    "sill",
+    "rim",
+    "rim"
+   ],
+   [
+    "rim"
+   ],
+   [
+    "sill",
+    "sill"
+   ],
+   [
+    "stalks",
+    "stalks",
+    "bud"
+   ],
+   [
+    "leaves"
+   ],
+   [
+    "petals-0"
+   ],
+   [
+    "pollen",
+    "leaves"
+   ],
+   [
+    "petals-1"
+   ],
+   [
+    "pollen"
+   ]
+  ]
+ }
+}

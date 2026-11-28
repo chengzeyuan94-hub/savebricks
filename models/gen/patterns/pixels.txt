@@ -1,0 +1,219 @@
+# Top row first, viewed from above with the front of the coaster towards the reader.
+# id | display name | character=LDraw colour (the first colour also forms the underside) | optional previously published ID
+heart | 桃心杯垫 | .=15 R=4
+........
+.RR..RR.
+RRRRRRRR
+RRRRRRRR
+.RRRRRR.
+..RRRR..
+...RR...
+........
+
+star | 星星杯垫 | .=1 Y=14 | mosaic-star-8
+....Y....
+....Y....
+...YYY...
+YYYYYYYYY
+.YYYYYYY.
+..YYYYY..
+..YY.YY..
+.Y.....Y.
+
+smile | 笑脸杯垫 | .=14 K=0 O=25
+......
+.K..K.
+......
+OK..KO
+..KK..
+......
+
+melon | 西瓜杯垫 | .=15 R=4 G=2 L=27 K=0
+........
+RRRRRRRR
+RKRKRRKR
+GRRRKRRG
+GLRRRRLG
+.GLLLLG.
+..GGGG..
+........
+
+berry | 草莓杯垫 | .=15 G=2 L=27 R=4 Y=14
+...G....
+..LGL...
+.RRGRRR.
+.RYRRRY.
+..RRYR..
+..YRRR..
+...RR...
+........
+
+rainbow | 彩虹杯垫 | .=322 R=4 O=25 Y=14 G=2 W=15 | mosaic-rainbow-6
+...RRRR...
+..ROOOOR..
+.ROYYYYOR.
+ROYGGGGYOR
+ROYG..GYOR
+ROYG..GYOR
+WW......WW
+WWW....WWW
+
+moon | 月牙杯垫 | .=1 Y=14 W=15
+...YY...
+..YY..W.
+.YY.....
+.YY.....
+.YYY....
+..YYYY..
+...YYYY.
+........
+
+cloud | 白云杯垫 | .=322 W=15
+........
+....WW..
+...WWWW.
+.W.WWWW.
+WWWWWWWW
+WWWWWWWW
+.WWWWWW.
+........
+
+flower | 小花杯垫 | .=15 P=29 Y=14 G=2 L=27
+...PP...
+.P.PP.P.
+.PPYYPP.
+..PYYP..
+.PP..PP.
+...GG...
+.LLGGLL.
+...G....
+
+fish | 小鱼杯垫 | .=322 O=25 Y=14 K=0
+........
+...O....
+..OOO..O
+.OKOO.OO
+OOOOYOOO
+.OOOO.OO
+..OO...O
+........
+
+cat | 猫咪杯垫 | .=15 G=71 K=0 P=29 W=19 | mosaic-cat-8
+.G.....G.
+.GG...GG.
+.GPGGGPG.
+.GKGGGKG.
+KKGGPGGKK
+.GGWKWGG.
+KKGGWGGKK
+..GGGGG..
+
+bear | 小熊杯垫 | .=15 B=70 T=19 K=0 | mosaic-bear-8
+.BB....BB.
+BTBB..BBTB
+.BBBBBBBB.
+.BKBBBBKB.
+.BBTTTTBB.
+.BTTKKTTB.
+..BTTTTB..
+...BBBB...
+
+digit-0 | 数字零杯垫 | .=15 N=0
+......
+..NN..
+.N..N.
+.N..N.
+.N..N.
+.N..N.
+..NN..
+......
+
+digit-1 | 数字一杯垫 | .=15 N=0
+......
+...N..
+..NN..
+.N.N..
+...N..
+...N..
+.NNNN.
+......
+
+digit-2 | 数字二杯垫 | .=15 N=0
+......
+..NN..
+.N..N.
+....N.
+...N..
+..N...
+.NNNN.
+......
+
+digit-3 | 数字三杯垫 | .=15 N=0
+......
+.NNN..
+....N.
+..NN..
+....N.
+....N.
+.NNN..
+......
+
+digit-4 | 数字四杯垫 | .=15 N=0
+......
+...N..
+..N.N.
+.N..N.
+.NNNN.
+....N.
+....N.
+......
+
+digit-5 | 数字五杯垫 | .=15 N=0
+......
+.NNNN.
+.N....
+.NNN..
+....N.
+....N.
+.NNN..
+......
+
+digit-6 | 数字六杯垫 | .=15 N=0
+......
+..NNN.
+.N....
+.NNN..
+.N..N.
+.N..N.
+..NN..
+......
+
+digit-7 | 数字七杯垫 | .=15 N=0
+......
+.NNNN.
+....N.
+...N..
+...N..
+..N...
+..N...
+......
+
+digit-8 | 数字八杯垫 | .=15 N=0
+......
+..NN..
+.N..N.
+..NN..
+.N..N.
+.N..N.
+..NN..
+......
+
+digit-9 | 数字九杯垫 | .=15 N=0
+......
+..NN..
+.N..N.
+.N..N.
+..NNN.
+....N.
+.NNN..
+......

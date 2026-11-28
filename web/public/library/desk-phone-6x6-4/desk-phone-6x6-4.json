@@ -1,0 +1,73 @@
+{
+ "id": "desk-phone-6x6-4",
+ "name": "莓果高背架",
+ "theme": "桌面小物",
+ "difficulty": 1,
+ "category": "desk",
+ "size": "6x6",
+ "family": "desk-phone",
+ "series": "B",
+ "style": "phone",
+ "variant": "standard",
+ "variantLabel": "6×6 · 4 级靠背",
+ "width": 6,
+ "depth": 6,
+ "maxPieces": 60,
+ "features": {
+  "frontStopHeightPlates": 3,
+  "backrestSteps": 4,
+  "riserPositionsStuds": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "stability": "待验证"
+ },
+ "ldr": "desk-phone-6x6-4/desk-phone-6x6-4.ldr",
+ "image": "desk-phone-6x6-4/desk-phone-6x6-4.png",
+ "csv": "desk-phone-6x6-4/desk-phone-6x6-4.csv",
+ "metadata": "desk-phone-6x6-4/desk-phone-6x6-4.json",
+ "recognition": "mvp23",
+ "pieces": 11,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "front-stop": {
+    "colourImportant": false
+   },
+   "backrest": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor"
+   ],
+   [
+    "front-stop",
+    "backrest",
+    "backrest",
+    "backrest"
+   ],
+   [
+    "backrest"
+   ],
+   [
+    "backrest",
+    "backrest"
+   ],
+   [
+    "backrest"
+   ],
+   [
+    "backrest"
+   ]
+  ]
+ }
+}

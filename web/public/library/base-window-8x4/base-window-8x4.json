@@ -1,0 +1,98 @@
+{
+ "id": "base-window-8x4",
+ "name": "双扇彩窗台冰箱贴底座",
+ "theme": "冰箱贴底座",
+ "difficulty": 2,
+ "category": "base",
+ "style": "window",
+ "size": "B",
+ "series": "D",
+ "family": "base-window",
+ "variantLabel": "8×4 · 2 人",
+ "figures": 2,
+ "width": 8,
+ "depth": 4,
+ "variant": "alternate",
+ "maxPieces": 20,
+ "wallDepth": 1,
+ "magnet": {
+  "face": "maxZ",
+  "x": 2,
+  "layer": 1,
+  "widthStuds": 3,
+  "heightPlates": 6,
+  "suggestion": "建议直径 10 毫米钕磁片，规格与粘接待验证",
+  "verification": "待验证"
+ },
+ "loadVerification": "待验证",
+ "ldr": "base-window-8x4/base-window-8x4.ldr",
+ "image": "base-window-8x4/base-window-8x4.png",
+ "csv": "base-window-8x4/base-window-8x4.csv",
+ "metadata": "base-window-8x4/base-window-8x4.json",
+ "recognition": "mvp23",
+ "pieces": 15,
+ "steps": 8,
+ "待实物试拼": true,
+ "magnetLocation": "面对背墙外侧，从右往左数第 3–5 列，从底面向上数第 2–7 层板。",
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "deck-bridge": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "windowsill": {
+    "colourImportant": false
+   },
+   "mullions": {
+    "colourImportant": false
+   },
+   "transom": {
+    "colourImportant": false
+   },
+   "shutters": {
+    "colourImportant": false
+   },
+   "header": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck",
+    "deck"
+   ],
+   [
+    "deck-bridge",
+    "wall"
+   ],
+   [
+    "wall"
+   ],
+   [
+    "windowsill"
+   ],
+   [
+    "mullions",
+    "mullions",
+    "mullions",
+    "mullions"
+   ],
+   [
+    "transom"
+   ],
+   [
+    "shutters",
+    "shutters",
+    "shutters"
+   ],
+   [
+    "header"
+   ]
+  ]
+ }
+}

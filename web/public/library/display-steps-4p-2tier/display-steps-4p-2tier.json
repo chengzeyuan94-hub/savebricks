@@ -1,0 +1,59 @@
+{
+ "id": "display-steps-4p-2tier",
+ "name": "四人观众席",
+ "theme": "桌面展示",
+ "difficulty": 1,
+ "category": "display",
+ "series": "D",
+ "family": "display-steps",
+ "style": "steps",
+ "size": "4人",
+ "variantLabel": "4 人 · 2 级",
+ "variant": "ocean",
+ "width": 8,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "figures": 4,
+  "tierCapacity": [
+   2,
+   2
+  ],
+  "loadVerification": "待验证"
+ },
+ "ldr": "display-steps-4p-2tier/display-steps-4p-2tier.ldr",
+ "image": "display-steps-4p-2tier/display-steps-4p-2tier.png",
+ "csv": "display-steps-4p-2tier/display-steps-4p-2tier.csv",
+ "metadata": "display-steps-4p-2tier/display-steps-4p-2tier.json",
+ "recognition": "mvp23",
+ "pieces": 6,
+ "steps": 3,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "display-deck": {
+    "colourImportant": false
+   },
+   "riser-1": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck",
+    "deck"
+   ],
+   [
+    "display-deck",
+    "riser-1",
+    "riser-1"
+   ],
+   [
+    "display-deck"
+   ]
+  ]
+ }
+}

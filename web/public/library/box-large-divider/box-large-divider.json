@@ -1,0 +1,127 @@
+{
+ "id": "box-large-divider",
+ "name": "分格彩笔筒",
+ "theme": "收纳盒",
+ "difficulty": 3,
+ "category": "box",
+ "size": "large",
+ "style": "divider",
+ "variant": "6x6-h8-t1-p0-c1-322-14",
+ "width": 6,
+ "depth": 6,
+ "layers": 8,
+ "wallThickness": 1,
+ "maxPieces": 60,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 3.2,
+  "height": 7.68
+ },
+ "ldr": "box-large-divider/box-large-divider.ldr",
+ "image": "box-large-divider/box-large-divider.png",
+ "csv": "box-large-divider/box-large-divider.csv",
+ "metadata": "box-large-divider/box-large-divider.json",
+ "family": "box-divider",
+ "variantLabel": "6×6 · 8 层",
+ "recognition": "mvp23",
+ "pieces": 47,
+ "steps": 17,
+ "待实物试拼": true,
+ "cavityNote": "宽和深按两侧内壁之间的距离计算，隔板占用部分空间。",
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "divider": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "divider"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "divider"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "divider"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "divider"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "divider"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "divider"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "divider"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "divider"
+   ]
+  ]
+ }
+}

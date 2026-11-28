@@ -1,0 +1,73 @@
+{
+ "id": "elephant-mvp",
+ "name": "长鼻大象",
+ "theme": "动物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "elephant-mvp",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "方块造型",
+ "family": "elephant",
+ "size": "standard",
+ "width": 11,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "elephant"
+ },
+ "ldr": "elephant-mvp/elephant-mvp.ldr",
+ "image": "elephant-mvp/elephant-mvp.png",
+ "csv": "elephant-mvp/elephant-mvp.csv",
+ "metadata": "elephant-mvp/elephant-mvp.json",
+ "recognition": "mvp23",
+ "pieces": 16,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "trunk-support": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "ear": {
+    "colourImportant": false
+   },
+   "eye": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "trunk-support",
+    "body",
+    "body"
+   ],
+   [
+    "body",
+    "body"
+   ],
+   [
+    "body",
+    "body"
+   ],
+   [
+    "body",
+    "body",
+    "body",
+    "body"
+   ],
+   [
+    "ear",
+    "body",
+    "ear"
+   ],
+   [
+    "eye",
+    "eye"
+   ]
+  ]
+ }
+}

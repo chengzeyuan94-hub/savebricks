@@ -1,0 +1,66 @@
+{
+ "id": "mosaic-cloud-8",
+ "name": "白云杯垫",
+ "theme": "像素画",
+ "difficulty": 2,
+ "category": "mosaic",
+ "style": "cloud",
+ "size": "8x8",
+ "width": 8,
+ "depth": 8,
+ "family": "mosaic-cloud",
+ "variant": "panels",
+ "variantLabel": "8×8 凸点",
+ "series": "A",
+ "maxPieces": 68,
+ "colourImportant": true,
+ "anyColourPieces": 8,
+ "ldr": "mosaic-cloud-8/mosaic-cloud-8.ldr",
+ "image": "mosaic-cloud-8/mosaic-cloud-8.png",
+ "csv": "mosaic-cloud-8/mosaic-cloud-8.csv",
+ "metadata": "mosaic-cloud-8/mosaic-cloud-8.json",
+ "recognition": "mvp23",
+ "pieces": 18,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "backing": {
+    "colourImportant": false
+   },
+   "picture": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "backing",
+    "backing",
+    "backing"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture"
+   ]
+  ]
+ }
+}

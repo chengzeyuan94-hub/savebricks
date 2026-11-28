@@ -1,0 +1,22 @@
+{
+  "node": "v22.22.0",
+  "platform": "darwin/arm64",
+  "timings": [
+    {
+      "workload": "published",
+      "models": 173,
+      "runs": 50,
+      "medianMs": 3.36,
+      "p95Ms": 3.87,
+      "maxMs": 4.14
+    },
+    {
+      "workload": "capacity",
+      "models": 220,
+      "runs": 50,
+      "medianMs": 4.74,
+      "p95Ms": 5.41,
+      "maxMs": 5.57
+    }
+  ]
+}

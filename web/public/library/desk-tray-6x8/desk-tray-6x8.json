@@ -1,0 +1,58 @@
+{
+ "id": "desk-tray-6x8",
+ "name": "绿芽桌面盘",
+ "theme": "桌面小物",
+ "difficulty": 1,
+ "category": "desk",
+ "size": "6x8",
+ "family": "desk-tray",
+ "series": "B",
+ "style": "tray",
+ "variant": "standard",
+ "variantLabel": "6×8 · 一砖高",
+ "width": 6,
+ "depth": 8,
+ "maxPieces": 60,
+ "features": {
+  "wallHeightPlates": 3,
+  "plateWall": false
+ },
+ "ldr": "desk-tray-6x8/desk-tray-6x8.ldr",
+ "image": "desk-tray-6x8/desk-tray-6x8.png",
+ "csv": "desk-tray-6x8/desk-tray-6x8.csv",
+ "metadata": "desk-tray-6x8/desk-tray-6x8.json",
+ "recognition": "mvp23",
+ "pieces": 12,
+ "steps": 3,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ]
+  ]
+ }
+}

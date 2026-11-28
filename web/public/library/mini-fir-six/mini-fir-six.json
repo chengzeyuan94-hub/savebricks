@@ -1,0 +1,60 @@
+{
+ "id": "mini-fir-six",
+ "name": "小小松树",
+ "theme": "植物",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "mini-fir-six",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "口袋款",
+ "family": "mini-fir-six",
+ "size": "pocket",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 8,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "mini-fir-six/mini-fir-six.ldr",
+ "image": "mini-fir-six/mini-fir-six.png",
+ "csv": "mini-fir-six/mini-fir-six.csv",
+ "metadata": "mini-fir-six/mini-fir-six.json",
+ "recognition": "mvp23",
+ "pieces": 6,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "ground": {
+    "colourImportant": false
+   },
+   "trunk": {
+    "colourImportant": false
+   },
+   "canopy": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "ground"
+   ],
+   [
+    "trunk"
+   ],
+   [
+    "canopy"
+   ],
+   [
+    "canopy"
+   ],
+   [
+    "canopy"
+   ],
+   [
+    "canopy"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "mini-duckling-seven",
+ "name": "池塘小鸭",
+ "theme": "动物",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "mini-duckling-seven",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "口袋款",
+ "family": "mini-duckling-seven",
+ "size": "pocket",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 8,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "mini-duckling-seven/mini-duckling-seven.ldr",
+ "image": "mini-duckling-seven/mini-duckling-seven.png",
+ "csv": "mini-duckling-seven/mini-duckling-seven.csv",
+ "metadata": "mini-duckling-seven/mini-duckling-seven.json",
+ "recognition": "mvp23",
+ "pieces": 7,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "body": {
+    "colourImportant": false
+   },
+   "beak": {
+    "colourImportant": true
+   },
+   "eye": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "body"
+   ],
+   [
+    "beak",
+    "body",
+    "body"
+   ],
+   [
+    "body"
+   ],
+   [
+    "eye",
+    "eye"
+   ]
+  ]
+ }
+}

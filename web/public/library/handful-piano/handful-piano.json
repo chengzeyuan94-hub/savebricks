@@ -1,0 +1,72 @@
+{
+ "id": "handful-piano",
+ "name": "玩偶小钢琴",
+ "theme": "家具",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "handful-piano",
+ "variant": "block",
+ "series": "E",
+ "variantLabel": "小堆款",
+ "family": "handful-piano",
+ "size": "handful",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 15,
+ "features": {
+  "source": "原创"
+ },
+ "ldr": "handful-piano/handful-piano.ldr",
+ "image": "handful-piano/handful-piano.png",
+ "csv": "handful-piano/handful-piano.csv",
+ "metadata": "handful-piano/handful-piano.json",
+ "recognition": "mvp23",
+ "pieces": 9,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "feet": {
+    "colourImportant": false
+   },
+   "case": {
+    "colourImportant": false
+   },
+   "keys-white": {
+    "colourImportant": true
+   },
+   "keys-black": {
+    "colourImportant": true
+   },
+   "stand": {
+    "colourImportant": false
+   },
+   "music-sheet": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "feet",
+    "feet"
+   ],
+   [
+    "case"
+   ],
+   [
+    "keys-white",
+    "case"
+   ],
+   [
+    "keys-black",
+    "keys-black"
+   ],
+   [
+    "stand"
+   ],
+   [
+    "music-sheet"
+   ]
+  ]
+ }
+}

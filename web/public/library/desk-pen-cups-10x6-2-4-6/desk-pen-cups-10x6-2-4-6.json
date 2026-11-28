@@ -1,0 +1,148 @@
+{
+ "id": "desk-pen-cups-10x6-2-4-6",
+ "name": "三阶彩笔塔",
+ "theme": "桌面小物",
+ "difficulty": 3,
+ "category": "desk",
+ "size": "10x6",
+ "family": "desk-pen-cups",
+ "series": "B",
+ "style": "pen-cups",
+ "variant": "standard",
+ "variantLabel": "3 格 · 2/4/6 层",
+ "width": 10,
+ "depth": 6,
+ "maxPieces": 60,
+ "features": {
+  "cupCount": 3,
+  "cupX": [
+   1,
+   4,
+   7
+  ],
+  "cupZ": [
+   1,
+   1,
+   1
+  ],
+  "cupWidthsStuds": [
+   2,
+   2,
+   2
+  ],
+  "cupDepthsStuds": [
+   4,
+   4,
+   4
+  ],
+  "cupHeightsBricks": [
+   2,
+   4,
+   6
+  ]
+ },
+ "ldr": "desk-pen-cups-10x6-2-4-6/desk-pen-cups-10x6-2-4-6.ldr",
+ "image": "desk-pen-cups-10x6-2-4-6/desk-pen-cups-10x6-2-4-6.png",
+ "csv": "desk-pen-cups-10x6-2-4-6/desk-pen-cups-10x6-2-4-6.csv",
+ "metadata": "desk-pen-cups-10x6-2-4-6/desk-pen-cups-10x6-2-4-6.json",
+ "recognition": "mvp23",
+ "pieces": 46,
+ "steps": 13,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "divider": {
+    "colourImportant": false
+   },
+   "rim-0": {
+    "colourImportant": true
+   },
+   "rim-1": {
+    "colourImportant": true
+   },
+   "rim-2": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "divider",
+    "divider",
+    "wall"
+   ],
+   [
+    "rim-0",
+    "rim-0",
+    "divider",
+    "wall"
+   ],
+   [
+    "rim-0",
+    "wall",
+    "wall",
+    "rim-0"
+   ],
+   [
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "divider",
+    "divider"
+   ],
+   [
+    "wall"
+   ],
+   [
+    "rim-1",
+    "rim-1",
+    "wall",
+    "rim-1"
+   ],
+   [
+    "wall",
+    "rim-1",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "divider",
+    "wall"
+   ],
+   [
+    "rim-2",
+    "rim-2",
+    "rim-2",
+    "rim-2"
+   ]
+  ]
+ }
+}

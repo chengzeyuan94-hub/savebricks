@@ -1,0 +1,73 @@
+{
+ "id": "mosaic-moon-8",
+ "name": "月牙杯垫",
+ "theme": "像素画",
+ "difficulty": 2,
+ "category": "mosaic",
+ "style": "moon",
+ "size": "8x8",
+ "width": 8,
+ "depth": 8,
+ "family": "mosaic-moon",
+ "variant": "panels",
+ "variantLabel": "8×8 凸点",
+ "series": "A",
+ "maxPieces": 68,
+ "colourImportant": true,
+ "anyColourPieces": 8,
+ "ldr": "mosaic-moon-8/mosaic-moon-8.ldr",
+ "image": "mosaic-moon-8/mosaic-moon-8.png",
+ "csv": "mosaic-moon-8/mosaic-moon-8.csv",
+ "metadata": "mosaic-moon-8/mosaic-moon-8.json",
+ "recognition": "mvp23",
+ "pieces": 23,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "backing": {
+    "colourImportant": false
+   },
+   "picture": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "backing",
+    "backing",
+    "backing"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ]
+  ]
+ }
+}

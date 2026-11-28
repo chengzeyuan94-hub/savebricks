@@ -1,0 +1,69 @@
+{
+ "id": "mosaic-smile-6",
+ "name": "笑脸杯垫",
+ "theme": "像素画",
+ "difficulty": 2,
+ "category": "mosaic",
+ "style": "smile",
+ "size": "6x6",
+ "width": 6,
+ "depth": 6,
+ "family": "mosaic-smile",
+ "variant": "panels",
+ "variantLabel": "6×6 凸点",
+ "series": "A",
+ "maxPieces": 40,
+ "colourImportant": true,
+ "anyColourPieces": 4,
+ "ldr": "mosaic-smile-6/mosaic-smile-6.ldr",
+ "image": "mosaic-smile-6/mosaic-smile-6.png",
+ "csv": "mosaic-smile-6/mosaic-smile-6.csv",
+ "metadata": "mosaic-smile-6/mosaic-smile-6.json",
+ "recognition": "mvp23",
+ "pieces": 19,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "backing": {
+    "colourImportant": false
+   },
+   "picture": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "backing",
+    "backing"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture",
+    "picture",
+    "picture",
+    "picture"
+   ],
+   [
+    "picture"
+   ]
+  ]
+ }
+}

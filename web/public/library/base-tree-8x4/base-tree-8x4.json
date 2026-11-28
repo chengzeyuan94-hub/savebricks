@@ -1,0 +1,111 @@
+{
+ "id": "base-tree-8x4",
+ "name": "两棵小树冰箱贴底座",
+ "theme": "冰箱贴底座",
+ "difficulty": 2,
+ "category": "base",
+ "style": "tree",
+ "size": "B",
+ "series": "D",
+ "family": "base-tree",
+ "variantLabel": "8×4 · 2 人",
+ "figures": 2,
+ "width": 8,
+ "depth": 4,
+ "variant": "classic",
+ "maxPieces": 20,
+ "wallDepth": 1,
+ "magnet": {
+  "face": "maxZ",
+  "x": 1,
+  "layer": 1,
+  "widthStuds": 2,
+  "heightPlates": 9,
+  "suggestion": "建议直径 10 毫米钕磁片，规格与粘接待验证",
+  "verification": "待验证"
+ },
+ "loadVerification": "待验证",
+ "ldr": "base-tree-8x4/base-tree-8x4.ldr",
+ "image": "base-tree-8x4/base-tree-8x4.png",
+ "csv": "base-tree-8x4/base-tree-8x4.csv",
+ "metadata": "base-tree-8x4/base-tree-8x4.json",
+ "recognition": "mvp23",
+ "pieces": 16,
+ "steps": 8,
+ "待实物试拼": true,
+ "magnetLocation": "面对背墙外侧，从右往左数第 2–3 列，从底面向上数第 2–10 层板。",
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "deck-bridge": {
+    "colourImportant": false
+   },
+   "trunk": {
+    "colourImportant": false
+   },
+   "sapling": {
+    "colourImportant": false
+   },
+   "fork": {
+    "colourImportant": false
+   },
+   "sapling-foliage": {
+    "colourImportant": false
+   },
+   "branches": {
+    "colourImportant": false
+   },
+   "sapling-tip": {
+    "colourImportant": false
+   },
+   "canopy": {
+    "colourImportant": false
+   },
+   "crown": {
+    "colourImportant": false
+   },
+   "fruit": {
+    "colourImportant": true
+   },
+   "treetop": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck",
+    "deck"
+   ],
+   [
+    "deck-bridge",
+    "trunk",
+    "sapling"
+   ],
+   [
+    "trunk",
+    "sapling"
+   ],
+   [
+    "fork",
+    "sapling-foliage"
+   ],
+   [
+    "branches",
+    "sapling-tip"
+   ],
+   [
+    "canopy"
+   ],
+   [
+    "crown",
+    "fruit",
+    "fruit"
+   ],
+   [
+    "treetop"
+   ]
+  ]
+ }
+}

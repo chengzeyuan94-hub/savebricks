@@ -1,0 +1,72 @@
+{
+ "id": "desk-cable-3-slots",
+ "name": "饼干三槽线夹",
+ "theme": "桌面小物",
+ "difficulty": 2,
+ "category": "desk",
+ "size": "9x3",
+ "family": "desk-cable",
+ "series": "B",
+ "style": "cable",
+ "variant": "standard",
+ "variantLabel": "3 个线槽 · 深 3 凸点",
+ "width": 9,
+ "depth": 3,
+ "maxPieces": 60,
+ "features": {
+  "slots": 3,
+  "gapStuds": 1,
+  "gapCm": 0.8,
+  "cableGrip": "待验证"
+ },
+ "ldr": "desk-cable-3-slots/desk-cable-3-slots.ldr",
+ "image": "desk-cable-3-slots/desk-cable-3-slots.png",
+ "csv": "desk-cable-3-slots/desk-cable-3-slots.csv",
+ "metadata": "desk-cable-3-slots/desk-cable-3-slots.json",
+ "recognition": "mvp23",
+ "pieces": 17,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "posts": {
+    "colourImportant": false
+   },
+   "caps": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "floor",
+    "floor"
+   ],
+   [
+    "posts",
+    "posts",
+    "posts",
+    "posts"
+   ],
+   [
+    "caps",
+    "caps",
+    "caps",
+    "caps"
+   ]
+  ]
+ }
+}

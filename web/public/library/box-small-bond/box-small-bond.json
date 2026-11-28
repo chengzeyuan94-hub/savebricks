@@ -1,0 +1,73 @@
+{
+ "id": "box-small-bond",
+ "name": "饼干格子盒",
+ "theme": "收纳盒",
+ "difficulty": 2,
+ "category": "box",
+ "size": "small",
+ "style": "bond",
+ "variant": "6x6-h2-t1-p0-c19-70-25",
+ "width": 6,
+ "depth": 6,
+ "layers": 2,
+ "wallThickness": 1,
+ "maxPieces": 30,
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 3.2,
+  "height": 1.92
+ },
+ "ldr": "box-small-bond/box-small-bond.ldr",
+ "image": "box-small-bond/box-small-bond.png",
+ "csv": "box-small-bond/box-small-bond.csv",
+ "metadata": "box-small-bond/box-small-bond.json",
+ "family": "box-bond",
+ "variantLabel": "6×6 · 2 层",
+ "recognition": "mvp23",
+ "pieces": 15,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "colour-19": {
+    "colourImportant": true
+   },
+   "colour-70": {
+    "colourImportant": true
+   },
+   "colour-25": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "colour-19",
+    "colour-70",
+    "colour-19",
+    "colour-70"
+   ],
+   [
+    "colour-70",
+    "colour-70"
+   ],
+   [
+    "colour-70",
+    "colour-70",
+    "colour-25",
+    "colour-19"
+   ],
+   [
+    "colour-25",
+    "colour-19"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "desk-cable-2-slots",
+ "name": "双槽小线梳",
+ "theme": "桌面小物",
+ "difficulty": 1,
+ "category": "desk",
+ "size": "5x2",
+ "family": "desk-cable",
+ "series": "B",
+ "style": "cable",
+ "variant": "standard",
+ "variantLabel": "2 个线槽 · 深 2 凸点",
+ "width": 5,
+ "depth": 2,
+ "maxPieces": 60,
+ "features": {
+  "slots": 2,
+  "gapStuds": 1,
+  "gapCm": 0.8,
+  "cableGrip": "待验证"
+ },
+ "ldr": "desk-cable-2-slots/desk-cable-2-slots.ldr",
+ "image": "desk-cable-2-slots/desk-cable-2-slots.png",
+ "csv": "desk-cable-2-slots/desk-cable-2-slots.csv",
+ "metadata": "desk-cable-2-slots/desk-cable-2-slots.json",
+ "recognition": "mvp23",
+ "pieces": 9,
+ "steps": 3,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "posts": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor",
+    "floor"
+   ],
+   [
+    "floor",
+    "floor",
+    "floor",
+    "floor"
+   ],
+   [
+    "posts",
+    "posts",
+    "posts"
+   ]
+  ]
+ }
+}
