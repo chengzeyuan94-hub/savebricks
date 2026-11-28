@@ -45,7 +45,10 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="拼啥 recognition API", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5273", "http://127.0.0.1:5273"],
+    allow_origins=[
+        "http://localhost:5273", "http://127.0.0.1:5273",
+        *(origin.strip() for origin in os.getenv("SAVEBRICK_LAN_ORIGINS", "").split(",") if origin.strip()),
+    ],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
