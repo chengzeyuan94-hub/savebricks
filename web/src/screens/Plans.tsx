@@ -6,6 +6,7 @@ import { BrickButton, BrickCard, StatusBadge } from "../design/Bricks";
 import { loadLibrary, recommend, type Library, type Plan, type Recommendations } from "../engine";
 import { effectiveDetections, inventory, setState, useApp } from "../state";
 import { LibraryThumb, PartThumb } from "../three/Thumb";
+import { warmViewerOnIdle } from "../three/LazyViewer";
 import { TopBar } from "../ui";
 import { AddSheet } from "./InventorySheets";
 import "./result-views.css";
@@ -70,7 +71,7 @@ function PlanRail({ cards, label, testId }: { cards: Plan[]; label: string; test
 
 function GroupHeading({ icon, title, count }: { icon: string; title: string; count?: number }) {
   return <div className="rv-group-heading"><span className="rv-group-mark"><Icon name={icon} size={20} /></span>
-    <h3>{title}</h3>{count !== undefined && <small>{count}</small>}
+    <h3>{title}</h3>{count !== undefined && <small>{count} 张图纸</small>}
   </div>;
 }
 
@@ -80,8 +81,22 @@ const groups = [
   { key: "closest", title: "最接近的图纸", icon: "search", test: "closest-list" },
 ] as const;
 
-export function RecommendationGroups({ recs, except }: { recs: Recommendations; except?: string }) {
+export function RecommendationRecovery({ title, testId }: { title?: string; testId?: string }) {
   const [adding, setAdding] = useState(false);
+  return <div className={title ? "rv-empty" : "rv-recovery"} data-testid={testId}>
+    {title && <strong>{title}</strong>}
+    <div className="rv-inline-actions">
+      <BrickButton variant="secondary" onClick={() => setState({ screen: "photo-guide", photoMode: "append" })} data-testid="retake"><Icon name="camera" />补拍一张</BrickButton>
+      <BrickButton variant="secondary" onClick={() => setAdding(true)} data-testid="add-manually"><Icon name="plus" />手动添加</BrickButton>
+    </div>
+    {adding && <AddSheet onClose={() => setAdding(false)} />}
+  </div>;
+}
+
+export function RecommendationGroups({ recs, except, showRecovery = true }: { recs: Recommendations; except?: string; showRecovery?: boolean }) {
+  // Empty results omit this component. A target hero can also open Detail on its own.
+  const hasCards = Boolean(except || recs.ready.length || recs.almost.length || recs.closest.length);
+  useEffect(() => hasCards ? warmViewerOnIdle() : undefined, [hasCards]);
   function renderGroup({ key, title, icon, test }: typeof groups[number], skip?: Set<string>) {
     const cards = recs[key].filter(p => p.key !== except && !skip?.has(p.key));
     if (!cards.length) return null;
@@ -117,15 +132,8 @@ export function RecommendationGroups({ recs, except }: { recs: Recommendations; 
   }
   return (
     <div className="rv-recommendations">
-      {!recs.ready.length && <div className="rv-empty" data-testid={recs.almost.length ? "none-ready" : "no-plans"}>
-        <strong>{recs.almost.length ? "再找几块就能拼" : "还需要一些零件"}</strong>
-        <div className="rv-inline-actions">
-          <BrickButton variant="secondary" onClick={() => setState({ screen: "photo-guide", photoMode: "append" })} data-testid="retake"><Icon name="camera" />补拍一张</BrickButton>
-          <BrickButton variant="secondary" onClick={() => setAdding(true)} data-testid="add-manually"><Icon name="plus" />手动添加</BrickButton>
-        </div>
-      </div>}
+      {showRecovery && !recs.ready.length && <RecommendationRecovery title={recs.almost.length ? "再找几块就能拼" : "还需要一些零件"} testId={recs.almost.length ? "none-ready" : "no-plans"} />}
       {groups.map(group => renderGroup(group))}
-      {adding && <AddSheet onClose={() => setAdding(false)} />}
     </div>
   );
 }

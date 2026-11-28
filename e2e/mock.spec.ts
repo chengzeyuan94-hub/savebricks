@@ -40,15 +40,24 @@ test("mock: photo → recognised bricks → plans → build every step → finis
   }
   const list = page.getByTestId("result-list");
   await expect(list).toBeVisible({ timeout: 125_000 });
-  await expect(page.getByTestId("summary")).toContainText("认出了");
+  const summary = page.getByTestId("summary");
+  const organize = page.getByTestId("organize-inventory");
+  await expect(summary).toContainText(/可用\s*\d+\s*块/);
+  await expect(organize).toContainText(/待确认\s*[1-9]\d*\s*块/);
+  const available = Number((await summary.innerText()).match(/可用\s*(\d+)/)![1]);
+  const pending = Number((await organize.innerText()).match(/待确认\s*(\d+)/)![1]);
   await expect(list.getByTestId("uncertain-item")).toHaveCount(0);
   await expect(page.getByTestId("see-plans")).toHaveCount(0);
   expect(await list.innerText()).not.toMatch(/\b3001\b|\b3003\b|\b3020\b/);
   await shot("results");
 
-  await page.getByTestId("organize-inventory").click();
+  await organize.click();
   const items = page.getByTestId("inventory-item");
   await expect(page.getByTestId("inventory-tab-ready")).toBeVisible();
+  await expect(page.getByTestId("inventory-tab-missing")).toHaveAttribute("aria-selected", "true");
+  expect(Number((await page.getByTestId("inventory-tab-missing").innerText()).match(/\d+/)![0])).toBe(pending);
+  await page.getByTestId("inventory-tab-ready").click();
+  expect(Number((await page.getByTestId("inventory-tab-ready").innerText()).match(/\d+/)![0])).toBe(available);
   if (replayRoot) {
     expect(await items.count()).toBe(0);
     await expect(page.getByTestId("confirm-all")).toHaveCount(0);

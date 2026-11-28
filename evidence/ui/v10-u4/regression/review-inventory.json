@@ -1,0 +1,192 @@
+[
+  {
+    "engine": "chromium",
+    "width": 375,
+    "height": 667,
+    "baseline": true,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 595,
+      "bottom": 651,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 253,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "baseline": true,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 772,
+      "bottom": 828,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 91,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "height": 800,
+    "baseline": true,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 696,
+      "bottom": 752,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 129,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 375,
+    "height": 667,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 595,
+      "bottom": 651,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 245,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 167.5,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 772,
+      "bottom": 828,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 83,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 175,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "height": 800,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 696,
+      "bottom": 752,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 121,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 280,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 375,
+    "height": 667,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 595,
+      "bottom": 651,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 232,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 167.5,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "height": 844,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 772,
+      "bottom": 828,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 70,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 175,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  }
+]

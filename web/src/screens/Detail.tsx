@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import { worldShape } from "@core/geometry";
+import { refreshRejectedPlan } from "../build-rematch";
 import { catalog, colourHex, colourName, partName } from "../catalog";
 import { bom, hasAssignedColourChange, pieceCount, renderPlacements } from "../engine";
-import { assignDetections, getState, setState, useApp } from "../state";
+import { assignDetections, getState, inventory, setState, useApp } from "../state";
 import { BrickCard, BrickButton } from "../design/Bricks";
 import { AlternateColour } from "../design/AlternateColour";
-import { assignedFixedMissing } from "../recommend";
+import { assignedFixedMissing, matchInventory } from "../recommend";
 import { Icon } from "../design/UI";
 import { PartThumb } from "../three/Thumb";
 import { Viewer3D } from "../three/LazyViewer";
@@ -42,7 +43,13 @@ function MagnetDiagram({ model }: { model: Model }) {
 
 export function Detail() {
   const s = useApp();
-  const selected = s.selected!;
+  const selected = useMemo(() => {
+    const choice = s.selected!;
+    if (!Object.values(s.edits).some(edit => edit.noCandidate && edit.deleted)) return choice;
+    // Back and Forward can restore a drawing snapshot from before a floor patch was rejected.
+    if ("detFor" in choice && s.plan?.key === choice.key && !s.plan.workId) return refreshRejectedPlan(s, s.plan);
+    return { ...choice, match: matchInventory(choice.model, inventory(s)) };
+  }, [s]);
   const { model, match } = selected;
   const fixedMissing = useMemo(() => assignedFixedMissing(model, match), [model, match]);
   const changed = useMemo(() => hasAssignedColourChange(model, match), [model, match]);
@@ -74,7 +81,7 @@ export function Detail() {
           <div className="kit-tags"><span>{pieceCount(model)} 块</span><span>{model.steps.length} 步</span><Stars n={model.difficulty ?? 1} /></div>
           {selected.label && <small>{selected.label}</small>}
         </div>
-        {fixedMissing.length > 0 && <div className="kit-alternate-colour"><AlternateColour fixedMissing={fixedMissing} /></div>}
+        {fixedMissing.length > 0 && <div className="kit-alternate-colour"><AlternateColour fixedMissing={fixedMissing} badgeClass="brick-status-text" /></div>}
         {changed && <BrickButton variant="secondary" className="kit-colour-toggle" aria-pressed={mine} onClick={() => setMine(!mine)}>
           <Icon name="palette" size={20} />{mine ? "看图纸原色" : "用我的颜色看看"}
         </BrickButton>}

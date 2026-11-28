@@ -36,6 +36,8 @@ export function PartLabel({ part, colour, count, size = 48 }: { part: string; co
 export interface PhotoProps {
   rec: Recognition;
   svgRef?: React.Ref<SVGSVGElement>;
+  imageUrl?: string;
+  onImageError?: () => void;
   ids?: string[]; // detections drawn
   highlight?: Set<string>;
   spotlight?: string; // maintain original exposure inside this silhouette
@@ -48,13 +50,13 @@ export interface PhotoProps {
 }
 
 /** Photo with detection outlines as one SVG (scales and crops uniformly). */
-export function Photo({ rec, svgRef, ids, highlight, circle, dim, crop, onTap, className, testId, lightUp, spotlight }: PhotoProps & { lightUp?: boolean }) {
+export function Photo({ rec, svgRef, imageUrl, onImageError, ids, highlight, circle, dim, crop, onTap, className, testId, lightUp, spotlight }: PhotoProps & { lightUp?: boolean }) {
   const focus = highlight?.values().next().value ?? circle?.[0] ?? (crop ? ids?.[0] : undefined);
   const [tab, setTab] = useState<{ id: string; focus?: string }>();
   const selected = tab && tab.focus === focus ? tab.id : focus ? rec.detections.find(d => d.id === focus)?.photoId ?? "original" : undefined;
   const photos = rec.photos ?? [];
   const source = photos.find(p => p.id === selected) ?? photos[photos.length - 1];
-  const url = getPhotoUrl(source?.id);
+  const url = imageUrl ?? getPhotoUrl(source?.id);
   const { width, height } = source ?? rec.image;
   const vb = crop ?? [0, 0, width, height];
   const show = ids ? new Set(ids) : null;
@@ -69,7 +71,7 @@ export function Photo({ rec, svgRef, ids, highlight, circle, dim, crop, onTap, c
       {photos.map((p, i) => <button key={p.id} aria-pressed={source?.id === p.id} onClick={() => setTab({ id: p.id, focus })}>照片 {i + 1}</button>)}
     </div>}
     <svg ref={svgRef} className={`photo ${crop ? "is-crop" : ""} ${className ?? ""}`} viewBox={vb.join(" ")} preserveAspectRatio="xMidYMid meet" data-testid={testId}>
-      {url && <image href={url} x={0} y={0} width={width} height={height} />}
+      {url && <image key={url} href={url} onError={onImageError} x={0} y={0} width={width} height={height} />}
       {!url && <rect width={width} height={height} fill="#ddd" />}
       {silhouette && <g pointerEvents="none">
         <defs><mask id={maskId} maskUnits="userSpaceOnUse" x={0} y={0} width={width} height={height}>
@@ -80,7 +82,7 @@ export function Photo({ rec, svgRef, ids, highlight, circle, dim, crop, onTap, c
       </g>}
       {rec.detections.map((d, i) => {
         if (source && (d.photoId ?? "original") !== source.id) return null;
-        if (spotlight || (show && !show.has(d.id))) return null;
+        if ((spotlight && !highlight?.has(d.id)) || (show && !show.has(d.id))) return null;
         const hl = highlight?.has(d.id);
         const faded = dim?.has(d.id);
         const pts = d.polygon.length >= 3 ? d.polygon : bboxPoly(d.bbox);
@@ -131,7 +133,7 @@ function bboxPoly([x, y, w, h]: number[]): [number, number][] {
 }
 
 /** Crop rectangle around detections with padding, keeping a pleasant aspect. */
-export function cropAround(rec: Recognition, ids: string[], pad = 1.6, aspect = 1, margin = 40): [number, number, number, number] {
+export function cropAround(rec: Recognition, ids: string[], pad = 1.6, aspect = 1, margin = 40, minWidth = 0): [number, number, number, number] {
   const first = rec.detections.find(d => d.id === ids[0]);
   const frame = rec.photos?.find(p => p.id === (first?.photoId ?? "original")) ?? rec.image;
   const ds = rec.detections.filter(d => ids.includes(d.id) && d.photoId === first?.photoId);
@@ -146,7 +148,7 @@ export function cropAround(rec: Recognition, ids: string[], pad = 1.6, aspect = 
   let w = (x1 - x0) * pad + margin, h = (y1 - y0) * pad + margin;
   if (w / h > aspect) h = w / aspect;
   else w = h * aspect;
-  w = Math.min(w, frame.width, frame.height * aspect);
+  w = Math.min(Math.max(w, minWidth), frame.width, frame.height * aspect);
   h = w / aspect;
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   const x = Math.max(0, Math.min(frame.width - w, cx - w / 2));

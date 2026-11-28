@@ -17,7 +17,7 @@ const SAMPLES = [
 export async function startWithBlob(blob: Blob, ready = () => true) {
   const prepared = await prepareImage(blob);
   if (ready()) {
-    await beginRecognition(prepared.blob, { width: prepared.width, height: prepared.height });
+    await beginRecognition(prepared.blob, { width: prepared.width, height: prepared.height }, prepared.blob === blob ? undefined : blob);
   }
 }
 
@@ -119,6 +119,7 @@ export function PhotoGuide({ consented, onConsent, onPrivacy, onBack, onReuse }:
         <img className="entry-guide-art" src={guideArt} width="400" height="266" alt="从正上方拍下摊开的积木，避免把零件叠在一起" />
       </BrickCard>
       <h2 className="entry-guide-tip">摊开、别叠、整堆入镜、从上往下拍</h2>
+      <p className="entry-guide-background-tip">把零件摊在单色桌面或纸上，认得更准。</p>
       <div className="entry-guide-actions">
         <BrickButton variant="primary" disabled={busy} onClick={() => requestFile(camera.current)} data-testid="take-photo">
           <Icon name="camera" /> 拍照

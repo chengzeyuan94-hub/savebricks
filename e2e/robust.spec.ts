@@ -28,8 +28,13 @@ for (const photo of PHOTOS) {
     page.on("console", (m) => m.type() === "error" && errors.push(`console: ${m.text()}`));
     // what the recogniser says about crowding, read from the app's own request
     let crowded: boolean | null = null;
+    let lowQuality = false;
     page.on("response", async (r) => {
-      if (r.url().startsWith(api) && r.url().includes("/recognize") && r.ok()) crowded = Boolean((await r.json()).crowded);
+      if (r.url().startsWith(api) && r.url().includes("/recognize") && r.ok()) {
+        const result = await r.json();
+        lowQuality = result.quality === "low";
+        crowded = Boolean(result.crowded);
+      }
     });
 
     await page.goto("/");
@@ -49,10 +54,13 @@ for (const photo of PHOTOS) {
     await shot("results");
 
     const summary = page.getByTestId("summary");
-    await expect(summary).toContainText(/认出了\s*\d+\s*块/);
+    await expect(summary).toContainText(/可用\s*\d+\s*块/);
     await expect.poll(() => crowded, { message: "recognize response seen" }).not.toBeNull();
     const hint = page.getByTestId("crowded-hint");
-    if (crowded) await expect(hint).toHaveText("零件叠在一起了，摊开一点再拍会认得更多");
+    const photoSize = await page.evaluate(() => JSON.parse(localStorage.getItem("pinsha-state-v1")!).photoSize);
+    const qualityAdvice = lowQuality || Math.max(photoSize.width, photoSize.height) < 1500;
+    await expect(page.getByTestId("quality-retake")).toHaveCount(qualityAdvice ? 1 : 0);
+    if (crowded && !qualityAdvice) await expect(hint).toHaveText("把叠在一起的零件摊开再拍，会更好认。");
     else await expect(hint).toHaveCount(0);
     console.log(`[${photo.name}/${info.project.name}] recognised in ${recogniseS.toFixed(1)} s · ${await summary.innerText()} · crowded ${crowded} · ${await page.getByTestId("organize-inventory").innerText()}`);
 

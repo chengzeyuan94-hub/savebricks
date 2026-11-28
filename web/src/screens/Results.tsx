@@ -5,13 +5,15 @@ import { Icon } from "../design/UI";
 import { BrickButton, BrickCard, StatusBadge } from "../design/Bricks";
 import type { Plan, Recommendations } from "../engine";
 import { importantColours } from "../recommend";
-import { effectiveDetections, unreviewedDetections, setState, useApp, type EffDet } from "../state";
+import { photoQualityAdvice } from "../photo-quality";
+import { inventoryCounts, unreviewedDetections, setState, useApp, type EffDet } from "../state";
 import { LibraryThumb } from "../three/Thumb";
 import type { TargetChoice } from "../types";
 import { TopBar } from "../ui";
-import { canBatchReview, neededConfirmations, reviewCandidates, type PendingBrick } from "../uncertain";
+import { canBatchWithPhoto, neededConfirmations, reviewCandidates, type PendingBrick } from "../uncertain";
+import { useBatchContrast } from "./use-batch-contrast";
 import { TargetReview } from "./TargetReview";
-import { MissingParts, nextLargerPlan, openPlan, RecommendationGroups, useRecommendations } from "./Plans";
+import { MissingParts, nextLargerPlan, openPlan, RecommendationGroups, RecommendationRecovery, useRecommendations } from "./Plans";
 import "./result-views.css";
 
 function candidatesFor(target: TargetChoice, recs: Recommendations) {
@@ -90,11 +92,13 @@ function TargetResult({ plan, unresolved, soloSmall, nextLarger, following }: {
     return { pending: neededConfirmations(unresolved, m.missing, new Set()), needed: m.missing };
   }, [plan, m, unresolved]);
   const canConfirm = colourStatus !== "alternate" && pending.length > 0;
+  const distinct = useBatchContrast(canConfirm || checked !== null ? s.recognition : undefined);
   const requiredCount = needed.reduce((sum, item) => sum + item.count, 0);
   const after = requiredCount - pending.length;
   const badge = colourStatus === "ready" ? "能拼！" : colourStatus === "alternate" ? "换个颜色也能拼" : `还差 ${nextLarger?.count ?? m.missingCount} 块`;
   const tone = colourStatus;
   function confirm(items: PendingBrick<EffDet>[]) {
+    let accepted = 0;
     setState(st => {
       if (s.recognition !== st.recognition) return {};
       const live = new Map(unreviewedDetections(st).map(d => [d.det.id, d]));
@@ -103,13 +107,14 @@ function TargetResult({ plan, unresolved, soloSmall, nextLarger, following }: {
         const id = detection.det.id;
         const current = live.get(id);
         if (!current || !reviewCandidates(current).some(c => c.part === choice.part)) continue;
-        if (items.length > 1 && !canBatchReview({ detection: current, choice })) continue;
+        if (items.length > 1 && !canBatchWithPhoto({ detection: current, choice }, distinct)) continue;
         edits[id] = { ...edits[id], ...choice, confirmed: true };
         live.delete(id);
+        accepted++;
       }
       return { edits };
     });
-    setChecked(n => n === null ? null : n + items.length);
+    setChecked(n => n === null ? null : n + accepted);
   }
   return <>
     {soloSmall && !canConfirm && <h2 className="rv-tier-title">马上能拼</h2>}
@@ -123,8 +128,8 @@ function TargetResult({ plan, unresolved, soloSmall, nextLarger, following }: {
         </div>
       </div>
       {canConfirm ? <p className="rv-hero-note" data-testid="review-status">{pending.length} 块待核对{after > 0 && `，另缺 ${after} 块`}</p>
-        : tone === "alternate" ? <AlternateColour badgeClass="rv-hero-status" fixedMissing={plan.fixedMissing ?? []} />
-        : <StatusBadge className="rv-hero-status" tone={tone}>{badge}</StatusBadge>}
+        : tone === "alternate" ? <AlternateColour badgeClass="brick-status-text" fixedMissing={plan.fixedMissing ?? []} />
+        : <StatusBadge className="brick-status-text" tone={tone}>{badge}</StatusBadge>}
       {tone === "ready" && plan.substituted && <p className="rv-hero-note">会用你手上的颜色</p>}
       <BrickButton variant={canConfirm ? "yellow" : m.buildable ? "primary" : "secondary"} className="rv-primary-action" onClick={() => canConfirm ? setChecked(0) : openPlan(plan, "results")} data-testid="target-action">
         <Icon name={canConfirm ? "search" : m.buildable ? "play" : "brick"} />{canConfirm ? "先确认" : m.buildable ? "开始拼" : "查看图纸"}
@@ -133,7 +138,7 @@ function TargetResult({ plan, unresolved, soloSmall, nextLarger, following }: {
     {colourStatus !== "alternate" && needed.length > 0 && <MissingDisclosure
       parts={needed} initialOpen={Boolean(nextLarger)} following={following} reviewing={canConfirm}
       label={canConfirm ? (after ? `${pending.length} 块待确认，另缺 ${after} 块` : `${pending.length} 块待确认`) : `还差 ${requiredCount} 块`} />}
-    {s.recognition && checked !== null && <TargetReview pending={canConfirm ? pending : []} rec={s.recognition} checked={checked}
+    {s.recognition && checked !== null && <TargetReview pending={canConfirm ? pending : []} rec={s.recognition} checked={checked} distinct={distinct}
       onClose={() => setChecked(null)} onAccept={confirm} onSkip={id => {
         setState(st => {
           if (s.recognition !== st.recognition || !unreviewedDetections(st).some(d => d.det.id === id)) return {};
@@ -163,23 +168,46 @@ function WithTarget({ target, recs }: { target: TargetChoice; recs: Recommendati
   </div>;
 }
 
+function BrowseResults({ recs, qualityWarning }: { recs: Recommendations | null; qualityWarning: boolean }) {
+  const s = useApp();
+  const { available, pending } = inventoryCounts(s);
+  const emptyPhoto = s.recognition?.detections.length === 0;
+  const noStock = available === 0 && pending === 0;
+  const hasRecommendations = recs && !noStock && (recs.ready.length + recs.almost.length + recs.closest.length > 0);
+  const crowded = s.recognition?.crowded;
+  const photoAdvice = !qualityWarning && !noStock && !emptyPhoto && s.recognition && (crowded ? "把叠在一起的零件摊开再拍，会更好认。"
+    : s.recognition.detections.length < 9 ? "可以再加一些零件一起拍。" : undefined);
+  const loading = !recs && !noStock;
+  const emptyMessage = emptyPhoto ? "这张照片没有认出零件" : noStock ? "还没有可用的零件"
+    : !hasRecommendations ? "暂时没有可推荐的图纸" : undefined;
+  return <div data-testid="result-list">
+    <div className="rv-result-stock">
+      <p data-testid="summary">可用 <strong>{available}</strong> 块</p>
+      <button className="rv-organize" onClick={() => setState({ screen: "inventory" }, "forward", pending ? "inventory-pending" : undefined)} data-testid="organize-inventory">
+        整理零件 · 待确认 {pending} 块 <Icon name="chevron-right" size={18} />
+      </button>
+    </div>
+    {photoAdvice && <p className="rv-photo-advice" data-testid={crowded ? "crowded-hint" : "few-parts"}>{photoAdvice}</p>}
+    {hasRecommendations && <RecommendationGroups recs={recs} showRecovery={false} />}
+    {loading && <p className="rv-loading">正在匹配图纸…</p>}
+    {!loading && (emptyMessage || !recs?.ready.length) && <RecommendationRecovery
+      title={emptyMessage} testId={hasRecommendations ? "stock-actions" : "no-plans"} />}
+  </div>;
+}
+
 export function Results() {
   const s = useApp();
-  const { recs, count } = useRecommendations();
-  const live = effectiveDetections(s).filter(d => !d.deleted && !d.consumed);
-  const recognized = live.filter(d => d.part !== "other").length;
-  const toOrganize = count + live.filter(d => d.uncertain || d.part === "other").length;
+  const { recs } = useRecommendations();
+  const quality = photoQualityAdvice(s.recognition, s.photoSize);
   return <main className="screen rv-screen rv-results">
     <TopBar title="识别结果" onBack={() => setState({ screen: "home" }, "back")} right={s.target && <button className="rv-icon-btn" aria-label="我的零件" onClick={() => setState({ screen: "inventory" })}><Icon name="inventory" size={22} /></button>} />
-    {!s.target && count < 9 && !recs?.smallTiers && <p className="rv-warning" data-testid="few-parts">再多倒一些零件拍一张</p>}
+    {quality && <aside className="rv-quality" aria-label="照片质量">
+      <p data-testid="photo-quality">{quality}</p>
+      <BrickButton variant="secondary" data-testid="quality-retake" onClick={() => setState({ screen: "photo-guide", photoMode: "replace-latest" })}>
+        <Icon name="camera" size={18} />重拍一张
+      </BrickButton>
+    </aside>}
     {s.target ? (recs ? <WithTarget key={s.target.category + (s.target.planId ?? "")} target={s.target} recs={recs} /> : <p className="rv-loading">正在匹配图纸…</p>)
-      : <div data-testid="result-list">
-        <div className="rv-result-stock">
-          <p className="rv-meta" data-testid="summary">{s.recognition ? `认出了 ${recognized} 块，当前可用 ${count} 块` : `用上次的 ${count} 块零件匹配图纸`}</p>
-          <BrickButton variant="secondary" onClick={() => setState({ screen: "inventory" })} data-testid="organize-inventory"><Icon name="inventory" />整理零件（{toOrganize} 块）</BrickButton>
-        </div>
-        {s.recognition?.crowded && <p className="hint warn" data-testid="crowded-hint">零件叠在一起了，摊开一点再拍会认得更多</p>}
-        {recs ? <RecommendationGroups recs={recs} /> : <p className="rv-loading">正在匹配图纸…</p>}
-      </div>}
+      : <BrowseResults recs={recs} qualityWarning={Boolean(quality)} />}
   </main>;
 }

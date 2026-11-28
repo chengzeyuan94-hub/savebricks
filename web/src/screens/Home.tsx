@@ -1,12 +1,12 @@
 import guidePieces from "../assets/illustrations/photo-guide.svg?url";
 import wave from "../assets/mascot/wave.svg";
-import duck from "../assets/illustrations/entry-duck.svg";
-import magnet from "../assets/illustrations/entry-magnet.svg";
-import holder from "../assets/illustrations/entry-holder.svg";
-import discover from "../assets/illustrations/entry-discover.svg";
+import duck from "../assets/illustrations/entry-duck.svg?url&no-inline";
+import magnet from "../assets/illustrations/entry-magnet.svg?url&no-inline";
+import holder from "../assets/illustrations/entry-holder.svg?url&no-inline";
+import discover from "../assets/illustrations/entry-discover.svg?url&no-inline";
 import { BrickButton, BrickCard } from "../design/Bricks";
 import { Icon } from "../design/UI";
-import { inventoryCount, setState, useApp } from "../state";
+import { inventoryCounts, setState, useApp } from "../state";
 import type { TargetChoice } from "../types";
 import { Footer } from "../design/PageChrome";
 import { SamplePhotos, usePhotoIntake } from "./PhotoGuide";
@@ -45,7 +45,7 @@ function HomeArt() {
 
 export function Home({ onPhoto, onTarget, onReuse, onSettings, onSampleStart }: HomeProps) {
   const state = useApp();
-  const count = inventoryCount(state);
+  const { available, pending } = inventoryCounts(state);
   const { busy, error, choose } = usePhotoIntake(onSampleStart);
   return (
     <main className="screen entry-screen entry-home">
@@ -68,11 +68,12 @@ export function Home({ onPhoto, onTarget, onReuse, onSettings, onSampleStart }: 
           </BrickCard>
         ))}
       </div>
-      {count > 0 && (
+      {available > 0 && (
         <BrickButton variant="yellow" className="entry-reuse" disabled={busy} onClick={onReuse} data-testid="last-inventory">
-          <Icon name="parts-stack" /> 用上次的零件 · {count} 块 <Icon name="chevron-right" size={20} />
+          <Icon name="parts-stack" /> 用上次的零件 <Icon name="chevron-right" size={20} />
         </BrickButton>
       )}
+      <p className="entry-stock-counts">可用 {available} 块 · 待确认 {pending} 块</p>
       {state.plan && !state.plan.workId && <BrickButton variant="secondary" className="entry-resume" onClick={() => setState({ screen: "build" })} data-testid="resume-build">
         <Icon name="build-progress" />继续搭建 · 第 {state.plan.step + 1} 步
       </BrickButton>}

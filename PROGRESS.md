@@ -1081,3 +1081,59 @@ Vite 仍提示按需加载的 3D 网格模块较大（135.03 kB gzip）；这一
 | `mock.spec.ts`、`playwright.config.ts` | 完整流程改走结果页直接推荐与整理入口，显式同意后打开选择器；独立端口的 mock 项目覆盖手机、桌面与手机 WebKit，工作进程沿用同一端口 |
 | `target-review-effort.mjs`、`target-review-replay.mjs`、`physical-review-memory.mjs`、`next-tier.mjs` | 回放支持逐图拒绝、浏览器历史和隔离端口，复测跨目标记忆及蓝色替色文案；保留错误入库为 0、无横向溢出、48px 触控区断言 |
 | `inventory-fixture.mjs`、`real-fixtures.mjs`、`shoot.mjs`、`real.spec.ts`、`robust.spec.ts` | 让共用库存准备和旧入口的调用方使用新的编辑、保存及直接推荐操作；本轮只运行 mock 及拦截回放 |
+
+## PROGRESS v10-U4 — 结果页层级与细节打磨
+
+以已提交的 v10-U3（`ad9739d`）冻结生产包为基线。四个浏览器与尺寸组合均从同一库存打开无目标结果页，无需滚动就能看全首张「金字塔」卡片，卡高均为 243.6px。表中详情计时使用另一张固定图纸「小房子」，22 块，每端每版五次的中位数。
+
+| 浏览器与视口 | 首张推荐卡底边，U3 → U4 | 进入详情的来源 | 点卡到模型首帧，U3 → U4 | U4 截图 |
+| --- | ---: | --- | ---: | --- |
+| Chromium 390×844 | 742.2 → 468.2 px | 结果页 | 2,225 → 1,410 ms | [结果](evidence/ui/v10-u4/after-results-chromium-390.png) · [核对](evidence/ui/v10-u4/current-review-chromium-390.png) · [编辑](evidence/ui/v10-u4/current-edit-chromium-390.png) · [模型](evidence/ui/v10-u4/detail-chromium-390.png) |
+| Chromium 375×667 | 742.2 → 468.2 px | 结果页 | 2,149 → 1,412 ms | [结果](evidence/ui/v10-u4/after-results-chromium-375.png) · [核对](evidence/ui/v10-u4/current-review-chromium-375.png) · [编辑](evidence/ui/v10-u4/current-edit-chromium-375.png) · [模型](evidence/ui/v10-u4/detail-chromium-375.png) |
+| Chromium 1280×800 | 712.6 → 468.2 px | 推荐页 | 2,253 → 1,376 ms | [结果](evidence/ui/v10-u4/after-results-chromium-1280.png) · [核对](evidence/ui/v10-u4/current-review-chromium-1280.png) · [编辑](evidence/ui/v10-u4/current-edit-chromium-1280.png) · [模型](evidence/ui/v10-u4/detail-chromium-1280.png) |
+| WebKit 375×667 | 730.2 → 468.2 px | 结果页 | 2,559 → 1,294 ms | [结果](evidence/ui/v10-u4/after-results-webkit-375.png) · [核对](evidence/ui/v10-u4/current-review-webkit-375.png) · [编辑](evidence/ui/v10-u4/current-edit-webkit-375.png) · [模型](evidence/ui/v10-u4/detail-webkit-375.png) |
+
+### 推荐与库存数字
+
+- 「可用」直接按能参与拼搭的库存计算，包括可用实物和手动库存，扣除已消耗、删除或未辨认的零件。「待确认」对应库存里仍等候核对的已识别模具；已选「都不是」及未辨认件保留在「不认识」。三个页面使用同一个函数。U3 夹具原有「认出了 4 块／可用 5 块／整理 9 块」，现在三页均显示可用 5、待确认 4；整理按钮直达这 4 块，有 0 块待确认时进入可用列表。前端单测渲染三个真实页面，覆盖首次使用 0／0、含手动增加及消耗的 5／2。[三页单测](web/src/inventory-counts.cases.tsx) · [首页](evidence/ui/v10-u4/home-counts-chromium-375.png) · [库存](evidence/ui/v10-u4/inventory-counts-chromium-375.png)
+- 无目标页先列推荐，再列补拍和手动添加。拥挤时只显示一句摊开建议；不拥挤且检出 1–8 块时显示一行数量建议，9 块起收起。复审夹具的两条彩色提示变为一行中性文字。零检出和空图纸库均有明确空状态及可用的补拍入口。零检出且有旧库存时仍能看到旧库存匹配的 3 张图纸。[四端数据与空状态](evidence/ui/v10-u4/results-hierarchy.json) · [375 改前](evidence/ui/v10-u4/before-results-chromium-375.png) · [375 改后](evidence/ui/v10-u4/after-results-chromium-375.png) · [WebKit](evidence/ui/v10-u4/after-results-webkit-375.png) · [零检出](evidence/ui/v10-u4/empty-results-375.png)
+
+### 核对和库存编辑
+
+- 「本次已辨认 N 块」采用读屏可感知的状态文字，四端均测得透明背景、0px 边框、0px 圆角、无阴影。结果和详情主操作旁的可拼、替色、缺件状态保留原文与语义色，以纯文字和图标呈现。375×667 的批量确认按钮底边仍为 651px。[核对截图](evidence/ui/v10-u4/current-review-webkit-375.png) · [控件与撤销实测](evidence/ui/v10-u4/modals.json)
+- 375 宽的编辑弹层中，保存和删除从 197／132px 调整为 231／66px。右侧保存为绿色主按钮，左侧删除为 48px 高的红字按钮。未改时点「完成」直接关闭，保留原记录；待确认件仅改色会提示「先选形状再保存」。已验证保存形状与颜色、删除和撤销。[改前](evidence/ui/v10-u4/baseline-edit-chromium-375.png) · [改后](evidence/ui/v10-u4/current-edit-chromium-375.png)
+- 编辑裁剪优先使用本次会话可解码的原图，按识别坐标对齐，轮廓内保持原曝光。3072×2304 选图在两种引擎上均优先使用 3072 原图；刷新或原图解码失败时使用 2048×1536 处理图。原文件仅在内存中保留，本地持久化和识别请求使用原有的处理图。按设备像素比将放大上限设为每个源像素对应 2 个显示像素。375 手机为 5.76 → 2.00，390 手机 6.79 → 2.00，桌面 3.40 → 2.00；2048×80 横长样本同样为 2.00。小目标在低分辨率来源上显示得较小。[WebKit 编辑](evidence/ui/v10-u4/current-edit-webkit-375.png) · [桌面编辑](evidence/ui/v10-u4/current-edit-chromium-1280.png)
+
+### 详情预载与冷首屏
+
+有推荐可点时才在结果／推荐页空闲调度 Viewer 和网格。仅下载、解析模块，测试图纸点击前 WebGL 上下文始终为 0。首页空闲仍预载原有五个页面，重型模块请求为 0。空结果和空闲前退回首页也各为 0；测试还模拟了网格返回 503，恢复网络后点击成功绘制模型。[预载边界](evidence/ui/v10-u4/detail-idle-policy.json)
+
+上表 40 次测量以全新浏览器上下文交替运行两个版本，使用共享模拟 1.6Mbps 下行和 150ms 延迟。首卡可见后统一停留 2.4 秒，再从真实点击计到详情画布画出模型三角形后的下一帧。计时使用 Chromium 软件渲染和本机 Playwright WebKit，反映有空闲预载窗口的首次进入体验。网格仍为 135.03 kB gzip（Vite 构建口径）。[逐次测量](evidence/ui/v10-u4/detail-entry.json) · [375 模型首开](evidence/ui/v10-u4/detail-webkit-375.png) · [桌面模型](evidence/ui/v10-u4/detail-chromium-1280.png)
+
+冷启动沿用 U3 的无缓存、4G、CPU 四倍减速测试，每版五次。首页四幅入口图改为独立可缓存的 SVG。浏览器实收首屏 JS gzip 从 84,851 降至 **82,351 B**，低于 120,000 B。首页拍照按钮可交互 1,033 → 991 ms，首击后出现引导（自导航开始）1,256 → 1,240 ms，直至隐私提示 1,351 → 1,333 ms。[冷启动原始记录](evidence/ui/v10-u4/regression/cold-4g.jsonl)
+
+### U2／U3 回归
+
+| 指标 | v10-U3 | v10-U4 |
+| --- | --- | --- |
+| 搭建及详情静止 1 秒，clear／draw | 0／0 | 三种 Chromium、两种 WebKit 均为 0／0；拖动后有阻尼绘制，停稳再回到 0／0 |
+| 找件拉近／手势的 React 提交 | 2／2 | 2／2，拉近过程更新 SVG viewBox 25 次 |
+| 375×667 搭建页高／下一步底边 | 667／652px | 667／652px，横向滚动零件条保持当前步骤 |
+| 首页到结果新增 history 条目 | 1 | 五组均为 1，Tab 与刷新各增加 0；系统返回先关找件，再依次回详情、结果、首页 |
+| Sheet 触底后背景移动／关闭 | 0px／可卸载 | 0px；短拉回弹，长拉和快速下甩关闭，减弱动效下关闭约 1.3ms |
+| 切页和布局动画 | 前进／返回 200ms，Tab 150ms，0 个布局属性关键帧 | 同一组时长，减弱动效为 0，已检查 15 组关键帧 |
+| IMG_7620 照实核对，长椅／小船／相框 | 12／27／22 次点击，错误入库 0 | 12／27／22，错误入库 0，三张均未误亮「能拼！」 |
+
+家庭回放继续采用复审目测，目前本机尚无正式的实例标注。保存的家庭回放证据为 8 张 224×484 WebP。跨图纸切换仍记住实物结论，包括 d17 的 3001 和 d69 的「都不是」。[搭建与详情](evidence/ui/v10-u4/regression/assembly-after.json) · [渲染与找件](evidence/ui/v10-u4/regression/viewer-after.json) · [五端返回](evidence/ui/v10-u4/regression/history-flow.json) · [Sheet](evidence/ui/v10-u4/regression/dialogs-after.json) · [切页](evidence/ui/v10-u4/regression/navigation.json) · [触控与关键帧](evidence/ui/v10-u4/regression/touch-motion.json) · [核对回放](evidence/ui/v10-u4/regression/honest-after.json)
+
+### 测试与证据
+
+核心 411／411、前端 242／242、离线真值映射 8／8。两个 mock 流程（内置示例、本地 IMG_7620 回放）均通过 Chromium 手机、桌面及手机 WebKit，共 6／6。根和 web 的 TypeScript 检查、生产构建、最小 14px 字号、20 组对比度检查全部通过，最低 5.17∶1。核心有一个限时 100ms 的性能断言在并行跑浏览器时测得 183ms；单独复跑全套通过，沿用原断言。已核对本轮 65 张对照和回归截图。自测使用独立回环端口，识别服务请求 0，5273／8273 保持监听。代码保留在工作区，未提交 Git。[构建指纹及验收计数](evidence/ui/v10-u4/checks.json)
+
+| 新增或调整的 e2e | 原因 |
+| --- | --- |
+| `results-polish.mjs`、`modals-polish.mjs` | 新增四端改前改后截图与断言，覆盖整卡可见、三处库存、提醒与空状态、状态文字、编辑动作、删除撤销、原图和放大上限 |
+| `detail-entry.mjs`、`ui-browser.mjs` | 加入跨引擎的同一限速链路、模型首帧计时、空闲预载及恢复测试；共享静态服务保留默认传输方式，旧回归支持定向输出证据 |
+| `mock.spec.ts`、`review-inventory-u3.mjs` | 原混合计数字样替换为可用及待确认两行断言，增加与实际库存 Tab 计数相等及直达待确认的断言 |
+| `assembly-usability.mjs`、`history-flow.mjs`、`library-usability.mjs`、`measure-viewer.mjs`、`route-motion.mjs`、`touch-motion.mjs`、`dialog-motion.mjs` | 支持把新产物写入 U4 目录，保留旧版证据和回归阈值 |
+| `real-fixtures.mjs`、`robust.spec.ts` | 旧回放等待条件兼容只有「最接近」推荐的结果，真实套件的数量和拥挤提示文案跟进页面；本轮只运行 mock 与拦截回放 |

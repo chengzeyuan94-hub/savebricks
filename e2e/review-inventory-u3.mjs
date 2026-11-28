@@ -4,14 +4,15 @@ import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { webkit } from "playwright";
-import { launchBrowser, serveBuild } from "./ui-browser.mjs";
+import { uiEvidenceDir, launchBrowser, serveBuild } from "./ui-browser.mjs";
 
-const output = path.resolve("evidence/ui/v10-u3");
+const output = uiEvidenceDir;
 const raw = JSON.parse(await readFile("evidence/real/recognize-01-r1.json"));
-const recognition = { ...raw, detections: ["d130", "d371", "d97", "d52"].map(id => raw.detections.find(d => d.id === id)) };
+// d433 is the same 2×4 plate mould as d97, with enough contrast for the four-item layout.
+const recognition = { ...raw, detections: ["d130", "d371", "d433", "d52"].map(id => raw.detections.find(d => d.id === id)) };
 const added = [["6141", 0, 2], ["3003", 14, 1], ["3022", 25, 1], ["3069", 14, 1]].map(([part, colour, count]) => ({part, colour, count}));
 const stored = page => page.evaluate(() => JSON.parse(localStorage.getItem("pinsha-state-v1")));
-async function seed(page, origin, target) {
+async function seed(page, origin, target, exposure = recognition) {
   await page.goto(origin + "/samples/01.jpg");
   await page.evaluate(async ({ recognition, added, target }) => {
     const bytes = await (await fetch("/samples/01.jpg")).arrayBuffer();
@@ -29,9 +30,36 @@ async function seed(page, origin, target) {
     });
     db.close();
     localStorage.setItem("pinsha-state-v1", JSON.stringify({ screen: "results", recognition, added, target, consented: true, edits: {}, consumedAdded: [], consumedDetections: [], works: [] }));
-  }, { recognition, added, target: target ? { category:"toy", planId:"duck-small" } : undefined });
+  }, { recognition: exposure, added, target: target ? { category:"toy", planId:"duck-small" } : undefined });
   await page.goto(origin + "/?mock=1");
   await page.getByTestId("result-list").waitFor();
+}
+
+async function checkDelayedAndMissingPhotos(page, origin) {
+  // Only the original exposure has a stored JPEG. Hold its decoder so the user can open review first.
+  await page.addInitScript(() => {
+    const gate = new Promise(resolve => { window.releaseReviewPhoto = resolve; });
+    const decode = HTMLImageElement.prototype.decode;
+    HTMLImageElement.prototype.decode = function () {
+      return this.src.startsWith("blob:") ? gate.then(() => decode.call(this)) : decode.call(this);
+    };
+  });
+  const photos = ["original", "missing"].map(id => ({ id, ...recognition.image }));
+  const detections = recognition.detections.map((d, index) => ({ ...d, photoId: index < 2 ? "original" : "missing" }));
+  await seed(page, origin, true, { ...recognition, photos, detections });
+  const el = name => page.getByTestId(name);
+  await el("target-action").click();
+  await page.getByText("正在准备核对照片…").waitFor();
+  assert.equal(await el("confirm-batch").count(), 0);
+  await page.evaluate(() => window.releaseReviewPhoto());
+  await el("confirm-batch").waitFor();
+  const ids = await el("review-piece").evaluateAll(nodes => nodes.map(node => node.dataset.detection).sort());
+  assert.deepEqual(ids, ["d130", "d371"]);
+  await el("confirm-batch").click();
+  await el("single-review").waitFor();
+  const single = await el("single-review").getAttribute("data-detection");
+  assert(["d433", "d52"].includes(single));
+  return { batchWhileDecoding: 0, eligibleFromOriginal: ids, individualFromMissing: single };
 }
 async function inspect(browser, origin, width, height, engine, baseline) {
   const context = await browser.newContext({ viewport: {width,height}, isMobile:width < 500, hasTouch:width < 500, locale:"zh-CN", deviceScaleFactor:1 });
@@ -70,6 +98,12 @@ async function inspect(browser, origin, width, height, engine, baseline) {
     });
     assert.equal(await el("review-piece").count(),4);
     if (!baseline) {
+      report.reviewPhotos = await el("review-piece").locator("svg.photo").evaluateAll(images => images.map(svg => {
+        const rect = svg.getBoundingClientRect(), view = svg.viewBox.baseVal, object = svg.querySelector("polygon.hl").getBBox();
+        return { width: rect.width, height: rect.height, contextWidth: view.width / object.width, contextHeight: view.height / object.height };
+      }));
+      assert(report.reviewPhotos.every(photo => photo.width >= 96 && photo.height >= 96));
+      assert(report.reviewPhotos.every(photo => photo.contextWidth >= 2 && photo.contextHeight >= 2));
       assert.equal(report.yellowInTarget,1);
       assert(report.ballot.hit && report.ballot.bottom <= height && !report.ballot.scrollTop && report.ballot.touchHeight >= 48);
       assert.equal(report.ballot.horizontalOverflow,0);
@@ -152,10 +186,13 @@ async function inspect(browser, origin, width, height, engine, baseline) {
     report.oldReviewCards=await el("uncertain-item").count();
     if (!baseline) {
       assert.equal(report.secondPlansButton,0); assert.equal(report.oldReviewCards,0);
-      assert.match(await el("organize-inventory").innerText(),/整理零件（9 块）/);
+      assert.match(await el("summary").innerText(), /可用\s*5\s*块/);
+      assert.match(await el("organize-inventory").innerText(), /整理零件.*待确认\s*4\s*块/);
       await shot("results-no-target-375");
       await el("organize-inventory").click();
       await el("inventory-tab-ready").waitFor();
+      assert.equal(await el("inventory-tab-missing").getAttribute("aria-selected"), "true");
+      if (width === 375) report.photoSources = await checkDelayedAndMissingPhotos(page, origin);
     }
     assert.deepEqual(errors,[]);
     return report;

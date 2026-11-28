@@ -93,6 +93,8 @@
 .kit-find-stage .det.hl { stroke: var(--brick-yellow); }
 .kit-find-note { margin: 0; padding: 9px 12px; background: #ffedbd; border-radius: var(--radius-thumbnail); font-size: var(--font-label); }
 .kit-find-actions { display: grid; gap: 8px; margin-top: auto; }
+.kit-find-alternatives { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; }
+.kit-find-alternatives .btn { min-height: 48px; padding-inline: 8px; font-size: var(--font-label); }
 .screen.kit-finish { max-width: 650px; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 25px 18px calc(18px + env(safe-area-inset-bottom)); gap: 13px; text-align: center; }
 .kit-finish-heading h1 { font-size: var(--font-display); font-weight: 900; line-height: 1.15; color: var(--ink); margin-bottom: 9px; }
 .kit-finish-heading > span { display: inline-flex; align-items: center; gap: 6px; border: 2px solid #ae750d; color: #533900; background: var(--brick-yellow); border-radius: var(--radius-pill); padding: 5px 13px; font-weight: bold; }

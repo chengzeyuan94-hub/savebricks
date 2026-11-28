@@ -42,6 +42,7 @@ async function verify(page) {
       await el("target-action").click();
       const sheet = el("confirm-part-sheet");
       await sheet.waitFor();
+      await sheet.locator('[data-testid="review-piece"],[data-testid="single-review"]').first().waitFor();
       while (await sheet.count()) {
         if (await sheet.evaluate(node => !!node.closest("[data-closing]")).catch(() => true)) {
           await sheet.waitFor({state:"detached"}); break;

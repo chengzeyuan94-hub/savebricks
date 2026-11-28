@@ -33,6 +33,9 @@ export interface ModelMeta {
 export type Model = CoreModel & ModelMeta;
 export interface Detection {
   photoId?: string;
+  background_risk?: boolean;
+  /** Shape guesses reserved by the recogniser for individual review of a background-risk detection. */
+  manual_candidates?: { part: string; score: number }[];
   id: string;
   bbox: [number, number, number, number];
   polygon: [number, number][];
@@ -50,6 +53,8 @@ export interface Recognition {
   image: { width: number; height: number };
   detections: Detection[];
   crowded: boolean;
+  quality?: "low" | "ok";
+  quality_reasons?: string[];
   timings?: { segment_s: number; classify_s: number; total_s: number };
   version?: string;
 }

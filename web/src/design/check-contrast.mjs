@@ -25,6 +25,7 @@ const pairs = [
   ["text", "canvas"], ["text", "surface"], ["text-muted", "canvas"], ["text-muted", "surface"],
   ["text-on-primary", "action-primary"], ["text-on-primary", "action-next"], ["action-secondary-ink", "action-secondary"],
   ["action-danger-ink", "action-danger-surface"], ["action-disabled-ink", "action-disabled"],
+  ["badge-ready-fill", "surface"], ["badge-alternate-fill", "surface"], ["badge-missing-ink", "surface"],
   ["ink", "brick-yellow"], ["ink", "stud-light"], ["paper", "surface-inverse"],
 ];
 // Require the five visible states even if a future edit removes a token pair.

@@ -1,12 +1,14 @@
 // Serve a production build on a private port, then run: node e2e/dialog-motion.mjs after http://127.0.0.1:5575
 import assert from "node:assert/strict";
+import { uiEvidenceDir } from "./ui-browser.mjs";
 import fs from "node:fs/promises";
+import path from "node:path";
 import { chromium } from "playwright";
 
 const [phase = "after", base = "http://127.0.0.1:5575"] = process.argv.slice(2);
 assert.ok(["before", "after"].includes(phase));
 const after = phase === "after";
-const dir = new URL("../evidence/ui/v10-u3/", import.meta.url);
+const dir = uiEvidenceDir;
 await fs.mkdir(dir, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", args: [
   "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-gpu-rasterization",
@@ -22,7 +24,7 @@ const by = name => page.getByTestId(name);
 const wait = ms => page.waitForTimeout(ms);
 const result = { phase, viewport: "390×640 CSS px", realRequests: 0 };
 const scrollY = () => page.evaluate(() => window.scrollY);
-const capture = name => page.screenshot({ path: new URL(name, dir).pathname });
+const capture = name => page.screenshot({ path: path.join(dir, name) });
 const style = () => page.evaluate(() => ({
   overflow: getComputedStyle(document.body).overflowY,
   rootOverflow: getComputedStyle(document.documentElement).overflowY,
@@ -266,7 +268,7 @@ try {
   result.realRequests = realRequests;
   assert.equal(realRequests, 0);
   assert.deepEqual(errors, []);
-  await fs.writeFile(new URL("dialogs-" + phase + ".json", dir), JSON.stringify(result, null, 2) + "\n");
+  await fs.writeFile(path.join(dir, "dialogs-" + phase + ".json"), JSON.stringify(result, null, 2) + "\n");
   console.log(result);
 } finally {
   await browser.close();

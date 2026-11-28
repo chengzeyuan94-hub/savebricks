@@ -2,9 +2,9 @@
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { launchBrowser, phone, serveBuild } from "./ui-browser.mjs";
+import { uiEvidenceDir, launchBrowser, phone, serveBuild } from "./ui-browser.mjs";
 
-const out = path.resolve("evidence/ui/v10-u3");
+const out = uiEvidenceDir;
 await mkdir(out, { recursive: true });
 const release = await serveBuild(process.argv[2] || "web/dist");
 const baseline = process.argv[3] && await serveBuild(process.argv[3]);

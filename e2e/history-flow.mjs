@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { webkit } from "playwright";
-import { launchBrowser, serveBuild } from "./ui-browser.mjs";
+import { uiEvidenceDir, launchBrowser, serveBuild } from "./ui-browser.mjs";
 
-const out = path.resolve("evidence/ui/v10-u3");
+const out = uiEvidenceDir;
 await mkdir(out, { recursive: true });
 const site = await serveBuild(process.argv[2] ?? "web/dist");
 const baseline = process.argv.includes("--baseline");

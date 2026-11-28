@@ -22,8 +22,6 @@
 .rv-hero-model img, .rv-plan-picture img { width: 100%; height: 100%; object-fit: contain; }
 .rv-hero-title h2 { margin: 0 0 7px; font-size: var(--font-title); line-height: 1.22; }
 .rv-hero-title p { margin: 0; font-size: var(--font-body); font-weight: 650; line-height: 1.48; }
-.rv-result-hero .rv-hero-status { width: fit-content; min-width: 76%; min-height: 42px; gap: 8px; padding: 5px 14px; font-size: var(--font-title); }
-.rv-hero-status .design-icon { width: 25px; height: 25px; }
 .rv-hero-note { margin: -2px 0 0; font-size: var(--font-label); color: var(--text-muted); }
 .rv-primary-action { width: 100%; }
 .rv-shortage { position: relative; margin-top: 14px; border: 1px solid var(--surface-edge); border-radius: 15px; background: var(--surface); }
@@ -64,8 +62,8 @@
 .rv-review .yes-no { align-items: start; }
 .rv-review .yes-no .brick-button { padding-inline: 8px; font-size: var(--font-control); }
 
-.rv-confirm-progress { display: flex; align-items: center; justify-content: center; width: fit-content; gap: 8px; min-height: 32px; margin: 0 auto 10px; padding: 2px 16px; border-radius: var(--radius-pill); background: var(--stud-light); font-size: var(--font-control); font-weight: 850; }
-.rv-dot { height: 12px; width: 12px; background: var(--brick-yellow); border: 2px solid var(--ink); border-radius: 50%; }
+.rv-confirm-progress { margin: 0 0 10px; color: var(--text-muted); font-size: var(--font-label); line-height: 1.5; }
+.rv-confirm-progress:focus { outline: none; }
 .rv-crop { width: 100%; border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; background: var(--ink); }
 .rv-crop .photo { max-height: 24vh; border-radius: 0; }
 .rv-crop .photo .det.hl { stroke: var(--paper); vector-effect: non-scaling-stroke; stroke-width: 4px; stroke-dasharray: 8 5; filter: drop-shadow(0 0 2px var(--ink)); }
@@ -117,11 +115,21 @@
 @keyframes rv-toast-in { from { opacity: 0; transform: translate3d(0,8px,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
 @keyframes rv-toast-out { to { opacity: 0; transform: translate3d(0,8px,0); } }
 
-.rv-result-stock { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 18px; }
-.rv-result-stock p { margin: 0; }
+.rv-result-stock { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; border-bottom: 1px solid var(--surface-edge); }
+.rv-result-stock p { margin: 0; font-size: var(--font-body); }
+.rv-result-stock strong { font-size: var(--font-title); }
+.rv-organize { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 2px; border: 0; color: var(--ink); background: transparent; font-weight: 700; font-size: var(--font-label); }
+.rv-photo-advice { color: var(--text-muted); font-size: var(--font-small); line-height: 1.4; margin: 10px 0; }
+.rv-quality { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+.rv-quality p { flex: 1; margin: 0; color: var(--text-muted); font-size: var(--font-label); line-height: 1.5; }
+.rv-quality .brick-button { flex: none; min-height: 48px; padding-inline: 10px; font-size: var(--font-label); }
+.rv-result-stock + .rv-empty, .rv-recommendations + .rv-empty { margin-top: 16px; }
 .rv-edit-photo { margin-bottom: 8px; }
-.rv-edit-photo .photo { display: block; height: 21vh; max-height: 165px; }
-.rv-edit-actions { display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; }
+.rv-edit-photo .photo { display: block; height: 21vh; max-height: min(165px, var(--edit-source-height)); }
+.rv-edit-photo .photo .det.hl { stroke-width: 1px; stroke-dasharray: none; filter: none; }
+.rv-edit-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.rv-edit-actions .brick-button { flex: 0 1 68%; min-width: 0; }
+.rv-edit-delete { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 48px; min-height: 48px; padding: 0 6px; color: var(--action-danger-ink); background: transparent; border: 0; font-size: var(--font-label); font-weight: 650; }
 .sheet-footer { flex: none; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--surface-edge); background: var(--surface); border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }
 .sheet-footer .sheet-confirm { position: static; padding: 0; background: var(--surface); }
 .sheet:has(.sheet-footer) .sheet-body { min-height: 0; padding-bottom: 12px; }

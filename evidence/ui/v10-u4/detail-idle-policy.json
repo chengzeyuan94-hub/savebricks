@@ -1,0 +1,13 @@
+{
+  "emptyResult": {
+    "heavyRequests": []
+  },
+  "leaveBeforeIdle": {
+    "heavyRequests": []
+  },
+  "recoveredMeshImport": {
+    "transientFailures": 2,
+    "requestsAfterRecovery": 1,
+    "drewModel": true
+  }
+}

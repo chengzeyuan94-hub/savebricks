@@ -225,6 +225,7 @@ async function walk(page,c,{capture=true,forbidden=new Set()}={}){
   const handled=new Set();
   if(!/确认|核对/.test(await el("target-action").innerText())) return {events,reviewRounds:screens,singleChecks,batchAccepts,sheetOpens,ballotScreens:groupScreens+singleChecks,presented:[...presented]};
   await el("target-action").click();await sheet.waitFor();sheetOpens++;
+  if (version === "after") await sheet.locator('[data-testid="review-piece"],[data-testid="single-review"]').first().waitFor();
   while(await sheet.count()){
     if (await sheet.evaluate(node => !!node.closest("[data-closing]")).catch(() => true)) {
       await sheet.waitFor({state:"detached"}); break;
@@ -242,8 +243,13 @@ async function walk(page,c,{capture=true,forbidden=new Set()}={}){
     });
     if(capture && screens===1){
       await waitPhoto(sheet);
-      await page.waitForFunction(()=>[...document.querySelectorAll('[data-testid="confirm-part-sheet"] .thumb')]
-        .every(thumb=>thumb.querySelector("img")?.naturalWidth>0));
+      // Larger contextual crops push some thumbnails below the lazy-loading area.
+      // Expose and decode every thumbnail, then capture the original top of the sheet.
+      for (const thumb of await sheet.locator(".thumb").all()) {
+        await thumb.scrollIntoViewIfNeeded();
+        await thumb.locator("img").evaluate(img => img.decode());
+      }
+      await sheet.locator(".sheet-body").evaluate(node => node.scrollTo(0,0));
       await thumbnail(page,analysisSource+"-"+version+"-"+c.id+"-review");
     }
     if(rows.length){

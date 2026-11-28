@@ -6,14 +6,14 @@ import type { EffDet } from "../state";
 import type { Recognition } from "../types";
 import { PartThumb } from "../three/Thumb";
 import { Photo, Sheet, cropAround } from "../ui";
-import { canBatchReview, reviewCandidates, type ConfirmationChoice, type PendingBrick } from "../uncertain";
+import { canBatchWithPhoto, reviewCandidates, type ConfirmationChoice, type PendingBrick } from "../uncertain";
 import "./target-review.css";
 
 type Item = PendingBrick<EffDet>;
 
 function ReviewPhoto({ rec, item, large = false }: { rec: Recognition; item: Item; large?: boolean }) {
   const id = item.detection.det.id;
-  return <Photo rec={rec} crop={cropAround(rec, [id], large ? 1.9 : 1.5, large ? 1.48 : 1.25, large ? 25 : 12)}
+  return <Photo rec={rec} crop={cropAround(rec, [id], large ? 1.9 : 2.1, large ? 1.48 : 1, large ? 25 : 16)}
     ids={[id]} highlight={new Set([id])} />;
 }
 
@@ -41,8 +41,8 @@ function SingleReview({ rec, item, onPick }: {
   </div>;
 }
 
-export function TargetReview({ pending, checked, rec, onClose, onAccept, onSkip }: {
-  pending: Item[]; checked: number; rec: Recognition; onClose: () => void;
+export function TargetReview({ pending, checked, rec, distinct, onClose, onAccept, onSkip }: {
+  pending: Item[]; checked: number; rec: Recognition; distinct?: ReadonlySet<string>; onClose: () => void;
   onAccept: (items: Item[]) => void; onSkip: (id: string) => void;
 }) {
   const [editing, setEditing] = useState<string>();
@@ -50,7 +50,7 @@ export function TargetReview({ pending, checked, rec, onClose, onAccept, onSkip 
   const lastBallot = useRef(pending);
   useLayoutEffect(() => { if (pending.length) lastBallot.current = pending; }, [pending]);
   const ballot = pending.length ? pending : lastBallot.current;
-  const batch = ballot.filter(canBatchReview).slice(0, 4);
+  const batch = ballot.filter(item => canBatchWithPhoto(item, distinct)).slice(0, 4);
   const single = batch.length < 2 ? ballot[0] : batch.find(item => item.detection.det.id === editing);
   const groups = new Map<string, Item[]>();
   for (const item of batch) {
@@ -66,17 +66,17 @@ export function TargetReview({ pending, checked, rec, onClose, onAccept, onSkip 
     if (progressNode?.parentElement) progressNode.parentElement.scrollTop = 0;
     progressNode?.focus({ preventScroll: true });
   }, [pageKey]);
-  return <Sheet open={pending.length > 0} title={single ? "这是哪一块？" : "对照照片，零件都对吗？"} onClose={onClose} testId="confirm-part-sheet"
-    footer={single ? <div className="review-single-actions">
+  return <Sheet open={pending.length > 0} title={!distinct ? "核对照片" : single ? "这是哪一块？" : "对照照片，零件都对吗？"} onClose={onClose} testId="confirm-part-sheet"
+    footer={!distinct ? undefined : single ? <div className="review-single-actions">
       <button type="button" className="btn ghost" onClick={() => { setEditing(undefined); onSkip(single.detection.det.id); }} data-testid="target-none">都不是</button>
       {batch.length >= 2 && <button type="button" className="btn ghost" onClick={() => setEditing(undefined)}>返回这组</button>}
     </div> : <BrickButton variant="next" className="review-accept" data-testid="confirm-batch" onClick={() => onAccept(batch)}>
       <Icon name="check" />这 {batch.length} 块都对
     </BrickButton>}>
-    <div ref={progressRef} tabIndex={-1} className="rv-confirm-progress" aria-live="polite">
-      <span className="rv-dot" />本次已辨认 {checked} 块
+    <div ref={progressRef} tabIndex={-1} className="rv-confirm-progress" role="status">
+      本次已辨认 {checked} 块
     </div>
-    {single ? <SingleReview key={single.detection.det.id} rec={rec} item={single}
+    {!distinct ? <p role="status">正在准备核对照片…</p> : single ? <SingleReview key={single.detection.det.id} rec={rec} item={single}
       onPick={choice => { setEditing(undefined); onAccept([{ ...single, choice }]); }} /> : <>
       <p className="review-hint">看形状和颜色，点照片可以改这一块。</p>
       <div className="review-groups">{[...groups].map(([key, items]) => {

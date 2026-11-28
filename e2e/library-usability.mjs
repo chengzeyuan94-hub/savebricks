@@ -1,9 +1,9 @@
 // Checks the return visit, current-group variants, button widths, and adaptive previews on production assets.
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { launchBrowser, serveBuild } from "./ui-browser.mjs";
+import { uiEvidenceDir, launchBrowser, serveBuild } from "./ui-browser.mjs";
 
-const out = "evidence/ui/v10-u3";
+const out = uiEvidenceDir;
 await mkdir(out, { recursive: true });
 const catalog = JSON.parse(await readFile("web/public/library/index.json", "utf8"));
 const tree = catalog.models.find(model => model.id === "apple-tree");

@@ -39,8 +39,8 @@ export interface AppState {
   target?: TargetChoice;
   reuseInventory?: boolean;
   detailReturn?: "works" | "plans" | "results";
-  photoMode?: "new" | "append" | "retake";
-  recognitionOrigin?: "home" | "photo-guide" | "inventory" | "build";
+  photoMode?: "new" | "append" | "retake" | "replace-latest";
+  recognitionOrigin?: "home" | "photo-guide" | "inventory" | "build" | "results";
   consented: boolean;
   analytics: boolean;
   works: SavedWork[];
@@ -60,8 +60,10 @@ const initial: AppState = { screen: "home", consented: false, analytics: false, 
 
 let state: AppState = initial;
 const photoUrls = new Map<string, string>();
+// Original camera/album files are available to the editor for this visit only.
+const originalUrls = new Map<string, string>();
 const originalPhoto = "original";
-let pending: { blob: Blob; url: string; size: { width: number; height: number } } | undefined;
+let pending: { blob: Blob; original?: Blob; url: string; size: { width: number; height: number } } | undefined;
 const blobKey = (id: string) => id === originalPhoto ? "photo" : `photo:${id}`;
 export type RouteMotion = "forward" | "back" | "tab" | "initial";
 export interface Navigation { motion: RouteMotion; anchor?: string }
@@ -125,6 +127,8 @@ export function getPhotoUrl(id?: string) {
   return photoUrls.get(id ?? photos?.[photos.length - 1]?.id ?? originalPhoto) ?? null;
 }
 
+export function getOriginalPhotoUrl(photoId: string) { return originalUrls.get(photoId); }
+
 export function getPendingPhotoUrl() { return pending?.url; }
 export function getPendingPhotoSize() { return pending?.size; }
 
@@ -133,11 +137,12 @@ function discardPending() {
   pending = undefined;
 }
 
-export function beginRecognition(blob: Blob, size: { width: number; height: number }) {
+export function beginRecognition(blob: Blob, size: { width: number; height: number }, original?: Blob) {
   discardPending();
-  pending = { blob, size, url: URL.createObjectURL(blob) };
+  pending = { blob, size, original, url: URL.createObjectURL(blob) };
   const source = state.screen === "photo-guide" ? previousScreen("photo-guide") : state.screen;
   const recognitionOrigin = state.screen === "home" ? "home"
+    : state.photoMode === "replace-latest" ? "results"
     : source === "inventory" || source === "build" ? source : "photo-guide";
   setState({ screen: "recognizing", recognitionOrigin });
 }
@@ -170,7 +175,11 @@ export async function restore(): Promise<void> {
   };
   function applyEntry({ assembly, ...entry }: HistoryRoute) {
     const saved = historyAssembly(assembly);
-    if (entry.screen === "detail" && saved.selected) state = { ...state, selected: saved.selected };
+    if (entry.screen === "detail" && saved.selected) {
+      const resuming = state.screen === "build" || (state.screen === "detail" && state.selected && "detFor" in state.selected);
+      const live = state.plan;
+      state = { ...state, selected: resuming && live?.key === saved.selected.key && !live.workId ? live : saved.selected };
+    }
     if ((entry.screen === "build" || entry.screen === "done") && saved.plan) {
       const active = state.plan;
       const sameWork = active?.key === saved.plan.key && (!saved.plan.workId || active.workId === saved.plan.workId);
@@ -203,6 +212,8 @@ export async function resetAll() {
   discardPending();
   photoUrls.forEach(url => URL.revokeObjectURL(url));
   photoUrls.clear();
+  originalUrls.forEach(url => URL.revokeObjectURL(url));
+  originalUrls.clear();
   state = initial;
   navigation = { motion: "back" };
   notify();
@@ -262,11 +273,19 @@ export function inventory(s: AppState): InventoryItem[] {
   for (const d of usableDetections(s)) add(d.part, d.colour, 1);
   for (const a of s.added) add(a.part, a.colour, a.count);
   for (const a of s.consumedAdded) add(a.part, a.colour, -a.count);
-  return [...m.values()].filter((x) => x.count > 0);
+  return [...m.values()].filter((x) => x.count > 0 && x.part !== "other");
 }
 
 export function inventoryCount(s: AppState) {
   return inventory(s).reduce((t, x) => t + x.count, 0);
+}
+
+/** Unidentified or rejected shapes stay in the separate unknown tab until a shape is chosen. */
+export function inventoryCounts(s: AppState) {
+  return {
+    available: inventoryCount(s),
+    pending: unreviewedDetections(s).filter(d => d.part !== "other").length,
+  };
 }
 
 /**
@@ -324,18 +343,31 @@ export async function completeRecognition(rec: Recognition) {
   if (shot !== pending) { await kvDelete([blobKey(id)]); return; }
   const previous = state.recognition;
   const append = state.photoMode === "append";
+  const replaceLatest = state.photoMode === "replace-latest";
   const retake = state.photoMode === "retake" && state.plan;
-  const priorPhotos = previous?.photos ?? (previous ? [{ id: originalPhoto, ...previous.image }] : []);
+  const priorPhotos = previous?.photos?.length ? previous.photos : previous ? [{ id: originalPhoto, ...previous.image }] : [];
+  const keepCount = append ? priorPhotos.length : replaceLatest ? Math.max(0, priorPhotos.length - 1) : 0;
+  const keptPhotos = priorPhotos.slice(0, keepCount);
+  const removedPhotos = priorPhotos.slice(keepCount);
+  const oldDetections = previous?.detections ?? [];
+  const keptDetections = append ? oldDetections : replaceLatest
+    ? oldDetections.filter(d => (d.photoId ?? originalPhoto) !== removedPhotos[0]?.id) : [];
   const recognition: Recognition = {
     ...rec,
-    photos: [...(append ? priorPhotos : []), { id, ...rec.image }],
+    photos: [...keptPhotos, { id, ...rec.image }],
     detections: [
-      ...(append ? previous?.detections ?? [] : []),
+      ...keptDetections,
       ...rec.detections.map(d => ({ ...d, id: id + ":" + d.id, photoId: id })),
     ],
   };
   const change: Partial<AppState> = { recognition, photoSize: shot.size, photoMode: "new", screen: append ? "inventory" : "results" };
-  if (!append) Object.assign(change, { added: [], edits: {}, consumedAdded: [], consumedDetections: [], selected: undefined, plan: undefined });
+  if (replaceLatest) {
+    const kept = new Set(keptDetections.map(d => d.id));
+    change.edits = Object.fromEntries(Object.entries(state.edits).filter(([id]) => kept.has(id)));
+    change.consumedDetections = state.consumedDetections.filter(id => kept.has(id));
+    change.selected = undefined;
+    change.plan = undefined;
+  } else if (!append) Object.assign(change, { added: [], edits: {}, consumedAdded: [], consumedDetections: [], selected: undefined, plan: undefined });
   if (retake && matcher) {
     const step = retake.step;
     const source = retake.model;
@@ -352,14 +384,18 @@ export async function completeRecognition(rec: Recognition) {
     Object.assign(change, { screen: "build", selected: { key: retake.key, name: retake.name, label: retake.label, model: retake.model, match }, plan: { ...retake, stockStartStep: step, detFor, match } });
   }
   photoUrls.set(id, shot.url);
+  if (shot.original) originalUrls.set(id, URL.createObjectURL(shot.original));
   pending = undefined;
   setState(change);
-  if (!append) {
-    for (const { id } of priorPhotos) {
+  if (removedPhotos.length) {
+    for (const { id } of removedPhotos) {
       const url = photoUrls.get(id);
       if (url) URL.revokeObjectURL(url);
       photoUrls.delete(id);
+      const original = originalUrls.get(id);
+      if (original) URL.revokeObjectURL(original);
+      originalUrls.delete(id);
     }
-    await kvDelete(priorPhotos.map(p => blobKey(p.id)));
+    await kvDelete(removedPhotos.map(p => blobKey(p.id)));
   }
 }

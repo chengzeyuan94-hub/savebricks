@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { BrickButton } from "../design/Bricks";
 import { Icon } from "../design/UI";
 import { describe } from "../catalog";
 import { ColourPicker, PartPicker } from "../pickers";
-import { effectiveDetections, getState, inventory, setState, usableDetections, useApp, type AppState } from "../state";
+import { effectiveDetections, getOriginalPhotoUrl, getPhotoUrl, getState, inventory, setState, usableDetections, useApp, type AppState } from "../state";
 import type { UndoDeletion } from "./UndoToast";
-import type { DetectionEdit } from "../types";
+import type { Detection, DetectionEdit, Recognition } from "../types";
 import { Photo, cropAround, PartLabel, Sheet } from "../ui";
 
 export interface Group {
@@ -48,6 +48,58 @@ export function changeCount(s: AppState, group: Group, delta: -1 | 1): Partial<A
   return editDets(s, group.ids.slice(-1), { deleted: true });
 }
 
+/** Keep the outline in recognition coordinates even when the original camera image is larger. */
+function EditPhoto({ rec, det }: { rec: Recognition; det: Detection }) {
+  const id = det.photoId ?? "original";
+  const frame = rec.photos?.find(photo => photo.id === id) ?? rec.image;
+  const original = getOriginalPhotoUrl(id);
+  const stored = getPhotoUrl(id);
+  const [source, setSource] = useState<{ url: string; width: number; height: number }>();
+  const svg = useRef<SVGSVGElement>(null);
+  const [viewport, setViewport] = useState({ width: 0, height: 0 });
+
+  useEffect(() => {
+    let live = true;
+    async function chooseSource() {
+      for (const url of [original, stored]) {
+        if (!url) continue;
+        const image = new Image();
+        image.src = url;
+        try { await image.decode(); } catch { continue; }
+        if (!live) return;
+        // Some image decoders expose an unrotated HEIC or JPEG. Use the oriented recognition copy then.
+        if (url === original && image.naturalWidth < frame.width) continue;
+        const expectedWidth = image.naturalHeight * frame.width / frame.height;
+        if (Math.abs(image.naturalWidth - expectedWidth) > Math.max(2, image.naturalWidth * .01)) continue;
+        setSource({ url, width: image.naturalWidth, height: image.naturalHeight });
+        return;
+      }
+    }
+    void chooseSource();
+    return () => { live = false; };
+  }, [original, stored, frame.width, frame.height]);
+
+  useLayoutEffect(() => {
+    const node = svg.current!;
+    const measure = () => setViewport({ width: node.clientWidth, height: node.clientHeight });
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  // At most two physical display pixels per source pixel, including Retina displays.
+  const cssScale = 2 / (window.devicePixelRatio || 1);
+  const sourceWidth = source?.width ?? frame.width;
+  const sourceHeight = source?.height ?? frame.height;
+  const aspect = viewport.height ? viewport.width / viewport.height : 1.8;
+  const minWidth = viewport.width ? viewport.width * frame.width / (cssScale * sourceWidth) : frame.width;
+  return <div className="rv-edit-photo rv-crop" style={{ maxWidth: sourceWidth * cssScale, "--edit-source-height": sourceHeight * cssScale + "px" } as CSSProperties}>
+    <Photo svgRef={svg} imageUrl={source?.url} onImageError={source?.url === original && original ? () => setSource(undefined) : undefined} rec={rec} ids={[det.id]} highlight={new Set([det.id])} spotlight={det.id}
+      crop={cropAround(rec, [det.id], 1.7, aspect, 18, minWidth)} testId="edit-crop" />
+  </div>;
+}
+
 export function EditSheet({ target, onClose, onDelete }: { target: EditTarget; onClose: () => void; onDelete: (undo: UndoDeletion) => void }) {
   const s = useApp();
   const eff = effectiveDetections(s);
@@ -58,8 +110,10 @@ export function EditSheet({ target, onClose, onDelete }: { target: EditTarget; o
   const n = target.ids.length + (group?.added ?? 0);
 
   const [tab, setTab] = useState<"shape" | "colour">("shape");
-  const [chosenPart, setPart] = useState<string | undefined>(detected?.uncertain || part === "other" ? undefined : part);
+  const initialPart = detected?.uncertain || part === "other" ? undefined : part;
+  const [chosenPart, setPart] = useState(initialPart);
   const [chosenColour, setColour] = useState(colour);
+  const changed = chosenPart !== initialPart || chosenColour !== colour;
 
   const apply = (e: { part?: string; colour?: number; deleted?: boolean }) => {
     const before = getState();
@@ -92,17 +146,15 @@ export function EditSheet({ target, onClose, onDelete }: { target: EditTarget; o
   return (
     <Sheet title={n > 1 ? `改这 ${n} 块` : "改这一块"} onClose={onClose} testId="edit-sheet"
       footer={exit => <div className="rv-edit-actions">
-        <BrickButton variant="danger" onClick={() => exit(() => apply({ deleted: true }))} data-testid="delete">
-          <Icon name="trash" />删除{n > 1 ? `（${n} 块）` : ""}
-        </BrickButton>
-        <BrickButton variant="next" disabled={!chosenPart} onClick={() => chosenPart && exit(() => apply({ part: chosenPart, colour: chosenColour }))} data-testid="edit-save">
-          <Icon name="check" />保存
+        <button type="button" className="rv-edit-delete" onClick={() => exit(() => apply({ deleted: true }))} data-testid="delete">
+          <Icon name="trash" size={18} />删除{n > 1 ? `（${n} 块）` : ""}
+        </button>
+        <BrickButton variant="next" disabled={changed && !chosenPart} data-testid="edit-save"
+          onClick={() => exit(changed && chosenPart ? () => apply({ part: chosenPart, colour: chosenColour }) : onClose)}>
+          <Icon name="check" />{!changed ? "完成" : chosenPart ? "保存" : "先选形状再保存"}
         </BrickButton>
       </div>}>
-      {n === 1 && detected && s.recognition && <div className="rv-edit-photo rv-crop">
-        <Photo rec={s.recognition} ids={[detected.det.id]} highlight={new Set([detected.det.id])}
-          crop={cropAround(s.recognition, [detected.det.id], 1.7, 1.8, 18)} testId="edit-crop" />
-      </div>}
+      {n === 1 && detected && s.recognition && <EditPhoto key={detected.det.id} rec={s.recognition} det={detected.det} />}
       <div className="edit-current">
         {chosenPart ? <PartLabel part={chosenPart} colour={chosenColour} size={56} /> : <strong>选出照片里的零件</strong>}
       </div>

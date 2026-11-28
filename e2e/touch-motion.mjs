@@ -1,12 +1,13 @@
 // Serve a local build, then run WEB_URL=http://127.0.0.1:5576 node e2e/touch-motion.mjs.
 import assert from "node:assert/strict";
+import { uiEvidenceDir } from "./ui-browser.mjs";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
 
 const url = new URL(process.env.WEB_URL || "http://127.0.0.1:5576");
 assert.ok(["localhost", "127.0.0.1"].includes(url.hostname) && !["5273", "8273"].includes(url.port));
-const out = "evidence/ui/v10-u3";
+const out = uiEvidenceDir;
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", args: [
   "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-gpu-rasterization",

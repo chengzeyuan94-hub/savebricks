@@ -5,11 +5,12 @@ import path from "node:path";
 import { gzipSync } from "node:zlib";
 import { chromium } from "playwright";
 
+export const uiEvidenceDir = path.resolve(process.env.UI_EVIDENCE_DIR ?? "evidence/ui/v10-u4");
 export const softwareArgs = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-gpu-rasterization"];
 export const launchBrowser = () => chromium.launch({ channel: "chrome", args: softwareArgs });
 export const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "zh-CN" };
 
-export async function serveBuild(directory) {
+export async function serveBuild(directory, link) {
   const root = path.resolve(directory);
   const mime = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg" };
   const server = createServer(async (req, res) => {
@@ -21,11 +22,13 @@ export async function serveBuild(directory) {
       const ext = path.extname(file);
       const gzip = /\.(?:js|css|svg|html|json)$/.test(file);
       const payload = gzip ? gzipSync(body) : body;
-      res.writeHead(200, {
+      const headers = {
         "Content-Type": mime[ext] || "application/octet-stream", "Content-Length": payload.length,
         "Content-Security-Policy": "connect-src 'self' blob: data:",
         ...(gzip ? { "Content-Encoding": "gzip" } : {}),
-      }).end(payload);
+      };
+      if (link) link(res, headers, payload);
+      else res.writeHead(200, headers).end(payload);
     } catch { res.writeHead(404).end(); }
   });
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));

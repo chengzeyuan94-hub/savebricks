@@ -4,13 +4,13 @@ import { useDeletionToast } from "./UndoToast";
 import { Icon } from "../design/UI";
 import { BrickButton, BrickCard, StatusBadge } from "../design/Bricks";
 import bricks from "../assets/illustrations/photo-guide.svg?url";
-import { effectiveDetections, getNavigation, inventoryCount, setState, useApp } from "../state";
+import { effectiveDetections, getNavigation, inventoryCounts, setState, useApp } from "../state";
 import { PartThumb } from "../three/Thumb";
 import { Photo, cropAround, TopBar } from "../ui";
 import { AddSheet, changeCount, EditSheet, groupsFor, type EditTarget } from "./InventorySheets";
 import "./result-views.css";
 
-const labels = { ready: "有把握", missing: "待确认", unknown: "不认识" };
+const labels = { ready: "可用", missing: "待确认", unknown: "不认识" };
 type Tab = keyof typeof labels;
 
 export function Inventory() {
@@ -24,8 +24,8 @@ export function Inventory() {
   const live = effectiveDetections(s).filter((d) => !d.deleted && !d.consumed);
   const uncertain = live.filter((d) => d.part !== "other" && d.uncertain);
   const unknown = live.filter((d) => d.part === "other");
-  const count = inventoryCount(s);
-  const counts = { ready: count, missing: uncertain.length, unknown: unknown.length };
+  const { available, pending } = inventoryCounts(s);
+  const counts = { ready: available, missing: pending, unknown: unknown.length };
   const current = tab === "missing" ? uncertain : unknown;
   const shown = tab === "ready" ? groups.length : current.length;
 
@@ -37,7 +37,7 @@ export function Inventory() {
         <use href={`${bricks}#guide-tile`} transform="translate(6 45) rotate(-9) scale(1.23)" fill="var(--brick-yellow)" />
         <use href={`${bricks}#guide-rail`} transform="translate(50 48) rotate(5) scale(1.12)" fill="var(--brick-blue)" />
       </svg>
-      <h2>可用 <b>{count}</b> 块</h2>
+      <h2>可用 <b>{available}</b> 块</h2>
     </BrickCard>
     <div className="rv-stock-actions">
       <BrickButton variant="secondary" onClick={() => setAdding(true)} data-testid="inventory-add"><Icon name="plus" size={21} />手动添加</BrickButton>

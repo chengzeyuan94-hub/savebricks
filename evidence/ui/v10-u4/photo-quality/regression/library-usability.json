@@ -1,0 +1,144 @@
+{
+  "baseline": {
+    "homes": {
+      "375": {
+        "scrollBottom": 594,
+        "lastContentBottom": 578,
+        "navTop": 597,
+        "isolatedScroll": true,
+        "overflowX": 0,
+        "available": "用上次的零件"
+      },
+      "390": {
+        "scrollBottom": 771,
+        "lastContentBottom": 755,
+        "navTop": 774,
+        "isolatedScroll": true,
+        "overflowX": 0,
+        "available": "用上次的零件"
+      },
+      "1280": {
+        "scrollBottom": 727,
+        "lastContentBottom": 711,
+        "navTop": 730,
+        "isolatedScroll": true,
+        "overflowX": 0,
+        "available": "用上次的零件"
+      }
+    },
+    "targets": {
+      "ready": [
+        "能拼！"
+      ],
+      "labels": [
+        "能拼！",
+        "差 7 块",
+        "差 6 块",
+        "差 3 块",
+        "差 4 块",
+        "差 5 块",
+        "差 5 块"
+      ],
+      "houseVariants": [
+        "house-big",
+        "house-small"
+      ],
+      "singleInGroup": {
+        "screen": "results",
+        "dialog": false,
+        "selected": "box-small-solid"
+      },
+      "resultWidth": [
+        358,
+        358
+      ]
+    },
+    "wide": {
+      "button": 339,
+      "content": 339,
+      "footer": "rgb(255, 255, 255)",
+      "panel": "rgb(255, 255, 255)"
+    },
+    "previews": {
+      "whileRendererDelayed": [
+        "svg",
+        "svg"
+      ],
+      "afterRendererAvailable": [
+        "webp",
+        "webp"
+      ]
+    }
+  },
+  "current": {
+    "homes": {
+      "375": {
+        "scrollBottom": 594,
+        "lastContentBottom": 578,
+        "navTop": 597,
+        "isolatedScroll": true,
+        "overflowX": 0,
+        "available": "用上次的零件"
+      },
+      "390": {
+        "scrollBottom": 771,
+        "lastContentBottom": 755,
+        "navTop": 774,
+        "isolatedScroll": true,
+        "overflowX": 0,
+        "available": "用上次的零件"
+      },
+      "1280": {
+        "scrollBottom": 727,
+        "lastContentBottom": 711,
+        "navTop": 730,
+        "isolatedScroll": true,
+        "overflowX": 0,
+        "available": "用上次的零件"
+      }
+    },
+    "targets": {
+      "ready": [
+        "能拼！"
+      ],
+      "labels": [
+        "能拼！",
+        "差 7 块",
+        "差 6 块",
+        "差 3 块",
+        "差 4 块",
+        "差 5 块",
+        "差 5 块"
+      ],
+      "houseVariants": [
+        "house-big",
+        "house-small"
+      ],
+      "singleInGroup": {
+        "screen": "results",
+        "dialog": false,
+        "selected": "box-small-solid"
+      },
+      "resultWidth": [
+        358,
+        358
+      ]
+    },
+    "wide": {
+      "button": 339,
+      "content": 339,
+      "footer": "rgb(255, 255, 255)",
+      "panel": "rgb(255, 255, 255)"
+    },
+    "previews": {
+      "whileRendererDelayed": [
+        "svg",
+        "svg"
+      ],
+      "afterRendererAvailable": [
+        "webp",
+        "webp"
+      ]
+    }
+  }
+}

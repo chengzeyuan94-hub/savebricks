@@ -1,5 +1,6 @@
 // Use "baseline" for v10-U2, "after" for v10-U3, or "before" for the original continuous-renderer baseline.
 import assert from "node:assert/strict";
+import { uiEvidenceDir } from "./ui-browser.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -7,7 +8,7 @@ import { preview } from "vite";
 
 const [phase = "after", dist = "web/dist"] = process.argv.slice(2);
 assert(["before", "baseline", "after"].includes(phase));
-const dir = path.resolve("evidence/ui/v10-u3");
+const dir = uiEvidenceDir;
 await mkdir(dir, { recursive: true });
 const server = await preview({
   configFile: false, root: path.resolve("web"), logLevel: "error",

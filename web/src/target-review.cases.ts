@@ -1,3 +1,5 @@
+import "./review-background.cases";
+
 import { describe, expect, it } from "vitest";
 import { canBatchReview, neededConfirmations, reviewCandidates } from "./uncertain";
 import type { Detection } from "./types";
@@ -54,6 +56,19 @@ describe("reviewing only this drawing's uncertain pieces", () => {
     expect(pending).toHaveLength(1);
     expect(canBatchReview(pending[0])).toBe(false);
     expect(reviewCandidates(d).map(c => c.part)).toEqual(["a", "b", "c"]);
+  });
+
+  it("shows the recogniser's reserved shape guesses only on an individual background-risk ballot", () => {
+    const d = detected("shadow", "other", [["block", .6], ["plate", .3], ["tile", .1], ["rail", .01]]);
+    d.det.manual_candidates = d.det.candidates;
+    d.det.candidates = [];
+    d.det.background_risk = true;
+    const pending = neededConfirmations([d], missing, new Set());
+    expect(pending).toHaveLength(1);
+    expect(reviewCandidates(d).map(c => c.part)).toEqual(["block", "plate", "tile"]);
+    expect(canBatchReview({ detection: d, choice: { part: "block", colour: 0 } })).toBe(false);
+    d.det.background_risk = false;
+    expect(reviewCandidates(d)).toEqual([]);
   });
 
   it("does not treat a zero-probability critical colour as a match", () => {

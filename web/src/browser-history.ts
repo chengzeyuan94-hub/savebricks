@@ -170,13 +170,15 @@ export function commitBrowserRoute(state: AppState, nav: Navigation) {
   if (current.route.screen === state.screen) return;
   // The OS can leave us on the root guard when this tab has no external predecessor.
   if (current.base) write({ ...current, base: false }, true);
+  if (state.screen === "results" && current.route.screen === "recognizing" &&
+      state.recognitionOrigin === "results" && traverseBack("results")) return;
   if (nav.motion === "tab" && state.screen === "home" && current.trail.includes("home")) {
     write({ ...current, route: route(state), scroll: 0 });
     traverseBack("home");
     return;
   }
   const retaking = state.screen === "recognizing" && current.route.screen === "photo-guide" &&
-    (state.recognitionOrigin === "build" || state.recognitionOrigin === "inventory");
+    (state.recognitionOrigin === "build" || state.recognitionOrigin === "inventory" || state.recognitionOrigin === "results");
   const replacing = retaking || nav.motion === "tab" || nav.motion === "back" || current.route.screen === "recognizing";
   const trail = replacing ? current.trail : [...current.trail, current.route.screen];
   write({ savebrick: 1, route: { ...route(state), assembly: saveAssembly(state) }, trail, scroll: 0 }, !replacing);

@@ -31,7 +31,7 @@ for (const n of which) {
     await page.getByTestId("inventory-tab-missing").click();
   }
   const plans = async (label) => {
-    await page.locator("[data-testid=ready-list],[data-testid=almost-list],[data-testid=no-plans]").first().waitFor({ timeout: 30000 });
+    await page.locator("[data-testid=ready-list],[data-testid=almost-list],[data-testid=closest-list],[data-testid=no-plans]").first().waitFor({ timeout: 30000 });
     await page.waitForTimeout(1500);
     const c = async (id) => page.locator(`[data-testid=${id}] [data-testid=plan-card]`).count();
     const r = { ready: await c("ready-list"), almost: await c("almost-list"), fillUp: await c("closest-list") };

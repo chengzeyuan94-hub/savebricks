@@ -1,0 +1,30 @@
+[
+  {
+    "engine": "chromium",
+    "targeted": false,
+    "reason": "dense_pile",
+    "guideBackPreserved": true,
+    "cancelledWithoutChanges": true,
+    "replacedOnlyLatest": true,
+    "retainedManualStock": true,
+    "retainedOlderPhotoEdits": true,
+    "retainedTarget": true,
+    "resultReloaded": true,
+    "systemBackFromReplacement": "home",
+    "recognitionServiceRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "targeted": true,
+    "reason": "dense_pile",
+    "guideBackPreserved": true,
+    "cancelledWithoutChanges": true,
+    "replacedOnlyLatest": true,
+    "retainedManualStock": true,
+    "retainedOlderPhotoEdits": true,
+    "retainedTarget": true,
+    "resultReloaded": true,
+    "systemBackFromReplacement": "home",
+    "recognitionServiceRequests": 0
+  }
+]

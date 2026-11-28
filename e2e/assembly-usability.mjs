@@ -4,12 +4,12 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { webkit } from "playwright";
-import { launchBrowser, serveBuild } from "./ui-browser.mjs";
+import { uiEvidenceDir, launchBrowser, serveBuild } from "./ui-browser.mjs";
 
 const [phase = "after", directory = "web/dist"] = process.argv.slice(2);
 assert(["baseline", "after"].includes(phase));
 const after = phase === "after";
-const dir = "evidence/ui/v10-u3";
+const dir = uiEvidenceDir;
 await mkdir(dir, {recursive:true});
 const { models } = JSON.parse(await readFile("web/public/library/index.json"));
 const recognition = JSON.parse(await readFile("evidence/real/recognize-01-r1.json"));

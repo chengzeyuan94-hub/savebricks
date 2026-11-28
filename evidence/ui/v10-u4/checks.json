@@ -1,0 +1,62 @@
+{
+  "baselineCommit": "ad9739d",
+  "baselineProduction": {
+    "htmlSHA256": "43305d8d913e111928e85410647ebfd1841cc1d577106fac1db5159cc6a29039",
+    "entry": "index-BvbLMVoR.js",
+    "entrySHA256": "2a74c8365665c311b36c811e00780798aca15a6f9b5a73cf43d5a5006bd99c3f"
+  },
+  "finalProduction": {
+    "htmlSHA256": "8e57817d7d96bc8bb04365e88d7cf90f5e7aecd5cb010a5609daf5114a3698fc",
+    "entry": "index-fJTeyQz0.js",
+    "entrySHA256": "070fc30077b38040fa674c5520899cf8e4313849ff43f67130b81d4382312ada"
+  },
+  "coreTestsPassed": 411,
+  "frontendTestsPassed": 242,
+  "truthMappingTestsPassed": 8,
+  "types": {
+    "root": true,
+    "web": true
+  },
+  "fontFloorCssPx": 14,
+  "contrastPairs": 20,
+  "lowestRatio": 5.17,
+  "productionBuildPassed": true,
+  "mockProjects": [
+    "chromium-390x844",
+    "chromium-1280x800",
+    "webkit-375x667"
+  ],
+  "mockRuns": {
+    "builtIn": 3,
+    "localIMG7620": 3
+  },
+  "recognitionServiceRequests": 0,
+  "formalIMG7620Labels": false,
+  "screenshots": {
+    "png": 57,
+    "webp": 8
+  },
+  "coreTimingDuringParallelRuns": {
+    "observedMs": 183,
+    "assertionMs": 100,
+    "finalIsolatedSuitePassed": true
+  },
+  "visibleColdHome4G": {
+    "baseline": {
+      "jsGzipBytes": 84851,
+      "visibleMs": 1033,
+      "guideMs": 1256,
+      "consentMs": 1351,
+      "promptAfterTapMs": 26
+    },
+    "current": {
+      "jsGzipBytes": 82351,
+      "visibleMs": 991,
+      "guideMs": 1240,
+      "consentMs": 1333,
+      "promptAfterTapMs": 25
+    }
+  },
+  "detailTrialsPerVersionPerViewport": 5,
+  "pairedDetailTrials": 20
+}
