@@ -40,8 +40,13 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     parts = load_parts(".")
     colour = ColourMatcher(".")
-    seg = BrickSegmenter()
     shape = ShapeClassifier(".", weights=args.weights)
+    seg_cfg = dict(getattr(shape, "segmentation_config", {}) or {})
+    seg = BrickSegmenter(
+        remove_shadows=bool(seg_cfg.get("remove_shadows", False)),
+        merge_fragments=bool(seg_cfg.get("merge_fragments", False)),
+        contour_config=seg_cfg.get("contour_config"),
+    )
     summary = {"weights": args.weights, "max_side": args.max_side, "version": VERSION, "photos": {}}
     for key, path in PHOTOS:
         image = prepare_upload(Image.open(path).convert("RGB"), args.max_side)

@@ -17,3 +17,6 @@ data/real-home/raw/
 data/real-home/img/
 data/real-home/img2048/
 data/real-home/train-only/
+
+# real-photo overlays (family photos) stay local
+evidence/**/overlay-IMG_*.png

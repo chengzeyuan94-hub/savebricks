@@ -78,13 +78,25 @@ def main() -> None:
     ap.add_argument("--max-side", type=int, default=2048)
     ap.add_argument("--max-other-refs", type=int, default=2500)
     ap.add_argument("--out", required=True, help="new weights dir: copy of --weights with re-tuned thresholds")
+    ap.add_argument("--require-agreement", action="store_true", help="enable agreement_confident gate")
+    ap.add_argument("--agree-relax", action="store_true", help="also tune a lower probability floor for detections whose measurement agrees")
+    ap.add_argument("--save-records", default="", help="pickle the captured pre-threshold predictions for offline analysis")
+    ap.add_argument("--load-records", default="", help="reuse records saved by --save-records (same weights and scenes) instead of re-running the pipeline")
+    ap.add_argument("--small-tier", action="store_true", help="also tune a higher probability floor for parts with <= 2 studs")
     args = ap.parse_args()
     classes = set(json.loads(Path(args.classes).read_text())["classes"])
     val = validation_images(args.classes, args.max_other_refs, 8000, 1600, 0.28)
     parts = load_parts(".")
     gt_parts = {k: v for k, v in parts.items() if k in classes}
-    seg = BrickSegmenter()
     shape = ShapeClassifier(".", weights=args.weights)
+    if args.require_agreement:
+        shape.agreement_config["enabled"] = True
+    seg_cfg = dict(getattr(shape, "segmentation_config", {}) or {})
+    seg = BrickSegmenter(
+        remove_shadows=bool(seg_cfg.get("remove_shadows", False)),
+        merge_fragments=bool(seg_cfg.get("merge_fragments", False)),
+        contour_config=seg_cfg.get("contour_config"),
+    )
     colour = ColourMatcher(".")
     records = []  # (setkind, preds_before_final, matched_true_part_or_None)
     used = {}
@@ -93,7 +105,7 @@ def main() -> None:
         sample = rnd.sample(items, min(args.per_set, len(items)))
         used[key] = [st for _, st in sample]
         kind = "spread" if "spread" in key else "crowded"
-        for setdir, stem in sample:
+        for setdir, stem in ([] if args.load_records else sample):
             img = prepare_upload(Image.open(setdir / "img" / f"{stem}.jpg").convert("RGB"), args.max_side)
             res, _ = _seg_cached(img, seg)
             dets = res.detections
@@ -119,6 +131,16 @@ def main() -> None:
                 records.append((kind, captured["preds"][j], truth))
             records.append((kind, None, ("__targets__", targets)))
             print(f"[tune] {key} {stem}: dets={len(dets)} targets={targets}", flush=True)
+
+    if args.load_records:
+        import pickle
+
+        records = pickle.loads(Path(args.load_records).read_bytes())
+    if args.save_records:
+        import pickle
+
+        Path(args.save_records).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.save_records).write_bytes(pickle.dumps(records))
 
     def metrics(th: dict[str, float]) -> dict[str, float]:
         shape.thresholds.update(th)
@@ -147,15 +169,28 @@ def main() -> None:
     base = dict(shape.thresholds)
     crop_m = metrics({k: base[k] for k in ("reject_catalog_below", "uncertain_prob_below", "uncertain_margin_below")})
     best = None
+    probs_grid = (0.35, 0.45, 0.55, 0.60, 0.65, 0.70, 0.75, 0.78, 0.80, 0.82, 0.84, 0.86, 0.88, 0.90, 0.92, 0.93, 0.94, 0.95, 0.96, 0.97, 0.98)
+    agree_grid: tuple[float | None, ...] = (None,)
+    if args.agree_relax:
+        agree_grid = (None, 0.45, 0.55, 0.65, 0.72, 0.78, 0.82, 0.86, 0.90, 0.93)
+    small_grid: tuple[float | None, ...] = (None,)
+    if args.small_tier:
+        small_grid = (None, 0.94, 0.96, 0.97, 0.98, 0.99, 0.995)
     for reject in (0.10, 0.16, 0.22, 0.30, 0.40):
-        for probu in (0.30, 0.40, 0.50, 0.60, 0.72, 0.82, 0.84, 0.86, 0.88, 0.90, 0.92, 0.94, 0.96, 0.98):
-            for marginu in (0.04, 0.08, 0.12, 0.18, 0.26):
-                th = {"reject_catalog_below": reject, "uncertain_prob_below": probu, "uncertain_margin_below": marginu}
-                m = metrics(th)
-                meets = m["spread_precision"] >= 0.90 and m["crowded_precision"] >= 0.85
-                key = (int(meets), m["confident_recall"] if meets else (m["spread_precision"] + m["crowded_precision"]) / 2 + 0.1 * m["confident_recall"])
-                if best is None or key > best[0]:
-                    best = (key, th, m, meets)
+        for probu in probs_grid:
+            for marginu in (0.02, 0.04, 0.08, 0.12, 0.18, 0.26):
+                for agree_p in agree_grid:
+                    if agree_p is not None and agree_p >= probu:
+                        continue
+                    for small_p in small_grid:
+                        if small_p is not None and small_p <= probu:
+                            continue
+                        th = {"reject_catalog_below": reject, "uncertain_prob_below": probu, "uncertain_margin_below": marginu, "uncertain_prob_below_agree": agree_p, "uncertain_prob_below_small": small_p}
+                        m = metrics(th)
+                        meets = m["spread_precision"] >= 0.90 and m["crowded_precision"] >= 0.85
+                        key = (int(meets), m["confident_recall"] if meets else (m["spread_precision"] + m["crowded_precision"]) / 2 + 0.1 * m["confident_recall"])
+                        if best is None or key > best[0]:
+                            best = (key, th, m, meets)
     _, th, m, meets = best
     print(json.dumps({"crop_thresholds": base, "crop_thresholds_pipeline_metrics": crop_m, "chosen": th, "chosen_metrics": m, "meets": meets}, indent=1))
     out = Path(args.out)
@@ -166,6 +201,8 @@ def main() -> None:
     cfg = json.loads((out / "config.json").read_text())
     cfg["thresholds_crop_validation"] = cfg["thresholds"]
     cfg["thresholds"] = dict(cfg["thresholds"]) | th | {"meets_targets": meets, "validation": m}
+    if args.require_agreement:
+        cfg["agreement_confident"] = dict(cfg.get("agreement_confident", {})) | {"enabled": True}
     cfg["thresholds_source"] = {
         "script": "eval/tune_pipeline_val.py",
         "data": "api/train.py held-out validation scenes (train sets only), full pipeline",

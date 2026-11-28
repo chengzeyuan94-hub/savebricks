@@ -35,8 +35,13 @@ def main() -> None:
     ap.add_argument("--out", default=None, help="append one JSON line here")
     args = ap.parse_args()
     root = Path(".").resolve()
-    seg = BrickSegmenter()
     shape = ShapeClassifier(root, weights=args.weights)
+    seg_cfg = dict(getattr(shape, "segmentation_config", {}) or {})
+    seg = BrickSegmenter(
+        remove_shadows=bool(seg_cfg.get("remove_shadows", False)),
+        merge_fragments=bool(seg_cfg.get("merge_fragments", False)),
+        contour_config=seg_cfg.get("contour_config"),
+    )
     colour = ColourMatcher(root)
     src = Image.open(args.image).convert("RGB")
     img = prepare_upload(src, args.max_side)

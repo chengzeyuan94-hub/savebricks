@@ -24,6 +24,13 @@ def merge_subset(parts: list[dict]) -> dict:
     nonunc_c = sum(r["raw"]["nonuncertain_correct"] for r in parts)
     conf_total = sum(r["confident_total"] for r in parts)
     conf_correct = sum(r["confident_correct"] for r in parts)
+    top1_hits = sum(r["raw"]["shape_top1_hits"] for r in parts)
+    fp_cat = sum(r["raw"]["unmatched_or_distractor_catalogue"] for r in parts)
+    new_counts = {
+        key: sum(r["raw"][key] for r in parts)
+        for key in ("matched_wrong_catalogue", "matched_pred_other")
+        if all(r["raw"].get(key) is not None for r in parts)
+    }
     confusion = Counter()
     colour_confusion = Counter()
     for r in parts:
@@ -46,21 +53,26 @@ def merge_subset(parts: list[dict]) -> dict:
             "counted_false_positives": fp,
             "unmatched_or_distractor_other": sum(r["raw"]["unmatched_or_distractor_other"] for r in parts),
             "unmatched_or_distractor_catalogue": sum(r["raw"]["unmatched_or_distractor_catalogue"] for r in parts),
-            "shape_top1_hits": sum(r["raw"]["shape_top1_hits"] for r in parts),
+            **new_counts,
+            "shape_top1_hits": top1_hits,
             "shape_top3_hits": sum(r["raw"]["shape_top3_hits"] for r in parts),
             "colour_hits": sum(r["raw"]["colour_hits"] for r in parts),
             "uncertain_count": sum(r["raw"]["uncertain_count"] for r in parts),
             "nonuncertain_matched": nonunc_n,
             "nonuncertain_correct": nonunc_c,
         },
-        "shape_top1_matched": sum(r["raw"]["shape_top1_hits"] for r in parts) / max(1, matched_total),
+        "shape_top1_matched": top1_hits / max(1, matched_total),
         "shape_top3_matched": sum(r["raw"]["shape_top3_hits"] for r in parts) / max(1, matched_total),
+        "correct_inventory_rate": top1_hits / max(1, targets),
+        "confident_correct_inventory_rate": conf_correct / max(1, targets),
         "colour_accuracy_matched": sum(r["raw"]["colour_hits"] for r in parts) / max(1, matched_total),
         "uncertain_share": sum(r["raw"]["uncertain_count"] for r in parts) / max(1, detections),
         "top1_nonuncertain_matched": nonunc_c / max(1, nonunc_n),
         "confident_precision": conf_correct / max(1, conf_total),
         "confident_total": conf_total,
         "confident_correct": conf_correct,
+        "wrong_inventory_all": fp_cat + new_counts["matched_wrong_catalogue"] if "matched_wrong_catalogue" in new_counts else None,
+        "wrong_inventory_confident": conf_total - conf_correct,
         "seconds_per_image_mean": sec_sum / max(1, total_images),
         "seconds_per_image_max": max(r["seconds_per_image_max"] for r in parts),
         "parts_per_image_mean": sum(r["parts_per_image_mean"] * r["images"] for r in parts) / max(1, total_images),

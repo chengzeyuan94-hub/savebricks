@@ -1,0 +1,1951 @@
+{
+  "scope": "Archived 333 raw predictions only. Fits are possible numerical reconstructions, not floor ground truth.",
+  "requested": {
+    "centre": [
+      183,
+      160,
+      139
+    ],
+    "examplesPercent": {
+      "d155": 63,
+      "d233": 61,
+      "d117": 78
+    },
+    "over50": 25,
+    "over80": 6,
+    "tan": 16,
+    "batch": 16
+  },
+  "axis_search": {
+    "integerHalfWidths": [
+      15,
+      90
+    ],
+    "endpointShifts": [
+      -1,
+      0,
+      1
+    ],
+    "interval": "C-half <= channel <= C+half+shift (each channel independent)",
+    "summary": {
+      "opencv": {
+        "match_three_percentages": 720,
+        "match_ui_definition": 0,
+        "match_named_definition": 32
+      },
+      "pillow": {
+        "match_three_percentages": 330,
+        "match_ui_definition": 0,
+        "match_named_definition": 34
+      },
+      "pixel_centres": {
+        "match_three_percentages": 0,
+        "match_ui_definition": 0,
+        "match_named_definition": 0
+      }
+    }
+  },
+  "radial_search": {
+    "summary": {
+      "opencv": {
+        "variants": 1548,
+        "possible_common_radius_for_examples": 14,
+        "match_ui_definition": 0,
+        "match_named_definition": 0,
+        "possible_sets": []
+      },
+      "pillow": {
+        "variants": 1548,
+        "possible_common_radius_for_examples": 36,
+        "match_ui_definition": 0,
+        "match_named_definition": 18,
+        "possible_sets": [
+          {
+            "floor_ids": [
+              "d2",
+              "d3",
+              "d41",
+              "d43",
+              "d83",
+              "d94",
+              "d96",
+              "d109",
+              "d117",
+              "d123",
+              "d155",
+              "d186",
+              "d198",
+              "d223",
+              "d230",
+              "d233",
+              "d247",
+              "d249",
+              "d250",
+              "d252",
+              "d253",
+              "d295",
+              "d305",
+              "d308",
+              "d313"
+            ],
+            "ui_batch_count": 19,
+            "ui_batch_ids": [
+              "d41",
+              "d94",
+              "d96",
+              "d109",
+              "d117",
+              "d123",
+              "d155",
+              "d186",
+              "d198",
+              "d233",
+              "d247",
+              "d249",
+              "d250",
+              "d252",
+              "d253",
+              "d295",
+              "d305",
+              "d308",
+              "d313"
+            ],
+            "fits": [
+              {
+                "sample": "all_gaps",
+                "side": 12,
+                "trim": 0,
+                "centre": [
+                  183.49,
+                  160.49,
+                  139.49
+                ],
+                "method": "standardised maximum",
+                "radius": 0.9216134639274626
+              },
+              {
+                "sample": "all_gaps",
+                "side": 12,
+                "trim": 0.02,
+                "centre": [
+                  183.49,
+                  160.49,
+                  139.49
+                ],
+                "method": "standardised maximum",
+                "radius": 1.0519786569183491
+              },
+              {
+                "sample": "all_gaps",
+                "side": 12,
+                "trim": 0.05,
+                "centre": [
+                  183.49,
+                  160.49,
+                  139.49
+                ],
+                "method": "standardised maximum",
+                "radius": 1.2513027035793851
+              },
+              {
+                "sample": "edges",
+                "side": 24,
+                "trim": 0,
+                "centre": [
+                  183.49,
+                  160.49,
+                  139.49
+                ],
+                "method": "standardised maximum",
+                "radius": 1.4567404296658173
+              },
+              {
+                "sample": "bottom",
+                "side": 160,
+                "trim": 0,
+                "centre": [
+                  183,
+                  160,
+                  139
+                ],
+                "method": "standardised maximum",
+                "radius": 1.313924660965326
+              },
+              {
+                "sample": "bottom",
+                "side": 160,
+                "trim": 0,
+                "centre": [
+                  183.49,
+                  160.49,
+                  139.49
+                ],
+                "method": "standardised maximum",
+                "radius": 1.3197090228348543
+              },
+              {
+                "sample": "bottom",
+                "side": 160,
+                "trim": 0.02,
+                "centre": [
+                  183,
+                  160,
+                  139
+                ],
+                "method": "standardised maximum",
+                "radius": 1.7013742553051703
+              },
+              {
+                "sample": "bottom",
+                "side": 160,
+                "trim": 0.02,
+                "centre": [
+                  183.49,
+                  160.49,
+                  139.49
+                ],
+                "method": "standardised maximum",
+                "radius": 1.7096551617495201
+              },
+              {
+                "sample": "four_corners",
+                "side": 220,
+                "trim": 0,
+                "centre": [
+                  183,
+                  160,
+                  139
+                ],
+                "method": "standardised maximum",
+                "radius": 1.3259066958437462
+              },
+              {
+                "sample": "four_corners",
+                "side": 220,
+                "trim": 0,
+                "centre": [
+                  182.51,
+                  159.51,
+                  138.51
+                ],
+                "method": "standardised maximum",
+                "radius": 1.322678175623654
+              },
+              {
+                "sample": "four_corners",
+                "side": 220,
+                "trim": 0.02,
+                "centre": [
+                  183,
+                  160,
+                  139
+                ],
+                "method": "standardised maximum",
+                "radius": 1.7320470448055845
+              },
+              {
+                "sample": "four_corners",
+                "side": 220,
+                "trim": 0.02,
+                "centre": [
+                  182.51,
+                  159.51,
+                  138.51
+                ],
+                "method": "standardised maximum",
+                "radius": 1.7384239246812825
+              },
+              {
+                "sample": "bottom",
+                "side": 220,
+                "trim": 0,
+                "centre": [
+                  183,
+                  160,
+                  139
+                ],
+                "method": "standardised maximum",
+                "radius": 1.1228993918041585
+              },
+              {
+                "sample": "bottom",
+                "side": 220,
+                "trim": 0,
+                "centre": [
+                  183.49,
+                  160.49,
+                  139.49
+                ],
+                "method": "standardised maximum",
+                "radius": 1.13253725706083
+              },
+              {
+                "sample": "bottom",
+                "side": 220,
+                "trim": 0.02,
+                "centre": [
+                  183,
+                  160,
+                  139
+                ],
+                "method": "standardised maximum",
+                "radius": 1.3728221800495435
+              },
+              {
+                "sample": "bottom",
+                "side": 220,
+                "trim": 0.05,
+                "centre": [
+                  182.51,
+                  159.51,
+                  138.51
+                ],
+                "method": "standardised maximum",
+                "radius": 1.7088935042225677
+              },
+              {
+                "sample": "bottom",
+                "side": 220,
+                "trim": 0.1,
+                "centre": [
+                  183,
+                  160,
+                  139
+                ],
+                "method": "standardised maximum",
+                "radius": 2.318693072173976
+              }
+            ]
+          },
+          {
+            "floor_ids": [
+              "d2",
+              "d3",
+              "d41",
+              "d43",
+              "d83",
+              "d94",
+              "d96",
+              "d109",
+              "d117",
+              "d123",
+              "d141",
+              "d155",
+              "d186",
+              "d198",
+              "d230",
+              "d233",
+              "d249",
+              "d250",
+              "d252",
+              "d253",
+              "d277",
+              "d295",
+              "d305",
+              "d308",
+              "d313"
+            ],
+            "ui_batch_count": 20,
+            "ui_batch_ids": [
+              "d41",
+              "d94",
+              "d96",
+              "d109",
+              "d117",
+              "d123",
+              "d141",
+              "d155",
+              "d186",
+              "d198",
+              "d233",
+              "d249",
+              "d250",
+              "d252",
+              "d253",
+              "d277",
+              "d295",
+              "d305",
+              "d308",
+              "d313"
+            ],
+            "fits": [
+              {
+                "sample": "edges",
+                "side": 48,
+                "trim": 0.02,
+                "centre": [
+                  184.30554497028467,
+                  160.86523914153904,
+                  140.32482547816147
+                ],
+                "method": "standardised maximum",
+                "radius": 1.756513192207964
+              }
+            ]
+          }
+        ]
+      },
+      "pixel_centres": {
+        "variants": 1548,
+        "possible_common_radius_for_examples": 0,
+        "match_ui_definition": 0,
+        "match_named_definition": 0,
+        "possible_sets": []
+      }
+    },
+    "methods": [
+      "Euclidean",
+      "standardised maximum",
+      "diagonal Mahalanobis",
+      "full Mahalanobis"
+    ],
+    "sampling": "Fit RGB covariance outside all original polygons in corners, lower corners, bottom strip, border strips, all gaps. Widths 12,24,48,80,120,160,220. Joint marginal trimming 0%,2%,5%,10%. Fit any common radius, with centre supplied, +/-0.49, or empirical centre within four units."
+  },
+  "batch_definition": "Uncertain, first public candidate is a real part, finite score >=0.05. Named variant additionally requires public part != other.",
+  "possible_sets": [
+    {
+      "floor_ids": [
+        "d2",
+        "d3",
+        "d41",
+        "d43",
+        "d83",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d125",
+        "d155",
+        "d186",
+        "d198",
+        "d230",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d252",
+        "d253",
+        "d288",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "ui_batch_count": 20,
+      "ui_batch_ids": [
+        "d41",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d125",
+        "d155",
+        "d186",
+        "d198",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d252",
+        "d253",
+        "d288",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "named_batch_count": 16,
+      "named_batch_ids": [
+        "d41",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d125",
+        "d155",
+        "d186",
+        "d198",
+        "d233",
+        "d247",
+        "d249",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "fits": [
+        {
+          "raster": "opencv",
+          "lo": [
+            126,
+            114,
+            90
+          ],
+          "hi": [
+            239,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            127,
+            114,
+            90
+          ],
+          "hi": [
+            239,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            126,
+            114,
+            90
+          ],
+          "hi": [
+            240,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            128,
+            114,
+            90
+          ],
+          "hi": [
+            239,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            127,
+            114,
+            90
+          ],
+          "hi": [
+            240,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            126,
+            114,
+            90
+          ],
+          "hi": [
+            241,
+            205,
+            187
+          ]
+        }
+      ],
+      "parameterizations": 6
+    },
+    {
+      "floor_ids": [
+        "d2",
+        "d3",
+        "d41",
+        "d43",
+        "d83",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d125",
+        "d155",
+        "d186",
+        "d198",
+        "d230",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d253",
+        "d275",
+        "d288",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "ui_batch_count": 19,
+      "ui_batch_ids": [
+        "d41",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d125",
+        "d155",
+        "d186",
+        "d198",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d253",
+        "d288",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "named_batch_count": 16,
+      "named_batch_ids": [
+        "d41",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d125",
+        "d155",
+        "d186",
+        "d198",
+        "d233",
+        "d247",
+        "d249",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "fits": [
+        {
+          "raster": "opencv",
+          "lo": [
+            123,
+            115,
+            89
+          ],
+          "hi": [
+            242,
+            204,
+            188
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            125,
+            115,
+            90
+          ],
+          "hi": [
+            240,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            124,
+            115,
+            90
+          ],
+          "hi": [
+            241,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            125,
+            115,
+            90
+          ],
+          "hi": [
+            240,
+            205,
+            188
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            124,
+            115,
+            90
+          ],
+          "hi": [
+            241,
+            205,
+            188
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            125,
+            116,
+            90
+          ],
+          "hi": [
+            240,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            124,
+            116,
+            90
+          ],
+          "hi": [
+            241,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            123,
+            116,
+            90
+          ],
+          "hi": [
+            242,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            125,
+            116,
+            90
+          ],
+          "hi": [
+            240,
+            205,
+            188
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            124,
+            116,
+            90
+          ],
+          "hi": [
+            241,
+            205,
+            188
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            123,
+            116,
+            90
+          ],
+          "hi": [
+            242,
+            205,
+            188
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            125,
+            115,
+            90
+          ],
+          "hi": [
+            241,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            124,
+            115,
+            90
+          ],
+          "hi": [
+            242,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            125,
+            115,
+            90
+          ],
+          "hi": [
+            241,
+            205,
+            188
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            124,
+            115,
+            90
+          ],
+          "hi": [
+            242,
+            205,
+            188
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            125,
+            116,
+            90
+          ],
+          "hi": [
+            241,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            124,
+            116,
+            90
+          ],
+          "hi": [
+            242,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            125,
+            116,
+            90
+          ],
+          "hi": [
+            241,
+            205,
+            188
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            124,
+            116,
+            90
+          ],
+          "hi": [
+            242,
+            205,
+            188
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            125,
+            115,
+            90
+          ],
+          "hi": [
+            242,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            125,
+            115,
+            90
+          ],
+          "hi": [
+            242,
+            205,
+            188
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            125,
+            116,
+            90
+          ],
+          "hi": [
+            242,
+            205,
+            187
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            125,
+            116,
+            90
+          ],
+          "hi": [
+            242,
+            205,
+            188
+          ]
+        }
+      ],
+      "parameterizations": 23
+    },
+    {
+      "floor_ids": [
+        "d2",
+        "d3",
+        "d41",
+        "d43",
+        "d83",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d155",
+        "d186",
+        "d198",
+        "d230",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d252",
+        "d253",
+        "d277",
+        "d288",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "ui_batch_count": 20,
+      "ui_batch_ids": [
+        "d41",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d155",
+        "d186",
+        "d198",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d252",
+        "d253",
+        "d277",
+        "d288",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "named_batch_count": 16,
+      "named_batch_ids": [
+        "d41",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d155",
+        "d186",
+        "d198",
+        "d233",
+        "d247",
+        "d249",
+        "d277",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "fits": [
+        {
+          "raster": "opencv",
+          "lo": [
+            128,
+            114,
+            90
+          ],
+          "hi": [
+            237,
+            205,
+            188
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            127,
+            114,
+            90
+          ],
+          "hi": [
+            238,
+            205,
+            188
+          ]
+        },
+        {
+          "raster": "opencv",
+          "lo": [
+            128,
+            114,
+            90
+          ],
+          "hi": [
+            238,
+            205,
+            188
+          ]
+        }
+      ],
+      "parameterizations": 3
+    },
+    {
+      "floor_ids": [
+        "d2",
+        "d3",
+        "d41",
+        "d43",
+        "d83",
+        "d94",
+        "d96",
+        "d109",
+        "d117",
+        "d123",
+        "d155",
+        "d186",
+        "d198",
+        "d223",
+        "d230",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d252",
+        "d253",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "ui_batch_count": 19,
+      "ui_batch_ids": [
+        "d41",
+        "d94",
+        "d96",
+        "d109",
+        "d117",
+        "d123",
+        "d155",
+        "d186",
+        "d198",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d252",
+        "d253",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "named_batch_count": 16,
+      "named_batch_ids": [
+        "d41",
+        "d94",
+        "d96",
+        "d109",
+        "d117",
+        "d123",
+        "d155",
+        "d186",
+        "d198",
+        "d233",
+        "d247",
+        "d249",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "fits": [
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            112,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            184
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            112,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            185
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            112,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            186
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            113,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            184
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            113,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            185
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            113,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            186
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            114,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            185
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            114,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            186
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            112,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            184
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            112,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            184
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            112,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            185
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            112,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            185
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            112,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            186
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            112,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            186
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            113,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            184
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            113,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            184
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            113,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            185
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            113,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            185
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            113,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            186
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            113,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            186
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            114,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            184
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            114,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            185
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            114,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            185
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            114,
+            93
+          ],
+          "hi": [
+            236,
+            207,
+            186
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            129,
+            114,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            186
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            112,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            184
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            112,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            185
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            112,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            186
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            113,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            184
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            113,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            185
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            113,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            186
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            114,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            184
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            114,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            185
+          ]
+        },
+        {
+          "raster": "pillow",
+          "lo": [
+            130,
+            114,
+            93
+          ],
+          "hi": [
+            237,
+            207,
+            186
+          ]
+        }
+      ],
+      "parameterizations": 34
+    }
+  ],
+  "all_possible_sets": [
+    {
+      "floor_ids": [
+        "d2",
+        "d3",
+        "d41",
+        "d43",
+        "d83",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d125",
+        "d155",
+        "d186",
+        "d198",
+        "d230",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d252",
+        "d253",
+        "d288",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "ui_batch_count": 20,
+      "ui_batch_ids": [
+        "d41",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d125",
+        "d155",
+        "d186",
+        "d198",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d252",
+        "d253",
+        "d288",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "named_batch_count": 16,
+      "fit_families": [
+        "axis"
+      ]
+    },
+    {
+      "floor_ids": [
+        "d2",
+        "d3",
+        "d41",
+        "d43",
+        "d83",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d125",
+        "d155",
+        "d186",
+        "d198",
+        "d230",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d253",
+        "d275",
+        "d288",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "ui_batch_count": 19,
+      "ui_batch_ids": [
+        "d41",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d125",
+        "d155",
+        "d186",
+        "d198",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d253",
+        "d288",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "named_batch_count": 16,
+      "fit_families": [
+        "axis"
+      ]
+    },
+    {
+      "floor_ids": [
+        "d2",
+        "d3",
+        "d41",
+        "d43",
+        "d83",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d155",
+        "d186",
+        "d198",
+        "d230",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d252",
+        "d253",
+        "d277",
+        "d288",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "ui_batch_count": 20,
+      "ui_batch_ids": [
+        "d41",
+        "d94",
+        "d109",
+        "d117",
+        "d123",
+        "d155",
+        "d186",
+        "d198",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d252",
+        "d253",
+        "d277",
+        "d288",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "named_batch_count": 16,
+      "fit_families": [
+        "axis"
+      ]
+    },
+    {
+      "floor_ids": [
+        "d2",
+        "d3",
+        "d41",
+        "d43",
+        "d83",
+        "d94",
+        "d96",
+        "d109",
+        "d117",
+        "d123",
+        "d155",
+        "d186",
+        "d198",
+        "d223",
+        "d230",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d252",
+        "d253",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "ui_batch_count": 19,
+      "ui_batch_ids": [
+        "d41",
+        "d94",
+        "d96",
+        "d109",
+        "d117",
+        "d123",
+        "d155",
+        "d186",
+        "d198",
+        "d233",
+        "d247",
+        "d249",
+        "d250",
+        "d252",
+        "d253",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "named_batch_count": 16,
+      "fit_families": [
+        "axis",
+        "pillow"
+      ]
+    },
+    {
+      "floor_ids": [
+        "d2",
+        "d3",
+        "d41",
+        "d43",
+        "d83",
+        "d94",
+        "d96",
+        "d109",
+        "d117",
+        "d123",
+        "d141",
+        "d155",
+        "d186",
+        "d198",
+        "d230",
+        "d233",
+        "d249",
+        "d250",
+        "d252",
+        "d253",
+        "d277",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "ui_batch_count": 20,
+      "ui_batch_ids": [
+        "d41",
+        "d94",
+        "d96",
+        "d109",
+        "d117",
+        "d123",
+        "d141",
+        "d155",
+        "d186",
+        "d198",
+        "d233",
+        "d249",
+        "d250",
+        "d252",
+        "d253",
+        "d277",
+        "d295",
+        "d305",
+        "d308",
+        "d313"
+      ],
+      "named_batch_count": 16,
+      "fit_families": [
+        "pillow"
+      ]
+    }
+  ],
+  "exact_ui_possible_sets": [],
+  "all_floor_intersection": [
+    "d2",
+    "d3",
+    "d41",
+    "d43",
+    "d83",
+    "d94",
+    "d109",
+    "d117",
+    "d123",
+    "d155",
+    "d186",
+    "d198",
+    "d230",
+    "d233",
+    "d249",
+    "d250",
+    "d253",
+    "d295",
+    "d305",
+    "d308",
+    "d313"
+  ],
+  "all_floor_union": [
+    "d2",
+    "d3",
+    "d41",
+    "d43",
+    "d83",
+    "d94",
+    "d96",
+    "d109",
+    "d117",
+    "d123",
+    "d125",
+    "d141",
+    "d155",
+    "d186",
+    "d198",
+    "d223",
+    "d230",
+    "d233",
+    "d247",
+    "d249",
+    "d250",
+    "d252",
+    "d253",
+    "d275",
+    "d277",
+    "d288",
+    "d295",
+    "d305",
+    "d308",
+    "d313"
+  ],
+  "floor_intersection": [
+    "d2",
+    "d3",
+    "d41",
+    "d43",
+    "d83",
+    "d94",
+    "d109",
+    "d117",
+    "d123",
+    "d155",
+    "d186",
+    "d198",
+    "d230",
+    "d233",
+    "d247",
+    "d249",
+    "d250",
+    "d253",
+    "d295",
+    "d305",
+    "d308",
+    "d313"
+  ],
+  "floor_union": [
+    "d2",
+    "d3",
+    "d41",
+    "d43",
+    "d83",
+    "d94",
+    "d96",
+    "d109",
+    "d117",
+    "d123",
+    "d125",
+    "d155",
+    "d186",
+    "d198",
+    "d223",
+    "d230",
+    "d233",
+    "d247",
+    "d249",
+    "d250",
+    "d252",
+    "d253",
+    "d275",
+    "d277",
+    "d288",
+    "d295",
+    "d305",
+    "d308",
+    "d313"
+  ]
+}

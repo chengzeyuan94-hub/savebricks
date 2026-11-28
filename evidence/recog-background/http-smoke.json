@@ -1,0 +1,23 @@
+{
+  "mode": "review-head-colour-review",
+  "version": "pinsha-recogniser/0.2+sam2.1-hiera-small+dinov2-shape+foreground-v1-review-head-colour-review",
+  "health": 200,
+  "empty_upload": 400,
+  "invalid_image": 400,
+  "recognize": 200,
+  "freshSAMDetectionCount": 333,
+  "allPublicDetectionFieldsEqualToPairedReplay": true,
+  "uploadSha256": "d707c0dfbef41d9d4610ec0de97c5fe87879c4b2cc8b25065a56f2f638496e4f",
+  "image": {
+    "width": 706,
+    "height": 1024,
+    "long_side": 1024
+  },
+  "quality": "low",
+  "reasons": [
+    "small_studs",
+    "dense_pile"
+  ],
+  "pixels_per_stud": 8.8,
+  "transport": "In-process local HTTP ASGI TestClient using the workspace api.foreground_service:app with its default candidate mode, actual uploaded JPEG and fresh SAM, DINO, colour and foreground branches. No request to 8273."
+}

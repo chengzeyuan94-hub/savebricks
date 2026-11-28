@@ -1,0 +1,754 @@
+{
+  "protocol": "Post-classification, additive flag. Frozen dense-combined was applied before real, fixed CPU DINO shape and colour classifiers. Development may choose thresholds; heldout must independently exceed the same detection and review bounds. At least 4 surface and 20 true batch-eligible controls. Block >= max(2,20% of eligible surface proposals); <=12% (dev) / 15% (holdout) additional eligible true pieces, <=20% of clear same-colour pieces and <=25% of top-facing smooth tiles. Further independent SAM guard is required.",
+  "proposal_generator": "Placed on unseen Blender train-spread scene IDs selected from three materials. Jittered GT outlines and translations of brick-shaped outlines to unconstrained surface/part gaps; half of translated outlines target 50\u201380% surface. Every fifth true part recoloured to the scene surface median, keeping rendered shading. Scored all negative survivors and a deterministic maximum of 24 true survivors per scene, enriched for manually recoloured and smooth controls. Development raw main contour; heldout public SAM polygon approximation on the same type of synthetic proposal. This is a sampled classification exercise, not segmented-image detection recall.",
+  "independence": "Different image IDs in development/holdout. Prior broad-gate calibration and official train-derived guards excluded. Prior dense calibration used train-crowded; official challenge uses held-out test split. Actual deployment photometry/phone inputs are unseen.",
+  "strong": "Intentionally near-colour, up-facing, non-tile known brick with >=10% interior pixels showing >6 luminance levels of Gaussian highpass at sigma 1.35. Smooth controls are catalogue tiles in the up-facing pose. Counts concern pre-existing uncertain real first guesses at >=0.05; eligibility excludes existing background_risk.",
+  "development": {
+    "stage": "development",
+    "config": {
+      "distance": 0.42,
+      "catalogue": 1.2,
+      "catalogue_pixels": 1.5,
+      "relief": 0.24,
+      "rim": 0.7,
+      "absolute": 0.35,
+      "outline": 0.3
+    },
+    "passed": true,
+    "groups": {
+      "brick": {
+        "seen": 429,
+        "batch": 233,
+        "extra_single": 7
+      },
+      "same": {
+        "seen": 190,
+        "batch": 80,
+        "extra_single": 6
+      },
+      "strong": {
+        "seen": 75,
+        "batch": 23,
+        "extra_single": 3
+      },
+      "tile": {
+        "seen": 73,
+        "batch": 59,
+        "extra_single": 2
+      },
+      "surface": {
+        "seen": 110,
+        "batch": 13,
+        "extra_single": 7
+      },
+      "mixed": {
+        "seen": 49,
+        "batch": 8,
+        "extra_single": 3
+      },
+      "previously_risk": {
+        "seen": 131,
+        "batch": 0,
+        "extra_single": 0
+      },
+      "confident": {
+        "seen": 110,
+        "batch": 0,
+        "extra_single": 0
+      }
+    },
+    "scenes": [
+      {
+        "stem": "000021",
+        "directory": "data/synth-bl/train-spread",
+        "material": "carpet",
+        "pitch": 16.57,
+        "proposals": 116,
+        "after_gate_dense_head": 93,
+        "classified": 32
+      },
+      {
+        "stem": "000126",
+        "directory": "data/synth-bl/train-spread",
+        "material": "carpet",
+        "pitch": 26.73,
+        "proposals": 70,
+        "after_gate_dense_head": 46,
+        "classified": 30
+      },
+      {
+        "stem": "000268",
+        "directory": "data/synth-bl/train-spread",
+        "material": "carpet",
+        "pitch": 21.73,
+        "proposals": 108,
+        "after_gate_dense_head": 84,
+        "classified": 31
+      },
+      {
+        "stem": "000185",
+        "directory": "data/synth-bl/train-spread",
+        "material": "carpet",
+        "pitch": 26.5,
+        "proposals": 49,
+        "after_gate_dense_head": 34,
+        "classified": 29
+      },
+      {
+        "stem": "000163",
+        "directory": "data/synth-bl/train-spread",
+        "material": "carpet",
+        "pitch": 16.9,
+        "proposals": 123,
+        "after_gate_dense_head": 107,
+        "classified": 39
+      },
+      {
+        "stem": "000072",
+        "directory": "data/synth-bl/train-spread",
+        "material": "carpet",
+        "pitch": 22.19,
+        "proposals": 59,
+        "after_gate_dense_head": 44,
+        "classified": 38
+      },
+      {
+        "stem": "000060",
+        "directory": "data/synth-bl/train-spread",
+        "material": "light-table",
+        "pitch": 22.66,
+        "proposals": 56,
+        "after_gate_dense_head": 33,
+        "classified": 27
+      },
+      {
+        "stem": "000173",
+        "directory": "data/synth-bl/train-spread",
+        "material": "light-table",
+        "pitch": 14.45,
+        "proposals": 115,
+        "after_gate_dense_head": 85,
+        "classified": 25
+      },
+      {
+        "stem": "000042",
+        "directory": "data/synth-bl/train-spread",
+        "material": "light-table",
+        "pitch": 34.46,
+        "proposals": 53,
+        "after_gate_dense_head": 33,
+        "classified": 28
+      },
+      {
+        "stem": "000022",
+        "directory": "data/synth-bl/train-spread",
+        "material": "light-table",
+        "pitch": 16.94,
+        "proposals": 109,
+        "after_gate_dense_head": 83,
+        "classified": 30
+      },
+      {
+        "stem": "000040",
+        "directory": "data/synth-bl/train-spread",
+        "material": "light-table",
+        "pitch": 20.04,
+        "proposals": 69,
+        "after_gate_dense_head": 44,
+        "classified": 30
+      },
+      {
+        "stem": "000032",
+        "directory": "data/synth-bl/train-spread",
+        "material": "light-table",
+        "pitch": 21.08,
+        "proposals": 78,
+        "after_gate_dense_head": 50,
+        "classified": 26
+      },
+      {
+        "stem": "000096",
+        "directory": "data/synth-bl/train-spread",
+        "material": "wood",
+        "pitch": 20.72,
+        "proposals": 73,
+        "after_gate_dense_head": 50,
+        "classified": 31
+      },
+      {
+        "stem": "000106",
+        "directory": "data/synth-bl/train-spread",
+        "material": "wood",
+        "pitch": 25.16,
+        "proposals": 130,
+        "after_gate_dense_head": 115,
+        "classified": 39
+      },
+      {
+        "stem": "000262",
+        "directory": "data/synth-bl/train-spread",
+        "material": "wood",
+        "pitch": 17.39,
+        "proposals": 100,
+        "after_gate_dense_head": 70,
+        "classified": 24
+      },
+      {
+        "stem": "000140",
+        "directory": "data/synth-bl/train-spread",
+        "material": "wood",
+        "pitch": 31.78,
+        "proposals": 45,
+        "after_gate_dense_head": 21,
+        "classified": 21
+      },
+      {
+        "stem": "000258",
+        "directory": "data/synth-bl/train-spread",
+        "material": "wood",
+        "pitch": 30.38,
+        "proposals": 52,
+        "after_gate_dense_head": 34,
+        "classified": 28
+      },
+      {
+        "stem": "000122",
+        "directory": "data/synth-bl/train-spread",
+        "material": "wood",
+        "pitch": 30.58,
+        "proposals": 71,
+        "after_gate_dense_head": 50,
+        "classified": 31
+      }
+    ],
+    "by_material": {
+      "carpet": {
+        "brick": {
+          "seen": 144,
+          "batch": 75,
+          "extra_single": 6
+        },
+        "same": {
+          "seen": 69,
+          "batch": 32,
+          "extra_single": 5
+        },
+        "strong": {
+          "seen": 25,
+          "batch": 11,
+          "extra_single": 3
+        },
+        "tile": {
+          "seen": 23,
+          "batch": 16,
+          "extra_single": 1
+        },
+        "surface": {
+          "seen": 55,
+          "batch": 0,
+          "extra_single": 0
+        },
+        "mixed": {
+          "seen": 21,
+          "batch": 0,
+          "extra_single": 0
+        },
+        "previously_risk": {
+          "seen": 69,
+          "batch": 0,
+          "extra_single": 0
+        },
+        "confident": {
+          "seen": 39,
+          "batch": 0,
+          "extra_single": 0
+        }
+      },
+      "light-table": {
+        "brick": {
+          "seen": 144,
+          "batch": 73,
+          "extra_single": 0
+        },
+        "same": {
+          "seen": 58,
+          "batch": 17,
+          "extra_single": 0
+        },
+        "strong": {
+          "seen": 23,
+          "batch": 1,
+          "extra_single": 0
+        },
+        "tile": {
+          "seen": 26,
+          "batch": 25,
+          "extra_single": 0
+        },
+        "surface": {
+          "seen": 22,
+          "batch": 5,
+          "extra_single": 2
+        },
+        "mixed": {
+          "seen": 12,
+          "batch": 2,
+          "extra_single": 0
+        },
+        "previously_risk": {
+          "seen": 36,
+          "batch": 0,
+          "extra_single": 0
+        },
+        "confident": {
+          "seen": 38,
+          "batch": 0,
+          "extra_single": 0
+        }
+      },
+      "wood": {
+        "brick": {
+          "seen": 141,
+          "batch": 85,
+          "extra_single": 1
+        },
+        "same": {
+          "seen": 63,
+          "batch": 31,
+          "extra_single": 1
+        },
+        "strong": {
+          "seen": 27,
+          "batch": 11,
+          "extra_single": 0
+        },
+        "tile": {
+          "seen": 24,
+          "batch": 18,
+          "extra_single": 1
+        },
+        "surface": {
+          "seen": 33,
+          "batch": 8,
+          "extra_single": 5
+        },
+        "mixed": {
+          "seen": 16,
+          "batch": 6,
+          "extra_single": 3
+        },
+        "previously_risk": {
+          "seen": 26,
+          "batch": 0,
+          "extra_single": 0
+        },
+        "confident": {
+          "seen": 33,
+          "batch": 0,
+          "extra_single": 0
+        }
+      }
+    },
+    "subset_excluding_all_prior_nonbrick_head_scenes": {
+      "n_scenes": 16,
+      "groups": {
+        "brick": {
+          "batch": 205,
+          "extra_single": 5
+        },
+        "same": {
+          "batch": 68,
+          "extra_single": 4
+        },
+        "strong": {
+          "batch": 19,
+          "extra_single": 2
+        },
+        "tile": {
+          "batch": 55,
+          "extra_single": 2
+        },
+        "surface": {
+          "batch": 13,
+          "extra_single": 7
+        }
+      }
+    },
+    "raw_report_sha256": "247c1a9fd8b311c1a3dfa76eac8414c42d425caca5811fbd3ab07da5a2acd15c"
+  },
+  "holdout": {
+    "stage": "holdout",
+    "config": {
+      "distance": 0.42,
+      "catalogue": 1.2,
+      "catalogue_pixels": 1.5,
+      "relief": 0.24,
+      "rim": 0.7,
+      "absolute": 0.35,
+      "outline": 0.3
+    },
+    "passed": true,
+    "groups": {
+      "brick": {
+        "seen": 430,
+        "batch": 229,
+        "extra_single": 6
+      },
+      "same": {
+        "seen": 173,
+        "batch": 73,
+        "extra_single": 6
+      },
+      "strong": {
+        "seen": 55,
+        "batch": 21,
+        "extra_single": 1
+      },
+      "tile": {
+        "seen": 69,
+        "batch": 55,
+        "extra_single": 2
+      },
+      "surface": {
+        "seen": 101,
+        "batch": 12,
+        "extra_single": 4
+      },
+      "mixed": {
+        "seen": 50,
+        "batch": 6,
+        "extra_single": 2
+      },
+      "previously_risk": {
+        "seen": 108,
+        "batch": 0,
+        "extra_single": 0
+      },
+      "confident": {
+        "seen": 116,
+        "batch": 0,
+        "extra_single": 0
+      }
+    },
+    "scenes": [
+      {
+        "stem": "000124",
+        "directory": "data/synth-bl/train-spread",
+        "material": "carpet",
+        "pitch": 23.87,
+        "proposals": 90,
+        "after_gate_dense_head": 58,
+        "classified": 26
+      },
+      {
+        "stem": "000177",
+        "directory": "data/synth-bl/train-spread",
+        "material": "carpet",
+        "pitch": 24.29,
+        "proposals": 75,
+        "after_gate_dense_head": 52,
+        "classified": 31
+      },
+      {
+        "stem": "000228",
+        "directory": "data/synth-bl/train-spread",
+        "material": "carpet",
+        "pitch": 38.12,
+        "proposals": 60,
+        "after_gate_dense_head": 32,
+        "classified": 26
+      },
+      {
+        "stem": "000033",
+        "directory": "data/synth-bl/train-spread",
+        "material": "carpet",
+        "pitch": 31.68,
+        "proposals": 42,
+        "after_gate_dense_head": 37,
+        "classified": 37
+      },
+      {
+        "stem": "000118",
+        "directory": "data/synth-bl/train-spread",
+        "material": "carpet",
+        "pitch": 25.54,
+        "proposals": 97,
+        "after_gate_dense_head": 80,
+        "classified": 37
+      },
+      {
+        "stem": "000215",
+        "directory": "data/synth-bl/train-spread",
+        "material": "carpet",
+        "pitch": 28.0,
+        "proposals": 53,
+        "after_gate_dense_head": 31,
+        "classified": 26
+      },
+      {
+        "stem": "000179",
+        "directory": "data/synth-bl/train-spread",
+        "material": "light-table",
+        "pitch": 19.25,
+        "proposals": 87,
+        "after_gate_dense_head": 55,
+        "classified": 24
+      },
+      {
+        "stem": "000094",
+        "directory": "data/synth-bl/train-spread",
+        "material": "light-table",
+        "pitch": 19.1,
+        "proposals": 141,
+        "after_gate_dense_head": 111,
+        "classified": 25
+      },
+      {
+        "stem": "000189",
+        "directory": "data/synth-bl/train-spread",
+        "material": "light-table",
+        "pitch": 16.05,
+        "proposals": 108,
+        "after_gate_dense_head": 81,
+        "classified": 30
+      },
+      {
+        "stem": "000277",
+        "directory": "data/synth-bl/train-spread",
+        "material": "light-table",
+        "pitch": 40.24,
+        "proposals": 54,
+        "after_gate_dense_head": 30,
+        "classified": 25
+      },
+      {
+        "stem": "000269",
+        "directory": "data/synth-bl/train-spread",
+        "material": "light-table",
+        "pitch": 31.67,
+        "proposals": 47,
+        "after_gate_dense_head": 29,
+        "classified": 25
+      },
+      {
+        "stem": "000007",
+        "directory": "data/synth-bl/train-spread",
+        "material": "light-table",
+        "pitch": 23.12,
+        "proposals": 90,
+        "after_gate_dense_head": 66,
+        "classified": 33
+      },
+      {
+        "stem": "000050",
+        "directory": "data/synth-bl/train-spread",
+        "material": "wood",
+        "pitch": 24.27,
+        "proposals": 89,
+        "after_gate_dense_head": 81,
+        "classified": 46
+      },
+      {
+        "stem": "000199",
+        "directory": "data/synth-bl/train-spread",
+        "material": "wood",
+        "pitch": 21.65,
+        "proposals": 109,
+        "after_gate_dense_head": 85,
+        "classified": 30
+      },
+      {
+        "stem": "000296",
+        "directory": "data/synth-bl/train-spread",
+        "material": "wood",
+        "pitch": 15.89,
+        "proposals": 99,
+        "after_gate_dense_head": 76,
+        "classified": 31
+      },
+      {
+        "stem": "000046",
+        "directory": "data/synth-bl/train-spread",
+        "material": "wood",
+        "pitch": 30.74,
+        "proposals": 50,
+        "after_gate_dense_head": 33,
+        "classified": 27
+      },
+      {
+        "stem": "000276",
+        "directory": "data/synth-bl/train-spread",
+        "material": "wood",
+        "pitch": 18.75,
+        "proposals": 73,
+        "after_gate_dense_head": 44,
+        "classified": 26
+      },
+      {
+        "stem": "000004",
+        "directory": "data/synth-bl/train-spread",
+        "material": "wood",
+        "pitch": 26.26,
+        "proposals": 59,
+        "after_gate_dense_head": 32,
+        "classified": 26
+      }
+    ],
+    "by_material": {
+      "carpet": {
+        "brick": {
+          "seen": 142,
+          "batch": 77,
+          "extra_single": 3
+        },
+        "same": {
+          "seen": 47,
+          "batch": 20,
+          "extra_single": 3
+        },
+        "strong": {
+          "seen": 15,
+          "batch": 6,
+          "extra_single": 1
+        },
+        "tile": {
+          "seen": 16,
+          "batch": 12,
+          "extra_single": 0
+        },
+        "surface": {
+          "seen": 41,
+          "batch": 0,
+          "extra_single": 0
+        },
+        "mixed": {
+          "seen": 17,
+          "batch": 0,
+          "extra_single": 0
+        },
+        "previously_risk": {
+          "seen": 46,
+          "batch": 0,
+          "extra_single": 0
+        },
+        "confident": {
+          "seen": 44,
+          "batch": 0,
+          "extra_single": 0
+        }
+      },
+      "light-table": {
+        "brick": {
+          "seen": 144,
+          "batch": 72,
+          "extra_single": 1
+        },
+        "same": {
+          "seen": 64,
+          "batch": 25,
+          "extra_single": 1
+        },
+        "strong": {
+          "seen": 15,
+          "batch": 5,
+          "extra_single": 0
+        },
+        "tile": {
+          "seen": 25,
+          "batch": 21,
+          "extra_single": 1
+        },
+        "surface": {
+          "seen": 18,
+          "batch": 3,
+          "extra_single": 0
+        },
+        "mixed": {
+          "seen": 11,
+          "batch": 1,
+          "extra_single": 0
+        },
+        "previously_risk": {
+          "seen": 26,
+          "batch": 0,
+          "extra_single": 0
+        },
+        "confident": {
+          "seen": 40,
+          "batch": 0,
+          "extra_single": 0
+        }
+      },
+      "wood": {
+        "brick": {
+          "seen": 144,
+          "batch": 80,
+          "extra_single": 2
+        },
+        "same": {
+          "seen": 62,
+          "batch": 28,
+          "extra_single": 2
+        },
+        "strong": {
+          "seen": 25,
+          "batch": 10,
+          "extra_single": 0
+        },
+        "tile": {
+          "seen": 28,
+          "batch": 22,
+          "extra_single": 1
+        },
+        "surface": {
+          "seen": 42,
+          "batch": 9,
+          "extra_single": 4
+        },
+        "mixed": {
+          "seen": 22,
+          "batch": 5,
+          "extra_single": 2
+        },
+        "previously_risk": {
+          "seen": 36,
+          "batch": 0,
+          "extra_single": 0
+        },
+        "confident": {
+          "seen": 32,
+          "batch": 0,
+          "extra_single": 0
+        }
+      }
+    },
+    "subset_excluding_all_prior_nonbrick_head_scenes": {
+      "n_scenes": 12,
+      "groups": {
+        "brick": {
+          "batch": 149,
+          "extra_single": 6
+        },
+        "same": {
+          "batch": 49,
+          "extra_single": 6
+        },
+        "strong": {
+          "batch": 14,
+          "extra_single": 1
+        },
+        "tile": {
+          "batch": 39,
+          "extra_single": 2
+        },
+        "surface": {
+          "batch": 11,
+          "extra_single": 3
+        }
+      }
+    },
+    "raw_report_sha256": "c6a75db1596d981ebcd3094fdab95be789698ff8b57eccd15b5c9b4d6369bbdc"
+  },
+  "module_sha256": "51d48017e6999631021ec7db9b18f15da83d0a264d56dc213c789a5a7bf6e5b5",
+  "threshold_sha256": "098af6e713678ffb148ae00a3d0d6867e7919a4e71eccdaec2239db24cab109b"
+}

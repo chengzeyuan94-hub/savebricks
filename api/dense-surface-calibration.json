@@ -1,0 +1,7 @@
+{
+  "min_share": 0.5,
+  "review_share": 0.42,
+  "max_relief": 0.02,
+  "max_outline": 0.1,
+  "max_absolute": 0.12
+}

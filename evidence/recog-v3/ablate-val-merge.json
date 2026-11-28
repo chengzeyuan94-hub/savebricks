@@ -1,0 +1,102 @@
+[
+  {
+    "name": "5_merge_only",
+    "black_recall": 0.8604,
+    "black_gt": 308,
+    "synth/train-spread": {
+      "det_recall": 0.8983,
+      "det_prec": 0.8032,
+      "top1": 0.631,
+      "top3": 0.9023,
+      "correct_inv": 0.5669,
+      "conf_inv": 0.3148,
+      "conf_prec": 0.8248,
+      "wrong_all": 295,
+      "wrong_conf": 48
+    },
+    "synth/train-crowded": {
+      "det_recall": 0.8269,
+      "det_prec": 0.6772,
+      "top1": 0.479,
+      "top3": 0.8032,
+      "correct_inv": 0.396,
+      "conf_inv": 0.175,
+      "conf_prec": 0.7126,
+      "wrong_all": 666,
+      "wrong_conf": 75
+    },
+    "synth-bl/train-spread": {
+      "det_recall": 0.9199,
+      "det_prec": 0.8219,
+      "top1": 0.7652,
+      "top3": 0.9885,
+      "correct_inv": 0.7039,
+      "conf_inv": 0.4199,
+      "conf_prec": 0.8274,
+      "wrong_all": 216,
+      "wrong_conf": 58
+    },
+    "synth-bl/train-crowded": {
+      "det_recall": 0.8183,
+      "det_prec": 0.6782,
+      "top1": 0.6761,
+      "top3": 0.9144,
+      "correct_inv": 0.5532,
+      "conf_inv": 0.3271,
+      "conf_prec": 0.7351,
+      "wrong_all": 603,
+      "wrong_conf": 133
+    },
+    "elapsed_s": 776.8
+  },
+  {
+    "name": "6_shadows_and_merge",
+    "black_recall": 0.8604,
+    "black_gt": 308,
+    "synth/train-spread": {
+      "det_recall": 0.8983,
+      "det_prec": 0.8063,
+      "top1": 0.6295,
+      "top3": 0.9039,
+      "correct_inv": 0.5655,
+      "conf_inv": 0.3162,
+      "conf_prec": 0.8255,
+      "wrong_all": 294,
+      "wrong_conf": 48
+    },
+    "synth/train-crowded": {
+      "det_recall": 0.826,
+      "det_prec": 0.6754,
+      "top1": 0.4806,
+      "top3": 0.803,
+      "correct_inv": 0.397,
+      "conf_inv": 0.175,
+      "conf_prec": 0.6992,
+      "wrong_all": 671,
+      "wrong_conf": 80
+    },
+    "synth-bl/train-spread": {
+      "det_recall": 0.9199,
+      "det_prec": 0.8153,
+      "top1": 0.7635,
+      "top3": 0.9852,
+      "correct_inv": 0.7024,
+      "conf_inv": 0.4275,
+      "conf_prec": 0.8251,
+      "wrong_all": 219,
+      "wrong_conf": 60
+    },
+    "synth-bl/train-crowded": {
+      "det_recall": 0.8156,
+      "det_prec": 0.677,
+      "top1": 0.6772,
+      "top3": 0.9185,
+      "correct_inv": 0.5523,
+      "conf_inv": 0.3262,
+      "conf_prec": 0.7302,
+      "wrong_all": 602,
+      "wrong_conf": 136
+    },
+    "elapsed_s": 1017.6
+  }
+]

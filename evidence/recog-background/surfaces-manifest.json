@@ -1,0 +1,149 @@
+[
+  {
+    "id": "wood/guard-00",
+    "source": "test-spread/000003",
+    "family": "wood",
+    "seed": 6112940,
+    "scale": 1
+  },
+  {
+    "id": "wood/guard-01",
+    "source": "test-crowded/000007",
+    "family": "wood",
+    "seed": 6112941,
+    "scale": 1
+  },
+  {
+    "id": "wood/guard-02",
+    "source": "test-spread/000029",
+    "family": "wood",
+    "seed": 6112942,
+    "scale": 1
+  },
+  {
+    "id": "wood/guard-03",
+    "source": "test-crowded/000041",
+    "family": "wood",
+    "seed": 6112943,
+    "scale": 1
+  },
+  {
+    "id": "wood/guard-04",
+    "source": "test-spread/000046",
+    "family": "wood",
+    "seed": 6112944,
+    "scale": 0.5
+  },
+  {
+    "id": "wood/guard-05",
+    "source": "test-crowded/000030",
+    "family": "wood",
+    "seed": 6112945,
+    "scale": 0.5
+  },
+  {
+    "id": "wood/empty",
+    "source": "empty",
+    "family": "wood",
+    "seed": 710228,
+    "scale": 1
+  },
+  {
+    "id": "carpet/guard-00",
+    "source": "test-spread/000003",
+    "family": "carpet",
+    "seed": 6113037,
+    "scale": 1
+  },
+  {
+    "id": "carpet/guard-01",
+    "source": "test-crowded/000007",
+    "family": "carpet",
+    "seed": 6113038,
+    "scale": 1
+  },
+  {
+    "id": "carpet/guard-02",
+    "source": "test-spread/000029",
+    "family": "carpet",
+    "seed": 6113039,
+    "scale": 1
+  },
+  {
+    "id": "carpet/guard-03",
+    "source": "test-crowded/000041",
+    "family": "carpet",
+    "seed": 6113040,
+    "scale": 1
+  },
+  {
+    "id": "carpet/guard-04",
+    "source": "test-spread/000046",
+    "family": "carpet",
+    "seed": 6113041,
+    "scale": 0.5
+  },
+  {
+    "id": "carpet/guard-05",
+    "source": "test-crowded/000030",
+    "family": "carpet",
+    "seed": 6113042,
+    "scale": 0.5
+  },
+  {
+    "id": "carpet/empty",
+    "source": "empty",
+    "family": "carpet",
+    "seed": 710229,
+    "scale": 1
+  },
+  {
+    "id": "light-table/guard-00",
+    "source": "test-spread/000003",
+    "family": "light-table",
+    "seed": 6113134,
+    "scale": 1
+  },
+  {
+    "id": "light-table/guard-01",
+    "source": "test-crowded/000007",
+    "family": "light-table",
+    "seed": 6113135,
+    "scale": 1
+  },
+  {
+    "id": "light-table/guard-02",
+    "source": "test-spread/000029",
+    "family": "light-table",
+    "seed": 6113136,
+    "scale": 1
+  },
+  {
+    "id": "light-table/guard-03",
+    "source": "test-crowded/000041",
+    "family": "light-table",
+    "seed": 6113137,
+    "scale": 1
+  },
+  {
+    "id": "light-table/guard-04",
+    "source": "test-spread/000046",
+    "family": "light-table",
+    "seed": 6113138,
+    "scale": 0.5
+  },
+  {
+    "id": "light-table/guard-05",
+    "source": "test-crowded/000030",
+    "family": "light-table",
+    "seed": 6113139,
+    "scale": 0.5
+  },
+  {
+    "id": "light-table/empty",
+    "source": "empty",
+    "family": "light-table",
+    "seed": 710230,
+    "scale": 1
+  }
+]

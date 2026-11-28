@@ -1,0 +1,101 @@
+{
+  "base": "review-head",
+  "selected": "review-head-colour-review",
+  "checks": {
+    "independent_calibration_and_holdout": true,
+    "two_or_more_additional_ordinary_batch_backgrounds_blocked": true,
+    "no_scene_has_more_batch_backgrounds": true,
+    "matched_batch_targets_newly_manual_at_most_15_percent_in_each_challenge": true,
+    "all_previously_confident_correct_still_confident": true,
+    "all_scenes_preserve_recall_and_wrong_conf": true
+  },
+  "totals": {
+    "surfaces": {
+      "base": {
+        "images": 21,
+        "gt": 357,
+        "detections": 1061,
+        "matched": 296,
+        "wrong_conf": 3,
+        "background_fp": 21,
+        "batch_background_fp": 10,
+        "batch_any_background": 10
+      },
+      "after": {
+        "images": 21,
+        "gt": 357,
+        "detections": 1061,
+        "matched": 296,
+        "wrong_conf": 3,
+        "background_fp": 21,
+        "batch_background_fp": 7,
+        "batch_any_background": 7
+      },
+      "cost": {
+        "matched": 296,
+        "previously_batch": 229,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 49,
+        "newly_manual_correct": 0
+      }
+    },
+    "dense": {
+      "base": {
+        "images": 6,
+        "gt": 1509,
+        "detections": 1946,
+        "matched": 847,
+        "wrong_conf": 4,
+        "background_fp": 7,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 6,
+        "gt": 1509,
+        "detections": 1946,
+        "matched": 847,
+        "wrong_conf": 4,
+        "background_fp": 7,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 847,
+        "previously_batch": 696,
+        "newly_manual_batch": 2,
+        "previously_confident_correct": 47,
+        "newly_manual_correct": 0
+      }
+    },
+    "legacy": {
+      "base": {
+        "images": 270,
+        "gt": 8013,
+        "detections": 24748,
+        "matched": 6438,
+        "wrong_conf": 143,
+        "background_fp": 1435,
+        "batch_background_fp": 651,
+        "batch_any_background": 653
+      },
+      "after": {
+        "images": 270,
+        "gt": 8013,
+        "detections": 24748,
+        "matched": 6438,
+        "wrong_conf": 143,
+        "background_fp": 1435,
+        "batch_background_fp": 593,
+        "batch_any_background": 595
+      },
+      "cost": {
+        "matched": 6438,
+        "previously_batch": 5042,
+        "newly_manual_batch": 33,
+        "previously_confident_correct": 904,
+        "newly_manual_correct": 0
+      }
+    }
+  }
+}

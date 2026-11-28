@@ -1,0 +1,707 @@
+{
+  "mode": "review-head",
+  "partition": "challenge",
+  "totals": {
+    "base": {
+      "images": 21,
+      "gt": 357,
+      "detections": 1061,
+      "matched": 296,
+      "wrong_conf": 3,
+      "background_fp": 21,
+      "batch_background_fp": 10,
+      "batch_any_background": 10
+    },
+    "after": {
+      "images": 21,
+      "gt": 357,
+      "detections": 1061,
+      "matched": 296,
+      "wrong_conf": 3,
+      "background_fp": 21,
+      "batch_background_fp": 7,
+      "batch_any_background": 7
+    },
+    "cost": {
+      "matched": 296,
+      "previously_batch": 229,
+      "newly_manual_batch": 0,
+      "previously_confident_correct": 49,
+      "newly_manual_correct": 0
+    }
+  },
+  "rows": [
+    {
+      "group": "carpet",
+      "image": "empty",
+      "base": {
+        "images": 1,
+        "gt": 0,
+        "detections": 0,
+        "matched": 0,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 0,
+        "detections": 0,
+        "matched": 0,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 0,
+        "previously_batch": 0,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 0,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "carpet",
+      "image": "guard-00",
+      "base": {
+        "images": 1,
+        "gt": 16,
+        "detections": 50,
+        "matched": 14,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 16,
+        "detections": 50,
+        "matched": 14,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 14,
+        "previously_batch": 8,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 5,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "carpet",
+      "image": "guard-01",
+      "base": {
+        "images": 1,
+        "gt": 14,
+        "detections": 72,
+        "matched": 7,
+        "wrong_conf": 2,
+        "background_fp": 1,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "after": {
+        "images": 1,
+        "gt": 14,
+        "detections": 72,
+        "matched": 7,
+        "wrong_conf": 2,
+        "background_fp": 1,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "cost": {
+        "matched": 7,
+        "previously_batch": 7,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 0,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "carpet",
+      "image": "guard-02",
+      "base": {
+        "images": 1,
+        "gt": 22,
+        "detections": 43,
+        "matched": 22,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 22,
+        "detections": 43,
+        "matched": 22,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 22,
+        "previously_batch": 16,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 4,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "carpet",
+      "image": "guard-03",
+      "base": {
+        "images": 1,
+        "gt": 22,
+        "detections": 63,
+        "matched": 15,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 22,
+        "detections": 63,
+        "matched": 15,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 15,
+        "previously_batch": 11,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 1,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "carpet",
+      "image": "guard-04",
+      "base": {
+        "images": 1,
+        "gt": 25,
+        "detections": 47,
+        "matched": 23,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 25,
+        "detections": 47,
+        "matched": 23,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 23,
+        "previously_batch": 19,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 4,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "carpet",
+      "image": "guard-05",
+      "base": {
+        "images": 1,
+        "gt": 20,
+        "detections": 80,
+        "matched": 18,
+        "wrong_conf": 0,
+        "background_fp": 4,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 20,
+        "detections": 80,
+        "matched": 18,
+        "wrong_conf": 0,
+        "background_fp": 4,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 18,
+        "previously_batch": 15,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 2,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "light-table",
+      "image": "empty",
+      "base": {
+        "images": 1,
+        "gt": 0,
+        "detections": 1,
+        "matched": 0,
+        "wrong_conf": 0,
+        "background_fp": 1,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "after": {
+        "images": 1,
+        "gt": 0,
+        "detections": 1,
+        "matched": 0,
+        "wrong_conf": 0,
+        "background_fp": 1,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "cost": {
+        "matched": 0,
+        "previously_batch": 0,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 0,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "light-table",
+      "image": "guard-00",
+      "base": {
+        "images": 1,
+        "gt": 16,
+        "detections": 50,
+        "matched": 14,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 16,
+        "detections": 50,
+        "matched": 14,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 14,
+        "previously_batch": 8,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 5,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "light-table",
+      "image": "guard-01",
+      "base": {
+        "images": 1,
+        "gt": 14,
+        "detections": 68,
+        "matched": 7,
+        "wrong_conf": 1,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 14,
+        "detections": 68,
+        "matched": 7,
+        "wrong_conf": 1,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 7,
+        "previously_batch": 7,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 0,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "light-table",
+      "image": "guard-02",
+      "base": {
+        "images": 1,
+        "gt": 22,
+        "detections": 43,
+        "matched": 21,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 22,
+        "detections": 43,
+        "matched": 21,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 21,
+        "previously_batch": 18,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 3,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "light-table",
+      "image": "guard-03",
+      "base": {
+        "images": 1,
+        "gt": 22,
+        "detections": 65,
+        "matched": 15,
+        "wrong_conf": 0,
+        "background_fp": 2,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "after": {
+        "images": 1,
+        "gt": 22,
+        "detections": 65,
+        "matched": 15,
+        "wrong_conf": 0,
+        "background_fp": 2,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "cost": {
+        "matched": 15,
+        "previously_batch": 12,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 1,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "light-table",
+      "image": "guard-04",
+      "base": {
+        "images": 1,
+        "gt": 25,
+        "detections": 47,
+        "matched": 22,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 25,
+        "detections": 47,
+        "matched": 22,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 22,
+        "previously_batch": 16,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 4,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "light-table",
+      "image": "guard-05",
+      "base": {
+        "images": 1,
+        "gt": 20,
+        "detections": 79,
+        "matched": 18,
+        "wrong_conf": 0,
+        "background_fp": 6,
+        "batch_background_fp": 5,
+        "batch_any_background": 5
+      },
+      "after": {
+        "images": 1,
+        "gt": 20,
+        "detections": 79,
+        "matched": 18,
+        "wrong_conf": 0,
+        "background_fp": 6,
+        "batch_background_fp": 3,
+        "batch_any_background": 3
+      },
+      "cost": {
+        "matched": 18,
+        "previously_batch": 16,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 2,
+        "newly_manual_correct": 0
+      },
+      "changed": 2
+    },
+    {
+      "group": "wood",
+      "image": "empty",
+      "base": {
+        "images": 1,
+        "gt": 0,
+        "detections": 0,
+        "matched": 0,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 0,
+        "detections": 0,
+        "matched": 0,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 0,
+        "previously_batch": 0,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 0,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "wood",
+      "image": "guard-00",
+      "base": {
+        "images": 1,
+        "gt": 16,
+        "detections": 50,
+        "matched": 14,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 16,
+        "detections": 50,
+        "matched": 14,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 14,
+        "previously_batch": 8,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 5,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "wood",
+      "image": "guard-01",
+      "base": {
+        "images": 1,
+        "gt": 14,
+        "detections": 69,
+        "matched": 7,
+        "wrong_conf": 0,
+        "background_fp": 1,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 14,
+        "detections": 69,
+        "matched": 7,
+        "wrong_conf": 0,
+        "background_fp": 1,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 7,
+        "previously_batch": 7,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 0,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "wood",
+      "image": "guard-02",
+      "base": {
+        "images": 1,
+        "gt": 22,
+        "detections": 43,
+        "matched": 21,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 22,
+        "detections": 43,
+        "matched": 21,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 21,
+        "previously_batch": 16,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 5,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "wood",
+      "image": "guard-03",
+      "base": {
+        "images": 1,
+        "gt": 22,
+        "detections": 66,
+        "matched": 16,
+        "wrong_conf": 0,
+        "background_fp": 2,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "after": {
+        "images": 1,
+        "gt": 22,
+        "detections": 66,
+        "matched": 16,
+        "wrong_conf": 0,
+        "background_fp": 2,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 16,
+        "previously_batch": 11,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 1,
+        "newly_manual_correct": 0
+      },
+      "changed": 1
+    },
+    {
+      "group": "wood",
+      "image": "guard-04",
+      "base": {
+        "images": 1,
+        "gt": 25,
+        "detections": 46,
+        "matched": 24,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 25,
+        "detections": 46,
+        "matched": 24,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 24,
+        "previously_batch": 17,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 6,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "wood",
+      "image": "guard-05",
+      "base": {
+        "images": 1,
+        "gt": 20,
+        "detections": 79,
+        "matched": 18,
+        "wrong_conf": 0,
+        "background_fp": 4,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "after": {
+        "images": 1,
+        "gt": 20,
+        "detections": 79,
+        "matched": 18,
+        "wrong_conf": 0,
+        "background_fp": 4,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "cost": {
+        "matched": 18,
+        "previously_batch": 17,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 1,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    }
+  ]
+}

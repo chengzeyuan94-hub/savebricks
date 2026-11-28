@@ -1,0 +1,70 @@
+{
+  "method": "Independent reference: Pillow-filled polygons, six 33×33 clear-floor patches, RGB channels each within ±2 population standard deviations.",
+  "image_sha256": "d707c0dfbef41d9d4610ec0de97c5fe87879c4b2cc8b25065a56f2f638496e4f",
+  "response_sha256": "a3fe724d413beac0fb0bf19ab6b6771dcec79959808448400e6f09c94a27f3bd",
+  "patch_centres": [
+    [
+      64,
+      45
+    ],
+    [
+      536,
+      106
+    ],
+    [
+      621,
+      235
+    ],
+    [
+      24,
+      457
+    ],
+    [
+      614,
+      680
+    ],
+    [
+      56,
+      969
+    ]
+  ],
+  "patch_side": 33,
+  "mean_rgb": [
+    195.28696051423324,
+    169.44092439546986,
+    148.22880318334865
+  ],
+  "std_rgb": [
+    16.596938386186707,
+    15.955577569888034,
+    16.372486099477364
+  ],
+  "detections": 333,
+  "over_half": 8,
+  "floor_ids": [
+    "d2",
+    "d3",
+    "d41",
+    "d43",
+    "d94",
+    "d117",
+    "d253",
+    "d305"
+  ],
+  "over_80": 2,
+  "over_half_batch_score": 5,
+  "over_half_batch_uncertain": 5,
+  "batch_ids": [
+    "d41",
+    "d94",
+    "d117",
+    "d253",
+    "d305"
+  ],
+  "over_half_tan": 6,
+  "named_examples": {
+    "d117": 0.5635593220338984,
+    "d155": 0.317157712305026,
+    "d233": 0.38652482269503546
+  }
+}

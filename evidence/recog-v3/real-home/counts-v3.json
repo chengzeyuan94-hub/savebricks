@@ -1,0 +1,261 @@
+{
+  "weights": "weights/recog-v3",
+  "max_side": 2048,
+  "version": "pinsha-recogniser/0.2+sam2.1-hiera-small+dinov2-shape",
+  "photos": {
+    "IMG_7618": {
+      "image": "data/real-home/img2048/IMG_7618.jpg",
+      "size": [
+        2048,
+        1536
+      ],
+      "detections": 180,
+      "other": 118,
+      "uncertain": 54,
+      "confident": 8,
+      "confident_parts": [
+        "3001",
+        "3005",
+        "3010",
+        "3020",
+        "3024",
+        "3460",
+        "3795"
+      ],
+      "scale": {
+        "reliable": true,
+        "s0": 36.78035291932098,
+        "ax": 0.0,
+        "ay": 0.0,
+        "rel_mad": 0.048883829046563076,
+        "n_inliers": 57,
+        "n_sources": {
+          "stud_diam": 16,
+          "stud_spacing": 4,
+          "clf_vote": 37
+        },
+        "perspective_used": false,
+        "reranked": 34,
+        "top_down_ambiguous": 9
+      },
+      "clean_stats": {
+        "bg_clutter_dropped": 0,
+        "merge": {
+          "absorbed": 0,
+          "merged_faces": 3
+        }
+      },
+      "segment_s": 46.3,
+      "classify_s": 10.31,
+      "total_s": 53.99
+    },
+    "IMG_7619": {
+      "image": "data/real-home/img2048/IMG_7619.jpg",
+      "size": [
+        2048,
+        1536
+      ],
+      "detections": 190,
+      "other": 120,
+      "uncertain": 63,
+      "confident": 7,
+      "confident_parts": [
+        "3005",
+        "3020",
+        "3024",
+        "3623",
+        "3795"
+      ],
+      "scale": {
+        "reliable": true,
+        "s0": 37.88469347902923,
+        "ax": 0.0,
+        "ay": 0.0,
+        "rel_mad": 0.05426790210778471,
+        "n_inliers": 85,
+        "n_sources": {
+          "stud_diam": 28,
+          "stud_spacing": 17,
+          "clf_vote": 40
+        },
+        "perspective_used": false,
+        "reranked": 49,
+        "top_down_ambiguous": 8
+      },
+      "clean_stats": {
+        "bg_clutter_dropped": 0,
+        "merge": {
+          "absorbed": 0,
+          "merged_faces": 6
+        }
+      },
+      "segment_s": 47.3,
+      "classify_s": 10.9,
+      "total_s": 55.46
+    },
+    "IMG_7620": {
+      "image": "data/real-home/img2048/IMG_7620.jpg",
+      "size": [
+        1536,
+        2048
+      ],
+      "detections": 81,
+      "other": 54,
+      "uncertain": 25,
+      "confident": 2,
+      "confident_parts": [
+        "3622",
+        "3795"
+      ],
+      "scale": {
+        "reliable": true,
+        "s0": 56.14357754875637,
+        "ax": 4.951079524048728,
+        "ay": -5.769784206863635,
+        "rel_mad": 0.017250452955699595,
+        "n_inliers": 50,
+        "n_sources": {
+          "stud_diam": 18,
+          "stud_spacing": 15,
+          "clf_vote": 17
+        },
+        "perspective_used": true,
+        "reranked": 19,
+        "top_down_ambiguous": 3
+      },
+      "clean_stats": {
+        "bg_clutter_dropped": 0,
+        "merge": {
+          "absorbed": 0,
+          "merged_faces": 1
+        }
+      },
+      "segment_s": 21.01,
+      "classify_s": 5.02,
+      "total_s": 24.8
+    },
+    "IMG_7621": {
+      "image": "data/real-home/img2048/IMG_7621.jpg",
+      "size": [
+        2048,
+        1536
+      ],
+      "detections": 99,
+      "other": 66,
+      "uncertain": 29,
+      "confident": 4,
+      "confident_parts": [
+        "3005",
+        "3010",
+        "3024"
+      ],
+      "scale": {
+        "reliable": true,
+        "s0": 49.760010185166486,
+        "ax": 0.0,
+        "ay": 0.0,
+        "rel_mad": 0.04274378434749644,
+        "n_inliers": 38,
+        "n_sources": {
+          "stud_diam": 12,
+          "stud_spacing": 7,
+          "clf_vote": 19
+        },
+        "perspective_used": false,
+        "reranked": 28,
+        "top_down_ambiguous": 5
+      },
+      "clean_stats": {
+        "bg_clutter_dropped": 0,
+        "merge": {
+          "absorbed": 1,
+          "merged_faces": 3
+        }
+      },
+      "segment_s": 46.87,
+      "classify_s": 5.91,
+      "total_s": 51.3
+    },
+    "IMG_7622": {
+      "image": "data/real-home/img2048/IMG_7622.jpg",
+      "size": [
+        2048,
+        1536
+      ],
+      "detections": 106,
+      "other": 79,
+      "uncertain": 25,
+      "confident": 2,
+      "confident_parts": [
+        "3024"
+      ],
+      "scale": {
+        "reliable": true,
+        "s0": 49.85278613954361,
+        "ax": -3.368706739422098,
+        "ay": -2.8694788829412947,
+        "rel_mad": 0.03650336230825549,
+        "n_inliers": 46,
+        "n_sources": {
+          "stud_diam": 18,
+          "stud_spacing": 8,
+          "clf_vote": 20
+        },
+        "perspective_used": true,
+        "reranked": 28,
+        "top_down_ambiguous": 4
+      },
+      "clean_stats": {
+        "bg_clutter_dropped": 0,
+        "merge": {
+          "absorbed": 0,
+          "merged_faces": 2
+        }
+      },
+      "segment_s": 46.38,
+      "classify_s": 6.3,
+      "total_s": 51.11
+    },
+    "IMG_7623": {
+      "image": "data/real-home/img2048/IMG_7623.jpg",
+      "size": [
+        2048,
+        1536
+      ],
+      "detections": 118,
+      "other": 86,
+      "uncertain": 30,
+      "confident": 2,
+      "confident_parts": [
+        "3009",
+        "3710"
+      ],
+      "scale": {
+        "reliable": true,
+        "s0": 49.724431070122854,
+        "ax": -6.0148146407061205,
+        "ay": 2.5796987298194662,
+        "rel_mad": 0.05041626632010796,
+        "n_inliers": 45,
+        "n_sources": {
+          "stud_diam": 23,
+          "stud_spacing": 9,
+          "clf_vote": 13
+        },
+        "perspective_used": true,
+        "reranked": 19,
+        "top_down_ambiguous": 5
+      },
+      "clean_stats": {
+        "bg_clutter_dropped": 0,
+        "merge": {
+          "absorbed": 1,
+          "merged_faces": 3
+        }
+      },
+      "segment_s": 43.76,
+      "classify_s": 7.05,
+      "total_s": 49.08
+    }
+  }
+}

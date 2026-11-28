@@ -45,6 +45,11 @@ def _seg_cached(image: Image.Image, segmenter: BrickSegmenter) -> tuple[Any, boo
     if not cache_dir:
         return segmenter.segment(image), False
     settings = (segmenter.model_id, segmenter.points_per_crop, segmenter.grid_cols, segmenter.grid_rows, segmenter.overlap, segmenter.pred_iou_thresh, segmenter.stability_score_thresh, getattr(segmenter, "tile_target", 0))
+    rm_sh = bool(getattr(segmenter, "remove_shadows", False))
+    mg_fr = bool(getattr(segmenter, "merge_fragments", False))
+    if rm_sh or mg_fr:
+        c_cfg = tuple(sorted((getattr(segmenter, "contour_config", {}) or {}).items()))
+        settings = settings + (rm_sh, mg_fr, c_cfg)
     key = hashlib.sha1(np.asarray(image).tobytes() + repr(settings).encode()).hexdigest()
     path = Path(cache_dir) / f"{key}.pkl"
     if path.exists():
@@ -123,6 +128,7 @@ def build_gt(scene: dict[str, Any], parts: dict[str, dict[str, Any]], size: tupl
             "distractor": distractor,
             "target": target,
             "colour": inst.get("colour"),
+            "pose": inst.get("pose", "unknown"),
             "visible_frac": float(inst.get("visible_frac", 0.0)),
             "area": area,
             "mask": mask,
@@ -175,13 +181,15 @@ def public_shape(det: dict[str, Any], classes: set[str] | None = None) -> tuple[
     return part, [str(c["part"]) for c in pub["candidates"]], bool(pub["uncertain"])
 
 
-def evaluate_subset(rows: list[dict[str, Any]], segmenter: BrickSegmenter, shape: ShapeClassifier, colour: ColourMatcher, parts: dict[str, dict[str, Any]], subset: str, max_side: int = 0, classes: set[str] | None = None) -> dict[str, Any]:
+def evaluate_subset(rows: list[dict[str, Any]], segmenter: BrickSegmenter, shape: ShapeClassifier, colour: ColourMatcher, parts: dict[str, dict[str, Any]], subset: str, max_side: int = 0, classes: set[str] | None = None, details: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     all_targets = 0
     matched_targets: set[tuple[str, int]] = set()
     raw_detection_count = 0
     fp_counted = 0
     fp_unmatched_other = 0
     fp_unmatched_catalogue = 0
+    matched_wrong_catalogue = 0
+    matched_pred_other = 0
     matched_total = 0
     shape_top1_hits = 0
     shape_top3_hits = 0
@@ -198,6 +206,9 @@ def evaluate_subset(rows: list[dict[str, Any]], segmenter: BrickSegmenter, shape
     per_image: list[dict[str, Any]] = []
 
     for scene in rows:
+        scene_meta = json.loads(scene["meta_path"].read_text(encoding="utf-8"))
+        cam = scene_meta.get("camera", {})
+        px_per_stud = cam.get("px_per_stud") or (float(cam["px_per_1x2"]) / 2.0 if "px_per_1x2" in cam else None)
         image = prepare_upload(Image.open(scene["img"]).convert("RGB"), max_side)
         detections, timing, crowded_flag = pipeline_recognize(image, segmenter, shape, colour)
         timings.append(timing)
@@ -238,6 +249,10 @@ def evaluate_subset(rows: list[dict[str, Any]], segmenter: BrickSegmenter, shape
             true_part = str(gt["part"])
             if pred == true_part:
                 shape_top1_hits += 1
+            elif pred == OTHER:
+                matched_pred_other += 1
+            else:
+                matched_wrong_catalogue += 1
             if true_part in pred_top3[:3]:
                 shape_top3_hits += 1
             true_colour = int(gt.get("colour", -2))
@@ -255,6 +270,28 @@ def evaluate_subset(rows: list[dict[str, Any]], segmenter: BrickSegmenter, shape
                 image_confident_correct += ok
             if pred != true_part:
                 confusion[(true_part, pred)] += 1
+            if details is not None:
+                shp = det.get("shape")
+                scale_ratio = image.width / max(1, int(scene_meta.get("width", image.width)))
+                eff_pps = float(px_per_stud) * scale_ratio if px_per_stud is not None else None
+                details.append(
+                    {
+                        "subset": subset,
+                        "image": scene["stem"],
+                        "true": true_part,
+                        "predicted": pred,
+                        "top3": pred_top3[:3],
+                        "uncertain": uncertain,
+                        "confident": confident,
+                        "pose": str(gt.get("pose", "unknown")),
+                        "visible_frac": float(gt.get("visible_frac", 0.0)),
+                        "px_per_stud": round(eff_pps, 2) if eff_pps is not None else None,
+                        "iou": round(float(ious.get(di, 0.0)), 4),
+                        "area": int(det.get("area", 0)),
+                        "top_prob": round(float(getattr(shp, "top_prob", 0.0)), 4) if shp is not None else 0.0,
+                        "margin": round(float(getattr(shp, "margin", 0.0)), 4) if shp is not None else 0.0,
+                    }
+                )
 
         per_image.append(
             {
@@ -278,6 +315,8 @@ def evaluate_subset(rows: list[dict[str, Any]], segmenter: BrickSegmenter, shape
     recall = len(matched_targets) / max(1, all_targets)
     tp = len(matched_targets)
     precision = tp / max(1, tp + fp_counted)
+    wrong_inventory_all = fp_unmatched_catalogue + matched_wrong_catalogue
+    wrong_inventory_confident = confident_total - confident_correct
     seconds = [t["total_s"] for t in timings]
     result = {
         "subset": subset,
@@ -298,15 +337,21 @@ def evaluate_subset(rows: list[dict[str, Any]], segmenter: BrickSegmenter, shape
             "counted_false_positives": fp_counted,
             "unmatched_or_distractor_other": fp_unmatched_other,
             "unmatched_or_distractor_catalogue": fp_unmatched_catalogue,
+            "matched_wrong_catalogue": matched_wrong_catalogue,
+            "matched_pred_other": matched_pred_other,
         },
         "shape_top1_matched": shape_top1_hits / max(1, matched_total),
         "shape_top3_matched": shape_top3_hits / max(1, matched_total),
+        "correct_inventory_rate": shape_top1_hits / max(1, all_targets),
+        "confident_correct_inventory_rate": confident_correct / max(1, all_targets),
         "colour_accuracy_matched": colour_hits / max(1, matched_total),
         "uncertain_share": uncertain_count / max(1, raw_detection_count),
         "top1_nonuncertain_matched": nonuncertain_correct / max(1, nonuncertain_matched),
         "confident_precision": confident_correct / max(1, confident_total),
         "confident_total": confident_total,
         "confident_correct": confident_correct,
+        "wrong_inventory_all": wrong_inventory_all,
+        "wrong_inventory_confident": wrong_inventory_confident,
         "seconds_per_image_mean": float(np.mean(seconds)) if seconds else 0.0,
         "seconds_per_image_max": float(np.max(seconds)) if seconds else 0.0,
         "parts_per_image_mean": float(np.mean(part_counts)) if part_counts else 0.0,
@@ -341,10 +386,13 @@ def markdown(results: dict[str, Any]) -> str:
             f"- raw counts: matched targets {r['raw']['matched_targets']}, detections {r['raw']['detections']}, counted false positives {r['raw']['counted_false_positives']}, unmatched/distractor other {r['raw']['unmatched_or_distractor_other']}, unmatched/distractor catalogue {r['raw']['unmatched_or_distractor_catalogue']}",
             f"- shape top-1 matched: {r['shape_top1_matched']:.4f}",
             f"- shape top-3 matched: {r['shape_top3_matched']:.4f}",
+            f"- correct inventory rate: {r.get('correct_inventory_rate', 0.0):.4f} ({r['raw']['shape_top1_hits']}/{r['gt_targets']})",
+            f"- confident correct inventory rate: {r.get('confident_correct_inventory_rate', 0.0):.4f} ({r['confident_correct']}/{r['gt_targets']})",
             f"- colour accuracy matched: {r['colour_accuracy_matched']:.4f}",
             f"- uncertain share: {r['uncertain_share']:.4f}",
             f"- top-1 among non-uncertain matched: {r['top1_nonuncertain_matched']:.4f}",
             f"- confident precision: {r['confident_precision']:.4f} ({r['confident_correct']}/{r['confident_total']})",
+            f"- wrong inventory count (all / confident): {r.get('wrong_inventory_all', 0)} / {r.get('wrong_inventory_confident', 0)}",
             f"- seconds/image mean: {r['seconds_per_image_mean']:.3f}, max: {r['seconds_per_image_max']:.3f}",
             "",
             "Top confusions:",
@@ -378,6 +426,9 @@ def main() -> None:
     parser.add_argument("--max-side", type=int, default=0, help="downscale like the web client (0 = native size)")
     parser.add_argument("--classes", default=None, help="JSON with a 'classes' list; score only these parts, the rest is other")
     parser.add_argument("--tag", default="", help="suffix for the result file name")
+    parser.add_argument("--dump-details", default="", help="optional JSONL path for per-matched-target details")
+    parser.add_argument("--remove-shadows", action="store_true", help="enable shadow trimming in segmenter")
+    parser.add_argument("--merge-fragments", action="store_true", help="enable fragment merging & clutter filtering in segmenter")
     args = parser.parse_args()
     root = Path(".").resolve()
     data = root / args.data
@@ -385,8 +436,15 @@ def main() -> None:
     if missing:
         raise SystemExit(f"held-out data not ready; missing: {', '.join(str(x) for x in missing)}")
     parts = load_parts(root)
-    segmenter = BrickSegmenter()
     shape = ShapeClassifier(root, weights=args.weights)
+    seg_cfg = dict(getattr(shape, "segmentation_config", {}) or {})
+    rm_sh = bool(args.remove_shadows or seg_cfg.get("remove_shadows", False))
+    mg_fr = bool(args.merge_fragments or seg_cfg.get("merge_fragments", False))
+    segmenter = BrickSegmenter(
+        remove_shadows=rm_sh,
+        merge_fragments=mg_fr,
+        contour_config=seg_cfg.get("contour_config"),
+    )
     colour = ColourMatcher(root)
     classes = set(json.loads(Path(args.classes).read_text(encoding="utf-8"))["classes"]) if args.classes else None
     results: dict[str, Any] = {
@@ -399,6 +457,7 @@ def main() -> None:
         "stride": args.stride,
         "subsets": {},
     }
+    all_details: list[dict[str, Any]] | None = [] if args.dump_details else None
     for subset in args.sets:
         rows = load_scene(data / subset, parts, subset)
         if args.stride > 1 or args.offset:
@@ -406,7 +465,7 @@ def main() -> None:
         if args.limit:
             rows = rows[: args.limit]
         print(f"[eval] {subset}: {len(rows)} images", flush=True)
-        results["subsets"][subset] = evaluate_subset(rows, segmenter, shape, colour, parts, subset, args.max_side, classes)
+        results["subsets"][subset] = evaluate_subset(rows, segmenter, shape, colour, parts, subset, args.max_side, classes, all_details)
         r = results["subsets"][subset]
         print(
             f"[eval] {subset}: recall={r['detection_recall']:.3f} top3={r['shape_top3_matched']:.3f} "
@@ -422,6 +481,10 @@ def main() -> None:
     md = markdown(results)
     md_path = outdir / (f"{stamp}-{args.tag}.md" if args.tag else "latest.md")
     md_path.write_text(md, encoding="utf-8")
+    if all_details is not None:
+        dp = Path(args.dump_details)
+        dp.parent.mkdir(parents=True, exist_ok=True)
+        dp.write_text("\n".join(json.dumps(x) for x in all_details) + ("\n" if all_details else ""), encoding="utf-8")
     print(f"[eval] wrote {json_path} and {md_path}")
 
 

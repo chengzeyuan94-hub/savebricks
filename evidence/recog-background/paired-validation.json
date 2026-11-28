@@ -1,0 +1,1987 @@
+{
+  "selected": "review-head",
+  "denseDevelopmentAccepted": true,
+  "fallbackEvaluated": true,
+  "selectionCriteria": [
+    "both legacy domains recall drop <= .01 and wrong_conf does not rise",
+    "complete near-background manual review and hard rejection of background",
+    "fewest potentially batch-confirmable surface false positives",
+    "fewest majority-background proposals",
+    "most ground-truth matches",
+    "if tied and dense eligible: same ordering on the independent real-SAM low-resolution challenge",
+    "simpler pipeline in an exact tie",
+    "only if no primary arm passes recall and wrong_conf, evaluate review-head and context-combined using the same numerical criteria; review-only is a non-rejecting ablation"
+  ],
+  "modes": {
+    "gate": {
+      "domains": {
+        "carpet": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          }
+        },
+        "light-table": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 355,
+            "wrong_conf": 1,
+            "background_fp": 11,
+            "batch_background_fp": 7,
+            "batch_any_background": 8
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 355,
+            "wrong_conf": 1,
+            "background_fp": 11,
+            "batch_background_fp": 7,
+            "batch_any_background": 7
+          }
+        },
+        "synth-bl/train-crowded": {
+          "before": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1352,
+            "detections": 5931,
+            "wrong_conf": 38,
+            "background_fp": 300,
+            "batch_background_fp": 144,
+            "batch_any_background": 144
+          },
+          "after": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1349,
+            "detections": 5901,
+            "wrong_conf": 37,
+            "background_fp": 277,
+            "batch_background_fp": 117,
+            "batch_any_background": 117
+          }
+        },
+        "synth-bl/train-spread": {
+          "before": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 895,
+            "detections": 2769,
+            "wrong_conf": 31,
+            "background_fp": 304,
+            "batch_background_fp": 102,
+            "batch_any_background": 102
+          },
+          "after": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 890,
+            "detections": 2723,
+            "wrong_conf": 31,
+            "background_fp": 265,
+            "batch_background_fp": 58,
+            "batch_any_background": 58
+          }
+        },
+        "synth/train-crowded": {
+          "before": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2454,
+            "detections": 11128,
+            "wrong_conf": 41,
+            "background_fp": 615,
+            "batch_background_fp": 370,
+            "batch_any_background": 372
+          },
+          "after": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2452,
+            "detections": 11113,
+            "wrong_conf": 42,
+            "background_fp": 611,
+            "batch_background_fp": 359,
+            "batch_any_background": 361
+          }
+        },
+        "synth/train-spread": {
+          "before": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1741,
+            "detections": 4988,
+            "wrong_conf": 34,
+            "background_fp": 256,
+            "batch_background_fp": 146,
+            "batch_any_background": 146
+          },
+          "after": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1735,
+            "detections": 4961,
+            "wrong_conf": 34,
+            "background_fp": 242,
+            "batch_background_fp": 132,
+            "batch_any_background": 132
+          }
+        },
+        "wood": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 354,
+            "wrong_conf": 0,
+            "background_fp": 8,
+            "batch_background_fp": 3,
+            "batch_any_background": 3
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 353,
+            "wrong_conf": 0,
+            "background_fp": 7,
+            "batch_background_fp": 2,
+            "batch_any_background": 2
+          }
+        },
+        "synth": {
+          "before": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4195,
+            "detections": 16116,
+            "wrong_conf": 75,
+            "background_fp": 871,
+            "batch_background_fp": 516,
+            "batch_any_background": 518
+          },
+          "after": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4187,
+            "detections": 16074,
+            "wrong_conf": 76,
+            "background_fp": 853,
+            "batch_background_fp": 491,
+            "batch_any_background": 493
+          }
+        },
+        "synth-bl": {
+          "before": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2247,
+            "detections": 8700,
+            "wrong_conf": 69,
+            "background_fp": 604,
+            "batch_background_fp": 246,
+            "batch_any_background": 246
+          },
+          "after": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2239,
+            "detections": 8624,
+            "wrong_conf": 68,
+            "background_fp": 542,
+            "batch_background_fp": 175,
+            "batch_any_background": 175
+          }
+        },
+        "surfaces": {
+          "before": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1064,
+            "wrong_conf": 3,
+            "background_fp": 24,
+            "batch_background_fp": 11,
+            "batch_any_background": 12
+          },
+          "after": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1063,
+            "wrong_conf": 3,
+            "background_fp": 23,
+            "batch_background_fp": 10,
+            "batch_any_background": 10
+          }
+        },
+        "dense-surfaces": {
+          "before": {
+            "images": 6,
+            "gt": 1509,
+            "matched": 847,
+            "detections": 1947,
+            "wrong_conf": 4,
+            "background_fp": 7,
+            "batch_background_fp": 2,
+            "batch_any_background": 2
+          },
+          "after": {
+            "images": 6,
+            "gt": 1509,
+            "matched": 841,
+            "detections": 1937,
+            "wrong_conf": 4,
+            "background_fp": 7,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          }
+        }
+      },
+      "legacy_accept": false,
+      "complete_near_background_policy": true,
+      "hard_background_rejection": true
+    },
+    "head": {
+      "domains": {
+        "carpet": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          }
+        },
+        "light-table": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 355,
+            "wrong_conf": 1,
+            "background_fp": 11,
+            "batch_background_fp": 7,
+            "batch_any_background": 8
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 353,
+            "wrong_conf": 1,
+            "background_fp": 9,
+            "batch_background_fp": 7,
+            "batch_any_background": 7
+          }
+        },
+        "synth-bl/train-crowded": {
+          "before": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1352,
+            "detections": 5931,
+            "wrong_conf": 38,
+            "background_fp": 300,
+            "batch_background_fp": 144,
+            "batch_any_background": 144
+          },
+          "after": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1350,
+            "detections": 5906,
+            "wrong_conf": 38,
+            "background_fp": 292,
+            "batch_background_fp": 140,
+            "batch_any_background": 140
+          }
+        },
+        "synth-bl/train-spread": {
+          "before": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 895,
+            "detections": 2769,
+            "wrong_conf": 31,
+            "background_fp": 304,
+            "batch_background_fp": 102,
+            "batch_any_background": 102
+          },
+          "after": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 895,
+            "detections": 2757,
+            "wrong_conf": 31,
+            "background_fp": 293,
+            "batch_background_fp": 92,
+            "batch_any_background": 92
+          }
+        },
+        "synth/train-crowded": {
+          "before": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2454,
+            "detections": 11128,
+            "wrong_conf": 41,
+            "background_fp": 615,
+            "batch_background_fp": 370,
+            "batch_any_background": 372
+          },
+          "after": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2453,
+            "detections": 11100,
+            "wrong_conf": 41,
+            "background_fp": 596,
+            "batch_background_fp": 361,
+            "batch_any_background": 363
+          }
+        },
+        "synth/train-spread": {
+          "before": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1741,
+            "detections": 4988,
+            "wrong_conf": 34,
+            "background_fp": 256,
+            "batch_background_fp": 146,
+            "batch_any_background": 146
+          },
+          "after": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1740,
+            "detections": 4985,
+            "wrong_conf": 34,
+            "background_fp": 254,
+            "batch_background_fp": 144,
+            "batch_any_background": 144
+          }
+        },
+        "wood": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 354,
+            "wrong_conf": 0,
+            "background_fp": 8,
+            "batch_background_fp": 3,
+            "batch_any_background": 3
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 353,
+            "wrong_conf": 0,
+            "background_fp": 7,
+            "batch_background_fp": 3,
+            "batch_any_background": 3
+          }
+        },
+        "synth": {
+          "before": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4195,
+            "detections": 16116,
+            "wrong_conf": 75,
+            "background_fp": 871,
+            "batch_background_fp": 516,
+            "batch_any_background": 518
+          },
+          "after": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4193,
+            "detections": 16085,
+            "wrong_conf": 75,
+            "background_fp": 850,
+            "batch_background_fp": 505,
+            "batch_any_background": 507
+          }
+        },
+        "synth-bl": {
+          "before": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2247,
+            "detections": 8700,
+            "wrong_conf": 69,
+            "background_fp": 604,
+            "batch_background_fp": 246,
+            "batch_any_background": 246
+          },
+          "after": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2245,
+            "detections": 8663,
+            "wrong_conf": 69,
+            "background_fp": 585,
+            "batch_background_fp": 232,
+            "batch_any_background": 232
+          }
+        },
+        "surfaces": {
+          "before": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1064,
+            "wrong_conf": 3,
+            "background_fp": 24,
+            "batch_background_fp": 11,
+            "batch_any_background": 12
+          },
+          "after": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1061,
+            "wrong_conf": 3,
+            "background_fp": 21,
+            "batch_background_fp": 11,
+            "batch_any_background": 11
+          }
+        }
+      },
+      "legacy_accept": true,
+      "complete_near_background_policy": false,
+      "hard_background_rejection": true
+    },
+    "combined": {
+      "domains": {
+        "carpet": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          }
+        },
+        "light-table": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 355,
+            "wrong_conf": 1,
+            "background_fp": 11,
+            "batch_background_fp": 7,
+            "batch_any_background": 8
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 353,
+            "wrong_conf": 1,
+            "background_fp": 9,
+            "batch_background_fp": 7,
+            "batch_any_background": 7
+          }
+        },
+        "synth-bl/train-crowded": {
+          "before": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1352,
+            "detections": 5931,
+            "wrong_conf": 38,
+            "background_fp": 300,
+            "batch_background_fp": 144,
+            "batch_any_background": 144
+          },
+          "after": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1347,
+            "detections": 5878,
+            "wrong_conf": 37,
+            "background_fp": 271,
+            "batch_background_fp": 114,
+            "batch_any_background": 114
+          }
+        },
+        "synth-bl/train-spread": {
+          "before": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 895,
+            "detections": 2769,
+            "wrong_conf": 31,
+            "background_fp": 304,
+            "batch_background_fp": 102,
+            "batch_any_background": 102
+          },
+          "after": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 890,
+            "detections": 2712,
+            "wrong_conf": 31,
+            "background_fp": 255,
+            "batch_background_fp": 53,
+            "batch_any_background": 53
+          }
+        },
+        "synth/train-crowded": {
+          "before": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2454,
+            "detections": 11128,
+            "wrong_conf": 41,
+            "background_fp": 615,
+            "batch_background_fp": 370,
+            "batch_any_background": 372
+          },
+          "after": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2451,
+            "detections": 11085,
+            "wrong_conf": 42,
+            "background_fp": 592,
+            "batch_background_fp": 352,
+            "batch_any_background": 354
+          }
+        },
+        "synth/train-spread": {
+          "before": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1741,
+            "detections": 4988,
+            "wrong_conf": 34,
+            "background_fp": 256,
+            "batch_background_fp": 146,
+            "batch_any_background": 146
+          },
+          "after": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1734,
+            "detections": 4958,
+            "wrong_conf": 34,
+            "background_fp": 240,
+            "batch_background_fp": 132,
+            "batch_any_background": 132
+          }
+        },
+        "wood": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 354,
+            "wrong_conf": 0,
+            "background_fp": 8,
+            "batch_background_fp": 3,
+            "batch_any_background": 3
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 353,
+            "wrong_conf": 0,
+            "background_fp": 7,
+            "batch_background_fp": 2,
+            "batch_any_background": 2
+          }
+        },
+        "synth": {
+          "before": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4195,
+            "detections": 16116,
+            "wrong_conf": 75,
+            "background_fp": 871,
+            "batch_background_fp": 516,
+            "batch_any_background": 518
+          },
+          "after": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4185,
+            "detections": 16043,
+            "wrong_conf": 76,
+            "background_fp": 832,
+            "batch_background_fp": 484,
+            "batch_any_background": 486
+          }
+        },
+        "synth-bl": {
+          "before": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2247,
+            "detections": 8700,
+            "wrong_conf": 69,
+            "background_fp": 604,
+            "batch_background_fp": 246,
+            "batch_any_background": 246
+          },
+          "after": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2237,
+            "detections": 8590,
+            "wrong_conf": 68,
+            "background_fp": 526,
+            "batch_background_fp": 167,
+            "batch_any_background": 167
+          }
+        },
+        "surfaces": {
+          "before": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1064,
+            "wrong_conf": 3,
+            "background_fp": 24,
+            "batch_background_fp": 11,
+            "batch_any_background": 12
+          },
+          "after": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1061,
+            "wrong_conf": 3,
+            "background_fp": 21,
+            "batch_background_fp": 10,
+            "batch_any_background": 10
+          }
+        },
+        "dense-surfaces": {
+          "before": {
+            "images": 6,
+            "gt": 1509,
+            "matched": 847,
+            "detections": 1947,
+            "wrong_conf": 4,
+            "background_fp": 7,
+            "batch_background_fp": 2,
+            "batch_any_background": 2
+          },
+          "after": {
+            "images": 6,
+            "gt": 1509,
+            "matched": 841,
+            "detections": 1936,
+            "wrong_conf": 4,
+            "background_fp": 7,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          }
+        }
+      },
+      "legacy_accept": false,
+      "complete_near_background_policy": true,
+      "hard_background_rejection": true
+    },
+    "dense-gate": {
+      "domains": {
+        "carpet": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          }
+        },
+        "light-table": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 355,
+            "wrong_conf": 1,
+            "background_fp": 11,
+            "batch_background_fp": 7,
+            "batch_any_background": 8
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 355,
+            "wrong_conf": 1,
+            "background_fp": 11,
+            "batch_background_fp": 7,
+            "batch_any_background": 7
+          }
+        },
+        "synth-bl/train-crowded": {
+          "before": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1352,
+            "detections": 5931,
+            "wrong_conf": 38,
+            "background_fp": 300,
+            "batch_background_fp": 144,
+            "batch_any_background": 144
+          },
+          "after": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1349,
+            "detections": 5901,
+            "wrong_conf": 37,
+            "background_fp": 277,
+            "batch_background_fp": 117,
+            "batch_any_background": 117
+          }
+        },
+        "synth-bl/train-spread": {
+          "before": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 895,
+            "detections": 2769,
+            "wrong_conf": 31,
+            "background_fp": 304,
+            "batch_background_fp": 102,
+            "batch_any_background": 102
+          },
+          "after": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 890,
+            "detections": 2723,
+            "wrong_conf": 31,
+            "background_fp": 265,
+            "batch_background_fp": 58,
+            "batch_any_background": 58
+          }
+        },
+        "synth/train-crowded": {
+          "before": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2454,
+            "detections": 11128,
+            "wrong_conf": 41,
+            "background_fp": 615,
+            "batch_background_fp": 370,
+            "batch_any_background": 372
+          },
+          "after": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2452,
+            "detections": 11113,
+            "wrong_conf": 42,
+            "background_fp": 611,
+            "batch_background_fp": 359,
+            "batch_any_background": 361
+          }
+        },
+        "synth/train-spread": {
+          "before": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1741,
+            "detections": 4988,
+            "wrong_conf": 34,
+            "background_fp": 256,
+            "batch_background_fp": 146,
+            "batch_any_background": 146
+          },
+          "after": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1735,
+            "detections": 4961,
+            "wrong_conf": 34,
+            "background_fp": 242,
+            "batch_background_fp": 132,
+            "batch_any_background": 132
+          }
+        },
+        "wood": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 354,
+            "wrong_conf": 0,
+            "background_fp": 8,
+            "batch_background_fp": 3,
+            "batch_any_background": 3
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 353,
+            "wrong_conf": 0,
+            "background_fp": 7,
+            "batch_background_fp": 2,
+            "batch_any_background": 2
+          }
+        },
+        "synth": {
+          "before": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4195,
+            "detections": 16116,
+            "wrong_conf": 75,
+            "background_fp": 871,
+            "batch_background_fp": 516,
+            "batch_any_background": 518
+          },
+          "after": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4187,
+            "detections": 16074,
+            "wrong_conf": 76,
+            "background_fp": 853,
+            "batch_background_fp": 491,
+            "batch_any_background": 493
+          }
+        },
+        "synth-bl": {
+          "before": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2247,
+            "detections": 8700,
+            "wrong_conf": 69,
+            "background_fp": 604,
+            "batch_background_fp": 246,
+            "batch_any_background": 246
+          },
+          "after": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2239,
+            "detections": 8624,
+            "wrong_conf": 68,
+            "background_fp": 542,
+            "batch_background_fp": 175,
+            "batch_any_background": 175
+          }
+        },
+        "surfaces": {
+          "before": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1064,
+            "wrong_conf": 3,
+            "background_fp": 24,
+            "batch_background_fp": 11,
+            "batch_any_background": 12
+          },
+          "after": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1063,
+            "wrong_conf": 3,
+            "background_fp": 23,
+            "batch_background_fp": 10,
+            "batch_any_background": 10
+          }
+        },
+        "dense-surfaces": {
+          "before": {
+            "images": 6,
+            "gt": 1509,
+            "matched": 847,
+            "detections": 1947,
+            "wrong_conf": 4,
+            "background_fp": 7,
+            "batch_background_fp": 2,
+            "batch_any_background": 2
+          },
+          "after": {
+            "images": 6,
+            "gt": 1509,
+            "matched": 841,
+            "detections": 1937,
+            "wrong_conf": 4,
+            "background_fp": 7,
+            "batch_background_fp": 0,
+            "batch_any_background": 0
+          }
+        }
+      },
+      "legacy_accept": false,
+      "complete_near_background_policy": true,
+      "hard_background_rejection": true
+    },
+    "dense-combined": {
+      "domains": {
+        "carpet": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          }
+        },
+        "light-table": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 355,
+            "wrong_conf": 1,
+            "background_fp": 11,
+            "batch_background_fp": 7,
+            "batch_any_background": 8
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 353,
+            "wrong_conf": 1,
+            "background_fp": 9,
+            "batch_background_fp": 7,
+            "batch_any_background": 7
+          }
+        },
+        "synth-bl/train-crowded": {
+          "before": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1352,
+            "detections": 5931,
+            "wrong_conf": 38,
+            "background_fp": 300,
+            "batch_background_fp": 144,
+            "batch_any_background": 144
+          },
+          "after": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1347,
+            "detections": 5878,
+            "wrong_conf": 37,
+            "background_fp": 271,
+            "batch_background_fp": 114,
+            "batch_any_background": 114
+          }
+        },
+        "synth-bl/train-spread": {
+          "before": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 895,
+            "detections": 2769,
+            "wrong_conf": 31,
+            "background_fp": 304,
+            "batch_background_fp": 102,
+            "batch_any_background": 102
+          },
+          "after": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 890,
+            "detections": 2712,
+            "wrong_conf": 31,
+            "background_fp": 255,
+            "batch_background_fp": 53,
+            "batch_any_background": 53
+          }
+        },
+        "synth/train-crowded": {
+          "before": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2454,
+            "detections": 11128,
+            "wrong_conf": 41,
+            "background_fp": 615,
+            "batch_background_fp": 370,
+            "batch_any_background": 372
+          },
+          "after": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2451,
+            "detections": 11085,
+            "wrong_conf": 42,
+            "background_fp": 592,
+            "batch_background_fp": 352,
+            "batch_any_background": 354
+          }
+        },
+        "synth/train-spread": {
+          "before": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1741,
+            "detections": 4988,
+            "wrong_conf": 34,
+            "background_fp": 256,
+            "batch_background_fp": 146,
+            "batch_any_background": 146
+          },
+          "after": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1734,
+            "detections": 4958,
+            "wrong_conf": 34,
+            "background_fp": 240,
+            "batch_background_fp": 132,
+            "batch_any_background": 132
+          }
+        },
+        "wood": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 354,
+            "wrong_conf": 0,
+            "background_fp": 8,
+            "batch_background_fp": 3,
+            "batch_any_background": 3
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 353,
+            "wrong_conf": 0,
+            "background_fp": 7,
+            "batch_background_fp": 2,
+            "batch_any_background": 2
+          }
+        },
+        "synth": {
+          "before": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4195,
+            "detections": 16116,
+            "wrong_conf": 75,
+            "background_fp": 871,
+            "batch_background_fp": 516,
+            "batch_any_background": 518
+          },
+          "after": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4185,
+            "detections": 16043,
+            "wrong_conf": 76,
+            "background_fp": 832,
+            "batch_background_fp": 484,
+            "batch_any_background": 486
+          }
+        },
+        "synth-bl": {
+          "before": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2247,
+            "detections": 8700,
+            "wrong_conf": 69,
+            "background_fp": 604,
+            "batch_background_fp": 246,
+            "batch_any_background": 246
+          },
+          "after": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2237,
+            "detections": 8590,
+            "wrong_conf": 68,
+            "background_fp": 526,
+            "batch_background_fp": 167,
+            "batch_any_background": 167
+          }
+        },
+        "surfaces": {
+          "before": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1064,
+            "wrong_conf": 3,
+            "background_fp": 24,
+            "batch_background_fp": 11,
+            "batch_any_background": 12
+          },
+          "after": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1061,
+            "wrong_conf": 3,
+            "background_fp": 21,
+            "batch_background_fp": 10,
+            "batch_any_background": 10
+          }
+        },
+        "dense-surfaces": {
+          "before": {
+            "images": 6,
+            "gt": 1509,
+            "matched": 847,
+            "detections": 1947,
+            "wrong_conf": 4,
+            "background_fp": 7,
+            "batch_background_fp": 2,
+            "batch_any_background": 2
+          },
+          "after": {
+            "images": 6,
+            "gt": 1509,
+            "matched": 841,
+            "detections": 1936,
+            "wrong_conf": 4,
+            "background_fp": 7,
+            "batch_background_fp": 0,
+            "batch_any_background": 0
+          }
+        }
+      },
+      "legacy_accept": false,
+      "complete_near_background_policy": true,
+      "hard_background_rejection": true
+    },
+    "review-only": {
+      "domains": {
+        "carpet": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          }
+        },
+        "light-table": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 355,
+            "wrong_conf": 1,
+            "background_fp": 11,
+            "batch_background_fp": 7,
+            "batch_any_background": 8
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 355,
+            "wrong_conf": 1,
+            "background_fp": 11,
+            "batch_background_fp": 7,
+            "batch_any_background": 7
+          }
+        },
+        "synth-bl/train-crowded": {
+          "before": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1352,
+            "detections": 5931,
+            "wrong_conf": 38,
+            "background_fp": 300,
+            "batch_background_fp": 144,
+            "batch_any_background": 144
+          },
+          "after": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1352,
+            "detections": 5931,
+            "wrong_conf": 37,
+            "background_fp": 300,
+            "batch_background_fp": 117,
+            "batch_any_background": 117
+          }
+        },
+        "synth-bl/train-spread": {
+          "before": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 895,
+            "detections": 2769,
+            "wrong_conf": 31,
+            "background_fp": 304,
+            "batch_background_fp": 102,
+            "batch_any_background": 102
+          },
+          "after": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 895,
+            "detections": 2769,
+            "wrong_conf": 31,
+            "background_fp": 304,
+            "batch_background_fp": 58,
+            "batch_any_background": 58
+          }
+        },
+        "synth/train-crowded": {
+          "before": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2454,
+            "detections": 11128,
+            "wrong_conf": 41,
+            "background_fp": 615,
+            "batch_background_fp": 370,
+            "batch_any_background": 372
+          },
+          "after": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2454,
+            "detections": 11128,
+            "wrong_conf": 41,
+            "background_fp": 615,
+            "batch_background_fp": 359,
+            "batch_any_background": 361
+          }
+        },
+        "synth/train-spread": {
+          "before": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1741,
+            "detections": 4988,
+            "wrong_conf": 34,
+            "background_fp": 256,
+            "batch_background_fp": 146,
+            "batch_any_background": 146
+          },
+          "after": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1741,
+            "detections": 4988,
+            "wrong_conf": 34,
+            "background_fp": 256,
+            "batch_background_fp": 132,
+            "batch_any_background": 132
+          }
+        },
+        "wood": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 354,
+            "wrong_conf": 0,
+            "background_fp": 8,
+            "batch_background_fp": 3,
+            "batch_any_background": 3
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 354,
+            "wrong_conf": 0,
+            "background_fp": 8,
+            "batch_background_fp": 2,
+            "batch_any_background": 2
+          }
+        },
+        "synth": {
+          "before": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4195,
+            "detections": 16116,
+            "wrong_conf": 75,
+            "background_fp": 871,
+            "batch_background_fp": 516,
+            "batch_any_background": 518
+          },
+          "after": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4195,
+            "detections": 16116,
+            "wrong_conf": 75,
+            "background_fp": 871,
+            "batch_background_fp": 491,
+            "batch_any_background": 493
+          }
+        },
+        "synth-bl": {
+          "before": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2247,
+            "detections": 8700,
+            "wrong_conf": 69,
+            "background_fp": 604,
+            "batch_background_fp": 246,
+            "batch_any_background": 246
+          },
+          "after": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2247,
+            "detections": 8700,
+            "wrong_conf": 68,
+            "background_fp": 604,
+            "batch_background_fp": 175,
+            "batch_any_background": 175
+          }
+        },
+        "surfaces": {
+          "before": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1064,
+            "wrong_conf": 3,
+            "background_fp": 24,
+            "batch_background_fp": 11,
+            "batch_any_background": 12
+          },
+          "after": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1064,
+            "wrong_conf": 3,
+            "background_fp": 24,
+            "batch_background_fp": 10,
+            "batch_any_background": 10
+          }
+        },
+        "dense-surfaces": {
+          "before": {
+            "images": 6,
+            "gt": 1509,
+            "matched": 847,
+            "detections": 1947,
+            "wrong_conf": 4,
+            "background_fp": 7,
+            "batch_background_fp": 2,
+            "batch_any_background": 2
+          },
+          "after": {
+            "images": 6,
+            "gt": 1509,
+            "matched": 847,
+            "detections": 1947,
+            "wrong_conf": 4,
+            "background_fp": 7,
+            "batch_background_fp": 0,
+            "batch_any_background": 0
+          }
+        }
+      },
+      "legacy_accept": true,
+      "complete_near_background_policy": true,
+      "hard_background_rejection": false
+    },
+    "review-head": {
+      "domains": {
+        "carpet": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          }
+        },
+        "light-table": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 355,
+            "wrong_conf": 1,
+            "background_fp": 11,
+            "batch_background_fp": 7,
+            "batch_any_background": 8
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 353,
+            "wrong_conf": 1,
+            "background_fp": 9,
+            "batch_background_fp": 7,
+            "batch_any_background": 7
+          }
+        },
+        "synth-bl/train-crowded": {
+          "before": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1352,
+            "detections": 5931,
+            "wrong_conf": 38,
+            "background_fp": 300,
+            "batch_background_fp": 144,
+            "batch_any_background": 144
+          },
+          "after": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1350,
+            "detections": 5906,
+            "wrong_conf": 37,
+            "background_fp": 292,
+            "batch_background_fp": 114,
+            "batch_any_background": 114
+          }
+        },
+        "synth-bl/train-spread": {
+          "before": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 895,
+            "detections": 2769,
+            "wrong_conf": 31,
+            "background_fp": 304,
+            "batch_background_fp": 102,
+            "batch_any_background": 102
+          },
+          "after": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 895,
+            "detections": 2757,
+            "wrong_conf": 31,
+            "background_fp": 293,
+            "batch_background_fp": 53,
+            "batch_any_background": 53
+          }
+        },
+        "synth/train-crowded": {
+          "before": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2454,
+            "detections": 11128,
+            "wrong_conf": 41,
+            "background_fp": 615,
+            "batch_background_fp": 370,
+            "batch_any_background": 372
+          },
+          "after": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2453,
+            "detections": 11100,
+            "wrong_conf": 41,
+            "background_fp": 596,
+            "batch_background_fp": 352,
+            "batch_any_background": 354
+          }
+        },
+        "synth/train-spread": {
+          "before": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1741,
+            "detections": 4988,
+            "wrong_conf": 34,
+            "background_fp": 256,
+            "batch_background_fp": 146,
+            "batch_any_background": 146
+          },
+          "after": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1740,
+            "detections": 4985,
+            "wrong_conf": 34,
+            "background_fp": 254,
+            "batch_background_fp": 132,
+            "batch_any_background": 132
+          }
+        },
+        "wood": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 354,
+            "wrong_conf": 0,
+            "background_fp": 8,
+            "batch_background_fp": 3,
+            "batch_any_background": 3
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 353,
+            "wrong_conf": 0,
+            "background_fp": 7,
+            "batch_background_fp": 2,
+            "batch_any_background": 2
+          }
+        },
+        "synth": {
+          "before": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4195,
+            "detections": 16116,
+            "wrong_conf": 75,
+            "background_fp": 871,
+            "batch_background_fp": 516,
+            "batch_any_background": 518
+          },
+          "after": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4193,
+            "detections": 16085,
+            "wrong_conf": 75,
+            "background_fp": 850,
+            "batch_background_fp": 484,
+            "batch_any_background": 486
+          }
+        },
+        "synth-bl": {
+          "before": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2247,
+            "detections": 8700,
+            "wrong_conf": 69,
+            "background_fp": 604,
+            "batch_background_fp": 246,
+            "batch_any_background": 246
+          },
+          "after": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2245,
+            "detections": 8663,
+            "wrong_conf": 68,
+            "background_fp": 585,
+            "batch_background_fp": 167,
+            "batch_any_background": 167
+          }
+        },
+        "surfaces": {
+          "before": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1064,
+            "wrong_conf": 3,
+            "background_fp": 24,
+            "batch_background_fp": 11,
+            "batch_any_background": 12
+          },
+          "after": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1061,
+            "wrong_conf": 3,
+            "background_fp": 21,
+            "batch_background_fp": 10,
+            "batch_any_background": 10
+          }
+        },
+        "dense-surfaces": {
+          "before": {
+            "images": 6,
+            "gt": 1509,
+            "matched": 847,
+            "detections": 1947,
+            "wrong_conf": 4,
+            "background_fp": 7,
+            "batch_background_fp": 2,
+            "batch_any_background": 2
+          },
+          "after": {
+            "images": 6,
+            "gt": 1509,
+            "matched": 847,
+            "detections": 1946,
+            "wrong_conf": 4,
+            "background_fp": 7,
+            "batch_background_fp": 0,
+            "batch_any_background": 0
+          }
+        }
+      },
+      "legacy_accept": true,
+      "complete_near_background_policy": true,
+      "hard_background_rejection": true
+    },
+    "context-combined": {
+      "domains": {
+        "carpet": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 99,
+            "detections": 355,
+            "wrong_conf": 2,
+            "background_fp": 5,
+            "batch_background_fp": 1,
+            "batch_any_background": 1
+          }
+        },
+        "light-table": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 355,
+            "wrong_conf": 1,
+            "background_fp": 11,
+            "batch_background_fp": 7,
+            "batch_any_background": 8
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 97,
+            "detections": 353,
+            "wrong_conf": 1,
+            "background_fp": 9,
+            "batch_background_fp": 7,
+            "batch_any_background": 7
+          }
+        },
+        "synth-bl/train-crowded": {
+          "before": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1352,
+            "detections": 5931,
+            "wrong_conf": 38,
+            "background_fp": 300,
+            "batch_background_fp": 144,
+            "batch_any_background": 144
+          },
+          "after": {
+            "images": 45,
+            "gt": 1763,
+            "matched": 1347,
+            "detections": 5878,
+            "wrong_conf": 37,
+            "background_fp": 271,
+            "batch_background_fp": 114,
+            "batch_any_background": 114
+          }
+        },
+        "synth-bl/train-spread": {
+          "before": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 895,
+            "detections": 2769,
+            "wrong_conf": 31,
+            "background_fp": 304,
+            "batch_background_fp": 102,
+            "batch_any_background": 102
+          },
+          "after": {
+            "images": 45,
+            "gt": 1005,
+            "matched": 890,
+            "detections": 2712,
+            "wrong_conf": 31,
+            "background_fp": 255,
+            "batch_background_fp": 53,
+            "batch_any_background": 53
+          }
+        },
+        "synth/train-crowded": {
+          "before": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2454,
+            "detections": 11128,
+            "wrong_conf": 41,
+            "background_fp": 615,
+            "batch_background_fp": 370,
+            "batch_any_background": 372
+          },
+          "after": {
+            "images": 90,
+            "gt": 3199,
+            "matched": 2451,
+            "detections": 11085,
+            "wrong_conf": 41,
+            "background_fp": 592,
+            "batch_background_fp": 352,
+            "batch_any_background": 354
+          }
+        },
+        "synth/train-spread": {
+          "before": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1741,
+            "detections": 4988,
+            "wrong_conf": 34,
+            "background_fp": 256,
+            "batch_background_fp": 146,
+            "batch_any_background": 146
+          },
+          "after": {
+            "images": 90,
+            "gt": 2046,
+            "matched": 1734,
+            "detections": 4958,
+            "wrong_conf": 34,
+            "background_fp": 240,
+            "batch_background_fp": 132,
+            "batch_any_background": 132
+          }
+        },
+        "wood": {
+          "before": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 354,
+            "wrong_conf": 0,
+            "background_fp": 8,
+            "batch_background_fp": 3,
+            "batch_any_background": 3
+          },
+          "after": {
+            "images": 7,
+            "gt": 119,
+            "matched": 100,
+            "detections": 353,
+            "wrong_conf": 0,
+            "background_fp": 7,
+            "batch_background_fp": 2,
+            "batch_any_background": 2
+          }
+        },
+        "synth": {
+          "before": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4195,
+            "detections": 16116,
+            "wrong_conf": 75,
+            "background_fp": 871,
+            "batch_background_fp": 516,
+            "batch_any_background": 518
+          },
+          "after": {
+            "images": 180,
+            "gt": 5245,
+            "matched": 4185,
+            "detections": 16043,
+            "wrong_conf": 75,
+            "background_fp": 832,
+            "batch_background_fp": 484,
+            "batch_any_background": 486
+          }
+        },
+        "synth-bl": {
+          "before": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2247,
+            "detections": 8700,
+            "wrong_conf": 69,
+            "background_fp": 604,
+            "batch_background_fp": 246,
+            "batch_any_background": 246
+          },
+          "after": {
+            "images": 90,
+            "gt": 2768,
+            "matched": 2237,
+            "detections": 8590,
+            "wrong_conf": 68,
+            "background_fp": 526,
+            "batch_background_fp": 167,
+            "batch_any_background": 167
+          }
+        },
+        "surfaces": {
+          "before": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1064,
+            "wrong_conf": 3,
+            "background_fp": 24,
+            "batch_background_fp": 11,
+            "batch_any_background": 12
+          },
+          "after": {
+            "images": 21,
+            "gt": 357,
+            "matched": 296,
+            "detections": 1061,
+            "wrong_conf": 3,
+            "background_fp": 21,
+            "batch_background_fp": 10,
+            "batch_any_background": 10
+          }
+        },
+        "dense-surfaces": {
+          "before": {
+            "images": 6,
+            "gt": 1509,
+            "matched": 847,
+            "detections": 1947,
+            "wrong_conf": 4,
+            "background_fp": 7,
+            "batch_background_fp": 2,
+            "batch_any_background": 2
+          },
+          "after": {
+            "images": 6,
+            "gt": 1509,
+            "matched": 841,
+            "detections": 1936,
+            "wrong_conf": 4,
+            "background_fp": 7,
+            "batch_background_fp": 0,
+            "batch_any_background": 0
+          }
+        }
+      },
+      "legacy_accept": true,
+      "complete_near_background_policy": true,
+      "hard_background_rejection": true
+    }
+  }
+}

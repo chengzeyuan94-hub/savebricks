@@ -1,0 +1,216 @@
+{
+  "shape_weights": "api/artifacts (default HTTP service; SAVEBRICK_SHAPE_WEIGHTS absent from serving process)",
+  "segmentation": "BrickSegmenter default, shared SAM proposals, prepare_upload maximum side 2048",
+  "embedding_cache": "Reuse SAM masks and hash-matched DINO crop embeddings. Ordinary prefilter arms recalculate whole-photo shape/colour after deletions; review-head recalculates after neural rejection; context-combined and review-only retain the full proposal context. Review flags go through the deployed public serializer.",
+  "legacy_validation": "All 270 scenes returned by eval.tune_pipeline_val.validation_images with catalog/classes-23.json, 2500, 8000, 1600, 0.28. 120 use the historical SAM segmentation cache, 150 require fresh SAM.",
+  "threshold_source": "Scene-disjoint development samples, separate from the 270 legacy scenes and 21 challenge foregrounds.",
+  "before_source_and_weights": {
+    "api/artifacts/artifact-metadata.json": "98a4692a9ebc8c69d5a32cfbf63cef2b12218bcafbf635e34e40c438c93ded27",
+    "api/artifacts/colour.pkl": "3dc36ea29f993ba82c5af295f756ffd932e490d0783c341b083d4acccd60c084",
+    "api/artifacts/config.json": "0c69dc203d2563ca773ed653e3954530b1a2f2312eb1a7958875219d1ff9bbf3",
+    "api/artifacts/head.pkl": "780c958bac49ea8d6702089ed74b5ce763d486367877b7380c55eee4395fb1b3",
+    "api/artifacts/prototypes.npz": "3aac1a07f1804ae8ecc922074465375d2a04a3b6660672eaa7b8e334522b4bfd",
+    "api/artifacts/training-metrics.json": "e1743c1d7925ed2668e2ad84bed736fcde4767e55fdb8e5a661be92a59e75d82",
+    "api/artifacts/training-summary.json": "4de64bd2e852fa61eae30bd1ae70c0d26d77fa470957c9aa877a6cd2faea97dc",
+    "api/colour.py": "c8812b4ed46cf6fa555cd006718a00e7dae6d4348b19370f3a15aa33c55cb2b6",
+    "api/segment.py": "2ad3544a4d209bea31a78ba2fea0a8340cf3a54a8a2eef04f5db066c620f02f0",
+    "api/server.py": "c94a9347a798951abb072770c3c8cca236ad0d0602ff494867839c57cdd730c2",
+    "api/shape.py": "e014d82b609678d1ec5fea05b8a8dc380c8e3503f7f24d02952df4d94383c80f"
+  },
+  "new_policy": {
+    "api/background-calibration.json": "1ffee98a29f85023980dff702496bdbbb1c71998181c675d9a711bfcba2e7d65",
+    "api/background.py": "98cc5362ec158e78364e87a034770a8fb6b6538c9898f7f0bac0224c4ca1eb2d",
+    "api/dense-surface-calibration.json": "d964631046854f10c0114272642abed5e22d54a58faba117b1ce06d680ede18f",
+    "api/dense_surface.py": "6b84455bb2b0e2be5b91c36e0135d5dc4ecb6b5189154990bc61589ab63936e9",
+    "api/detection_payload.py": "160a569ca9328fa987a982913fd2feace864d9607592b28c90f92affaffdd3e9",
+    "api/nonbrick.py": "312259ac5b2478340d14eba838911dd8caa69f552fcc99c56d234ea10dc28062",
+    "evidence/recog-background/nonbrick-head.json": "63cd64a1f020ea5b93249fff4115c8511f613c315cb038e3c00f41d19bb50e61"
+  },
+  "freshEmbeddingCheck": {
+    "policy": "dense-combined",
+    "scope": "Fresh DINO inference after filtering versus cached embeddings, one representative from each legacy stratum and challenge surface. All measured counters matched.",
+    "scenes": {
+      "wood_guard-04": {
+        "images": 1,
+        "gt": 25,
+        "detections": 46,
+        "matched": 24,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "carpet_guard-05": {
+        "images": 1,
+        "gt": 20,
+        "detections": 80,
+        "matched": 18,
+        "wrong_conf": 0,
+        "background_fp": 4,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "light-table_guard-03": {
+        "images": 1,
+        "gt": 22,
+        "detections": 65,
+        "matched": 15,
+        "wrong_conf": 0,
+        "background_fp": 2,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "synth-train-spread_000001": {
+        "images": 1,
+        "gt": 26,
+        "detections": 59,
+        "matched": 23,
+        "wrong_conf": 1,
+        "background_fp": 6,
+        "batch_background_fp": 2,
+        "batch_any_background": 2
+      },
+      "synth-train-crowded_000368": {
+        "images": 1,
+        "gt": 55,
+        "detections": 196,
+        "matched": 50,
+        "wrong_conf": 2,
+        "background_fp": 26,
+        "batch_background_fp": 16,
+        "batch_any_background": 16
+      },
+      "synth-bl-train-spread_000194": {
+        "images": 1,
+        "gt": 16,
+        "detections": 40,
+        "matched": 13,
+        "wrong_conf": 0,
+        "background_fp": 9,
+        "batch_background_fp": 3,
+        "batch_any_background": 3
+      },
+      "synth-bl-train-crowded_000218": {
+        "images": 1,
+        "gt": 31,
+        "detections": 80,
+        "matched": 29,
+        "wrong_conf": 1,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    }
+  },
+  "freshReviewHeadCheck": {
+    "policy": "review-head",
+    "scope": "one high-deletion scene per legacy density/domain and per material (7). Recomputed DINO on original RGB crops with the actual weights using a separate process, reran shape and colour on head survivors, applied risk at the public boundary. Eight counters per scene equal the cached evaluation.",
+    "scenes": {
+      "wood_guard-04": {
+        "images": 1,
+        "gt": 25,
+        "detections": 46,
+        "matched": 24,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "carpet_guard-05": {
+        "images": 1,
+        "gt": 20,
+        "detections": 80,
+        "matched": 18,
+        "wrong_conf": 0,
+        "background_fp": 4,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "light-table_guard-03": {
+        "images": 1,
+        "gt": 22,
+        "detections": 65,
+        "matched": 15,
+        "wrong_conf": 0,
+        "background_fp": 2,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "synth-train-spread_000361": {
+        "images": 1,
+        "gt": 5,
+        "detections": 30,
+        "matched": 3,
+        "wrong_conf": 0,
+        "background_fp": 11,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "synth-train-crowded_000469": {
+        "images": 1,
+        "gt": 26,
+        "detections": 90,
+        "matched": 21,
+        "wrong_conf": 3,
+        "background_fp": 6,
+        "batch_background_fp": 5,
+        "batch_any_background": 5
+      },
+      "synth-bl-train-spread_000285": {
+        "images": 1,
+        "gt": 11,
+        "detections": 34,
+        "matched": 11,
+        "wrong_conf": 1,
+        "background_fp": 3,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "synth-bl-train-crowded_000013": {
+        "images": 1,
+        "gt": 31,
+        "detections": 156,
+        "matched": 20,
+        "wrong_conf": 0,
+        "background_fp": 17,
+        "batch_background_fp": 4,
+        "batch_any_background": 4
+      }
+    }
+  },
+  "denseContextAudit": {
+    "scanned": {
+      "legacy": 270,
+      "surfaces": 21
+    },
+    "triggered": [
+      {
+        "scene": "synth-train-crowded_000317",
+        "partition": "legacy",
+        "medianShortSidePixels": 24.0,
+        "proposalsPerMegapixel": 250.49845377604166
+      }
+    ]
+  },
+  "shapeVotingRegression": {
+    "scene": "synth/train-crowded/000015",
+    "ordinaryGateDrops": [
+      "d3",
+      "d57",
+      "d68",
+      "d140"
+    ],
+    "affectedProposal": "d83",
+    "truth": "3008",
+    "before": {
+      "part": "other",
+      "uncertain": true,
+      "confidence": 0.0
+    },
+    "ordinaryGateAfter": {
+      "part": "3460",
+      "uncertain": false,
+      "confidence": 0.869
+    }
+  }
+}

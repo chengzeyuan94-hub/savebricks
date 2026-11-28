@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
+import pickle
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -84,6 +87,10 @@ class BrickSegmenter:
         dtype: torch.dtype | None = None,
         adaptive_dense: bool = True,
         tile_target: int = 0,
+        remove_shadows: bool = False,
+        merge_fragments: bool = False,
+        contour_config: dict[str, Any] | None = None,
+        _pipe: Any | None = None,
     ) -> None:
         if pipeline is None:
             raise RuntimeError("transformers pipeline is unavailable")
@@ -100,6 +107,9 @@ class BrickSegmenter:
         self.stability_score_thresh = stability_score_thresh
         self.dtype = dtype
         self.adaptive_dense = adaptive_dense
+        self.remove_shadows = bool(remove_shadows)
+        self.merge_fragments = bool(merge_fragments)
+        self.contour_config = dict(contour_config or {})
         # SAM resizes every tile to 1024 px. Optional: for uploads larger than ~1280 px the
         # grid grows until a tile (with overlap) is about `tile_target` px. Off by default
         # (0): at 2048 px a 2x2 tile is ~1250 px, i.e. SAM already sees 1.6x the detail of
@@ -107,19 +117,22 @@ class BrickSegmenter:
         # (PROGRESS.md, v2 decision M4-2).
         self.tile_target = tile_target
         self._fine_segmenter: BrickSegmenter | None = None
-        kwargs = {"dtype": dtype} if dtype is not None else {}
-        self.pipe = pipeline("mask-generation", model=model_id, device=device, **kwargs)
-        if dtype == torch.float16:
-            # transformers' SAM2 postprocessor casts boxes to fp32 but not scores;
-            # torchvision NMS requires both to share one dtype.
-            original_post_process = self.pipe.image_processor.post_process_for_mask_generation
+        if _pipe is not None:
+            self.pipe = _pipe
+        else:
+            kwargs = {"dtype": dtype} if dtype is not None else {}
+            self.pipe = pipeline("mask-generation", model=model_id, device=device, **kwargs)
+            if dtype == torch.float16:
+                # transformers' SAM2 postprocessor casts boxes to fp32 but not scores;
+                # torchvision NMS requires both to share one dtype.
+                original_post_process = self.pipe.image_processor.post_process_for_mask_generation
 
-            def post_process_with_float_scores(all_masks, all_scores, all_boxes, crops_nms_thresh):
-                if isinstance(all_scores, torch.Tensor) and all_scores.dtype != torch.float32:
-                    all_scores = all_scores.float()
-                return original_post_process(all_masks, all_scores, all_boxes, crops_nms_thresh)
+                def post_process_with_float_scores(all_masks, all_scores, all_boxes, crops_nms_thresh):
+                    if isinstance(all_scores, torch.Tensor) and all_scores.dtype != torch.float32:
+                        all_scores = all_scores.float()
+                    return original_post_process(all_masks, all_scores, all_boxes, crops_nms_thresh)
 
-            self.pipe.image_processor.post_process_for_mask_generation = post_process_with_float_scores
+                self.pipe.image_processor.post_process_for_mask_generation = post_process_with_float_scores
 
     def grid_for(self, width: int, height: int) -> tuple[int, int]:
         cols, rows = self.grid_cols, self.grid_rows
@@ -147,6 +160,29 @@ class BrickSegmenter:
     def raw_masks(self, image: Image.Image) -> list[MaskItem]:
         arr = np.asarray(image.convert("RGB"))
         h, w = arr.shape[:2]
+        cache_dir = os.environ.get("RAW_MASK_CACHE")
+        cache_path: Path | None = None
+        if cache_dir:
+            settings = (
+                self.model_id,
+                self.points_per_crop,
+                self.grid_for(w, h),
+                self.overlap,
+                self.pred_iou_thresh,
+                self.stability_score_thresh,
+            )
+            key = hashlib.sha1(arr.tobytes() + repr(settings).encode()).hexdigest()
+            cache_path = Path(cache_dir) / f"{key}.pkl"
+            if cache_path.exists():
+                packed = pickle.loads(cache_path.read_bytes())
+                restored: list[MaskItem] = []
+                for tile_shape, origin, score, bbox_local, area, bits in packed:
+                    bx, by, bw, bh = bbox_local
+                    full_tile = np.zeros(tile_shape, dtype=bool)
+                    sub = np.unpackbits(bits, count=bw * bh).reshape((bh, bw)).astype(bool)
+                    full_tile[by : by + bh, bx : bx + bw] = sub
+                    restored.append(MaskItem(full_tile, origin, float(score), int(area), bbox_local))
+                return restored
         items: list[MaskItem] = []
         for x0, y0, x1, y1 in self.tiles(w, h):
             crop = image.crop((x0, y0, x1, y1))
@@ -174,6 +210,16 @@ class BrickSegmenter:
                     m = cv2.resize(m.astype(np.uint8), (x1 - x0, y1 - y0), interpolation=cv2.INTER_NEAREST).astype(bool)
                 if m.any():
                     items.append(MaskItem(m, (x0, y0), float(score)))
+        if cache_path is not None:
+            packed = []
+            for it in items:
+                bx, by, bw, bh = it.bbox_local
+                sub = it.mask[by : by + bh, bx : bx + bw]
+                packed.append((it.mask.shape, it.origin, it.score, it.bbox_local, it.area, np.packbits(sub)))
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp_path = cache_path.with_suffix(f".{os.getpid()}.tmp")
+            tmp_path.write_bytes(pickle.dumps(packed))
+            tmp_path.replace(cache_path)
         return items
 
     @staticmethod
@@ -326,6 +372,12 @@ class BrickSegmenter:
             )
         kept: list[MaskItem] = []
         infos: list[dict[str, Any]] = []
+        if self.merge_fragments:
+            max_area_frac = float(self.contour_config.get("max_area_frac", 0.065))
+            max_dim_frac = float(self.contour_config.get("max_dim_frac", 0.48))
+        else:
+            max_area_frac = 0.012
+            max_dim_frac = 0.24
         for item in items:
             # Cheap geometric rejects first; contour/colour feature extraction is
             # measurable across hundreds of SAM proposals.
@@ -334,9 +386,9 @@ class BrickSegmenter:
             reject = None
             if area < 70 * area_scale:
                 reject = "tiny"
-            elif area > img_area * 0.012:
+            elif area > img_area * max_area_frac:
                 reject = "huge"
-            elif max(bw0, bh0) > max(h, w) * 0.24:
+            elif max(bw0, bh0) > max(h, w) * max_dim_frac:
                 reject = "long_dimension"
             if reject is not None:
                 feat = {"area": area, "width": float(bw0), "height": float(bh0)}
@@ -356,6 +408,8 @@ class BrickSegmenter:
                 reject = "sparse"
             elif area > img_area * 0.006 and feat.get("std_rgb", 0) > 58:
                 reject = "mixed_colours"
+            elif self.merge_fragments and area > img_area * 0.012 and feat.get("solidity", 0) < float(self.contour_config.get("large_min_solidity", 0.58)):
+                reject = "large_irregular"
             if reject is None and bg_spread < 28:
                 dist = float(np.linalg.norm(np.asarray(feat.get("mean_rgb", [0, 0, 0]), dtype=float) - bg))
                 if dist < 10.5 and area > 120 * area_scale:
@@ -458,10 +512,43 @@ class BrickSegmenter:
                     "sort": (cy, cx),
                 }
             )
+        clean_stats: dict[str, Any] = {}
+        scale = pixel_scale(*arr.shape[:2])
+        if self.remove_shadows:
+            from api.contour_clean import trim_attached_shadows
+            detections, sh_stats = trim_attached_shadows(arr, detections, scale=scale, config=self.contour_config)
+            clean_stats["shadow"] = sh_stats
+        if self.merge_fragments:
+            from api.contour_clean import filter_background_clutter, merge_same_brick_fragments
+            if bool(self.contour_config.get("filter_bg_clutter", True)):
+                detections, bg_dropped = filter_background_clutter(arr, detections, scale=scale, config=self.contour_config)
+                clean_stats["bg_clutter_dropped"] = bg_dropped
+            detections, mg_stats = merge_same_brick_fragments(arr, detections, scale=scale, config=self.contour_config)
+            clean_stats["merge"] = mg_stats
+        if self.remove_shadows or self.merge_fragments:
+            for det in detections:
+                bx, by, bw, bh = det["bbox"]
+                det["sort"] = (by + bh / 2, bx + bw / 2)
+            union = np.zeros(arr.shape[:2], dtype=bool)
+            coverage = np.zeros(arr.shape[:2], dtype=np.uint16)
+            for det in detections:
+                m = det["mask"]
+                coverage[m] += 1
+                union |= m
         detections.sort(key=lambda d: d["sort"])
         for idx, det in enumerate(detections, 1):
             det["id"] = f"d{idx}"
             det.pop("sort", None)
+            det["studs"] = []
+        try:
+            from api.measure import extract_stud_candidates
+            studs = extract_stud_candidates(raw, detections, arr.shape[:2])
+            for st in studs:
+                pidx = int(st.get("parent_idx", -1))
+                if 0 <= pidx < len(detections):
+                    detections[pidx]["studs"].append(st)
+        except Exception:
+            pass
         gray = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY)
         dark_fraction = float((gray < 35).mean())
         union_share = float(union.mean())
@@ -492,6 +579,10 @@ class BrickSegmenter:
                     stability_score_thresh=self.stability_score_thresh,
                     dtype=self.dtype,
                     adaptive_dense=False,
+                    remove_shadows=self.remove_shadows,
+                    merge_fragments=self.merge_fragments,
+                    contour_config=self.contour_config,
+                    _pipe=self.pipe,
                 )
             fine_result = self._fine_segmenter.segment(image)
             fine_result.elapsed_s += elapsed
@@ -516,6 +607,9 @@ class BrickSegmenter:
                 "pred_iou_thresh": self.pred_iou_thresh,
                 "stability_score_thresh": self.stability_score_thresh,
                 "dtype": str(self.dtype),
+                "remove_shadows": self.remove_shadows,
+                "merge_fragments": self.merge_fragments,
+                "clean_stats": clean_stats,
                 "union_share": union_share,
                 "density_per_megapixel": density,
                 "adaptive_density_trigger": density_trigger,

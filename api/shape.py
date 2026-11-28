@@ -284,6 +284,13 @@ class ShapePrediction:
     oversized: bool = False
     odd_shape: bool = False
     stud_reject: bool = False
+    measurement_ll: float = 0.0
+    measurement_pose: str = ""
+    measurement_long_err: float = 0.0
+    measurement_short_err: float = 0.0
+    measurement_agrees: bool = True
+    measurement_used: bool = False
+    top_down_ambiguous: bool = False
 
 
 class ShapeClassifier:
@@ -312,6 +319,11 @@ class ShapeClassifier:
         self.kind = self.config.get("classifier", "prototype")
         self.thresholds = dict(self.config.get("thresholds", {}))
         self.size_config = dict(self.config.get("size_voting", {"enabled": False}))
+        self.scale_config = dict(self.config.get("scale_estimator", {"enabled": False}))
+        self.rerank_config = dict(self.config.get("measurement_rerank", {"enabled": False}))
+        self.top_down_config = dict(self.config.get("top_down_ambiguity", {"enabled": False}))
+        self.agreement_config = dict(self.config.get("agreement_confident", {"enabled": False}))
+        self.segmentation_config = dict(self.config.get("segmentation", {}))
         self.geometry_config = {
             "enabled": True,
             "aspect_tolerance": 0.32,
@@ -356,6 +368,13 @@ class ShapeClassifier:
         if self.kind == "head" and head_path.exists():
             with head_path.open("rb") as f:
                 self.head = pickle.load(f)
+        self.head_meas: Pipeline | None = None
+        self.meas_mean = np.array(self.config.get("meas_mean", [0.0] * 12), dtype=np.float32)
+        self.meas_scale = np.array(self.config.get("meas_scale", [1.0] * 12), dtype=np.float32)
+        head_meas_path = self.weights / "head_meas.pkl"
+        if head_meas_path.exists():
+            with head_meas_path.open("rb") as f:
+                self.head_meas = pickle.load(f)
 
     def embed_crops(self, crops: list[np.ndarray]) -> np.ndarray:
         return self.embedder.embed(crops, batch_size=int(self.config.get("batch_size", 32)))
@@ -396,6 +415,16 @@ class ShapeClassifier:
         gn = (geoms - self.geom_mean) / np.maximum(self.geom_scale, 1e-6)
         x = np.concatenate([embeddings, gn], axis=1).astype(np.float32)
         return self.head.predict_proba(x).astype(np.float32)
+
+    def _head_meas_probs(self, embeddings: np.ndarray, geoms: np.ndarray, meas_vecs: np.ndarray) -> tuple[np.ndarray, list[str]]:
+        if self.head_meas is None:
+            raise RuntimeError("head_meas weights missing")
+        gn = (geoms - self.geom_mean) / np.maximum(self.geom_scale, 1e-6)
+        mn = (meas_vecs - self.meas_mean) / np.maximum(self.meas_scale, 1e-6)
+        x = np.concatenate([embeddings, gn, mn], axis=1).astype(np.float32)
+        probs = self.head_meas.predict_proba(x).astype(np.float32)
+        labels = [str(c) for c in self.head_meas.classes_]
+        return probs, labels
 
     def predict_arrays(self, embeddings: np.ndarray, geoms: np.ndarray) -> tuple[np.ndarray, list[str]]:
         if self.kind == "head":
@@ -678,6 +707,9 @@ class ShapeClassifier:
         margin_uncertain = float(self.thresholds.get("uncertain_margin_below", 0.12))
         scale_uncertain = float(self.thresholds.get("uncertain_scale_disagreement", 0.42))
         ambiguity_confident = float(self.thresholds.get("ambiguity_confident_prob", 0.82))
+        prob_uncertain_agree = self.thresholds.get("uncertain_prob_below_agree")
+        prob_uncertain_small = self.thresholds.get("uncertain_prob_below_small")
+        small_max_cells = int(self.thresholds.get("small_part_max_cells", 2))
         for pred in preds:
             catalog_entries = [(pid, p) for pid, p in pred.probs.items() if pid in self.parts]
             if catalog_entries:
@@ -718,14 +750,26 @@ class ShapeClassifier:
                 pred.ambiguous = len([p for p, s in group_scores.items() if s > 0.03]) > 1
             scale_bad = pred.scale_disagreement > scale_uncertain
             ambiguous_uncertain = pred.ambiguous and pred.top_prob < ambiguity_confident
+            meas_bad = bool(self.agreement_config.get("enabled", False) and not pred.measurement_agrees)
+            td_ambig = bool(pred.top_down_ambiguous)
+            measured_ok = bool(pred.measurement_used and pred.measurement_agrees and pred.geometry_confident)
+            prob_floor = (
+                min(prob_uncertain, float(prob_uncertain_agree))
+                if (prob_uncertain_agree is not None and measured_ok)
+                else prob_uncertain
+            )
+            if prob_uncertain_small is not None and len(self.parts.get(pred.part, {}).get("cells", []) or [0, 0, 0]) <= small_max_cells:
+                prob_floor = max(prob_floor, float(prob_uncertain_small))
             pred.uncertain = bool(
                 rejected is False
                 and (
-                    pred.top_prob < prob_uncertain
+                    pred.top_prob < prob_floor
                     or pred.margin < margin_uncertain
                     or scale_bad
                     or ambiguous_uncertain
                     or not pred.geometry_confident
+                    or meas_bad
+                    or td_ambig
                 )
             )
             if rejected:
@@ -737,7 +781,228 @@ class ShapeClassifier:
                 confidence *= 0.82
             if ambiguous_uncertain:
                 confidence *= 0.86
+            if meas_bad:
+                confidence *= 0.80
+            if td_ambig:
+                confidence *= 0.82
             pred.confidence = round(float(max(0.0, min(1.0, confidence))), 3)
+
+    def apply_measurement_stage(
+        self,
+        arr: np.ndarray,
+        valid_dets: list[dict[str, Any]],
+        preds: list[ShapePrediction],
+        rects: list[dict[str, float]],
+        geoms: list[dict[str, float]],
+        ring_infos: list[dict[str, float | bool]],
+        embeddings: np.ndarray | None = None,
+    ) -> dict[str, Any]:
+        """Run multi-clue perspective scale estimation, physical measurement rerank, and top-down ambiguity."""
+        from api.measure import (
+            estimate_photo_scale,
+            is_top_down_brick_plate_ambiguous,
+            measure_detection,
+            measurement_feature_vector,
+            score_candidate_measurement,
+        )
+
+        stud_list: list[dict[str, Any]] = []
+        for v_idx, det in enumerate(valid_dets):
+            for st in det.get("studs") or []:
+                s_copy = dict(st)
+                s_copy["parent_idx"] = v_idx
+                stud_list.append(s_copy)
+
+        photo_scale = estimate_photo_scale(
+            arr.shape[:2],
+            valid_dets,
+            rects,
+            preds,
+            self.parts,
+            stud_candidates=stud_list,
+            ring_infos=ring_infos,
+            config=self.scale_config,
+        )
+        if not photo_scale.reliable:
+            return {
+                "reliable": False,
+                "s0": float(photo_scale.s0),
+                "rel_mad": float(photo_scale.rel_mad),
+                "n_inliers": int(photo_scale.n_inliers),
+                "perspective_used": False,
+                "reranked": 0,
+                "top_down_ambiguous": 0,
+            }
+
+        measurements = []
+        for v_idx, (det, rect) in enumerate(zip(valid_dets, rects)):
+            det_studs = [dict(st, parent_idx=v_idx) for st in (det.get("studs") or [])]
+            meas = measure_detection(arr, det["mask"].astype(bool), rect, photo_scale, det_studs=det_studs)
+            measurements.append(meas)
+
+        rerank_enabled = bool(self.rerank_config.get("enabled", False))
+        mode = str(self.rerank_config.get("mode", "rule"))
+        changed = 0
+        td_count = 0
+
+        if rerank_enabled and mode == "head" and self.head_meas is not None and embeddings is not None and len(preds):
+            g_arr = np.stack([geom_vector(g) for g in geoms], axis=0)
+            # Option B was trained on GT masks without SAM stud masks; keep that feature at its training value.
+            m_arr = np.stack([measurement_feature_vector(m, include_sam_studs=False) for m in measurements], axis=0)
+            new_probs_arr, new_labels = self._head_meas_probs(embeddings, g_arr, m_arr)
+            new_preds = self.probs_to_predictions(new_probs_arr, new_labels)
+            for pred, npred in zip(preds, new_preds):
+                if npred.part != pred.part:
+                    changed += 1
+                pred.part = npred.part
+                pred.probs = npred.probs
+                pred.candidates = npred.candidates
+                pred.other_prob = npred.other_prob
+                pred.top_prob = npred.top_prob
+                pred.margin = npred.margin
+
+        # Optional rule-based measurement rerank (Option A, or hybrid if mode=="head" with rule_weight>0)
+        rule_weight = float(
+            self.rerank_config.get("weight", 0.45)
+            if (rerank_enabled and mode == "rule")
+            else self.rerank_config.get("rule_weight", 0.0)
+        )
+        other_ll_base = float(self.rerank_config.get("other_ll_base", -1.4))
+        renorm = bool(self.rerank_config.get("renormalize", True))
+        min_score = float(self.geometry_config.get("min_score", 0.50))
+        oversize_long = float(self.geometry_config.get("oversize_long_studs", 8.9))
+        oversize_short = float(self.geometry_config.get("oversize_short_studs", 4.8))
+        oversize_area = float(self.geometry_config.get("oversize_area_studs", 28.8))
+        odd_fill_below = float(self.geometry_config.get("odd_fill_below", 0.48))
+        stud_aspect_below = float(self.geometry_config.get("stud_aspect_below", 1.80))
+        stud_fill_above = float(self.geometry_config.get("stud_fill_above", 0.55))
+        stud_min_d = float(self.geometry_config.get("stud_min_diameter_studs", 0.20))
+        stud_max_d = float(self.geometry_config.get("stud_max_diameter_studs", 1.40))
+        stud_ring_same = float(self.geometry_config.get("stud_ring_same_frac_above", 0.35))
+        stud_b_delta = float(self.geometry_config.get("stud_boundary_delta_below", 45.0))
+        rectangular = {"brick", "plate", "tile"}
+        explanatory = {"round", "slope", "arch", "wheel", "cone", "dish"}
+
+        for pred, meas, rect, crop_geom, ring in zip(preds, measurements, rects, geoms, ring_infos):
+            old_part = pred.part
+            ll_map: dict[str, tuple[float, str, float, float, bool]] = {}
+            for pid in pred.probs:
+                if pid in self.parts:
+                    ll_map[pid] = score_candidate_measurement(self.parts[pid], meas, self.rerank_config)
+
+            oversized = bool(
+                meas.long_studs > oversize_long
+                or meas.short_studs > oversize_short
+                or meas.area_studs > oversize_area
+            )
+            stud_like = bool(
+                (ring.get("ring_same_colour") or ring.get("inside_same_colour_parent"))
+                and float(rect.get("aspect", 9.0)) <= stud_aspect_below
+                and float(rect.get("rect_fill", 0.0)) >= stud_fill_above
+                and stud_min_d <= meas.long_studs <= stud_max_d
+                and (
+                    float(ring.get("ring_same_frac", 0.0)) >= stud_ring_same
+                    or float(ring.get("ring_median_delta", 999.0)) <= stud_b_delta
+                )
+            )
+
+            if rerank_enabled and rule_weight > 0.0:
+                log_scores: dict[str, float] = {}
+                for pid, prob in pred.probs.items():
+                    lp = math.log(max(float(prob), 1e-6))
+                    if pid in ll_map:
+                        ll = ll_map[pid][0]
+                        if oversized or stud_like:
+                            ll -= 8.0
+                        log_scores[pid] = lp + rule_weight * ll
+                    else:
+                        log_scores[pid] = lp + rule_weight * other_ll_base
+                if renorm:
+                    m_lp = max(log_scores.values())
+                    exps = {pid: math.exp(val - m_lp) for pid, val in log_scores.items()}
+                    denom = max(sum(exps.values()), 1e-12)
+                    new_probs = {pid: val / denom for pid, val in exps.items()}
+                else:
+                    new_probs = {pid: float(pred.probs[pid]) * math.exp(rule_weight * (ll_map[pid][0] if pid in ll_map else other_ll_base)) for pid in pred.probs}
+                order = sorted(new_probs, key=lambda pid: new_probs[pid], reverse=True)
+                pred.probs = new_probs
+                pred.other_prob = float(new_probs.get(OTHER, pred.other_prob))
+                pred.candidates = [
+                    {"part": pid, "score": round(float(new_probs[pid]), 4)}
+                    for pid in order if pid != OTHER
+                ][:5]
+                best_cat = next((pid for pid in order if pid in self.parts), None)
+                if best_cat is not None:
+                    pred.part = best_cat
+                chosen_prob = float(new_probs.get(pred.part, 0.0))
+                runner_up = max((float(new_probs.get(pid, 0.0)) for pid in order if pid != pred.part), default=0.0)
+                pred.top_prob = chosen_prob
+                pred.margin = chosen_prob - runner_up
+                if pred.part != old_part:
+                    changed += 1
+
+            meas_part = pred.part if pred.part in ll_map else max(ll_map, key=lambda pid: float(pred.probs.get(pid, 0.0)), default=None)
+            if meas_part is not None:
+                ll, pose, lerr, serr, agrees = ll_map[meas_part]
+                pred.measurement_ll = float(ll)
+                pred.measurement_pose = pose
+                pred.measurement_long_err = float(lerr)
+                pred.measurement_short_err = float(serr)
+                pred.measurement_agrees = bool(agrees)
+                pred.measurement_used = bool(meas.local_scale > 1e-6 and meas.long_studs > 0.0)
+                pred.geometry_pose = pose
+                pred.geometry_long_error = float(lerr)
+                pred.geometry_score = float(math.exp(max(-8.0, 0.35 * ll)))
+                pred.scale_disagreement = float(max(lerr, serr) / max(1.0, float(max(int(self.parts[meas_part]["w"]), int(self.parts[meas_part]["d"])))))
+            else:
+                pred.measurement_agrees = False
+                pred.geometry_score = 0.0
+
+            kind = self.parts.get(pred.part, {}).get("kind", "")
+            odd_geometry = bool(
+                kind in rectangular
+                and (
+                    float(rect.get("rect_fill", 0.0)) < odd_fill_below
+                    or float(crop_geom.get("solidity", 1.0)) < 0.55
+                )
+            )
+            if kind in explanatory:
+                odd_geometry = False
+            pred.oversized = oversized
+            pred.stud_reject = stud_like
+            pred.odd_shape = odd_geometry
+            pred.geometry_confident = bool(
+                pred.part in self.parts
+                and pred.geometry_score >= min_score
+                and not oversized
+                and not odd_geometry
+                and not stud_like
+            )
+
+            if bool(self.top_down_config.get("enabled", False)) and pred.part in self.ambiguity:
+                amb_ids = self.ambiguity[pred.part]
+                brick_id = next((pid for pid in amb_ids if self.parts.get(pid, {}).get("kind") == "brick"), None)
+                plate_id = next((pid for pid in amb_ids if self.parts.get(pid, {}).get("kind") == "plate"), None)
+                if brick_id and plate_id:
+                    bp = float(pred.probs.get(brick_id, 0.0))
+                    pp = float(pred.probs.get(plate_id, 0.0))
+                    if is_top_down_brick_plate_ambiguous(meas, self.parts[pred.part], pred.measurement_pose, bp, pp, self.top_down_config):
+                        pred.top_down_ambiguous = True
+                        pred.ambiguous = True
+                        td_count += 1
+
+        return {
+            "reliable": True,
+            "s0": float(photo_scale.s0),
+            "ax": float(photo_scale.ax),
+            "ay": float(photo_scale.ay),
+            "rel_mad": float(photo_scale.rel_mad),
+            "n_inliers": int(photo_scale.n_inliers),
+            "n_sources": dict(photo_scale.n_sources),
+            "perspective_used": bool(photo_scale.perspective_used),
+            "reranked": changed,
+            "top_down_ambiguous": td_count,
+        }
 
     def classify_detections(self, image: Image.Image, detections: list[dict[str, Any]]) -> dict[str, Any]:
         crops: list[np.ndarray] = []
@@ -763,19 +1028,49 @@ class ShapeClassifier:
             ring_infos.append(ring_info)
             valid_indices.append(i)
         start = time.perf_counter()
-        preds = self.predict_crops(crops, geoms) if crops else []
+        embeddings: np.ndarray | None = None
+        if crops:
+            embeddings = self.embed_crops(crops)
+            g_arr = np.stack([geom_vector(g) for g in geoms], axis=0)
+            probs, labels = self.predict_arrays(embeddings, g_arr)
+            preds = self.probs_to_predictions(probs, labels)
+        else:
+            preds = []
         embedding_s = time.perf_counter() - start
         areas = [float(detections[i].get("area", np.sum(detections[i].get("mask", [])))) for i in valid_indices]
-        scale_info = self.apply_size_voting(preds, areas, ring_infos)
-        geometry_info = self.apply_geometric_consistency(
-            preds,
-            rects,
-            geoms,
-            ring_infos,
-            float(scale_info.get("scale", 0.0)),
-        )
+        valid_dets = [detections[i] for i in valid_indices]
+        measurement_info: dict[str, Any] | None = None
+        if bool(self.scale_config.get("enabled", False)):
+            measurement_info = self.apply_measurement_stage(
+                arr, valid_dets, preds, rects, geoms, ring_infos, embeddings=embeddings
+            )
+        if measurement_info is not None and measurement_info.get("reliable"):
+            if not bool(self.rerank_config.get("enabled", False)):
+                # scale_estimator-only ablation: feed improved scale into existing geometry/size checks
+                est_s = float(measurement_info.get("s0", 0.0))
+                scale_info = {"scale": est_s, "votes": int(measurement_info.get("n_inliers", 0)), "changed": 0}
+                geometry_info = self.apply_geometric_consistency(preds, rects, geoms, ring_infos, est_s)
+            else:
+                scale_info = {
+                    "scale": float(measurement_info.get("s0", 0.0)),
+                    "votes": int(measurement_info.get("n_inliers", 0)),
+                    "changed": int(measurement_info.get("reranked", 0)),
+                }
+                geometry_info = measurement_info
+        else:
+            scale_info = self.apply_size_voting(preds, areas, ring_infos)
+            geometry_info = self.apply_geometric_consistency(
+                preds,
+                rects,
+                geoms,
+                ring_infos,
+                float(scale_info.get("scale", 0.0)),
+            )
         self.finalize_predictions(preds)
         for idx, pred in zip(valid_indices, preds):
             det = detections[idx]
             det["shape"] = pred
-        return {"count": len(preds), "embedding_s": embedding_s, "scale": scale_info, "geometry": geometry_info}
+        out = {"count": len(preds), "embedding_s": embedding_s, "scale": scale_info, "geometry": geometry_info}
+        if measurement_info is not None:
+            out["measurement"] = measurement_info
+        return out

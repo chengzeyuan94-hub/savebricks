@@ -1,0 +1,589 @@
+{
+  "mode": "context-combined",
+  "results": {
+    "carpet": {
+      "before": {
+        "images": 7,
+        "gt": 119,
+        "detections": 355,
+        "matched": 99,
+        "wrong_conf": 2,
+        "background_fp": 5,
+        "batch_background_fp": 1,
+        "batch_any_background": 1,
+        "det_recall": 0.8319327731092437,
+        "background_fp_per_image": 0.7142857142857143
+      },
+      "after": {
+        "images": 7,
+        "gt": 119,
+        "detections": 355,
+        "matched": 99,
+        "wrong_conf": 2,
+        "background_fp": 5,
+        "batch_background_fp": 1,
+        "batch_any_background": 1,
+        "det_recall": 0.8319327731092437,
+        "background_fp_per_image": 0.7142857142857143
+      }
+    },
+    "light-table": {
+      "before": {
+        "images": 7,
+        "gt": 119,
+        "detections": 355,
+        "matched": 97,
+        "wrong_conf": 1,
+        "background_fp": 11,
+        "batch_background_fp": 7,
+        "batch_any_background": 8,
+        "det_recall": 0.8151260504201681,
+        "background_fp_per_image": 1.5714285714285714
+      },
+      "after": {
+        "images": 7,
+        "gt": 119,
+        "detections": 353,
+        "matched": 97,
+        "wrong_conf": 1,
+        "background_fp": 9,
+        "batch_background_fp": 7,
+        "batch_any_background": 7,
+        "det_recall": 0.8151260504201681,
+        "background_fp_per_image": 1.2857142857142858
+      }
+    },
+    "wood": {
+      "before": {
+        "images": 7,
+        "gt": 119,
+        "detections": 354,
+        "matched": 100,
+        "wrong_conf": 0,
+        "background_fp": 8,
+        "batch_background_fp": 3,
+        "batch_any_background": 3,
+        "det_recall": 0.8403361344537815,
+        "background_fp_per_image": 1.1428571428571428
+      },
+      "after": {
+        "images": 7,
+        "gt": 119,
+        "detections": 353,
+        "matched": 100,
+        "wrong_conf": 0,
+        "background_fp": 7,
+        "batch_background_fp": 2,
+        "batch_any_background": 2,
+        "det_recall": 0.8403361344537815,
+        "background_fp_per_image": 1.0
+      }
+    }
+  },
+  "scenes": [
+    {
+      "group": "carpet",
+      "image": "empty",
+      "before": {
+        "images": 1,
+        "gt": 0,
+        "detections": 0,
+        "matched": 0,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 0,
+        "detections": 0,
+        "matched": 0,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "carpet",
+      "image": "guard-00",
+      "before": {
+        "images": 1,
+        "gt": 16,
+        "detections": 50,
+        "matched": 14,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 16,
+        "detections": 50,
+        "matched": 14,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "carpet",
+      "image": "guard-01",
+      "before": {
+        "images": 1,
+        "gt": 14,
+        "detections": 72,
+        "matched": 7,
+        "wrong_conf": 2,
+        "background_fp": 1,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "after": {
+        "images": 1,
+        "gt": 14,
+        "detections": 72,
+        "matched": 7,
+        "wrong_conf": 2,
+        "background_fp": 1,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      }
+    },
+    {
+      "group": "carpet",
+      "image": "guard-02",
+      "before": {
+        "images": 1,
+        "gt": 22,
+        "detections": 43,
+        "matched": 22,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 22,
+        "detections": 43,
+        "matched": 22,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "carpet",
+      "image": "guard-03",
+      "before": {
+        "images": 1,
+        "gt": 22,
+        "detections": 63,
+        "matched": 15,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 22,
+        "detections": 63,
+        "matched": 15,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "carpet",
+      "image": "guard-04",
+      "before": {
+        "images": 1,
+        "gt": 25,
+        "detections": 47,
+        "matched": 23,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 25,
+        "detections": 47,
+        "matched": 23,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "carpet",
+      "image": "guard-05",
+      "before": {
+        "images": 1,
+        "gt": 20,
+        "detections": 80,
+        "matched": 18,
+        "wrong_conf": 0,
+        "background_fp": 4,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 20,
+        "detections": 80,
+        "matched": 18,
+        "wrong_conf": 0,
+        "background_fp": 4,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "light-table",
+      "image": "empty",
+      "before": {
+        "images": 1,
+        "gt": 0,
+        "detections": 2,
+        "matched": 0,
+        "wrong_conf": 0,
+        "background_fp": 2,
+        "batch_background_fp": 1,
+        "batch_any_background": 2
+      },
+      "after": {
+        "images": 1,
+        "gt": 0,
+        "detections": 1,
+        "matched": 0,
+        "wrong_conf": 0,
+        "background_fp": 1,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      }
+    },
+    {
+      "group": "light-table",
+      "image": "guard-00",
+      "before": {
+        "images": 1,
+        "gt": 16,
+        "detections": 50,
+        "matched": 14,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 16,
+        "detections": 50,
+        "matched": 14,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "light-table",
+      "image": "guard-01",
+      "before": {
+        "images": 1,
+        "gt": 14,
+        "detections": 68,
+        "matched": 7,
+        "wrong_conf": 1,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 14,
+        "detections": 68,
+        "matched": 7,
+        "wrong_conf": 1,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "light-table",
+      "image": "guard-02",
+      "before": {
+        "images": 1,
+        "gt": 22,
+        "detections": 43,
+        "matched": 21,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 22,
+        "detections": 43,
+        "matched": 21,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "light-table",
+      "image": "guard-03",
+      "before": {
+        "images": 1,
+        "gt": 22,
+        "detections": 66,
+        "matched": 15,
+        "wrong_conf": 0,
+        "background_fp": 3,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "after": {
+        "images": 1,
+        "gt": 22,
+        "detections": 65,
+        "matched": 15,
+        "wrong_conf": 0,
+        "background_fp": 2,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      }
+    },
+    {
+      "group": "light-table",
+      "image": "guard-04",
+      "before": {
+        "images": 1,
+        "gt": 25,
+        "detections": 47,
+        "matched": 22,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 25,
+        "detections": 47,
+        "matched": 22,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "light-table",
+      "image": "guard-05",
+      "before": {
+        "images": 1,
+        "gt": 20,
+        "detections": 79,
+        "matched": 18,
+        "wrong_conf": 0,
+        "background_fp": 6,
+        "batch_background_fp": 5,
+        "batch_any_background": 5
+      },
+      "after": {
+        "images": 1,
+        "gt": 20,
+        "detections": 79,
+        "matched": 18,
+        "wrong_conf": 0,
+        "background_fp": 6,
+        "batch_background_fp": 5,
+        "batch_any_background": 5
+      }
+    },
+    {
+      "group": "wood",
+      "image": "empty",
+      "before": {
+        "images": 1,
+        "gt": 0,
+        "detections": 0,
+        "matched": 0,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 0,
+        "detections": 0,
+        "matched": 0,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "wood",
+      "image": "guard-00",
+      "before": {
+        "images": 1,
+        "gt": 16,
+        "detections": 50,
+        "matched": 14,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 16,
+        "detections": 50,
+        "matched": 14,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "wood",
+      "image": "guard-01",
+      "before": {
+        "images": 1,
+        "gt": 14,
+        "detections": 69,
+        "matched": 7,
+        "wrong_conf": 0,
+        "background_fp": 1,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 14,
+        "detections": 69,
+        "matched": 7,
+        "wrong_conf": 0,
+        "background_fp": 1,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "wood",
+      "image": "guard-02",
+      "before": {
+        "images": 1,
+        "gt": 22,
+        "detections": 43,
+        "matched": 21,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 22,
+        "detections": 43,
+        "matched": 21,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "wood",
+      "image": "guard-03",
+      "before": {
+        "images": 1,
+        "gt": 22,
+        "detections": 66,
+        "matched": 16,
+        "wrong_conf": 0,
+        "background_fp": 2,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "after": {
+        "images": 1,
+        "gt": 22,
+        "detections": 66,
+        "matched": 16,
+        "wrong_conf": 0,
+        "background_fp": 2,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      }
+    },
+    {
+      "group": "wood",
+      "image": "guard-04",
+      "before": {
+        "images": 1,
+        "gt": 25,
+        "detections": 47,
+        "matched": 24,
+        "wrong_conf": 0,
+        "background_fp": 1,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 25,
+        "detections": 46,
+        "matched": 24,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "wood",
+      "image": "guard-05",
+      "before": {
+        "images": 1,
+        "gt": 20,
+        "detections": 79,
+        "matched": 18,
+        "wrong_conf": 0,
+        "background_fp": 4,
+        "batch_background_fp": 2,
+        "batch_any_background": 2
+      },
+      "after": {
+        "images": 1,
+        "gt": 20,
+        "detections": 79,
+        "matched": 18,
+        "wrong_conf": 0,
+        "background_fp": 4,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      }
+    }
+  ]
+}

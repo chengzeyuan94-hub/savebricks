@@ -1,0 +1,229 @@
+{
+  "mode": "dense-gate",
+  "results": {
+    "carpet": {
+      "before": {
+        "images": 2,
+        "gt": 580,
+        "detections": 661,
+        "matched": 313,
+        "wrong_conf": 1,
+        "background_fp": 2,
+        "batch_background_fp": 1,
+        "batch_any_background": 1,
+        "det_recall": 0.5396551724137931,
+        "background_fp_per_image": 1.0
+      },
+      "after": {
+        "images": 2,
+        "gt": 580,
+        "detections": 658,
+        "matched": 310,
+        "wrong_conf": 1,
+        "background_fp": 2,
+        "batch_background_fp": 0,
+        "batch_any_background": 0,
+        "det_recall": 0.5344827586206896,
+        "background_fp_per_image": 1.0
+      }
+    },
+    "light-table": {
+      "before": {
+        "images": 2,
+        "gt": 484,
+        "detections": 661,
+        "matched": 287,
+        "wrong_conf": 1,
+        "background_fp": 2,
+        "batch_background_fp": 1,
+        "batch_any_background": 1,
+        "det_recall": 0.5929752066115702,
+        "background_fp_per_image": 1.0
+      },
+      "after": {
+        "images": 2,
+        "gt": 484,
+        "detections": 657,
+        "matched": 286,
+        "wrong_conf": 1,
+        "background_fp": 2,
+        "batch_background_fp": 0,
+        "batch_any_background": 0,
+        "det_recall": 0.5909090909090909,
+        "background_fp_per_image": 1.0
+      }
+    },
+    "wood": {
+      "before": {
+        "images": 2,
+        "gt": 445,
+        "detections": 625,
+        "matched": 247,
+        "wrong_conf": 2,
+        "background_fp": 3,
+        "batch_background_fp": 0,
+        "batch_any_background": 0,
+        "det_recall": 0.5550561797752809,
+        "background_fp_per_image": 1.5
+      },
+      "after": {
+        "images": 2,
+        "gt": 445,
+        "detections": 622,
+        "matched": 245,
+        "wrong_conf": 2,
+        "background_fp": 3,
+        "batch_background_fp": 0,
+        "batch_any_background": 0,
+        "det_recall": 0.550561797752809,
+        "background_fp_per_image": 1.5
+      }
+    }
+  },
+  "scenes": [
+    {
+      "group": "carpet",
+      "image": "pile-0",
+      "before": {
+        "images": 1,
+        "gt": 338,
+        "detections": 347,
+        "matched": 179,
+        "wrong_conf": 1,
+        "background_fp": 2,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "after": {
+        "images": 1,
+        "gt": 338,
+        "detections": 347,
+        "matched": 179,
+        "wrong_conf": 1,
+        "background_fp": 2,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "carpet",
+      "image": "pile-1",
+      "before": {
+        "images": 1,
+        "gt": 242,
+        "detections": 314,
+        "matched": 134,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 242,
+        "detections": 311,
+        "matched": 131,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "light-table",
+      "image": "pile-0",
+      "before": {
+        "images": 1,
+        "gt": 291,
+        "detections": 330,
+        "matched": 156,
+        "wrong_conf": 0,
+        "background_fp": 1,
+        "batch_background_fp": 1,
+        "batch_any_background": 1
+      },
+      "after": {
+        "images": 1,
+        "gt": 291,
+        "detections": 329,
+        "matched": 155,
+        "wrong_conf": 0,
+        "background_fp": 1,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "light-table",
+      "image": "pile-1",
+      "before": {
+        "images": 1,
+        "gt": 193,
+        "detections": 331,
+        "matched": 131,
+        "wrong_conf": 1,
+        "background_fp": 1,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 193,
+        "detections": 328,
+        "matched": 131,
+        "wrong_conf": 1,
+        "background_fp": 1,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "wood",
+      "image": "pile-0",
+      "before": {
+        "images": 1,
+        "gt": 263,
+        "detections": 308,
+        "matched": 136,
+        "wrong_conf": 1,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 263,
+        "detections": 306,
+        "matched": 134,
+        "wrong_conf": 1,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    },
+    {
+      "group": "wood",
+      "image": "pile-1",
+      "before": {
+        "images": 1,
+        "gt": 182,
+        "detections": 317,
+        "matched": 111,
+        "wrong_conf": 1,
+        "background_fp": 3,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 182,
+        "detections": 316,
+        "matched": 111,
+        "wrong_conf": 1,
+        "background_fp": 3,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      }
+    }
+  ]
+}

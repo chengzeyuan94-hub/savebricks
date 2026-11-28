@@ -52,6 +52,7 @@ def run_single(args: argparse.Namespace) -> dict[str, Any]:
     shape = ShapeClassifier(".", weights=args.weights)
     n_t = top1 = top3 = 0
     n_o = other_fa = other_fa_conf = 0
+    target_wrong_cat = 0
     uncertain = conf_total = conf_correct = 0
     per_class: dict[str, list[int]] = {}
     confusion: Counter[tuple[str, str]] = Counter()
@@ -88,6 +89,8 @@ def run_single(args: argparse.Namespace) -> dict[str, Any]:
             pc[1] += 1
             if not ok1:
                 confusion[(cls, pred)] += 1
+                if pred != OTHER:
+                    target_wrong_cat += 1
         if (i + 1) % 250 == 0:
             print(f"[single] {i + 1}/{len(rows)} top1={top1 / max(1, n_t):.3f} other_fa={other_fa / max(1, n_o):.3f}", flush=True)
     return {
@@ -97,12 +100,16 @@ def run_single(args: argparse.Namespace) -> dict[str, Any]:
         "other_photos": n_o,
         "top1": top1 / max(1, n_t),
         "top3": top3 / max(1, n_t),
+        "correct_inventory_rate": top1 / max(1, n_t),
+        "confident_correct_inventory_rate": conf_correct / max(1, n_t),
         "other_false_accept_rate": other_fa / max(1, n_o),
         "other_confident_false_accept_rate": other_fa_conf / max(1, n_o),
         "uncertain_share": uncertain / max(1, len(rows)),
         "confident_precision": conf_correct / max(1, conf_total),
         "confident_total": conf_total,
         "confident_correct": conf_correct,
+        "wrong_inventory_all": other_fa + target_wrong_cat,
+        "wrong_inventory_confident": conf_total - conf_correct,
         "per_class_top1": {c: {"correct": v[0], "n": v[1], "top1": v[0] / v[1]} for c, v in sorted(per_class.items())},
         "confusions": [{"true": a, "predicted": b, "count": c} for (a, b), c in confusion.most_common(20)],
         "seconds_total": time.perf_counter() - t0,
@@ -159,8 +166,15 @@ def run_tagged(args: argparse.Namespace) -> dict[str, Any]:
     rng.shuffle(items)
     items = items[: args.count]
     items = items[args.offset :: args.stride]
-    seg = BrickSegmenter()
     shape = ShapeClassifier(".", weights=args.weights)
+    seg_cfg = dict(getattr(shape, "segmentation_config", {}) or {})
+    rm_sh = bool(getattr(args, "remove_shadows", False) or seg_cfg.get("remove_shadows", False))
+    mg_fr = bool(getattr(args, "merge_fragments", False) or seg_cfg.get("merge_fragments", False))
+    seg = BrickSegmenter(
+        remove_shadows=rm_sh,
+        merge_fragments=mg_fr,
+        contour_config=seg_cfg.get("contour_config"),
+    )
     colour = ColourMatcher(".")
     gt_total = tp = dets_total = 0
     per_image = []
@@ -252,6 +266,8 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--tag", default="")
     ap.add_argument("--out", default="eval/results")
+    ap.add_argument("--remove-shadows", action="store_true")
+    ap.add_argument("--merge-fragments", action="store_true")
     args = ap.parse_args()
     res = run_single(args) if args.mode == "single" else run_tagged(args)
     res.update({"weights": args.weights, "max_side": args.max_side, "timestamp": datetime.now().isoformat(timespec="seconds"), "offset": args.offset, "stride": args.stride})

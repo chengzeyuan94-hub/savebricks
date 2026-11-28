@@ -1,0 +1,227 @@
+{
+  "mode": "review-head",
+  "partition": "challenge",
+  "totals": {
+    "base": {
+      "images": 6,
+      "gt": 1509,
+      "detections": 1946,
+      "matched": 847,
+      "wrong_conf": 4,
+      "background_fp": 7,
+      "batch_background_fp": 0,
+      "batch_any_background": 0
+    },
+    "after": {
+      "images": 6,
+      "gt": 1509,
+      "detections": 1946,
+      "matched": 847,
+      "wrong_conf": 4,
+      "background_fp": 7,
+      "batch_background_fp": 0,
+      "batch_any_background": 0
+    },
+    "cost": {
+      "matched": 847,
+      "previously_batch": 696,
+      "newly_manual_batch": 2,
+      "previously_confident_correct": 47,
+      "newly_manual_correct": 0
+    }
+  },
+  "rows": [
+    {
+      "group": "carpet",
+      "image": "pile-0",
+      "base": {
+        "images": 1,
+        "gt": 338,
+        "detections": 347,
+        "matched": 179,
+        "wrong_conf": 1,
+        "background_fp": 2,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 338,
+        "detections": 347,
+        "matched": 179,
+        "wrong_conf": 1,
+        "background_fp": 2,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 179,
+        "previously_batch": 147,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 9,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "carpet",
+      "image": "pile-1",
+      "base": {
+        "images": 1,
+        "gt": 242,
+        "detections": 314,
+        "matched": 134,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 242,
+        "detections": 314,
+        "matched": 134,
+        "wrong_conf": 0,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 134,
+        "previously_batch": 107,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 6,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "light-table",
+      "image": "pile-0",
+      "base": {
+        "images": 1,
+        "gt": 291,
+        "detections": 330,
+        "matched": 156,
+        "wrong_conf": 0,
+        "background_fp": 1,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 291,
+        "detections": 330,
+        "matched": 156,
+        "wrong_conf": 0,
+        "background_fp": 1,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 156,
+        "previously_batch": 128,
+        "newly_manual_batch": 1,
+        "previously_confident_correct": 7,
+        "newly_manual_correct": 0
+      },
+      "changed": 1
+    },
+    {
+      "group": "light-table",
+      "image": "pile-1",
+      "base": {
+        "images": 1,
+        "gt": 193,
+        "detections": 330,
+        "matched": 131,
+        "wrong_conf": 1,
+        "background_fp": 1,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 193,
+        "detections": 330,
+        "matched": 131,
+        "wrong_conf": 1,
+        "background_fp": 1,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 131,
+        "previously_batch": 112,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 7,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "wood",
+      "image": "pile-0",
+      "base": {
+        "images": 1,
+        "gt": 263,
+        "detections": 308,
+        "matched": 136,
+        "wrong_conf": 1,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 263,
+        "detections": 308,
+        "matched": 136,
+        "wrong_conf": 1,
+        "background_fp": 0,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 136,
+        "previously_batch": 106,
+        "newly_manual_batch": 0,
+        "previously_confident_correct": 8,
+        "newly_manual_correct": 0
+      },
+      "changed": 0
+    },
+    {
+      "group": "wood",
+      "image": "pile-1",
+      "base": {
+        "images": 1,
+        "gt": 182,
+        "detections": 317,
+        "matched": 111,
+        "wrong_conf": 1,
+        "background_fp": 3,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "after": {
+        "images": 1,
+        "gt": 182,
+        "detections": 317,
+        "matched": 111,
+        "wrong_conf": 1,
+        "background_fp": 3,
+        "batch_background_fp": 0,
+        "batch_any_background": 0
+      },
+      "cost": {
+        "matched": 111,
+        "previously_batch": 96,
+        "newly_manual_batch": 1,
+        "previously_confident_correct": 10,
+        "newly_manual_correct": 0
+      },
+      "changed": 1
+    }
+  ]
+}
