@@ -6,8 +6,9 @@
   "packageManager": "pnpm@11.0.0",
   "scripts": {
     "dev:web": "vite --config web/vite.config.ts",
-    "build:web": "vite build --config web/vite.config.ts",
-    "test": "vitest run",
+    "dev:lan": "node web/src/dev-lan.mjs",
+    "build:web": "node web/src/design/check-fonts.mjs && node web/src/design/check-contrast.mjs && vite build --config web/vite.config.ts",
+    "test": "vitest run && vitest run --config web/vite.config.ts src/recommend.test.ts",
     "e2e": "playwright test -c e2e",
     "e2e:real": "playwright test -c e2e e2e/real.spec.ts e2e/robust.spec.ts"
   },

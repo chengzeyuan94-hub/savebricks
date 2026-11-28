@@ -35,28 +35,25 @@ await shot("02-recognizing");
 await page.getByTestId("result-list").waitFor({ timeout: 125000 });
 await page.waitForTimeout(1500);
 await shot("03-results");
-const unsure = page.getByTestId("uncertain-item");
-if (await unsure.count()) {
-  await unsure.first().scrollIntoViewIfNeeded();
-  await shot("03b-results-uncertain");
-}
-const item = page.getByTestId("inventory-item").first();
+await page.getByTestId("organize-inventory").click();
+await page.getByTestId("inventory-tab-missing").click();
+const item = page.getByTestId("inventory-detection").first();
 if (await item.count()) {
-  await item.locator(".inv-main").click();
-  await page.waitForTimeout(300);
-  await shot("03c-results-selected");
-  await item.getByTestId("edit-group").click();
+  await shot("03b-inventory-pending");
+  await item.click();
   await page.getByTestId("edit-sheet").waitFor();
   await page.waitForTimeout(1200);
   await shot("03d-edit-sheet");
   await page.getByTestId("sheet-close").click();
+  await page.getByTestId("edit-sheet").waitFor({state:"detached"});
 }
-await page.getByTestId("add-missed").click();
+await page.getByTestId("inventory-add").click();
 await page.getByTestId("add-sheet").waitFor();
 await page.waitForTimeout(1200);
 await shot("03e-add-sheet");
 await page.getByTestId("sheet-close").click();
-await page.getByTestId("see-plans").click();
+await page.getByTestId("add-sheet").waitFor({state:"detached"});
+await page.evaluate(() => history.back());
 await page.getByTestId("plan-card").first().waitFor({ timeout: 20000 });
 await page.waitForTimeout(2500);
 await shot("04-plans");

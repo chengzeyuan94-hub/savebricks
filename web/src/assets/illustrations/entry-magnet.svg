@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 166" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="105" cy="139" rx="64" ry="9" fill="var(--stud-shade,#DB891C)" opacity="0.21"/>
+  <g transform="translate(49 69)">
+    <path d="M0 0l-11-3m16-4-8-8m15 4-4-10" fill="none" stroke="var(--brick-yellow,#FFC531)" stroke-width="4.4"/>
+  </g>
+  <path d="M71 136V35q0-13 12-14l63-5q14-1 19 10v104q0 6-8 8l-23 6Z" fill="var(--warm-gray,#E9E4DA)" stroke="var(--ink,#2A2A3C)" stroke-width="2.8"/>
+  <path d="M153 24q7 0 8 5v98q0 6-8 8Z" fill="var(--ink,#2A2A3C)" opacity="0.13"/>
+  <path d="M78 42v-6q0-7 6-7l49-4" fill="none" stroke="var(--surface,#FFFFFF)" stroke-width="3.2"/>
+  <rect x="143" y="55" width="10" height="43" rx="4.5" fill="var(--surface,#FFFFFF)" stroke="var(--ink,#2A2A3C)" stroke-width="2.8"/>
+  <path d="M149 60v31" fill="none" stroke="var(--ink,#2A2A3C)" opacity="0.23" stroke-width="2.1"/>
+  <path d="M53 117c1-7 18-12 41-12s44 4 44 11v8c-1 7-21 13-43 13s-41-5-42-12Z" fill="var(--warm-gray,#E9E4DA)" stroke="var(--ink,#2A2A3C)" stroke-width="2.8"/>
+  <ellipse cx="95" cy="117" rx="42" ry="11" fill="var(--cream,#FFF7E8)" stroke="var(--ink,#2A2A3C)" stroke-width="2.8"/>
+  <path d="M60 112v2.5a5 2 0 0 0 10 0V112Z" fill="var(--warm-gray,#E9E4DA)" stroke="var(--ink,#2A2A3C)" stroke-width="1.3"/>
+  <ellipse cx="65" cy="112" rx="5" ry="2.15" fill="var(--surface,#FFFFFF)" stroke="var(--ink,#2A2A3C)" stroke-width="1.3"/>
+  <path d="M76 116v2.5a5 2 0 0 0 10 0V116Z" fill="var(--warm-gray,#E9E4DA)" stroke="var(--ink,#2A2A3C)" stroke-width="1.3"/>
+  <ellipse cx="81" cy="116" rx="5" ry="2.15" fill="var(--surface,#FFFFFF)" stroke="var(--ink,#2A2A3C)" stroke-width="1.3"/>
+  <path d="M105 117v2.5a5 2 0 0 0 10 0V117Z" fill="var(--warm-gray,#E9E4DA)" stroke="var(--ink,#2A2A3C)" stroke-width="1.3"/>
+  <ellipse cx="110" cy="117" rx="5" ry="2.15" fill="var(--surface,#FFFFFF)" stroke="var(--ink,#2A2A3C)" stroke-width="1.3"/>
+  <path d="M121 111v2.5a5 2 0 0 0 10 0V111Z" fill="var(--warm-gray,#E9E4DA)" stroke="var(--ink,#2A2A3C)" stroke-width="1.3"/>
+  <ellipse cx="126" cy="111" rx="5" ry="2.15" fill="var(--surface,#FFFFFF)" stroke="var(--ink,#2A2A3C)" stroke-width="1.3"/>
+  <ellipse cx="96" cy="96" rx="17" ry="16" fill="var(--mint,#70DED6)" stroke="var(--ink,#2A2A3C)" stroke-width="2.8"/>
+  <ellipse cx="96" cy="99" rx="10" ry="9" fill="var(--cream,#FFF7E8)" opacity="0.9"/>
+  <ellipse cx="82" cy="105" rx="8.2" ry="9.3" fill="var(--mint,#70DED6)" stroke="var(--ink,#2A2A3C)" stroke-width="2.8"/>
+  <ellipse cx="110" cy="105" rx="8.2" ry="9.3" fill="var(--mint,#70DED6)" stroke="var(--ink,#2A2A3C)" stroke-width="2.8"/>
+  <circle cx="79" cy="59" r="9.5" fill="var(--mint,#70DED6)" stroke="var(--ink,#2A2A3C)" stroke-width="2.8"/>
+  <circle cx="113" cy="59" r="9.5" fill="var(--mint,#70DED6)" stroke="var(--ink,#2A2A3C)" stroke-width="2.8"/>
+  <circle cx="79" cy="59" r="4.7" fill="var(--stud-light,#FFE78D)"/>
+  <circle cx="113" cy="59" r="4.7" fill="var(--stud-light,#FFE78D)"/>
+  <path d="M74 74q0-19 22-19 21 0 22 19 2 15-21 16-23 0-23-16Z" fill="var(--mint,#70DED6)" stroke="var(--ink,#2A2A3C)" stroke-width="2.8"/>
+  <ellipse cx="96" cy="79" rx="8.5" ry="7" fill="var(--cream,#FFF7E8)"/>
+  <ellipse cx="84" cy="78" rx="3" ry="2" fill="var(--blush,#FF8E98)"/>
+  <ellipse cx="108" cy="78" rx="3" ry="2" fill="var(--blush,#FF8E98)"/>
+  <ellipse cx="88.5" cy="72.4" rx="1.95" ry="2.5" fill="var(--ink,#2A2A3C)"/>
+  <ellipse cx="103.5" cy="72.4" rx="1.95" ry="2.5" fill="var(--ink,#2A2A3C)"/>
+  <ellipse cx="96" cy="76.5" rx="2.4" ry="1.8" fill="var(--ink,#2A2A3C)"/>
+  <path d="M96 78v1.7l-2.2 2.1m2.2-2.1 2.3 2.1" fill="none" stroke="var(--ink,#2A2A3C)" stroke-width="1.3"/>
+  <path d="M79 68q2-6 7-8" fill="none" stroke="var(--surface,#FFFFFF)" stroke-width="2.1" opacity="0.85"/>
+</svg>

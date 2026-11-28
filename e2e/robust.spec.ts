@@ -7,14 +7,15 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const API = process.env.VITE_API ?? "http://127.0.0.1:8273";
 const PHOTOS = [
   { name: "02-heap", sample: "sample-2", file: "web/public/samples/02.jpg" },
   { name: "03-bin", sample: "sample-3", file: "web/public/samples/03.jpg" },
 ];
 
 for (const photo of PHOTOS) {
-  test(`robust: ${photo.name}`, async ({ page }, info) => {
+  test(`robust: ${photo.name}`, async ({ page, baseURL }, info) => {
+    const pageOrigin = new URL(baseURL!);
+    const api = process.env.VITE_API ?? pageOrigin.protocol + "//" + pageOrigin.hostname + ":8273";
     const dir = path.join(ROOT, "evidence/e2e", photo.name, info.project.name);
     fs.mkdirSync(dir, { recursive: true });
     let n = 0;
@@ -28,7 +29,7 @@ for (const photo of PHOTOS) {
     // what the recogniser says about crowding, read from the app's own request
     let crowded: boolean | null = null;
     page.on("response", async (r) => {
-      if (r.url().startsWith(API) && r.url().includes("/recognize") && r.ok()) crowded = Boolean((await r.json()).crowded);
+      if (r.url().startsWith(api) && r.url().includes("/recognize") && r.ok()) crowded = Boolean((await r.json()).crowded);
     });
 
     await page.goto("/");
@@ -53,9 +54,9 @@ for (const photo of PHOTOS) {
     const hint = page.getByTestId("crowded-hint");
     if (crowded) await expect(hint).toHaveText("零件叠在一起了，摊开一点再拍会认得更多");
     else await expect(hint).toHaveCount(0);
-    console.log(`[${photo.name}/${info.project.name}] recognised in ${recogniseS.toFixed(1)} s · ${await summary.innerText()} · crowded ${crowded} · uncertain cards shown ${await page.getByTestId("uncertain-item").count()} · inventory kinds shown ${await page.getByTestId("inventory-item").count()}`);
+    console.log(`[${photo.name}/${info.project.name}] recognised in ${recogniseS.toFixed(1)} s · ${await summary.innerText()} · crowded ${crowded} · ${await page.getByTestId("organize-inventory").innerText()}`);
 
-    await page.getByTestId("see-plans").click();
+    await expect(page.getByTestId("organize-inventory")).toBeVisible();
     await expect(page.getByTestId("plan-card").first()).toBeVisible({ timeout: 30_000 });
     await page.waitForTimeout(2500);
     await shot("plans");

@@ -3,6 +3,7 @@
 // Usage: node e2e/real-fixtures.mjs [mobile|desktop] [01 02 03]   (dev server on :5273)
 import { chromium } from "playwright";
 import fs from "node:fs";
+import { saveRecordedShape } from "./inventory-fixture.mjs";
 const mode = process.argv[2] ?? "mobile";
 const which = process.argv.slice(3).length ? process.argv.slice(3) : ["01", "02", "03"];
 const out = "evidence/web/real-fixture";
@@ -22,14 +23,14 @@ for (const n of which) {
   await page.getByTestId(`sample-${Number(n)}`).click();
   const t0 = Date.now();
   await page.getByTestId("result-list").waitFor({ timeout: 30000 });
-  console.log(`[${n}/${mode}] results rendered ${(Date.now() - t0) / 1000}s (incl. 0.6 s fixture delay); polygons drawn: ${await page.locator("[data-testid=result-photo] polygon").count()}; uncertain cards shown: ${await page.getByTestId("uncertain-item").count()}`);
+  console.log(`[${n}/${mode}] results rendered ${(Date.now() - t0) / 1000}s (incl. fixture delay)`);
   await page.waitForTimeout(2000);
   await shot("01-results");
-  await page.getByTestId("uncertain-section").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(800);
-  await shot("02-results-uncertain");
+  async function openPending() {
+    await page.getByTestId("organize-inventory").click();
+    await page.getByTestId("inventory-tab-missing").click();
+  }
   const plans = async (label) => {
-    await page.getByTestId("see-plans").click();
     await page.locator("[data-testid=ready-list],[data-testid=almost-list],[data-testid=no-plans]").first().waitFor({ timeout: 30000 });
     await page.waitForTimeout(1500);
     const c = async (id) => page.locator(`[data-testid=${id}] [data-testid=plan-card]`).count();
@@ -39,17 +40,16 @@ for (const n of which) {
     return r;
   };
   await plans("a");
-  await page.getByTestId("back").click();
-  const first = page.getByTestId("uncertain-item").first();
-  const before = await page.getByTestId("uncertain-item").count();
-  await first.getByTestId("candidate").first().click();
-  console.log(`[${n}/${mode}] confirmed first uncertain item: cards ${before} → ${await page.getByTestId("uncertain-item").count()}`);
+  await openPending();
+  await shot("02-inventory-pending");
+  if (await page.getByTestId("inventory-detection").count()) await saveRecordedShape(page);
+  await page.evaluate(() => history.back());
   await plans("b");
-  await page.getByTestId("back").click();
-  await page.getByTestId("confirm-all").click();
-  await page.waitForTimeout(500);
-  console.log(`[${n}/${mode}] after confirm-all: uncertain cards ${await page.getByTestId("uncertain-item").count()} · inventory groups ${await page.getByTestId("inventory-item").count()}`);
-  await shot("04-results-after-confirm-all");
+  await openPending();
+  while (await page.getByTestId("inventory-detection").count()) await saveRecordedShape(page);
+  await page.evaluate(() => history.back());
+  await page.getByTestId("result-list").waitFor();
+  await shot("04-results-after-review");
   const r = await plans("c");
   const card = r.ready ? page.locator("[data-testid=ready-list] [data-testid=plan-card]").first() : page.getByTestId("plan-card").first();
   await card.click();

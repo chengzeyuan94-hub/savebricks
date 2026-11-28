@@ -1,120 +1,84 @@
-import { useRef, useState } from "react";
-import { prepareImage } from "../api";
-import { inventoryCount, resetAll, setPhoto, setState, useApp } from "../state";
-import { Footer } from "../ui";
+import guidePieces from "../assets/illustrations/photo-guide.svg?url";
+import wave from "../assets/mascot/wave.svg";
+import duck from "../assets/illustrations/entry-duck.svg";
+import magnet from "../assets/illustrations/entry-magnet.svg";
+import holder from "../assets/illustrations/entry-holder.svg";
+import discover from "../assets/illustrations/entry-discover.svg";
+import { BrickButton, BrickCard } from "../design/Bricks";
+import { Icon } from "../design/UI";
+import { inventoryCount, setState, useApp } from "../state";
+import type { TargetChoice } from "../types";
+import { Footer } from "../design/PageChrome";
+import { SamplePhotos, usePhotoIntake } from "./PhotoGuide";
+import "./entry-views.css";
 
-const SAMPLES = [
-  { file: "01.jpg", label: "摊在毛巾上" },
-  { file: "02.jpg", label: "一大堆特写" },
-  { file: "03.jpg", label: "收纳箱" },
-];
+export { startWithBlob } from "./PhotoGuide";
 
-export async function startWithBlob(blob: Blob) {
-  const img = await prepareImage(blob);
-  await setPhoto(img.blob);
-  setState({
-    screen: "recognizing",
-    photoSize: { width: img.width, height: img.height },
-    recognition: undefined,
-    edits: {},
-    added: [],
-    consumedDetections: [],
-    consumedAdded: [],
-    selected: undefined,
-    plan: undefined,
-  });
+type HomeProps = {
+  onPhoto: () => void;
+  onTarget: (category: TargetChoice["category"]) => void;
+  onReuse: () => void;
+  onSettings: () => void;
+  onSampleStart?: () => void;
+};
+
+const entries = [
+  { category: "toy", label: "小玩意", image: duck },
+  { category: "base", label: "冰箱贴底座", image: magnet },
+  { category: "box", label: "收纳盒", image: holder },
+  { category: null, label: "随便看看", image: discover },
+] as const;
+
+function HomeArt() {
+  return (
+    <div className="entry-hero-art" aria-hidden="true">
+      <svg className="entry-brick-pile" viewBox="0 0 320 130" aria-hidden="true">
+        <use href={`${guidePieces}#guide-tile`} transform="translate(76 101) rotate(-13) scale(.8)" fill="var(--brick-green)" />
+        <use href={`${guidePieces}#guide-bar`} transform="translate(105 91) rotate(8) scale(1.12)" fill="var(--brick-red)" />
+        <use href={`${guidePieces}#guide-rail`} transform="translate(181 101) rotate(-8) scale(1.28)" fill="var(--brick-blue)" />
+        <use href={`${guidePieces}#guide-solo`} transform="translate(227 98) rotate(17)" fill="var(--brick-yellow)" />
+      </svg>
+      <img className="entry-hero-mascot" src={wave} alt="" />
+    </div>
+  );
 }
 
-export function Home() {
-  const s = useApp();
-  const cam = useRef<HTMLInputElement>(null);
-  const gal = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
-  const have = s.recognition ? inventoryCount(s) : 0;
-
-  const pick = async (f: File | Blob | undefined | null) => {
-    if (!f) return;
-    setBusy(true);
-    setErr(null);
-    try {
-      await startWithBlob(f);
-    } catch {
-      setErr("这张图片打不开，换一张试试");
-    } finally {
-      setBusy(false);
-    }
-  };
-  const sample = async (file: string) => {
-    setBusy(true);
-    try {
-      const b = await fetch(`${import.meta.env.BASE_URL}samples/${file}`).then((r) => r.blob());
-      await pick(b);
-    } catch {
-      setErr("示例照片加载失败");
-      setBusy(false);
-    }
-  };
-
+export function Home({ onPhoto, onTarget, onReuse, onSettings, onSampleStart }: HomeProps) {
+  const state = useApp();
+  const count = inventoryCount(state);
+  const { busy, error, choose } = usePhotoIntake(onSampleStart);
   return (
-    <div className="screen home">
-      <div className="hero">
-        <div className="logo">拼啥</div>
-        <p className="tagline">拍一张散装积木的照片，看看能拼出什么</p>
+    <main className="screen entry-screen entry-home">
+      <header className="entry-brand">
+        <div><h1>拯救零碎积木</h1><span lang="en">Save_Brick</span></div>
+        <button className="entry-icon-button" onClick={onSettings} aria-label="设置与隐私" data-testid="settings"><Icon name="settings" /></button>
+      </header>
+      <HomeArt />
+      <BrickButton variant="primary" className="entry-camera" onClick={onPhoto} disabled={busy} data-testid="take-photo">
+        <span className="entry-camera-studs" aria-hidden="true">
+          {Array.from({ length: 5 }, (_, i) => <i key={i} />)}
+        </span>
+        <Icon name="camera" size={32} /> 拍一堆积木
+      </BrickButton>
+      <div className="entry-tiles">
+        {entries.map(entry => (
+          <BrickCard as="button" key={entry.label} disabled={busy} data-testid={`entry-${entry.category ?? "browse"}`} onClick={() => entry.category ? onTarget(entry.category) : onPhoto()}>
+            <img src={entry.image} alt="" /><span>{entry.category === "base"
+              ? <><span>冰箱贴</span><span>底座</span></> : entry.label}</span>
+          </BrickCard>
+        ))}
       </div>
-
-      <div className="home-actions">
-        <button className="btn primary big" onClick={() => cam.current?.click()} disabled={busy} data-testid="take-photo">
-          📷 拍一堆积木
-        </button>
-        <input ref={cam} type="file" accept="image/*" capture="environment" hidden onChange={(e) => pick(e.target.files?.[0])} data-testid="camera-input" />
-        <button className="btn secondary" onClick={() => gal.current?.click()} disabled={busy} data-testid="pick-photo">
-          🖼️ 从相册选
-        </button>
-        <input ref={gal} type="file" accept="image/*" hidden onChange={(e) => pick(e.target.files?.[0])} data-testid="file-input" />
-        {have > 0 && (
-          <button className="btn ghost" onClick={() => setState({ screen: "results" })} data-testid="last-inventory">
-            上次的零件（{have} 件）›
-          </button>
-        )}
-        {err && <p className="error">{err}</p>}
-      </div>
-
-      <section className="tips">
-        <div className="tip">
-          <b>🧺</b>摊开，别叠在一起
-        </div>
-        <div className="tip">
-          <b>⬜</b>纯色背景
-        </div>
-        <div className="tip">
-          <b>💡</b>光线亮，从正上方拍
-        </div>
-      </section>
-
-      <section className="samples">
-        <h2>试试示例照片</h2>
-        <div className="sample-row">
-          {SAMPLES.map((x, i) => (
-            <button key={x.file} className="sample" onClick={() => sample(x.file)} disabled={busy} data-testid={`sample-${i + 1}`}>
-              <img src={`${import.meta.env.BASE_URL}samples/${x.file}`} alt={x.label} loading="lazy" />
-              <span>{x.label}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <p className="privacy">🔒 照片只在这台电脑上的识别服务里处理，不会上传到网上</p>
-      {s.recognition && (
-        <button
-          className="btn ghost small-link"
-          onClick={() => confirm("要清除这台设备上保存的照片和零件吗？") && void resetAll()}
-          data-testid="clear-data"
-        >
-          清除本机保存的照片和零件
-        </button>
+      {count > 0 && (
+        <BrickButton variant="yellow" className="entry-reuse" disabled={busy} onClick={onReuse} data-testid="last-inventory">
+          <Icon name="parts-stack" /> 用上次的零件 · {count} 块 <Icon name="chevron-right" size={20} />
+        </BrickButton>
       )}
+      {state.plan && !state.plan.workId && <BrickButton variant="secondary" className="entry-resume" onClick={() => setState({ screen: "build" })} data-testid="resume-build">
+        <Icon name="build-progress" />继续搭建 · 第 {state.plan.step + 1} 步
+      </BrickButton>}
+      <SamplePhotos onPick={choose} busy={busy} />
+      {error && <p role="alert" className="error">{error}</p>}
       <Footer />
-    </div>
+    </main>
   );
 }

@@ -1,0 +1,653 @@
+{
+  "version": "old",
+  "browser": "158.0.8127.37",
+  "rawFile": "evidence/real-home/pred/IMG_7620-proto-2048.json",
+  "rawSHA256": "5d08a0f2d04bf0e264cfcd53aab1033ebc0a2960ff1410df03635b397909763a",
+  "librarySHA256": "5e30bbbd08800f9a84bf03ea0e0739298d07235be34a993336bddc88b2c14d32",
+  "adaptiveSHA256": "5aaa9edb3a9aac37b32e41ad8aa11c185ce18f3b9179d989803e0d6aecdb4c63",
+  "modelCount": 180,
+  "libraryIds": [
+    "apple-tree",
+    "balloon",
+    "bed",
+    "bird",
+    "bridge",
+    "burger",
+    "cactus",
+    "cake",
+    "castle-gate",
+    "castle-tower",
+    "castle",
+    "chair",
+    "christmas-tree",
+    "dining-set",
+    "dinosaur",
+    "dog",
+    "donut",
+    "duck-small",
+    "elephant",
+    "flower",
+    "gift",
+    "giraffe",
+    "heart",
+    "helicopter",
+    "house-big",
+    "house-small",
+    "ice-cream",
+    "lighthouse",
+    "mushroom",
+    "penguin",
+    "pig",
+    "plane",
+    "pumpkin",
+    "pyramid",
+    "rabbit",
+    "robot-big",
+    "robot-dog",
+    "robot-small",
+    "rocket",
+    "sailboat-big",
+    "sailboat",
+    "ship",
+    "skyscraper",
+    "snail",
+    "snowman",
+    "sofa",
+    "submarine",
+    "t-rex",
+    "table",
+    "tent",
+    "traffic-light",
+    "tree-house",
+    "tree",
+    "turtle",
+    "watermelon",
+    "well",
+    "box-small-solid",
+    "box-small-stripe",
+    "box-small-bond",
+    "box-small-divider",
+    "box-small-notch",
+    "box-medium-solid",
+    "box-medium-stripe",
+    "box-medium-bond",
+    "box-medium-divider",
+    "box-medium-notch",
+    "box-large-solid",
+    "box-large-stripe",
+    "box-large-bond",
+    "box-large-divider",
+    "box-large-notch",
+    "base-a-arch",
+    "base-b-arch",
+    "base-a-garden",
+    "base-b-garden",
+    "base-a-stairs",
+    "base-b-stairs",
+    "base-a-frame",
+    "base-b-frame",
+    "base-a-eaves",
+    "base-b-eaves",
+    "mosaic-star-8",
+    "mosaic-smile-6",
+    "mosaic-melon-8",
+    "mosaic-berry-8",
+    "mosaic-rainbow-6",
+    "mosaic-moon-8",
+    "mosaic-cloud-8",
+    "mosaic-flower-8",
+    "mosaic-fish-8",
+    "mosaic-cat-8",
+    "mosaic-bear-8",
+    "mosaic-digit-0-6",
+    "mosaic-digit-1-6",
+    "mosaic-digit-2-6",
+    "mosaic-digit-3-6",
+    "mosaic-digit-4-6",
+    "mosaic-digit-5-6",
+    "mosaic-digit-6-6",
+    "mosaic-digit-7-6",
+    "mosaic-digit-8-6",
+    "mosaic-digit-9-6",
+    "mosaic-heart-8",
+    "desk-phone-4x6-3",
+    "desk-phone-8x6-2",
+    "desk-phone-6x8-3",
+    "desk-phone-6x6-4",
+    "desk-cable-2-slots",
+    "desk-cable-3-slots",
+    "desk-cable-4-slots",
+    "desk-cable-5-slots",
+    "desk-pen-rest-4x6",
+    "desk-pen-rest-6x8",
+    "desk-pen-rest-8x6",
+    "desk-pen-cups-7x4-3-5",
+    "desk-tray-4x6",
+    "desk-tray-6x6",
+    "desk-tray-5x6",
+    "desk-tray-6x8",
+    "box-mini-4x4-h1",
+    "box-mini-4x4-h2",
+    "box-mini-4x4-h3",
+    "box-pencil-slot-4x8-h1",
+    "box-pencil-slot-4x8-h2",
+    "box-pencil-slot-4x8-h4",
+    "box-long-6x10-h1",
+    "box-long-6x10-h3",
+    "box-long-6x10-h4",
+    "box-plate-wall-4x4-h1",
+    "box-plate-wall-4x8-h2",
+    "box-plate-wall-6x10-h2",
+    "box-four-grid-8x8-h1",
+    "box-four-grid-8x8-h2",
+    "box-four-grid-8x8-h4",
+    "box-stepped-4x8-h1-3",
+    "box-stepped-6x8-h2-4",
+    "box-stepped-6x10-h3-5",
+    "base-podium-6x4",
+    "base-podium-12x4",
+    "base-bench-6x4",
+    "base-bench-8x4",
+    "base-stage-6x4",
+    "base-stage-8x4",
+    "base-window-6x4",
+    "base-window-8x4",
+    "base-tree-6x4",
+    "base-tree-8x4",
+    "display-steps-2p-2tier",
+    "display-steps-3p-3tier",
+    "display-steps-4p-2tier",
+    "display-steps-5p-3tier",
+    "display-cabinet-2x1",
+    "display-cabinet-2x2",
+    "desk-pen-cups-10x6-2-4-6",
+    "desk-pen-cups-8x8-3-4-6",
+    "mini-duckling-seven",
+    "mini-tortoise-eight",
+    "mini-toadstool-five",
+    "mini-car-six",
+    "mini-rocket-eight",
+    "mini-fir-six",
+    "mini-dinghy-five",
+    "mini-bench-four",
+    "giraffe-mvp",
+    "rabbit-mvp",
+    "dog-mvp",
+    "snail-mvp",
+    "elephant-mvp",
+    "turtle-mvp",
+    "plane-mvp",
+    "sailboat-mvp",
+    "submarine-mvp",
+    "rocket-mvp",
+    "handful-armchair",
+    "handful-goal",
+    "handful-canal-boat",
+    "handful-piano",
+    "handful-desk-lamp",
+    "handful-fruit-stall",
+    "handful-castle-gate"
+  ],
+  "result": [
+    {
+      "id": "mini-bench-four",
+      "name": "公园长椅",
+      "pieces": 4,
+      "initial": "公园长椅\n\n已找到 0 / 4 块\n\n确认 4 块就能拼\n先确认",
+      "final": "公园长椅\n\n要用 4 块，你都有\n\n能拼！\n\n会用你手上的颜色\n\n开始拼",
+      "clicks": 5,
+      "sheetOpens": 1,
+      "reviewPages": 4,
+      "actions": [
+        {
+          "screen": "results",
+          "control": "target-action",
+          "text": "先确认"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×2 砖 中蓝色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "2×4 薄板 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×2 砖 中蓝色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×4 砖 中蓝色"
+        }
+      ],
+      "before": {
+        "usable": 0,
+        "pendingNamed": 19,
+        "unknown": 68,
+        "unresolved": 87,
+        "confirmed": []
+      },
+      "after": {
+        "usable": 4,
+        "pendingNamed": 15,
+        "unknown": 68,
+        "unresolved": 83,
+        "confirmed": [
+          {
+            "id": "d12",
+            "part": "3004",
+            "colour": 73,
+            "originalShape": "3622",
+            "originalRank": 4,
+            "colourChanged": false
+          },
+          {
+            "id": "d43",
+            "part": "3004",
+            "colour": 73,
+            "originalShape": "3622",
+            "originalRank": 5,
+            "colourChanged": false
+          },
+          {
+            "id": "d70",
+            "part": "3010",
+            "colour": 73,
+            "originalShape": "3622",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d86",
+            "part": "3020",
+            "colour": 14,
+            "originalShape": "3020",
+            "originalRank": 1,
+            "colourChanged": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "handful-canal-boat",
+      "name": "运河小轮船",
+      "pieces": 9,
+      "initial": "运河小轮船\n\n已找到 0 / 9 块\n\n确认 9 块就能拼\n先确认",
+      "final": "运河小轮船\n\n要用 9 块，你都有\n\n能拼！\n\n会用你手上的颜色\n\n开始拼",
+      "clicks": 10,
+      "sheetOpens": 1,
+      "reviewPages": 9,
+      "actions": [
+        {
+          "screen": "results",
+          "control": "target-action",
+          "text": "先确认"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "2×2 砖 中蓝色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "2×3 薄板 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×1 薄板 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "2×4 薄板 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×1 砖 橙色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×6 薄板 黑色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "2×2 薄板 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×4 薄板 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×2 薄板 黄色"
+        }
+      ],
+      "before": {
+        "usable": 0,
+        "pendingNamed": 19,
+        "unknown": 68,
+        "unresolved": 87,
+        "confirmed": []
+      },
+      "after": {
+        "usable": 9,
+        "pendingNamed": 10,
+        "unknown": 68,
+        "unresolved": 78,
+        "confirmed": [
+          {
+            "id": "d4",
+            "part": "3023",
+            "colour": 14,
+            "originalShape": "3023",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d12",
+            "part": "3003",
+            "colour": 73,
+            "originalShape": "3622",
+            "originalRank": 2,
+            "colourChanged": false
+          },
+          {
+            "id": "d17",
+            "part": "3020",
+            "colour": 14,
+            "originalShape": "3001",
+            "originalRank": 2,
+            "colourChanged": false
+          },
+          {
+            "id": "d31",
+            "part": "3005",
+            "colour": 25,
+            "originalShape": "3005",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d34",
+            "part": "3022",
+            "colour": 14,
+            "originalShape": "3003",
+            "originalRank": 2,
+            "colourChanged": false
+          },
+          {
+            "id": "d38",
+            "part": "3666",
+            "colour": 0,
+            "originalShape": "3008",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d60",
+            "part": "3710",
+            "colour": 14,
+            "originalShape": "3009",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d61",
+            "part": "3024",
+            "colour": 14,
+            "originalShape": "3005",
+            "originalRank": 2,
+            "colourChanged": false
+          },
+          {
+            "id": "d86",
+            "part": "3021",
+            "colour": 14,
+            "originalShape": "3020",
+            "originalRank": 5,
+            "colourChanged": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "base-a-frame",
+      "name": "小相框冰箱贴底座",
+      "pieces": 10,
+      "initial": "小相框冰箱贴底座\n\n已找到 0 / 10 块\n\n还差 10 块\n先确认",
+      "final": "小相框冰箱贴底座\n\n要用 10 块，你都有\n\n能拼！\n\n会用你手上的颜色\n\n开始拼",
+      "clicks": 24,
+      "sheetOpens": 5,
+      "reviewPages": 10,
+      "actions": [
+        {
+          "screen": "results",
+          "control": "",
+          "text": "我的零件"
+        },
+        {
+          "screen": "inventory",
+          "control": "inventory-tab-unknown",
+          "text": "不认识 68"
+        },
+        {
+          "screen": "inventory",
+          "control": "inventory-detection",
+          "text": "辨认这一块 天蓝色 辨认"
+        },
+        {
+          "screen": "inventory",
+          "control": "pick-3005",
+          "text": "1×1 砖"
+        },
+        {
+          "screen": "inventory",
+          "control": "inventory-detection",
+          "text": "辨认这一块 黄色 辨认"
+        },
+        {
+          "screen": "inventory",
+          "control": "pick-3005",
+          "text": "1×1 砖"
+        },
+        {
+          "screen": "inventory",
+          "control": "inventory-detection",
+          "text": "辨认这一块 棕色 辨认"
+        },
+        {
+          "screen": "inventory",
+          "control": "",
+          "text": "光面板"
+        },
+        {
+          "screen": "inventory",
+          "control": "pick-3069",
+          "text": "1×2 光面板"
+        },
+        {
+          "screen": "inventory",
+          "control": "inventory-detection",
+          "text": "辨认这一块 黑色 辨认"
+        },
+        {
+          "screen": "inventory",
+          "control": "",
+          "text": "光面板"
+        },
+        {
+          "screen": "inventory",
+          "control": "pick-3069",
+          "text": "1×2 光面板"
+        },
+        {
+          "screen": "inventory",
+          "control": "back",
+          "text": "返回"
+        },
+        {
+          "screen": "home",
+          "control": "last-inventory",
+          "text": "用上次的零件 · 4 块"
+        },
+        {
+          "screen": "target",
+          "control": "category-base",
+          "text": "冰箱贴底座"
+        },
+        {
+          "screen": "target",
+          "control": "target-card",
+          "text": "小相框冰箱贴底座 10 块 ★★★ 2 种尺寸"
+        },
+        {
+          "screen": "target",
+          "control": "target-variant",
+          "text": "小相框冰箱贴底座 1 人 · 6×4 10 块 ★★★"
+        },
+        {
+          "screen": "results",
+          "control": "target-action",
+          "text": "先确认"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×1 砖 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "4×6 薄板 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×1 砖 橙色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×6 砖 黑色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×6 砖 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×6 砖 黄色"
+        }
+      ],
+      "before": {
+        "usable": 0,
+        "pendingNamed": 19,
+        "unknown": 68,
+        "unresolved": 87,
+        "confirmed": []
+      },
+      "after": {
+        "usable": 10,
+        "pendingNamed": 13,
+        "unknown": 64,
+        "unresolved": 77,
+        "confirmed": [
+          {
+            "id": "d14",
+            "part": "3009",
+            "colour": 14,
+            "originalShape": "3001",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d17",
+            "part": "3032",
+            "colour": 14,
+            "originalShape": "3001",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d20",
+            "part": "3005",
+            "colour": 322,
+            "originalShape": "other",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d28",
+            "part": "3069",
+            "colour": 70,
+            "originalShape": "other",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d29",
+            "part": "3005",
+            "colour": 14,
+            "originalShape": "other",
+            "originalRank": 4,
+            "colourChanged": false
+          },
+          {
+            "id": "d30",
+            "part": "3069",
+            "colour": 0,
+            "originalShape": "other",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d31",
+            "part": "3005",
+            "colour": 25,
+            "originalShape": "3005",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d38",
+            "part": "3009",
+            "colour": 0,
+            "originalShape": "3008",
+            "originalRank": 5,
+            "colourChanged": false
+          },
+          {
+            "id": "d60",
+            "part": "3009",
+            "colour": 14,
+            "originalShape": "3009",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d61",
+            "part": "3005",
+            "colour": 14,
+            "originalShape": "3005",
+            "originalRank": 1,
+            "colourChanged": false
+          }
+        ]
+      }
+    }
+  ]
+}

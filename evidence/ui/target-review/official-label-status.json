@@ -1,0 +1,23 @@
+{
+  "available": false,
+  "reason": "official-label-directory-absent",
+  "source": null,
+  "byDetection": {},
+  "coverage": {
+    "detections": 87,
+    "annotations": 0,
+    "complete": false,
+    "humanByStatus": {},
+    "geometryReasons": {},
+    "byStatus": {
+      "piece": 0,
+      "other": 0,
+      "false-positive": 0,
+      "merged": 0,
+      "ambiguous": 0,
+      "unreviewed": 87
+    }
+  },
+  "image": "IMG_7620.jpg",
+  "recordingSHA256": "5d08a0f2d04bf0e264cfcd53aab1033ebc0a2960ff1410df03635b397909763a"
+}

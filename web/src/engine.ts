@@ -47,6 +47,14 @@ export function renderPlacements(model: Model, assignment?: number[][], assigned
   return out;
 }
 
+/** Whether switching from the drawing to the assigned bricks changes a visible colour. */
+export function hasAssignedColourChange(model: Model, match: MatchResult) {
+  return model.steps.some((row, si) => row.some((p, pi) => {
+    const assigned = match.assignment[si]?.[pi];
+    return assigned != null && assigned !== (p.colour === "any" ? 71 : p.colour);
+  }));
+}
+
 export function pieceCount(model: Model): number {
   return model.steps.reduce((s, st) => s + st.length, 0);
 }

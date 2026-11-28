@@ -1,6 +1,6 @@
 # v10-U1 易用性清障与交互修复（UI agent 提示词）
 
-> 来源：2026-11-28 UI 易用性严格审查。必须先于 v10-U2 执行；两份都改 `web/src/`，不能并行。
+> 已被 ui-v10-u3-usability.md 取代（本份未执行，v10-U2 已先完成）。保留作记录。
 
 在 /Users/chengzeyuan/Developer/savebrick 工作。目标是做一轮严格的易用性清障：不把麻烦留给用户，修掉交互死角、认知冲突和样式破损。先读 PROGRESS.md 的 v7、v9-U、v9-U2，再读 web/src/App.tsx、web/src/state.ts、web/src/styles.css，以及 web/src/screens/ 下对应页面。
 

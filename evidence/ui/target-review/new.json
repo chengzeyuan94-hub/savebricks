@@ -1,0 +1,334 @@
+{
+  "version": "new",
+  "browser": "158.0.8127.37",
+  "rawFile": "evidence/real-home/pred/IMG_7620-proto-2048.json",
+  "rawSHA256": "5d08a0f2d04bf0e264cfcd53aab1033ebc0a2960ff1410df03635b397909763a",
+  "librarySHA256": "5e30bbbd08800f9a84bf03ea0e0739298d07235be34a993336bddc88b2c14d32",
+  "adaptiveSHA256": "5aaa9edb3a9aac37b32e41ad8aa11c185ce18f3b9179d989803e0d6aecdb4c63",
+  "modelCount": 180,
+  "result": [
+    {
+      "id": "mini-bench-four",
+      "name": "公园长椅",
+      "pieces": 4,
+      "initial": "公园长椅\n\n已找到 0 / 4 块\n\n确认 4 块就能拼\n先确认",
+      "final": "公园长椅\n\n要用 4 块，你都有\n\n能拼！\n\n会用你手上的颜色\n\n开始拼",
+      "clicks": 2,
+      "sheetOpens": 1,
+      "reviewPages": 1,
+      "actions": [
+        {
+          "screen": "results",
+          "control": "target-action",
+          "text": "先确认"
+        },
+        {
+          "screen": "results",
+          "control": "confirm-batch",
+          "text": "这 4 块都对"
+        }
+      ],
+      "before": {
+        "usable": 0,
+        "pendingNamed": 19,
+        "unknown": 68,
+        "unresolved": 87,
+        "confirmed": []
+      },
+      "after": {
+        "usable": 4,
+        "pendingNamed": 16,
+        "unknown": 67,
+        "unresolved": 83,
+        "confirmed": [
+          {
+            "id": "d4",
+            "part": "3004",
+            "colour": 14,
+            "originalShape": "3023",
+            "originalRank": 2,
+            "colourChanged": false
+          },
+          {
+            "id": "d62",
+            "part": "3004",
+            "colour": 73,
+            "originalShape": "other",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d69",
+            "part": "3010",
+            "colour": 73,
+            "originalShape": "3010",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d86",
+            "part": "3020",
+            "colour": 14,
+            "originalShape": "3020",
+            "originalRank": 1,
+            "colourChanged": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "handful-canal-boat",
+      "name": "运河小轮船",
+      "pieces": 9,
+      "initial": "运河小轮船\n\n已找到 0 / 9 块\n\n确认 9 块就能拼\n先确认",
+      "final": "运河小轮船\n\n要用 9 块，你都有\n\n能拼！\n\n会用你手上的颜色\n\n开始拼",
+      "clicks": 4,
+      "sheetOpens": 1,
+      "reviewPages": 3,
+      "actions": [
+        {
+          "screen": "results",
+          "control": "target-action",
+          "text": "先确认"
+        },
+        {
+          "screen": "results",
+          "control": "confirm-batch",
+          "text": "这 4 块都对"
+        },
+        {
+          "screen": "results",
+          "control": "confirm-batch",
+          "text": "这 4 块都对"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "2×4 薄板 黄色"
+        }
+      ],
+      "before": {
+        "usable": 0,
+        "pendingNamed": 19,
+        "unknown": 68,
+        "unresolved": 87,
+        "confirmed": []
+      },
+      "after": {
+        "usable": 9,
+        "pendingNamed": 13,
+        "unknown": 65,
+        "unresolved": 78,
+        "confirmed": [
+          {
+            "id": "d4",
+            "part": "3023",
+            "colour": 14,
+            "originalShape": "3023",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d34",
+            "part": "3003",
+            "colour": 14,
+            "originalShape": "3003",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d38",
+            "part": "3666",
+            "colour": 0,
+            "originalShape": "3008",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d51",
+            "part": "3022",
+            "colour": 14,
+            "originalShape": "other",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d57",
+            "part": "3710",
+            "colour": 14,
+            "originalShape": "3009",
+            "originalRank": 2,
+            "colourChanged": false
+          },
+          {
+            "id": "d61",
+            "part": "3005",
+            "colour": 14,
+            "originalShape": "3005",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d64",
+            "part": "3024",
+            "colour": 14,
+            "originalShape": "other",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d76",
+            "part": "3021",
+            "colour": 322,
+            "originalShape": "other",
+            "originalRank": 2,
+            "colourChanged": false
+          },
+          {
+            "id": "d86",
+            "part": "3020",
+            "colour": 14,
+            "originalShape": "3020",
+            "originalRank": 1,
+            "colourChanged": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "base-a-frame",
+      "name": "小相框冰箱贴底座",
+      "pieces": 10,
+      "initial": "小相框冰箱贴底座\n\n已找到 0 / 10 块\n\n确认 10 块就能拼\n先确认",
+      "final": "小相框冰箱贴底座\n\n要用 10 块，你都有\n\n能拼！\n\n会用你手上的颜色\n\n开始拼",
+      "clicks": 4,
+      "sheetOpens": 1,
+      "reviewPages": 3,
+      "actions": [
+        {
+          "screen": "results",
+          "control": "target-action",
+          "text": "先确认"
+        },
+        {
+          "screen": "results",
+          "control": "confirm-batch",
+          "text": "这 4 块都对"
+        },
+        {
+          "screen": "results",
+          "control": "confirm-batch",
+          "text": "这 4 块都对"
+        },
+        {
+          "screen": "results",
+          "control": "confirm-batch",
+          "text": "这 2 块都对"
+        }
+      ],
+      "before": {
+        "usable": 0,
+        "pendingNamed": 19,
+        "unknown": 68,
+        "unresolved": 87,
+        "confirmed": []
+      },
+      "after": {
+        "usable": 10,
+        "pendingNamed": 13,
+        "unknown": 64,
+        "unresolved": 77,
+        "confirmed": [
+          {
+            "id": "d17",
+            "part": "3032",
+            "colour": 14,
+            "originalShape": "3001",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d30",
+            "part": "3069",
+            "colour": 0,
+            "originalShape": "other",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d31",
+            "part": "3005",
+            "colour": 25,
+            "originalShape": "3005",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d39",
+            "part": "3005",
+            "colour": 73,
+            "originalShape": "other",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d57",
+            "part": "3009",
+            "colour": 14,
+            "originalShape": "3009",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d60",
+            "part": "3009",
+            "colour": 14,
+            "originalShape": "3009",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d61",
+            "part": "3005",
+            "colour": 14,
+            "originalShape": "3005",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d64",
+            "part": "3005",
+            "colour": 14,
+            "originalShape": "other",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d69",
+            "part": "3009",
+            "colour": 73,
+            "originalShape": "3010",
+            "originalRank": 2,
+            "colourChanged": false
+          },
+          {
+            "id": "d76",
+            "part": "3069",
+            "colour": 322,
+            "originalShape": "other",
+            "originalRank": 1,
+            "colourChanged": false
+          }
+        ]
+      }
+    }
+  ],
+  "cancellation": {
+    "case": "mini-bench-four",
+    "cancelPreserved": true,
+    "skipped": "d4",
+    "corrected": "d62",
+    "confirmedAfterReload": 1,
+    "otherDetectionsUntouched": 86
+  }
+}

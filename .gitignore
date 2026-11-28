@@ -13,3 +13,7 @@ playwright-report/
 data/real-public/
 data/synth-bl/
 render/blender/assets/
+data/real-home/raw/
+data/real-home/img/
+data/real-home/img2048/
+data/real-home/train-only/

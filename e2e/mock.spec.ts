@@ -3,12 +3,25 @@ import fs from "node:fs";
 import path from "node:path";
 
 // mock recogniser (?mock=1): exercises the UI without the API
-const Q = "/?mock=1";
+// Supply the local project root to exercise the same flow with the private family replay.
+const replayRoot = process.env.SAVEBRICK_IMG_7620_ROOT;
+const Q = replayRoot ? "/" : "/?mock=1";
 const OUT = path.resolve(process.cwd(), "evidence/web/e2e-mock");
 
 test("mock: photo → recognised bricks → plans → build every step → finish", async ({ page }, info) => {
-  fs.mkdirSync(OUT, { recursive: true });
-  const shot = (n: string) => page.screenshot({ path: path.join(OUT, `${info.project.name}-${n}.png`) });
+  const takeShots = !replayRoot && !process.env.SAVEBRICK_MOCK_PORT;
+  if (takeShots) fs.mkdirSync(OUT, { recursive: true });
+  const shot = async (n: string) => {
+    if (takeShots) await page.screenshot({ path: path.join(OUT, `${info.project.name}-${n}.png`) });
+  };
+  let replayCalls = 0;
+  if (replayRoot) {
+    const record = JSON.parse(fs.readFileSync(path.join(replayRoot, "evidence/real-home/pred/IMG_7620-proto-2048.json"), "utf8"));
+    await page.route("**/recognize", async route => {
+      replayCalls++;
+      await route.fulfill({ json: { image: { width: record.size[0], height: record.size[1] }, detections: record.detections, crowded: false } });
+    });
+  }
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
 
@@ -16,22 +29,48 @@ test("mock: photo → recognised bricks → plans → build every step → finis
   await page.evaluate(() => (localStorage.clear(), indexedDB.deleteDatabase("pinsha")));
   await page.goto(Q);
 
-  await page.getByTestId("sample-1").click();
+  if (replayRoot) {
+    await page.getByTestId("take-photo").click();
+    await page.getByTestId("pick-photo").click();
+    const chooser = page.waitForEvent("filechooser");
+    await page.getByTestId("agree").click();
+    await (await chooser).setFiles(path.join(replayRoot, "data/real-home/img2048/IMG_7620.jpg"));
+  } else {
+    await page.getByTestId("sample-1").click();
+  }
   const list = page.getByTestId("result-list");
   await expect(list).toBeVisible({ timeout: 125_000 });
   await expect(page.getByTestId("summary")).toContainText("认出了");
-  const items = page.getByTestId("inventory-item");
-  expect(await items.count()).toBeGreaterThan(0);
-  // no part numbers in the main flow
-  const text = await list.innerText();
-  expect(text).not.toMatch(/\b3001\b|\b3003\b|\b3020\b/);
+  await expect(list.getByTestId("uncertain-item")).toHaveCount(0);
+  await expect(page.getByTestId("see-plans")).toHaveCount(0);
+  expect(await list.innerText()).not.toMatch(/\b3001\b|\b3003\b|\b3020\b/);
   await shot("results");
 
-  // list → photo highlight
-  await items.first().locator(".inv-main").click();
-  await expect(page.locator("[data-testid=result-photo] polygon.hl").first()).toBeVisible();
-
-  await page.getByTestId("see-plans").click();
+  await page.getByTestId("organize-inventory").click();
+  const items = page.getByTestId("inventory-item");
+  await expect(page.getByTestId("inventory-tab-ready")).toBeVisible();
+  if (replayRoot) {
+    expect(await items.count()).toBe(0);
+    await expect(page.getByTestId("confirm-all")).toHaveCount(0);
+    // The independent review identifies this particular physical object as a 2×4 plate.
+    await page.getByTestId("inventory-tab-missing").click();
+    await page.locator('[data-testid="inventory-detection"][data-detection$=":d86"]').click();
+    await expect(page.locator('[data-testid="edit-crop"] polygon.hl')).toBeVisible();
+    await page.getByTestId("edit-sheet").getByRole("button", { name: "薄板", exact: true }).click();
+    await page.getByTestId("pick-3020").click();
+    await page.getByTestId("edit-save").click();
+    await page.getByTestId("inventory-tab-ready").click();
+    await expect(items).toHaveCount(1);
+  } else {
+    expect(await items.count()).toBeGreaterThan(0);
+    await page.getByTestId("inventory-tab-missing").click();
+    await page.getByTestId("inventory-detection").first().click();
+    await expect(page.locator('[data-testid="edit-crop"] polygon.hl')).toBeVisible();
+    await page.getByTestId("sheet-close").click();
+    await expect(page.getByTestId("edit-sheet")).toHaveCount(0);
+  }
+  await page.evaluate(() => history.back());
+  await expect(list).toBeVisible();
   const card = page.getByTestId("plan-card").first();
   await expect(card).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(1500);
@@ -58,14 +97,15 @@ test("mock: photo → recognised bricks → plans → build every step → finis
     await page.reload();
     await expect(page.getByTestId("progress")).toContainText("第 2 步", { timeout: 15_000 });
   }
-  for (let i = 0; i < total + 2; i++) {
-    if (await page.getByTestId("finish").isVisible()) break;
-    await page.getByTestId("next-step").click();
+  for (let step = total > 1 ? 2 : 1; step <= total; step++) {
+    await next.click();
+    if (step < total) await expect(progress).toContainText(`第 ${step + 1} 步`);
   }
   await expect(page.getByTestId("finish")).toBeVisible();
   await shot("finish");
   await page.getByTestId("again").click();
   await page.getByTestId("again-deduct").click();
-  await expect(page.getByTestId("plan-card").first().or(page.getByTestId("no-plans"))).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("plan-card").or(page.getByTestId("no-plans")).first()).toBeVisible({ timeout: 30_000 });
   expect(errors).toEqual([]);
+  if (replayRoot) expect(replayCalls).toBe(1);
 });

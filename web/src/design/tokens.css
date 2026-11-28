@@ -1,0 +1,96 @@
+/* 取首页与分步搭建图中的约 884px 屏幕为 390px 逻辑宽度。
+   主操作面板高约 178px，底部按钮约 122px，卡片圆角约 42px；按触控尺寸取整。 */
+:root {
+  --brick-red: #E3342F;
+  --brick-yellow: #FFC531;
+  --brick-blue: #2D8CFF;
+  --brick-green: #3DB46D;
+  --ink: #2A2A3C;
+  --cream: #FFF7E8;
+  --warm-gray: #E9E4DA;
+  --paper: #FFFFFF;
+
+  --stud-light: #FFE78D;
+  --stud-shade: #DB891C;
+  --blush: #FF8E98;
+  --sky-light: #CDEBFF;
+  --sky-shade: #165CA8;
+  --bin-teal: #40CFC4;
+  --bin-shade: #218C91;
+  --mint: #70DED6;
+
+  --canvas: var(--cream);
+  --surface: var(--paper);
+  --surface-inverse: var(--ink);
+  --text: var(--ink);
+  --text-on-primary: var(--paper);
+  --text-muted: #706859;
+  --surface-edge: #D1C5B5;
+  --backdrop: rgb(42 42 60 / 52%);
+
+  --action-primary: var(--action-primary-fill);
+  --action-primary-edge: #A52724;
+  --action-next: var(--action-next-fill);
+  --action-next-fill: #197441;
+  --action-primary-fill: #CB302C;
+  --action-secondary-ink: var(--ink);
+  --action-disabled-ink: #554F47;
+  --badge-ready-fill: #197441;
+  --badge-confirm-fill: var(--brick-yellow);
+  --badge-confirm-ink: var(--ink);
+  --badge-ready-ink: var(--paper);
+  --badge-missing-fill: #FFDC70;
+  --badge-missing-ink: #664300;
+  --badge-alternate-fill: #2366A0;
+  --badge-alternate-ink: var(--paper);
+  --badge-unknown-fill: var(--warm-gray);
+  --badge-unknown-ink: #524F52;
+  --action-next-edge: #105431;
+  --action-secondary: var(--surface);
+  --action-danger-ink: #AA2926;
+  --action-danger-border: var(--brick-red);
+  --action-danger-surface: var(--surface);
+  --action-disabled: var(--warm-gray);
+  --status-ready: var(--brick-green);
+  --status-missing: var(--brick-yellow);
+  --status-alternate: var(--brick-blue);
+  --status-uncertain: var(--warm-gray);
+
+  --radius-thumbnail: 12px;
+  --radius-card: 20px;
+  --radius-button: 24px;
+  --radius-hero: 32px;
+  --radius-pill: 999px;
+  --stroke-control: 2px;
+  --press-depth: 6px;
+  --shadow-press: 0 var(--press-depth) 0 var(--action-primary-edge);
+  --shadow-next: 0 var(--press-depth) 0 var(--action-next-edge);
+  --card-depth: #B8A78E;
+  --shadow-card: 0 3px 0 var(--surface-edge);
+  --shadow-pressed: none;
+
+  --font-ui: ui-rounded, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-small: 14px;
+  --font-caption: var(--font-small);
+  --font-label: 16px;
+  --font-control: 20px;
+  --font-title: 24px;
+  --font-body: 18px;
+  --font-button: 22px;
+  --font-heading: 32px;
+  --font-display: 44px;
+  --weight-label: 700;
+  --weight-heading: 900;
+  --line-tight: 1.15;
+  --line-body: 1.45;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --button-min-height: 56px;
+  --button-hero-height: 80px;
+  --icon-size: 24px;
+}

@@ -1,0 +1,28 @@
+{
+  "baselineIndexSHA256": "3e57285948c0181e840ea1de514a1eb3b50ea04cd7c9e36694c7b96b9a4aa5d0",
+  "productionIndexSHA256": "43305d8d913e111928e85410647ebfd1841cc1d577106fac1db5159cc6a29039",
+  "core": {
+    "passed": 411,
+    "total": 411
+  },
+  "frontend": {
+    "passed": 241,
+    "total": 241
+  },
+  "truthMappingTests": 8,
+  "typecheckRoot": true,
+  "typecheckWeb": true,
+  "minimumFontPx": 14,
+  "contrastPairs": 17,
+  "minimumContrastRatio": 5.17,
+  "builtInMock": [
+    "mobile",
+    "desktop",
+    "iphone-webkit"
+  ],
+  "IMG_7620_intercepted": [
+    "mobile",
+    "desktop",
+    "iphone-webkit"
+  ]
+}

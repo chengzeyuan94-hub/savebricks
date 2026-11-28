@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { addLights, ldrawRoot, makePartObject } from "./meshes";
 import type { RenderPlacement } from "../types";
 
-const SIZE = 192;
+const SIZE = 256;
 let renderer: THREE.WebGLRenderer | null = null;
 let scene: THREE.Scene;
 let camera: THREE.PerspectiveCamera;
@@ -33,7 +33,7 @@ async function render(placements: RenderPlacement[], view: "part" | "model"): Pr
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root);
   const sphere = box.getBoundingSphere(new THREE.Sphere());
-  const dir = view === "part" ? new THREE.Vector3(0.9, 0.85, 1.25) : new THREE.Vector3(1.0, 0.75, 1.5);
+  const dir = view === "part" ? new THREE.Vector3(0.9, 0.85, 1.25) : new THREE.Vector3(0.75, 0.75, 1.2);
   dir.normalize();
   const dist = sphere.radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.02;
   camera.position.copy(sphere.center).addScaledVector(dir, dist);
@@ -42,7 +42,7 @@ async function render(placements: RenderPlacement[], view: "part" | "model"): Pr
   camera.updateProjectionMatrix();
   camera.lookAt(sphere.center);
   renderer!.render(scene, camera);
-  const url = renderer!.domElement.toDataURL("image/png");
+  const url = renderer!.domElement.toDataURL("image/webp", 0.93);
   scene.remove(root);
   return url;
 }

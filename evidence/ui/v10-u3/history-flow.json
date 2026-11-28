@@ -1,0 +1,237 @@
+[
+  {
+    "engine": "chromium",
+    "viewport": [
+      390,
+      844
+    ],
+    "guideAddedEntries": 2,
+    "overlayBackStayedOnGuide": true,
+    "targetScroll": [
+      1203,
+      1203
+    ],
+    "tabLengthDelta": 0,
+    "rootBackLeftApp": true,
+    "reloadLengthDelta": 0,
+    "unavailableDeepLinkBack": "left app from home",
+    "sheetDragPx": 140,
+    "reloadedSheetBack": "home",
+    "cameraAndAlbumPicker": true,
+    "cancelledTo": [
+      "home",
+      "photo-guide",
+      "inventory",
+      "build"
+    ],
+    "recommendationAppendCancelled": {
+      "results": [
+        "photo-guide",
+        "results"
+      ],
+      "plans": [
+        "photo-guide",
+        "plans"
+      ]
+    },
+    "homeToResultsAddedEntries": 1,
+    "buildSystemBack": [
+      "close find",
+      "detail",
+      "results",
+      "home"
+    ],
+    "refreshedInterruptedScan": [
+      "photo-guide",
+      "home"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "viewport": [
+      375,
+      667
+    ],
+    "guideAddedEntries": 2,
+    "overlayBackStayedOnGuide": true,
+    "targetScroll": [
+      1380,
+      1380
+    ],
+    "tabLengthDelta": 0,
+    "rootBackLeftApp": true,
+    "reloadLengthDelta": 0,
+    "unavailableDeepLinkBack": "left app from home",
+    "sheetDragPx": 140,
+    "reloadedSheetBack": "home",
+    "cameraAndAlbumPicker": true,
+    "cancelledTo": [
+      "home",
+      "photo-guide",
+      "inventory",
+      "build"
+    ],
+    "recommendationAppendCancelled": {
+      "results": [
+        "photo-guide",
+        "results"
+      ],
+      "plans": [
+        "photo-guide",
+        "plans"
+      ]
+    },
+    "homeToResultsAddedEntries": 1,
+    "buildSystemBack": [
+      "close find",
+      "detail",
+      "results",
+      "home"
+    ],
+    "refreshedInterruptedScan": [
+      "photo-guide",
+      "home"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "viewport": [
+      1280,
+      800
+    ],
+    "guideAddedEntries": 2,
+    "overlayBackStayedOnGuide": true,
+    "targetScroll": [
+      842,
+      842
+    ],
+    "tabLengthDelta": 0,
+    "rootBackLeftApp": true,
+    "reloadLengthDelta": 0,
+    "unavailableDeepLinkBack": "left app from home",
+    "sheetDragPx": 140,
+    "reloadedSheetBack": "home",
+    "cameraAndAlbumPicker": true,
+    "cancelledTo": [
+      "home",
+      "photo-guide",
+      "inventory",
+      "build"
+    ],
+    "recommendationAppendCancelled": {
+      "results": [
+        "photo-guide",
+        "results"
+      ],
+      "plans": [
+        "photo-guide",
+        "plans"
+      ]
+    },
+    "homeToResultsAddedEntries": 1,
+    "buildSystemBack": [
+      "close find",
+      "detail",
+      "results",
+      "home"
+    ],
+    "refreshedInterruptedScan": [
+      "photo-guide",
+      "home"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "viewport": [
+      390,
+      844
+    ],
+    "guideAddedEntries": 2,
+    "overlayBackStayedOnGuide": true,
+    "targetScroll": [
+      1159,
+      1159
+    ],
+    "tabLengthDelta": 0,
+    "rootBackLeftApp": true,
+    "reloadLengthDelta": 0,
+    "unavailableDeepLinkBack": "left app from home",
+    "sheetDragPx": 140,
+    "reloadedSheetBack": "home",
+    "cameraAndAlbumPicker": true,
+    "cancelledTo": [
+      "home",
+      "photo-guide",
+      "inventory",
+      "build"
+    ],
+    "recommendationAppendCancelled": {
+      "results": [
+        "photo-guide",
+        "results"
+      ],
+      "plans": [
+        "photo-guide",
+        "plans"
+      ]
+    },
+    "homeToResultsAddedEntries": 1,
+    "buildSystemBack": [
+      "close find",
+      "detail",
+      "results",
+      "home"
+    ],
+    "refreshedInterruptedScan": [
+      "photo-guide",
+      "home"
+    ]
+  },
+  {
+    "engine": "webkit",
+    "viewport": [
+      375,
+      667
+    ],
+    "guideAddedEntries": 2,
+    "overlayBackStayedOnGuide": true,
+    "targetScroll": [
+      1336,
+      1336
+    ],
+    "tabLengthDelta": 0,
+    "rootBackLeftApp": true,
+    "reloadLengthDelta": 0,
+    "unavailableDeepLinkBack": "left app from home",
+    "sheetDragPx": 140,
+    "reloadedSheetBack": "home",
+    "cameraAndAlbumPicker": true,
+    "cancelledTo": [
+      "home",
+      "photo-guide",
+      "inventory",
+      "build"
+    ],
+    "recommendationAppendCancelled": {
+      "results": [
+        "photo-guide",
+        "results"
+      ],
+      "plans": [
+        "photo-guide",
+        "plans"
+      ]
+    },
+    "homeToResultsAddedEntries": 1,
+    "buildSystemBack": [
+      "close find",
+      "detail",
+      "results",
+      "home"
+    ],
+    "refreshedInterruptedScan": [
+      "photo-guide",
+      "home"
+    ]
+  }
+]

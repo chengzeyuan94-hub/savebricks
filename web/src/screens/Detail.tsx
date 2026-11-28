@@ -1,54 +1,114 @@
-import { useMemo } from "react";
-import { bom, pieceCount, renderPlacements } from "../engine";
+import { useMemo, useState } from "react";
+import { worldShape } from "@core/geometry";
+import { catalog, colourHex, colourName, partName } from "../catalog";
+import { bom, hasAssignedColourChange, pieceCount, renderPlacements } from "../engine";
 import { assignDetections, getState, setState, useApp } from "../state";
-import { Viewer3D } from "../three/Viewer3D";
-import { Footer, PartLabel, Stars, TopBar } from "../ui";
+import { BrickCard, BrickButton } from "../design/Bricks";
+import { AlternateColour } from "../design/AlternateColour";
+import { assignedFixedMissing } from "../recommend";
+import { Icon } from "../design/UI";
+import { PartThumb } from "../three/Thumb";
+import { Viewer3D } from "../three/LazyViewer";
+import type { Model } from "../types";
+import { Stars, TopBar } from "../ui";
+import "./build-views.css";
+
+/** Rear elevation. Looking at maxZ from outside, increasing grid X runs towards the left. */
+function MagnetDiagram({ model }: { model: Model }) {
+  const magnet = model.magnet;
+  if (magnet?.face !== "maxZ") return null;
+  const entries = model.steps.flat().flatMap(p => {
+    const def = catalog().partById.get(p.part);
+    if (!def) return [];
+    return [{ p, shape: worldShape(def, p) }];
+  });
+  const cells = entries.flatMap(({ shape }) => shape.occupied);
+  if (!cells.length) return null;
+  const maxZ = Math.max(...cells.map(([, z]) => z));
+  const minX = Math.min(...cells.map(([x]) => x));
+  const right = Math.max(...cells.map(([x]) => x)) + 1;
+  const top = Math.max(...entries.map(({ p, shape }) => p.layer + shape.h));
+  const face = entries.flatMap(({ p, shape }) => {
+    const xs = shape.occupied.filter(([, z]) => z === maxZ).map(([x]) => x);
+    if (!xs.length) return [];
+    const start = Math.min(...xs), end = Math.max(...xs) + 1;
+    return [{ x: (right - end) * 10, y: (top - p.layer - shape.h) * 4, w: (end - start) * 10, h: shape.h * 4, colour: p.colour }];
+  });
+  return <svg className="rear-elevation" role="img" aria-label="背墙外侧，蓝色虚线标出磁铁粘贴区域" viewBox={`-3 -3 ${(right - minX) * 10 + 6} ${top * 4 + 6}`}>
+    {face.map((part, index) => <rect key={index} x={part.x} y={part.y} width={part.w} height={part.h} rx=".5" fill={part.colour === "any" ? "#e0d8c3" : colourHex(part.colour)} stroke="#504c51" strokeWidth=".55" />)}
+    <rect x={(right - magnet.x - magnet.widthStuds) * 10 + .7} y={(top - magnet.layer - magnet.heightPlates) * 4 + .7} width={magnet.widthStuds * 10 - 1.4} height={magnet.heightPlates * 4 - 1.4} rx=".7" fill="#93daff" fillOpacity=".76" stroke="#155488" strokeWidth="1.7" strokeDasharray="3 2" />
+  </svg>;
+}
 
 export function Detail() {
   const s = useApp();
-  const sel = s.selected!;
-  const { model, match } = sel;
-  const placements = useMemo(() => renderPlacements(model, match.assignment, match.assigned), [model, match]);
+  const selected = s.selected!;
+  const { model, match } = selected;
+  const fixedMissing = useMemo(() => assignedFixedMissing(model, match), [model, match]);
+  const changed = useMemo(() => hasAssignedColourChange(model, match), [model, match]);
+  const [mine, setMine] = useState(false);
+  const placements = useMemo(() => renderPlacements(model, mine ? match.assignment : undefined), [model, match, mine]);
   const list = useMemo(() => bom(model, match), [model, match]);
   const missing = match.missingCount;
-
   const start = () => {
-    const st = getState();
-    const detFor = assignDetections(st, model, match);
-    setState({ plan: { key: sel.key, name: sel.name, label: sel.label, model, match, detFor, step: 0 }, screen: "build" });
+    const active = getState().plan;
+    if (active && !active.workId && active.key === selected.key && "detFor" in selected) {
+      setState({ screen: "build" });
+      return;
+    }
+    const detFor = assignDetections(getState(), model, match);
+    setState({ plan: { ...selected, detFor, step: 0 }, screen: "build" });
   };
-
-  return (
-    <div className="screen detail">
-      <TopBar title={sel.name ?? model.name} onBack={() => setState({ screen: "plans" })} />
-      <div className="detail-layout">
-        <div className="detail-view">
+  const cavity = model.cavityCm;
+  const foot = model.figureFootprintCm;
+  return <main className="screen kit-detail">
+    <TopBar title="图纸详情" onBack={() => setState({ screen: s.detailReturn ?? "plans" }, "back")} />
+    <div className="kit-detail-layout">
+      <BrickCard className="kit-model-card">
+        <div className="kit-model-window">
           <Viewer3D placements={placements} testId="detail-viewer" />
-          <p className="muted small center">用手指转一转、捏一捏放大{missing ? "；半透明的是还缺的零件" : ""}</p>
+          <span className="kit-rotate"><Icon name="rotate-gesture" size={19} />拖动旋转</span>
         </div>
-        <div className="detail-info">
-          {sel.label && <p className="detail-label">按你的零件生成 · {sel.label}</p>}
-          <p className="detail-meta">
-            {pieceCount(model)} 块 · {model.steps.length} 步 · 难度 <Stars n={model.difficulty ?? 1} />
-          </p>
-          {match.exactColourShare < 1 && match.assigned.flat().some(Boolean) && <p className="hint">颜色会和原设计不一样，已经换成你有的颜色</p>}
-          <h2>需要的零件</h2>
-          <ul className="bom" data-testid="bom">
-            {list.map((b) => (
-              <li key={b.part + "|" + b.colour} className={b.missing ? "miss" : "have"}>
-                <PartLabel part={b.part} colour={b.colour} count={b.count} size={44} />
-                <span className="bom-state">{b.missing ? `缺 ${b.missing}` : "✓"}</span>
-              </li>
-            ))}
-          </ul>
-          <Footer />
+        <div className="kit-heading">
+          <h2>{selected.name ?? model.name}</h2>
+          <div className="kit-tags"><span>{pieceCount(model)} 块</span><span>{model.steps.length} 步</span><Stars n={model.difficulty ?? 1} /></div>
+          {selected.label && <small>{selected.label}</small>}
         </div>
-      </div>
-      <div className="bottom-bar">
-        <button className={`btn big ${missing ? "warn-btn" : "primary"}`} onClick={start} data-testid="start-build">
-          {missing ? `缺 ${missing} 件，仍要开始` : "开始搭建"}
-        </button>
+        {fixedMissing.length > 0 && <div className="kit-alternate-colour"><AlternateColour fixedMissing={fixedMissing} /></div>}
+        {changed && <BrickButton variant="secondary" className="kit-colour-toggle" aria-pressed={mine} onClick={() => setMine(!mine)}>
+          <Icon name="palette" size={20} />{mine ? "看图纸原色" : "用我的颜色看看"}
+        </BrickButton>}
+        {mine && changed && <small role="status" className="kit-preview-note">部分零件已换成你手上的颜色</small>}
+      </BrickCard>
+      <div className="kit-specs">
+        {(model.figures || foot || model.figureFit || cavity || model.cavityNote) && <BrickCard className="kit-size">
+          <Icon name={cavity ? "storage-box" : "brick"} size={24} />
+          <div>{model.figures && <strong>适合 {model.figures} 个玩偶</strong>}
+            {foot && <p>底面不超过 {foot.width} × {foot.depth} 厘米</p>}
+            {cavity && <><strong>收纳盒内腔</strong><p>{cavity.width} × {cavity.depth} 厘米 · 高 {cavity.height} 厘米</p></>}
+            {!foot && model.figureFit && <p>{model.figureFit}</p>}
+            {model.cavityNote && <small>{model.cavityNote}</small>}
+            {model["待实物试拼"] && <small className="kit-trial">待实物试拼</small>}
+          </div>
+        </BrickCard>}
+        {(model.magnetLocation || model.magnet) && <BrickCard className="kit-magnet">
+          {model.magnet?.face === "maxZ" && <div className="kit-magnet-thumb"><MagnetDiagram model={model} /></div>}
+          <div><h3>{model.magnet?.face === "maxZ" ? "磁铁贴在背墙外侧" : "磁铁位置"}</h3>{model.magnetLocation && <p>{model.magnetLocation}</p>}
+            <small>{model.magnet?.suggestion && <>{model.magnet.suggestion.split("，")[0]} · </>}规格待验证</small>
+          </div>
+        </BrickCard>}
+        <BrickCard className="kit-bom"><h3>需要的零件</h3>
+          <ul data-testid="bom">{list.map(b => <li key={b.part + "|" + b.colour}>
+            <PartThumb part={b.part} colour={b.colour} size={48} />
+            <strong>×{b.count}</strong><span>{partName(b.part)}</span><small>{colourName(b.colour)}</small>
+            {b.missing > 0 && <em>缺 {b.missing}</em>}
+          </li>)}</ul>
+        </BrickCard>
       </div>
     </div>
-  );
+    <div className="kit-fixed">
+      {missing > 0 && <p>还差 {missing} 块，可以先拼前面的步骤</p>}
+      <BrickButton variant="next" onClick={start} data-testid="start-build"><Icon name="play" />开始搭建</BrickButton>
+    </div>
+  </main>;
 }

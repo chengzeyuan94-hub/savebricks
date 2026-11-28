@@ -1,8 +1,38 @@
 // Web-side types mirroring docs/SPEC.md. Core types are imported where core provides them.
 
-export type { PartDef as CatalogPart, ColourDef as CatalogColour, InventoryItem, Model, Placement, MatchResult, AdaptiveShape, Catalogue } from "@core/types";
+export type { PartDef as CatalogPart, ColourDef as CatalogColour, InventoryItem, Placement, MatchResult, AdaptiveShape, Catalogue } from "@core/types";
 
+import type { Model as CoreModel } from "@core/types";
+
+export type TargetChoice = { category: "toy" | "base" | "box"; planId?: string };
+
+export interface ModelMeta {
+  colourPolicy?: import("@core/colour-policy").ColourPolicy;
+  category?: string;
+  family?: string;
+  variantLabel?: string;
+  recognition?: string;
+  image?: string;
+  size?: string;
+  figures?: number;
+  figureFit?: string;
+  figureFootprintCm?: { width: number; depth: number };
+  cavityCm?: { width: number; depth: number; height: number };
+  cavityNote?: string;
+  width?: number;
+  depth?: number;
+  wallDepth?: number;
+  magnetLocation?: string;
+  magnet?: { face: string; x: number; layer: number; widthStuds: number; heightPlates: number; suggestion?: string; verification?: string };
+  loadVerification?: string;
+  colourImportant?: boolean;
+  partsList?: { part: string; colour: number | "any"; count: number; colourImportant?: boolean; allowSplit?: boolean }[];
+  stats?: { heightPlates: number; bounds?: { minX: number; maxX: number; minZ: number; maxZ: number } };
+  待实物试拼?: boolean;
+}
+export type Model = CoreModel & ModelMeta;
 export interface Detection {
+  photoId?: string;
   id: string;
   bbox: [number, number, number, number];
   polygon: [number, number][];
@@ -15,6 +45,8 @@ export interface Detection {
 }
 
 export interface Recognition {
+  /** The latest exposure is last. Unversioned detections belong to the original photo. */
+  photos?: { id: string; width: number; height: number }[];
   image: { width: number; height: number };
   detections: Detection[];
   crowded: boolean;
@@ -24,6 +56,8 @@ export interface Recognition {
 
 /** A user's correction of one detection. */
 export interface DetectionEdit {
+  /** None of the recogniser’s displayed shapes matched this physical detection. */
+  noCandidate?: boolean;
   part?: string;
   colour?: number;
   deleted?: boolean;

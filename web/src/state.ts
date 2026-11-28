@@ -1,9 +1,10 @@
 // App state: one store, persisted to IndexedDB (photo blob stored separately).
-import { useSyncExternalStore } from "react";
-import { kvClear, kvGet, kvSet } from "./persist";
-import type { Detection, DetectionEdit, InventoryItem, MatchResult, Model, Recognition } from "./types";
+import { canonicalScreen, clearHistoryAssembly, historyAssembly, previousScreen, rememberScroll, startBrowserHistory, traverseBack, type HistoryRoute } from "./browser-history";
+import { createContext, useContext } from "react";
+import { kvClear, kvDelete, kvGet, kvSet, loadPhoto, savePhoto } from "./persist";
+import type { Detection, DetectionEdit, InventoryItem, MatchResult, Model, Recognition, TargetChoice } from "./types";
 
-export type Screen = "home" | "recognizing" | "results" | "plans" | "detail" | "build" | "done";
+export type Screen = "target" | "photo-guide" | "inventory" | "settings" | "works" | "home" | "recognizing" | "results" | "plans" | "detail" | "build" | "done";
 
 export interface Chosen {
   key: string;
@@ -14,7 +15,15 @@ export interface Chosen {
   label?: string;
 }
 
+export interface SavedWork extends Chosen {
+  /** Deduct a completed work's physical inventory at most once, including after history/reload. */
+  inventoryDeducted?: boolean;
+  id: string;
+  completedAt: number;
+}
 export interface ActivePlan {
+  workId?: string;
+  stockStartStep?: number;
   key: string;
   name?: string;
   label?: string;
@@ -27,6 +36,15 @@ export interface ActivePlan {
 
 export interface AppState {
   screen: Screen;
+  target?: TargetChoice;
+  reuseInventory?: boolean;
+  detailReturn?: "works" | "plans" | "results";
+  photoMode?: "new" | "append" | "retake";
+  recognitionOrigin?: "home" | "photo-guide" | "inventory" | "build";
+  consented: boolean;
+  analytics: boolean;
+  works: SavedWork[];
+  privacyReturn?: "home" | "photo-guide";
   photoSize?: { width: number; height: number };
   recognition?: Recognition;
   edits: Record<string, DetectionEdit>;
@@ -38,16 +56,35 @@ export interface AppState {
   plan?: ActivePlan;
 }
 
-const initial: AppState = { screen: "home", edits: {}, added: [], consumedDetections: [], consumedAdded: [] };
+const initial: AppState = { screen: "home", consented: false, analytics: false, works: [], edits: {}, added: [], consumedDetections: [], consumedAdded: [] };
 
 let state: AppState = initial;
-let photoUrl: string | null = null;
-const subs = new Set<() => void>();
+const photoUrls = new Map<string, string>();
+const originalPhoto = "original";
+let pending: { blob: Blob; url: string; size: { width: number; height: number } } | undefined;
+const blobKey = (id: string) => id === originalPhoto ? "photo" : `photo:${id}`;
+export type RouteMotion = "forward" | "back" | "tab" | "initial";
+export interface Navigation { motion: RouteMotion; anchor?: string }
+type Listener = (snapshot: AppState, navigation: Navigation) => void;
+const subs = new Set<Listener>();
+// Identity changes on every navigation, including leave-and-return while a lazy page is pending.
+let navigation: Navigation = { motion: "initial" };
+export const getNavigation = () => navigation;
+export const AppSnapshot = createContext<AppState>(initial);
+
+export function subscribeApp(listener: Listener) {
+  subs.add(listener);
+  return () => { subs.delete(listener); };
+}
+
+function notify() {
+  subs.forEach(listener => listener(state, navigation));
+}
 const LS_KEY = "pinsha-state-v1";
 
 /** State JSON goes to localStorage synchronously (survives an immediate reload); IndexedDB as fallback. */
 function save() {
-  const json = JSON.stringify({ ...state, screen: state.screen === "recognizing" ? "home" : state.screen });
+  const json = JSON.stringify({ ...state, screen: state.screen === "recognizing" ? state.recognitionOrigin ?? "photo-guide" : state.screen });
   try {
     localStorage.setItem(LS_KEY, json);
   } catch {
@@ -56,7 +93,7 @@ function save() {
     } catch {
       /* ignore */
     }
-    void kvSet("state", JSON.parse(json));
+    void kvSet("state", JSON.parse(json)).catch(() => { /* Still usable in this tab when device storage is full. */ });
   }
 }
 
@@ -64,63 +101,111 @@ export function getState() {
   return state;
 }
 
-export function setState(patch: Partial<AppState> | ((s: AppState) => Partial<AppState>)) {
+export function setState(patch: Partial<AppState> | ((s: AppState) => Partial<AppState>), motion: RouteMotion = "forward", anchor?: string) {
   const p = typeof patch === "function" ? patch(state) : patch;
+  const navigating = p.screen !== undefined && p.screen !== state.screen;
+  if (navigating) rememberScroll(state);
+  if (navigating && motion === "back" && traverseBack(p.screen!, anchor)) {
+    // Keep non-routing updates (e.g. the chosen build) while popstate restores its screen.
+    state = { ...state, ...p, screen: state.screen };
+    return;
+  }
   state = { ...state, ...p };
-  subs.forEach((f) => f());
+  if (navigating) navigation = { motion, anchor };
+  notify();
   save();
 }
 
 export function useApp(): AppState {
-  return useSyncExternalStore(
-    (f) => {
-      subs.add(f);
-      return () => subs.delete(f);
-    },
-    () => state,
-  );
+  return useContext(AppSnapshot);
 }
 
-export function getPhotoUrl() {
-  return photoUrl;
+export function getPhotoUrl(id?: string) {
+  const photos = state.recognition?.photos;
+  return photoUrls.get(id ?? photos?.[photos.length - 1]?.id ?? originalPhoto) ?? null;
 }
 
-export async function setPhoto(blob: Blob | null) {
-  if (photoUrl) URL.revokeObjectURL(photoUrl);
-  photoUrl = blob ? URL.createObjectURL(blob) : null;
-  await kvSet("photo", blob);
+export function getPendingPhotoUrl() { return pending?.url; }
+export function getPendingPhotoSize() { return pending?.size; }
+
+function discardPending() {
+  if (pending) URL.revokeObjectURL(pending.url);
+  pending = undefined;
+}
+
+export function beginRecognition(blob: Blob, size: { width: number; height: number }) {
+  discardPending();
+  pending = { blob, size, url: URL.createObjectURL(blob) };
+  const source = state.screen === "photo-guide" ? previousScreen("photo-guide") : state.screen;
+  const recognitionOrigin = state.screen === "home" ? "home"
+    : source === "inventory" || source === "build" ? source : "photo-guide";
+  setState({ screen: "recognizing", recognitionOrigin });
+}
+
+export function cancelRecognition() {
+  discardPending();
+  setState({ screen: state.recognitionOrigin ?? "photo-guide" }, "back");
 }
 
 export async function restore(): Promise<void> {
-  const [idbState, photo] = await Promise.all([kvGet<AppState>("state"), kvGet<Blob | null>("photo")]);
-  let s: AppState | undefined = idbState;
+  let s = await kvGet<AppState>("state");
   try {
     const ls = localStorage.getItem(LS_KEY);
     if (ls) s = JSON.parse(ls) as AppState;
-  } catch {
-    /* ignore */
-  }
-  if (photo) photoUrl = URL.createObjectURL(photo);
+  } catch { /* IndexedDB fallback. */ }
+  const ids = s?.recognition?.photos?.map(p => p.id) ?? [originalPhoto];
+  await Promise.all(ids.map(async id => {
+    const blob = await loadPhoto(blobKey(id));
+    if (blob) photoUrls.set(id, URL.createObjectURL(blob));
+  }));
   if (s) {
     state = { ...initial, ...s };
-    if (state.screen === "recognizing") state.screen = state.recognition ? "results" : "home";
-    if ((state.screen === "build" || state.screen === "done") && !state.plan) state.screen = "home";
-    if (state.screen === "detail" && !state.selected) state.screen = state.recognition ? "plans" : "home";
+    if (state.screen === "done" && state.plan && !state.plan.workId) finishBuild();
   }
-  subs.forEach((f) => f());
+  const validScreen = (screen: Screen): Screen => {
+    if (screen === "recognizing" && !pending) return state.recognitionOrigin ?? "photo-guide";
+    if ((screen === "build" || screen === "done") && !state.plan) return "home";
+    if (screen === "detail" && !state.selected) return state.recognition ? "plans" : "home";
+    return screen;
+  };
+  function applyEntry({ assembly, ...entry }: HistoryRoute) {
+    const saved = historyAssembly(assembly);
+    if (entry.screen === "detail" && saved.selected) state = { ...state, selected: saved.selected };
+    if ((entry.screen === "build" || entry.screen === "done") && saved.plan) {
+      const active = state.plan;
+      const sameWork = active?.key === saved.plan.key && (!saved.plan.workId || active.workId === saved.plan.workId);
+      const plan = sameWork ? active! : saved.plan;
+      state = { ...state, plan, selected: plan };
+    }
+    state = { ...state, ...entry, screen: validScreen(entry.screen) };
+    canonicalScreen(state.screen);
+  }
+  const entry = startBrowserHistory(state, validScreen, (entry, motion, anchor) => {
+    if (state.screen === "recognizing" && entry.screen !== "recognizing") discardPending();
+    applyEntry(entry);
+    navigation = { motion, anchor };
+    notify();
+    save();
+  });
+  applyEntry(entry);
+  navigation = { motion: "initial" };
+  notify();
 }
 
 export async function resetAll() {
   await kvClear();
+  clearHistoryAssembly();
   try {
     localStorage.removeItem(LS_KEY);
   } catch {
     /* ignore */
   }
-  if (photoUrl) URL.revokeObjectURL(photoUrl);
-  photoUrl = null;
+  discardPending();
+  photoUrls.forEach(url => URL.revokeObjectURL(url));
+  photoUrls.clear();
   state = initial;
-  subs.forEach((f) => f());
+  navigation = { motion: "back" };
+  notify();
 }
 
 // ---- inventory derivation -------------------------------------------------------------------
@@ -129,6 +214,8 @@ export interface EffDet {
   det: Detection;
   part: string;
   colour: number;
+  /** User rejected the displayed shapes. Still outside inventory until manually identified. */
+  noCandidate: boolean;
   /** still needs a decision from the user */
   uncertain: boolean;
   deleted: boolean;
@@ -140,10 +227,12 @@ export function effectiveDetections(s: AppState): EffDet[] {
   const used = new Set(s.consumedDetections);
   return (s.recognition?.detections ?? []).map((det) => {
     const e = s.edits[det.id] ?? {};
-    const edited = e.part !== undefined || e.colour !== undefined;
+    const noCandidate = e.noCandidate === true && e.part === undefined;
+    const edited = noCandidate || e.part !== undefined || e.colour !== undefined;
     return {
       det,
-      part: e.part ?? det.part,
+      part: e.part ?? (noCandidate ? "other" : det.part),
+      noCandidate,
       colour: e.colour ?? det.colour,
       // a colour pick alone does not settle an uncertain brick; a shape pick (or confirm) does
       uncertain: det.uncertain && !e.confirmed && e.part === undefined,
@@ -152,6 +241,10 @@ export function effectiveDetections(s: AppState): EffDet[] {
       edited,
     };
   });
+}
+
+export function unreviewedDetections(s: AppState): EffDet[] {
+  return effectiveDetections(s).filter(d => d.uncertain && !d.noCandidate && !d.consumed && !d.deleted);
 }
 
 export function usableDetections(s: AppState): EffDet[] {
@@ -181,9 +274,10 @@ export function inventoryCount(s: AppState) {
  * preferring high confidence and distance from the image edge.
  */
 export function assignDetections(s: AppState, model: Model, match: MatchResult): (string | null)[][] {
-  const img = s.recognition?.image ?? { width: 1, height: 1 };
-  const minDim = Math.min(img.width, img.height);
+  const frames = new Map(s.recognition?.photos?.map(p => [p.id, p]));
   const quality = (d: Detection) => {
+    const img = frames.get(d.photoId ?? originalPhoto) ?? s.recognition?.image ?? { width: 1, height: 1 };
+    const minDim = Math.min(img.width, img.height);
     const [x, y, w, h] = d.bbox;
     const edge = Math.min(x, y, img.width - (x + w), img.height - (y + h));
     return d.confidence + 0.5 * Math.max(0, Math.min(1, edge / (0.08 * minDim)));
@@ -201,4 +295,71 @@ export function assignDetections(s: AppState, model: Model, match: MatchResult):
       return pool?.shift()?.id ?? null;
     }),
   );
+}
+
+/** Local IDs also work on a phone using a plain HTTP Wi-Fi address. */
+function localId(): string {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+export function finishBuild() {
+  const p = state.plan;
+  if (!p) return;
+  if (p.workId) { setState({ screen: "done" }); return; }
+  const work: SavedWork = { id: localId(), completedAt: Date.now(), key: p.key, model: p.model, match: p.match, name: p.name, label: p.label };
+  setState({ screen: "done", works: [work, ...state.works], plan: { ...p, workId: work.id } });
+}
+
+/** A replacement is visible only after its image and recognition both succeeded. */
+export async function completeRecognition(rec: Recognition) {
+  const shot = pending;
+  if (!shot) return;
+  const id = localId();
+  // Only retakes need to re-match the unfinished placements.
+  const [matcher] = await Promise.all([
+    state.photoMode === "retake" && state.plan ? import("./recommend") : undefined,
+    savePhoto(blobKey(id), shot.blob),
+  ]);
+  if (shot !== pending) { await kvDelete([blobKey(id)]); return; }
+  const previous = state.recognition;
+  const append = state.photoMode === "append";
+  const retake = state.photoMode === "retake" && state.plan;
+  const priorPhotos = previous?.photos ?? (previous ? [{ id: originalPhoto, ...previous.image }] : []);
+  const recognition: Recognition = {
+    ...rec,
+    photos: [...(append ? priorPhotos : []), { id, ...rec.image }],
+    detections: [
+      ...(append ? previous?.detections ?? [] : []),
+      ...rec.detections.map(d => ({ ...d, id: id + ":" + d.id, photoId: id })),
+    ],
+  };
+  const change: Partial<AppState> = { recognition, photoSize: shot.size, photoMode: "new", screen: append ? "inventory" : "results" };
+  if (!append) Object.assign(change, { added: [], edits: {}, consumedAdded: [], consumedDetections: [], selected: undefined, plan: undefined });
+  if (retake && matcher) {
+    const step = retake.step;
+    const source = retake.model;
+    const remaining = {
+      ...source, steps: source.steps.slice(step),
+      colourPolicy: source.colourPolicy && {
+        ...source.colourPolicy, placementRegions: source.colourPolicy.placementRegions.slice(step),
+      },
+    };
+    const fresh = { ...state, ...change };
+    const m = matcher.matchInventory(remaining, inventory(fresh));
+    const match = { ...m, pieces: retake.match.pieces, assignment: [...retake.match.assignment.slice(0, step), ...m.assignment], assigned: [...retake.match.assigned.slice(0, step), ...m.assigned] };
+    const detFor = [...retake.model.steps.slice(0, step).map(row => row.map(() => null)), ...assignDetections(fresh, remaining, m)];
+    Object.assign(change, { screen: "build", selected: { key: retake.key, name: retake.name, label: retake.label, model: retake.model, match }, plan: { ...retake, stockStartStep: step, detFor, match } });
+  }
+  photoUrls.set(id, shot.url);
+  pending = undefined;
+  setState(change);
+  if (!append) {
+    for (const { id } of priorPhotos) {
+      const url = photoUrls.get(id);
+      if (url) URL.revokeObjectURL(url);
+      photoUrls.delete(id);
+    }
+    await kvDelete(priorPhotos.map(p => blobKey(p.id)));
+  }
 }

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="var(--ink, #2A2A3C)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+  <g id="mascot-lift-stud">
+    <path d="M-12.8 -1v7c0 3 5.8 5.2 12.8 5.2S12.8 9 12.8 6v-7Z" fill="var(--brick-yellow, #FFC531)" stroke-width="3"/>
+    <ellipse cx="0" cy="-1" rx="12.8" ry="5.1" fill="var(--stud-light, #FFE78D)" stroke-width="2.8"/>
+    <path d="M-8.4 -1.1q2.2-1.5 6.2-1.7" fill="none" stroke="var(--paper, #FFFFFF)" stroke-width="2"/>
+  </g>
+  </defs>
+  <ellipse cx="116.5" cy="196" rx="65" ry="6.5" fill="var(--stud-shade, #DB891C)" stroke="none" opacity=".25"/>
+  <g transform="translate(0 0) rotate(-2 115 136)">
+    <g>
+      <path d="M169.7 123q8-2.5 10.2-11.6l1.8-10.9c.7-5 4.1-8.9 8.7-8.1 4.1.8 5.7 4.2 5.3 9.4l-1.3 13q-1.4 17.3-21.3 24.1Z" fill="var(--brick-yellow, #FFC531)"/>
+    </g>
+    <g>
+      <path d="M83.4 170.4c7.6-1.8 15.6 3.5 17 10.9 1.7 8.5-3 15-13.7 16.4-9.5 1.2-16.6-2.3-16.7-9.7-.3-7.1 6.2-16.1 13.4-17.6Z" fill="var(--brick-yellow, #FFC531)"/>
+      <path d="M141 163.3c7.5-2.1 15 1.6 18.6 8.7 4.3 8.3.8 15-8.1 17.6-8.7 2.4-16.2-.3-18.2-7.6-2-7.5 1.9-16.5 7.7-18.7Z" fill="var(--brick-yellow, #FFC531)"/>
+    </g>
+    <g>
+      <path d="M55 74.4 145 63q4.6-.6 8.1 2.7L169 80.9q5.3 5 5.3 10.9v71.7q0 8.3-8.3 9.3l-84.4 10.1q-5.3.6-9.3-3.5l-17.9-17.9q-4.2-4-4.2-9.4V83.9q0-7.4 4.8-9.5Z" fill="var(--brick-yellow, #FFC531)"/>
+      <path d="M52.2 82.8 72.7 99.3l1 78.8-18-17.3q-3.8-3.8-3.8-8.8Z" fill="var(--stud-shade, #DB891C)" stroke="none"/>
+      <path d="M74.3 171.5q1.7 5 7.4 4.2l83.2-10.1q5.3-.8 7.8-3.9v1.9q0 6.8-7 7.6l-84.5 10.2q-4.6.5-6.8-2.8Z" fill="var(--stud-shade, #DB891C)" stroke="none"/>
+      <path d="m53.7 78.3 91.8-13.5q3.9-.6 6.9 2.4l16.5 16.3q-1.1 1.4-3.8 1.7L77.9 96.5q-3.1.4-5.7-1.9L53.4 80.7Z" fill="var(--stud-light, #FFE78D)" stroke="none"/>
+      <path d="m53.8 80.8 17.7 16.7q2.8 2.4 6.7 1.8l89.3-11.6" fill="none" stroke="var(--stud-shade, #DB891C)" stroke-width="2.1"/>
+      <path d="m74.3 99.7.6 76.1" fill="none" stroke="var(--stud-shade, #DB891C)" stroke-width="2.2"/>
+      <path d="m79.9 109.3q.4-6.4 7-7.2" fill="none" stroke="var(--paper, #FFFFFF)" stroke-width="3.8"/>
+      <use href="#mascot-lift-stud" transform="translate(82 64)"/>
+      <use href="#mascot-lift-stud" transform="translate(127 58.5)"/>
+      <use href="#mascot-lift-stud" transform="translate(97 79.8)"/>
+      <use href="#mascot-lift-stud" transform="translate(142 74.2)"/>
+    </g>
+    <g>
+      <ellipse cx="88" cy="146" rx="8" ry="4.5" fill="var(--blush, #FF8E98)" stroke="none" transform="rotate(-7 88 146)"/>
+      <ellipse cx="156" cy="138.5" rx="8" ry="4.5" fill="var(--blush, #FF8E98)" stroke="none" transform="rotate(-7 156 138.5)"/>
+      <path d="M95 133q1.9-12.5 9.8-3.8m31.4-.8q1.3-13 10.1-3.1" fill="none" stroke="var(--ink, #2A2A3C)" stroke-width="4"/>
+      <path d="M112.8 143.1q8 .8 17.6-2.2c1.3 9.2-2.9 13.3-7.5 13.7-5.5.5-9.7-3.9-10.1-11.5Z" fill="var(--ink, #2A2A3C)" stroke="var(--ink, #2A2A3C)" stroke-width="2.7"/>
+      <path d="M116.9 150.4q4.1-4.1 10.2-2.6-.7 5.2-4.8 5.4-3 .3-5.4-2.8Z" fill="var(--blush, #FF8E98)" stroke="none"/>
+    </g>
+    <path d="M58.1 137.4c-8.7-1.6-18.6-5.6-24.7-12.1-6.2-6.6-7.2-15-.9-18.2 6.1-3.1 15.2.9 22.4 7.1l8.1 9.6" fill="var(--brick-yellow, #FFC531)"/>
+    <g transform="translate(168.5 60.7) rotate(6 22 20)">
+      <path d="m0 12.5 35.6-4.6 11.7 8.3v15.4l-36 4.7-11.3-8.6Z" fill="var(--brick-blue, #2D8CFF)" stroke="var(--ink, #2A2A3C)" stroke-width="3.3"/>
+      <path d="m11.3 36.3-.1-15.4L.5 12.8m10.7 8.1 35.4-4.8" fill="none" stroke="var(--ink, #2A2A3C)" stroke-width="2.6"/>
+      <g transform="translate(13.5 9.3)">
+        <path d="M-5.9 0v3.7c0 3.9 12 3.9 12 0V0Z" fill="var(--brick-blue, #2D8CFF)" stroke="var(--ink, #2A2A3C)" stroke-width="1.8"/>
+        <ellipse cx="0" cy="0" rx="5.9" ry="2.5" fill="var(--sky-light, #CDEBFF)" stroke="var(--ink, #2A2A3C)" stroke-width="1.8"/>
+      </g>
+      <g transform="translate(30.1 7.1)">
+        <path d="M-5.9 0v3.7c0 3.9 12 3.9 12 0V0Z" fill="var(--brick-blue, #2D8CFF)" stroke="var(--ink, #2A2A3C)" stroke-width="1.8"/>
+        <ellipse cx="0" cy="0" rx="5.9" ry="2.5" fill="var(--sky-light, #CDEBFF)" stroke="var(--ink, #2A2A3C)" stroke-width="1.8"/>
+      </g>
+      <path d="m15.4 24 12.2-1.7" fill="none" stroke="var(--sky-light, #CDEBFF)" stroke-width="2.2"/>
+    </g>
+    <path d="M180.6 100.7c-2.2-1.8-5.5-2.7-7.4-.3-2.7 3.7 1.8 7.6 6.9 8.5 5.8 1 11.5-1.2 13.4-5.1 1.3-2.4.6-5.3-1.7-6.2-2.8-.9-4.4.6-6.5 3.1Z" fill="var(--brick-yellow, #FFC531)" stroke="var(--ink, #2A2A3C)" stroke-width="3.2"/>
+    <g>
+      <path d="m0-6 1.6 4.4L6 0 1.6 1.6 0 6-1.6 1.6-6 0l4.4-1.6Z" fill="var(--stud-shade, #DB891C)" stroke="none" transform="translate(196 60) scale(0.7)"/>
+      <path d="m0-6 1.6 4.4L6 0 1.6 1.6 0 6-1.6 1.6-6 0l4.4-1.6Z" fill="var(--brick-yellow, #FFC531)" stroke="none" transform="translate(155.2 61) scale(0.62)"/>
+    </g>
+  </g>
+</svg>

@@ -1,80 +1,81 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { RecognizeError, recognize } from "../api";
-import { getPhotoUrl, setState, useApp } from "../state";
-import { Footer } from "../ui";
+import { BrickButton, BrickCard, BrickProgress } from "../design/Bricks";
+import searching from "../assets/mascot/search.svg";
+import { Icon } from "../design/UI";
+import { cancelRecognition, completeRecognition, getPendingPhotoSize, getPendingPhotoUrl } from "../state";
+import "./entry-views.css";
 
 export function Recognizing() {
-  const s = useApp();
   const [elapsed, setElapsed] = useState(0);
-  const [err, setErr] = useState<RecognizeError | null>(null);
+  const [error, setError] = useState<RecognizeError | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const ctl = useRef<AbortController | null>(null);
+  // Results can still be loading after the store has moved this photo into inventory.
+  // Timers and retries on the visible scan screen belong to the photo that opened it.
+  const [{ photo, size }] = useState(() => ({ photo: getPendingPhotoUrl(), size: getPendingPhotoSize() }));
 
   useEffect(() => {
-    const url = getPhotoUrl();
-    if (!url || !s.photoSize) {
-      setState({ screen: "home" });
+    if (!photo || !size) {
+      cancelRecognition();
       return;
     }
-    const c = new AbortController();
-    ctl.current = c;
-    setErr(null);
-    const t0 = performance.now();
+    const controller = new AbortController();
+    const start = performance.now();
+    setError(null);
     setElapsed(0);
-    const timer = setInterval(() => setElapsed((performance.now() - t0) / 1000), 200);
-    (async () => {
+    const timer = window.setInterval(() => setElapsed(Math.floor((performance.now() - start) / 1000)), 400);
+    async function run() {
       try {
-        const blob = await fetch(url).then((r) => r.blob());
-        const rec = await recognize(blob, s.photoSize!, c.signal);
-        if (c.signal.aborted) return;
-        setState({ recognition: rec, screen: "results" });
+        const response = await fetch(photo!, { signal: controller.signal });
+        const result = await recognize(await response.blob(), size!, controller.signal);
+        if (!controller.signal.aborted) await completeRecognition(result);
       } catch (e) {
-        if (c.signal.aborted) return;
-        setErr(e instanceof RecognizeError ? e : new RecognizeError("server", "识别失败了，请再试一次"));
+        if (!controller.signal.aborted) {
+          setError(e instanceof RecognizeError ? e : new RecognizeError("server", "识别失败了，请再试一次"));
+        }
       } finally {
-        clearInterval(timer);
+        window.clearInterval(timer);
       }
-    })();
+    }
+    void run();
     return () => {
-      c.abort();
-      clearInterval(timer);
+      controller.abort();
+      window.clearInterval(timer);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [attempt]);
+  }, [attempt, photo, size]);
 
-  const url = getPhotoUrl();
+  const slow = elapsed >= 60;
+  // The API returns a single completed result; the moving cells indicate ongoing work.
   return (
-    <div className="screen recognizing">
-      <div className={`scan-photo ${err ? "stopped" : ""}`}>
-        {url && <img src={url} alt="你的照片" />}
-        {!err && <div className="scan-line" />}
-      </div>
-      {!err ? (
-        <div className="scan-status" data-testid="recognizing">
-          <div className="dots">
-            <i />
-            <i />
-            <i />
+    <main className="screen entry-screen entry-recognizing">
+      <header className="entry-scan-heading">
+        <h1>{error ? "识别遇到问题" : "识别中"}</h1>
+        <button className="entry-icon-button" onClick={() => cancelRecognition()} aria-label="取消识别"><Icon name="cross" /></button>
+      </header>
+      <div className="entry-scan-stage">
+        <BrickCard as="div" className="entry-scan-photo">
+          <div className="entry-scan-crop">
+            {photo && <img src={photo} alt="这次要识别的积木照片" />}
+            {!error && <i className="entry-scan-beam" aria-hidden="true" />}
           </div>
-          <p className="big-text">正在认积木…</p>
-          <p className="muted">已经 {Math.floor(elapsed)} 秒，零件多的照片要久一点</p>
-          <button className="btn ghost" onClick={() => (ctl.current?.abort(), setState({ screen: "home" }))}>
-            取消
-          </button>
-        </div>
+        </BrickCard>
+        <img className="entry-scan-mascot" src={searching} alt="" />
+      </div>
+      {error ? (
+        <section className="entry-scan-status" role="alert" data-testid="recognize-error">
+          <h2>{error.message}</h2>
+          <BrickButton variant="primary" onClick={() => setAttempt(n => n + 1)} data-testid="retry">再试一次</BrickButton>
+          <BrickButton variant="secondary" onClick={() => cancelRecognition()}>换一张照片</BrickButton>
+        </section>
       ) : (
-        <div className="scan-status" data-testid="recognize-error">
-          <p className="big-text">😕 {err.message}</p>
-          {err.kind === "offline" && <p className="muted">在项目文件夹里运行 <code>./dev.sh</code>，等它显示已启动后再点“再试一次”。</p>}
-          <button className="btn primary big" onClick={() => setAttempt((a) => a + 1)} data-testid="retry">
-            再试一次
-          </button>
-          <button className="btn ghost" onClick={() => setState({ screen: "home" })}>
-            换一张照片
-          </button>
-        </div>
+        <section className="entry-scan-status" data-testid="recognizing">
+          <h2>正在找零件…</h2>
+          <BrickProgress max={10} />
+          <p role="status">{slow ? "已经超过 60 秒，可以重试" : elapsed < 20 ? "大约 20 秒" : `已经 ${elapsed} 秒`}</p>
+          {slow && <BrickButton variant="secondary" data-testid="retry" onClick={() => setAttempt(n => n + 1)}>重试</BrickButton>}
+          <BrickCard as="div" className="entry-tip-card"><Icon name="bulb" /> 2×4 的积木有 8 颗凸点</BrickCard>
+        </section>
       )}
-      <Footer />
-    </div>
+    </main>
   );
 }

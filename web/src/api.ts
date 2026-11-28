@@ -1,7 +1,7 @@
 import type { Detection, Recognition } from "./types";
 import { catalog } from "./catalog";
 
-export const API_BASE: string = (import.meta.env.VITE_API as string | undefined) ?? "http://127.0.0.1:8273";
+export const API_BASE: string = (import.meta.env.VITE_API as string | undefined) ?? (typeof location === "undefined" ? "http://localhost:8273" : `${location.protocol}//${location.hostname}:8273`);
 export const TIMEOUT_MS = 120_000;
 
 /** `?mock=1`: synthetic detections; `?mock=real01|real02|real03`: recorded API responses (evidence/real). */
@@ -22,18 +22,56 @@ export class RecognizeError extends Error {
   }
 }
 
-/** Downscale a picked/loaded image to ≤ maxSide px JPEG (the bytes we store and send). */
+export class PhotoDecodeError extends Error {}
+
+/** Decode on the device. WebKit's image element may accept HEIC when its bitmap decoder cannot. */
+async function decodePhoto(blob: Blob) {
+  if (typeof createImageBitmap === "function") {
+    try {
+      const bitmap = await createImageBitmap(blob);
+      return { source: bitmap, width: bitmap.width, height: bitmap.height, release: () => bitmap.close() };
+    } catch {
+      // Try the platform's other native decoder before asking the user for another format.
+    }
+  }
+  const url = URL.createObjectURL(blob);
+  const image = new Image();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = reject;
+      image.src = url;
+    });
+    return { source: image, width: image.naturalWidth, height: image.naturalHeight, release: () => URL.revokeObjectURL(url) };
+  } catch {
+    URL.revokeObjectURL(url);
+    const heic = /image\/hei[cf]/i.test(blob.type) || (blob instanceof File && /\.hei[cf]$/i.test(blob.name));
+    throw new PhotoDecodeError(heic ? "这台设备打不开 HEIC 照片。请从相册导出 JPEG，或用相机重拍。" : "这张照片打不开，换一张试试");
+  }
+}
+
+/** Keep the uploaded JPEG and its dimensions in the same orientation as the on-screen photo. */
 export async function prepareImage(src: Blob, maxSide = 2048): Promise<{ blob: Blob; width: number; height: number }> {
-  const bmp = await createImageBitmap(src);
-  const s = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
-  const w = Math.round(bmp.width * s), h = Math.round(bmp.height * s);
-  if (s === 1 && src.type === "image/jpeg") return { blob: src, width: w, height: h };
-  const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
-  c.getContext("2d")!.drawImage(bmp, 0, 0, w, h);
-  const blob = await new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("toBlob"))), "image/jpeg", 0.9));
-  return { blob, width: w, height: h };
+  const photo = await decodePhoto(src);
+  try {
+    const scale = Math.min(1, maxSide / Math.max(photo.width, photo.height));
+    const width = Math.max(1, Math.round(photo.width * scale));
+    const height = Math.max(1, Math.round(photo.height * scale));
+    // Preserve bundled samples. User files are re-encoded with orientation applied and EXIF removed.
+    if (scale === 1 && src.type === "image/jpeg" && !(src instanceof File)) return { blob: src, width, height };
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("照片处理失败，换一张试试");
+    context.drawImage(photo.source, 0, 0, width, height);
+    const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(
+      result => result ? resolve(result) : reject(new Error("照片转换失败，请换一张试试")), "image/jpeg", 0.9,
+    ));
+    return { blob, width, height };
+  } finally {
+    photo.release();
+  }
 }
 
 export async function recognize(image: Blob, size: { width: number; height: number }, signal: AbortSignal): Promise<Recognition> {
@@ -64,7 +102,7 @@ export async function recognize(image: Blob, size: { width: number; height: numb
       if (ctl.signal.reason === "timeout") throw new RecognizeError("timeout", "识别太久了（超过 2 分钟），请再试一次，或者少放一些零件");
       throw new RecognizeError("aborted", "已取消");
     }
-    throw new RecognizeError("offline", "识别服务没有启动，请先运行 ./dev.sh");
+    throw new RecognizeError("offline", "连不上识别服务，请检查电脑上的服务和网络");
   } finally {
     clearTimeout(timer);
     signal.removeEventListener("abort", onAbort);

@@ -1,0 +1,192 @@
+[
+  {
+    "engine": "chromium",
+    "width": 375,
+    "height": 667,
+    "baseline": true,
+    "yellowInTarget": 2,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 765,
+      "bottom": 821,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 176,
+      "hit": false,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": false,
+    "secondPlansButton": 1,
+    "oldReviewCards": 4
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "baseline": true,
+    "yellowInTarget": 2,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 780,
+      "bottom": 836,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 14,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": false,
+    "secondPlansButton": 1,
+    "oldReviewCards": 4
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "height": 800,
+    "baseline": true,
+    "yellowInTarget": 2,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 722,
+      "bottom": 778,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 32,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": false,
+    "secondPlansButton": 1,
+    "oldReviewCards": 4
+  },
+  {
+    "engine": "chromium",
+    "width": 375,
+    "height": 667,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 595,
+      "bottom": 651,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 253,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 87.4800033569336,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 772,
+      "bottom": 828,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 91,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 87.4800033569336,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "height": 800,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 696,
+      "bottom": 752,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 129,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 87.4800033569336,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 375,
+    "height": 667,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 595,
+      "bottom": 651,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 240,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 87.4800033569336,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "height": 844,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 772,
+      "bottom": 828,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 78,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 87.4800033569336,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  }
+]

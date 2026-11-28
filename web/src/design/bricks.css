@@ -1,0 +1,43 @@
+/* Component defaults precede each screen's layout and artwork. */
+.brick-card {
+  position: relative; min-width: 0; overflow: visible;
+  color: var(--ink); background: var(--surface); border: 2.5px solid var(--ink);
+  border-radius: var(--radius-card); box-shadow: 0 4px 0 var(--card-depth);
+}
+.brick-card > .brick-card-studs {
+  position: absolute; z-index: 1; inset: -13px auto auto 14px; width: min(96px, 48%); height: 16px;
+  pointer-events: none; overflow: visible;
+}
+button.brick-card { cursor: pointer; }
+.brick-button {
+  --button-face: var(--action-primary); --button-shadow: var(--action-primary-edge); --button-ink: var(--text-on-primary);
+  display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-width: 48px;
+  min-height: var(--button-min-height); padding: 9px 18px; border: 2px solid var(--ink);
+  border-radius: var(--radius-button); background: var(--button-face); color: var(--button-ink);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 32%), 0 var(--press-depth) 0 var(--button-shadow);
+  font-family: inherit; font-size: var(--font-button); font-weight: var(--weight-heading); line-height: 1.2;
+  cursor: pointer; transition: transform .09s ease-out, box-shadow .09s ease-out;
+}
+.brick-button.wide { width: 100%; }
+.brick-button-next { --button-face: var(--action-next); --button-shadow: var(--action-next-edge); }
+.brick-button-secondary { --button-face: var(--surface); --button-shadow: var(--card-depth); --button-ink: var(--ink); }
+.brick-button-danger { --button-face: var(--action-danger-surface); --button-shadow: var(--action-danger-ink); --button-ink: var(--action-danger-ink); border-color: var(--action-danger-ink); }
+.brick-button-yellow { --button-face: var(--brick-yellow); --button-shadow: var(--stud-shade); --button-ink: var(--ink); }
+.brick-button:disabled { --button-face: var(--action-disabled); --button-ink: var(--action-disabled-ink); --button-shadow: var(--card-depth); cursor: default; }
+.brick-button:not(:disabled):active { transform: translateY(var(--press-depth)); box-shadow: inset 0 1px 0 rgb(0 0 0 / 10%); }
+.brick-badge { display: inline-flex; gap: 5px; align-items: center; justify-content: center; border-radius: var(--radius-pill);
+  padding: 4px 9px; width: fit-content; max-width: 100%; font-size: var(--font-label); font-weight: var(--weight-heading); line-height: 1.2;
+  border: 2px solid var(--ink); box-shadow: 0 2px 0 var(--card-depth); }
+.brick-badge-ready { color: var(--badge-ready-ink); background: var(--badge-ready-fill); }
+.brick-badge-confirm { color: var(--badge-confirm-ink); background: var(--badge-confirm-fill); }
+.brick-badge-missing { color: var(--badge-missing-ink); background: var(--badge-missing-fill); }
+.brick-badge-alternate { color: var(--badge-alternate-ink); background: var(--badge-alternate-fill); }
+.brick-badge-unknown { color: var(--badge-unknown-ink); background: var(--badge-unknown-fill); }
+.brick-progress { display: flex; align-items: center; gap: 3px; min-width: 0; }
+.brick-progress svg { flex: 0 1 30px; width: 24px; min-width: 0; height: auto; max-height: 34px; color: var(--warm-gray); }
+.brick-progress .filled { color: var(--brick-green); }
+.brick-progress[data-working] svg { color: var(--brick-yellow); animation: brick-scan 1.6s var(--cell-delay) infinite; }
+@keyframes brick-scan { 0%, 85%, 100% { color: var(--warm-gray); transform: translateY(0); } 30%, 55% { color: var(--brick-green); transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .brick-progress[data-working] svg { animation: none; } }
+
+.fixed-colour-note { display: block; font-size: var(--font-label); line-height: 1.4; color: var(--text); }

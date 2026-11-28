@@ -1,0 +1,59 @@
+{
+  "phase": "before",
+  "browser": "158.0.8127.37",
+  "viewport": "390x844",
+  "renderer": "ANGLE SwiftShader",
+  "fixture": "duck-small / recorded 01.jpg d134",
+  "idle1s": {
+    "clear": 60,
+    "framesWithDraws": 60,
+    "draws": 1080
+  },
+  "drag": {
+    "clear": 25,
+    "framesWithDraws": 25,
+    "draws": 450
+  },
+  "dampingFirst200ms": {
+    "clear": 12,
+    "framesWithDraws": 12,
+    "draws": 216
+  },
+  "settled1s": {
+    "clear": 60,
+    "framesWithDraws": 60,
+    "draws": 1080
+  },
+  "highlight200ms": {
+    "clear": 12,
+    "framesWithDraws": 12,
+    "draws": 36
+  },
+  "covered250ms": {
+    "clear": 15,
+    "framesWithDraws": 15,
+    "draws": 45
+  },
+  "focusMountAndZoomCommits": 18,
+  "focusZoomViewBoxChanges": 17,
+  "gestureCommits": 16,
+  "firstBox": [
+    390.1,
+    197.28644067796608,
+    203.8,
+    307.42711864406783
+  ],
+  "panBox": [
+    371.6774011299435,
+    188.07514124293783,
+    203.8,
+    307.42711864406783
+  ],
+  "pinchBox": [
+    418.7081703607127,
+    259.01986093003046,
+    109.73846153846156,
+    165.53767926988272
+  ],
+  "realRequests": []
+}

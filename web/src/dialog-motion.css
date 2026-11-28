@@ -1,0 +1,55 @@
+html.modal-scroll-lock, .modal-scroll-lock body { overflow: hidden; overscroll-behavior: none; }
+dialog.sheet-backdrop {
+  inset: 0; margin: 0; border: 0; padding: 0; color: inherit;
+  width: 100%; max-width: none; height: 100%; max-height: none;
+  overflow: hidden; background: transparent; animation: none;
+  --sheet-away: calc(100% + 16px);
+}
+dialog.sheet-backdrop:not([open]) { display: none; }
+.dialog-fallback-scrim {
+  position: fixed; inset: 0; z-index: 100; background: var(--backdrop); overscroll-behavior: contain;
+}
+dialog[data-modal-fallback] { z-index: 101; }
+dialog.sheet-backdrop::backdrop, dialog.entry-consent::backdrop {
+  background: var(--backdrop); opacity: 1; transition: opacity 200ms ease-out;
+}
+dialog[data-closing]::backdrop { opacity: 0; }
+dialog.sheet-backdrop .sheet {
+  animation: none; transform: translate3d(0, var(--drag-y, 0px), 0);
+  transition: transform 260ms cubic-bezier(.2,.85,.25,1);
+}
+dialog.sheet-backdrop[data-dragging] .sheet { transition: none; }
+dialog.sheet-backdrop[data-closing] .sheet {
+  transform: translate3d(0, var(--sheet-away), 0); transition: transform 200ms ease-in;
+}
+dialog.sheet-backdrop .sheet-head {
+  position: relative; padding-top: 19px; touch-action: none; user-select: none; cursor: grab;
+}
+.sheet-head:active { cursor: grabbing; }
+.sheet-handle {
+  position: absolute; inset: 6px auto auto 50%; transform: translateX(-50%);
+  width: 34px; height: 4px; border-radius: 2px; background: var(--surface-edge); pointer-events: none;
+}
+.sheet-body, dialog.entry-consent { overscroll-behavior: contain; }
+dialog.entry-consent {
+  opacity: 1; transform: translate3d(0,0,0) scale(1);
+  transition: opacity 180ms ease-out, transform 240ms cubic-bezier(.2,.85,.25,1);
+}
+dialog.entry-consent[data-closing] {
+  opacity: 0; transform: translate3d(0,10px,0) scale(.985); transition-duration: 200ms;
+}
+dialog[data-closing] > * { pointer-events: none; }
+
+@starting-style {
+  dialog.sheet-backdrop[open]::backdrop, dialog.entry-consent[open]::backdrop { opacity: 0; }
+  dialog.sheet-backdrop[open] .sheet { transform: translate3d(0, var(--sheet-away), 0); }
+  dialog.entry-consent[open] { opacity: 0; transform: translate3d(0,12px,0) scale(.985); }
+}
+@media (min-width: 700px) { dialog.sheet-backdrop { --sheet-away: calc(50dvh + 50% + 16px); } }
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet-backdrop .sheet, dialog.entry-consent,
+  dialog.sheet-backdrop[data-closing] .sheet, dialog.entry-consent[data-closing] {
+    animation: none; transition: none; transform: none; opacity: 1;
+  }
+  dialog.sheet-backdrop::backdrop, dialog.entry-consent::backdrop { transition: none; }
+}

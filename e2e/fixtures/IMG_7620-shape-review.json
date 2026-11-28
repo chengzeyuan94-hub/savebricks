@@ -1,0 +1,21 @@
+{
+  "source": "用户对 IMG_7620 实拍裁剪的复审。形状判定用于回放；未提供逐件颜色标注。",
+  "detections": {
+    "d4":  {"status":"partial", "note":"较大板的一部分"},
+    "d17": {"status":"piece", "part":"3001", "note":"2×4 砖"},
+    "d30": {"status":"false-positive", "note":"阴影"},
+    "d31": {"status":"ambiguous", "note":"砖或板看不清"},
+    "d34": {"status":"ambiguous", "note":"2×2 底面，砖或板看不清"},
+    "d38": {"status":"merged", "note":"透明 1×8 与白色 1×6 两块重叠"},
+    "d39": {"status":"piece", "part":"3005", "note":"基本对，1×1 砖"},
+    "d51": {"status":"ambiguous", "note":"2×2 底面，砖或板看不清"},
+    "d57": {"status":"piece", "part":"3710", "note":"1×4 板底面"},
+    "d60": {"status":"piece", "part":"3710", "note":"1×4 板底面"},
+    "d61": {"status":"ambiguous", "note":"1×1 顶面，砖或板看不清"},
+    "d62": {"status":"piece", "part":"3004", "note":"基本对，1×2 砖"},
+    "d64": {"status":"ambiguous", "note":"1×1 顶面，砖或板看不清"},
+    "d69": {"status":"piece", "part":"3666", "note":"1×6 板底面"},
+    "d76": {"status":"other", "note":"目录外青色框形件"},
+    "d86": {"status":"piece", "part":"3020", "note":"基本对，2×4 板"}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "phase": "before",
+  "viewport": "390×640 CSS px",
+  "realRequests": 0,
+  "open": {
+    "overflow": "visible",
+    "rootOverflow": "visible",
+    "sheetOverscroll": "auto",
+    "modal": false
+  },
+  "backgroundWheelDeltaPx": 240,
+  "clickExitMs": 0.6,
+  "privacyOpen": {
+    "nativeModal": true,
+    "overflow": "visible",
+    "transition": "0s",
+    "backdropTransition": "0s"
+  },
+  "privacyExitMs": 0.5
+}

@@ -1,0 +1,175 @@
+{
+  "phase": "after",
+  "chromium": [
+    {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        375,
+        667
+      ],
+      "documentHeight": 667,
+      "horizontalOverflow": 0,
+      "buttonBottom": 652,
+      "railWidth": 347,
+      "railContent": 767,
+      "groups": 4,
+      "idle1s": {
+        "clear": 0,
+        "draw": 0
+      },
+      "nativeRailScroll": 170,
+      "nativeRailHeldStep": true,
+      "pointerRailHeldStep": true,
+      "keyboardBothDirections": true,
+      "resetRestoresFraming": true,
+      "cardEdgeOpensFinder": true,
+      "pinchWidths": [
+        341.5,
+        146.35714721679688
+      ],
+      "scrollUnlocked": true,
+      "detailIdle1s": {
+        "clear": 0,
+        "draw": 0
+      }
+    },
+    {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentHeight": 844,
+      "horizontalOverflow": 0,
+      "buttonBottom": 829,
+      "railWidth": 362,
+      "railContent": 767,
+      "groups": 4,
+      "idle1s": {
+        "clear": 0,
+        "draw": 0
+      },
+      "nativeRailScroll": 168,
+      "nativeRailHeldStep": true,
+      "pointerRailHeldStep": true,
+      "keyboardBothDirections": true,
+      "resetRestoresFraming": true,
+      "cardEdgeOpensFinder": true,
+      "pinchWidths": [
+        341.5,
+        146.35714721679688
+      ],
+      "scrollUnlocked": true,
+      "detailIdle1s": {
+        "clear": 0,
+        "draw": 0
+      }
+    },
+    {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1280,
+        800
+      ],
+      "documentHeight": 800,
+      "horizontalOverflow": 0,
+      "buttonBottom": 785,
+      "railWidth": 842,
+      "railContent": 842,
+      "groups": 4,
+      "idle1s": {
+        "clear": 0,
+        "draw": 0
+      },
+      "pointerRailHeldStep": true,
+      "keyboardBothDirections": true,
+      "resetRestoresFraming": true,
+      "cardEdgeOpensFinder": true,
+      "scrollUnlocked": true,
+      "detailIdle1s": {
+        "clear": 0,
+        "draw": 0
+      }
+    }
+  ],
+  "detail": {
+    "originalGreenPixels": 0,
+    "assignedGreenPixels": 3359
+  },
+  "done": {
+    "originalGreenPixels": 129,
+    "assignedGreenPixels": 10233,
+    "againCanReturn": true,
+    "deductionSurvivesHistory": true
+  },
+  "metadata": {
+    "mosaic-star-8": 0,
+    "box-small-solid": 1
+  },
+  "webkit": [
+    {
+      "renderer": "Apple GPU",
+      "viewport": [
+        375,
+        667
+      ],
+      "documentHeight": 667,
+      "horizontalOverflow": 0,
+      "buttonBottom": 652,
+      "railWidth": 347,
+      "railContent": 761,
+      "groups": 4,
+      "idle1s": {
+        "clear": 0,
+        "draw": 0
+      },
+      "nativeRailScroll": 0,
+      "nativeRailHeldStep": true,
+      "nativeWheelScroll": 120,
+      "pointerRailHeldStep": true,
+      "keyboardBothDirections": true,
+      "cardEdgeOpensFinder": true,
+      "pinchWidths": [
+        341.5,
+        146.35714721679688
+      ],
+      "scrollUnlocked": true,
+      "detailIdle1s": {
+        "clear": 0,
+        "draw": 0
+      }
+    },
+    {
+      "renderer": "Apple GPU",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentHeight": 844,
+      "horizontalOverflow": 0,
+      "buttonBottom": 829,
+      "railWidth": 362,
+      "railContent": 761,
+      "groups": 4,
+      "idle1s": {
+        "clear": 0,
+        "draw": 0
+      },
+      "nativeRailScroll": 0,
+      "nativeRailHeldStep": true,
+      "nativeWheelScroll": 120,
+      "pointerRailHeldStep": true,
+      "keyboardBothDirections": true,
+      "cardEdgeOpensFinder": true,
+      "pinchWidths": [
+        341.5,
+        146.35714721679688
+      ],
+      "scrollUnlocked": true,
+      "detailIdle1s": {
+        "clear": 0,
+        "draw": 0
+      }
+    }
+  ]
+}

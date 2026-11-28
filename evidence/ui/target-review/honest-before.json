@@ -1,0 +1,1957 @@
+{
+  "version": "before",
+  "browser": "158.0.8127.37",
+  "rawSHA256": "5d08a0f2d04bf0e264cfcd53aab1033ebc0a2960ff1410df03635b397909763a",
+  "librarySHA256": "5e30bbbd08800f9a84bf03ea0e0739298d07235be34a993336bddc88b2c14d32",
+  "adaptiveSHA256": "5aaa9edb3a9aac37b32e41ad8aa11c185ce18f3b9179d989803e0d6aecdb4c63",
+  "source": "evidence/real-home/pred/IMG_7620-proto-2048.json",
+  "modelCount": 180,
+  "judgementSource": "user-review",
+  "formalLabels": {
+    "available": false,
+    "reason": "official-label-directory-absent",
+    "coverage": {
+      "detections": 87,
+      "annotations": 0,
+      "complete": false,
+      "humanByStatus": {},
+      "geometryReasons": {},
+      "byStatus": {
+        "piece": 0,
+        "other": 0,
+        "false-positive": 0,
+        "merged": 0,
+        "ambiguous": 0,
+        "unreviewed": 87
+      }
+    },
+    "source": null
+  },
+  "userReviewed": 16,
+  "unreviewed": 71,
+  "historicalAllAccept": [
+    {
+      "id": "mini-bench-four",
+      "clicks": 2,
+      "pieces": 4,
+      "green": true,
+      "audit": {
+        "supported": [
+          {
+            "id": "d62",
+            "part": "3004",
+            "expected": "3004"
+          },
+          {
+            "id": "d86",
+            "part": "3020",
+            "expected": "3020"
+          }
+        ],
+        "wrong": [
+          {
+            "id": "d4",
+            "part": "3004",
+            "expected": "partial"
+          },
+          {
+            "id": "d69",
+            "part": "3010",
+            "expected": "3666"
+          }
+        ],
+        "ambiguous": [],
+        "unreviewed": []
+      }
+    },
+    {
+      "id": "handful-canal-boat",
+      "clicks": 4,
+      "pieces": 9,
+      "green": true,
+      "audit": {
+        "supported": [
+          {
+            "id": "d57",
+            "part": "3710",
+            "expected": "3710"
+          },
+          {
+            "id": "d86",
+            "part": "3020",
+            "expected": "3020"
+          }
+        ],
+        "wrong": [
+          {
+            "id": "d4",
+            "part": "3023",
+            "expected": "partial"
+          },
+          {
+            "id": "d38",
+            "part": "3666",
+            "expected": "merged"
+          },
+          {
+            "id": "d76",
+            "part": "3021",
+            "expected": "other"
+          }
+        ],
+        "ambiguous": [
+          {
+            "id": "d34",
+            "part": "3003",
+            "expected": "ambiguous"
+          },
+          {
+            "id": "d51",
+            "part": "3022",
+            "expected": "ambiguous"
+          },
+          {
+            "id": "d61",
+            "part": "3005",
+            "expected": "ambiguous"
+          },
+          {
+            "id": "d64",
+            "part": "3024",
+            "expected": "ambiguous"
+          }
+        ],
+        "unreviewed": []
+      }
+    },
+    {
+      "id": "base-a-frame",
+      "clicks": 4,
+      "pieces": 10,
+      "green": true,
+      "audit": {
+        "supported": [
+          {
+            "id": "d39",
+            "part": "3005",
+            "expected": "3005"
+          }
+        ],
+        "wrong": [
+          {
+            "id": "d17",
+            "part": "3032",
+            "expected": "3001"
+          },
+          {
+            "id": "d30",
+            "part": "3069",
+            "expected": "false-positive"
+          },
+          {
+            "id": "d57",
+            "part": "3009",
+            "expected": "3710"
+          },
+          {
+            "id": "d60",
+            "part": "3009",
+            "expected": "3710"
+          },
+          {
+            "id": "d69",
+            "part": "3009",
+            "expected": "3666"
+          },
+          {
+            "id": "d76",
+            "part": "3069",
+            "expected": "other"
+          }
+        ],
+        "ambiguous": [
+          {
+            "id": "d31",
+            "part": "3005",
+            "expected": "ambiguous"
+          },
+          {
+            "id": "d61",
+            "part": "3005",
+            "expected": "ambiguous"
+          },
+          {
+            "id": "d64",
+            "part": "3005",
+            "expected": "ambiguous"
+          }
+        ],
+        "unreviewed": []
+      }
+    }
+  ],
+  "result": [
+    {
+      "id": "mini-bench-four",
+      "name": "公园长椅",
+      "initial": "公园长椅\n\n已找到 0 / 4 块\n\n确认 4 块就能拼\n先确认",
+      "final": "公园长椅\n\n已找到 2 / 4 块\n\n还差 2 块\n查看图纸",
+      "inventoryUI": {
+        "quantities": {
+          "ready": 4,
+          "missing": 16,
+          "unknown": 67
+        },
+        "rows": [
+          {
+            "key": "1×4 薄板|黄色",
+            "count": 2
+          },
+          {
+            "key": "1×2 砖|中蓝色",
+            "count": 1
+          },
+          {
+            "key": "2×4 薄板|黄色",
+            "count": 1
+          }
+        ]
+      },
+      "green": false,
+      "clicks": 28,
+      "actions": [
+        {
+          "screen": "results",
+          "control": "target-action",
+          "text": "先确认"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×4 薄板 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×4 薄板 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "confirm-batch",
+          "text": "这 2 块都对"
+        }
+      ],
+      "events": [
+        {
+          "id": "d4",
+          "source": "用户复审",
+          "outcome": "partial",
+          "choices": [
+            "3004",
+            "3023",
+            "54200"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d69",
+          "source": "用户复审",
+          "outcome": "reviewed-shape-or-colour-unavailable",
+          "choices": [
+            "3010",
+            "3009",
+            "2431"
+          ],
+          "expected": "3666",
+          "accepted": []
+        },
+        {
+          "id": "d60",
+          "source": "用户复审",
+          "outcome": "correct-visible",
+          "choices": [
+            "3010",
+            "3009",
+            "3710"
+          ],
+          "accepted": [
+            "d60"
+          ],
+          "selected": "3710"
+        },
+        {
+          "id": "d70",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3010",
+            "3622",
+            "3001"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d73",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3010",
+            "2456",
+            "3009"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d14",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3010",
+            "3001",
+            "2456"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d57",
+          "source": "用户复审",
+          "outcome": "correct-visible",
+          "choices": [
+            "3010",
+            "3009",
+            "3710"
+          ],
+          "accepted": [
+            "d57"
+          ],
+          "selected": "3710"
+        },
+        {
+          "id": "d83",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3004",
+            "3001",
+            "4286"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d29",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3004",
+            "3665",
+            "3039"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d50",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3004",
+            "3660",
+            "3665"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d24",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3004",
+            "11477",
+            "6636"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d43",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3004",
+            "3622",
+            "3003"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d12",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3004",
+            "3622",
+            "3003"
+          ],
+          "accepted": []
+        },
+        {
+          "outcome": "verified-batch",
+          "accepted": [
+            "d62",
+            "d86"
+          ],
+          "choices": [
+            {
+              "id": "d62",
+              "part": "3004",
+              "colour": 73
+            },
+            {
+              "id": "d86",
+              "part": "3020",
+              "colour": 14
+            }
+          ]
+        }
+      ],
+      "reviewRounds": 14,
+      "singleChecks": 13,
+      "batchAccepts": 1,
+      "sheetOpens": 1,
+      "ballotScreens": 27,
+      "presented": [
+        "d4",
+        "d62",
+        "d69",
+        "d86",
+        "d83",
+        "d60",
+        "d70",
+        "d73",
+        "d14",
+        "d57",
+        "d29",
+        "d50",
+        "d24",
+        "d43",
+        "d12"
+      ],
+      "before": {
+        "usable": 0,
+        "pendingNamed": 19,
+        "unknown": 68,
+        "unresolved": 87,
+        "confirmed": []
+      },
+      "after": {
+        "usable": 4,
+        "pendingNamed": 16,
+        "unknown": 67,
+        "unresolved": 83,
+        "confirmed": [
+          {
+            "id": "d57",
+            "part": "3710",
+            "colour": 14,
+            "originalShape": "3009",
+            "originalRank": 2,
+            "colourChanged": false
+          },
+          {
+            "id": "d60",
+            "part": "3710",
+            "colour": 14,
+            "originalShape": "3009",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d62",
+            "part": "3004",
+            "colour": 73,
+            "originalShape": "other",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d86",
+            "part": "3020",
+            "colour": 14,
+            "originalShape": "3020",
+            "originalRank": 1,
+            "colourChanged": false
+          }
+        ]
+      },
+      "audit": {
+        "supported": [
+          {
+            "id": "d57",
+            "part": "3710",
+            "expected": "3710"
+          },
+          {
+            "id": "d60",
+            "part": "3710",
+            "expected": "3710"
+          },
+          {
+            "id": "d62",
+            "part": "3004",
+            "expected": "3004"
+          },
+          {
+            "id": "d86",
+            "part": "3020",
+            "expected": "3020"
+          }
+        ],
+        "wrong": [],
+        "ambiguous": [],
+        "unreviewed": []
+      },
+      "wrongInGreen": 0,
+      "wrongInInventory": 0
+    },
+    {
+      "id": "handful-canal-boat",
+      "name": "运河小轮船",
+      "initial": "运河小轮船\n\n已找到 0 / 9 块\n\n确认 9 块就能拼\n先确认",
+      "final": "运河小轮船\n\n已找到 3 / 9 块\n\n还差 6 块\n查看图纸",
+      "inventoryUI": {
+        "quantities": {
+          "ready": 5,
+          "missing": 16,
+          "unknown": 66
+        },
+        "rows": [
+          {
+            "key": "2×4 砖|黄色",
+            "count": 1
+          },
+          {
+            "key": "1×2 砖|中蓝色",
+            "count": 1
+          },
+          {
+            "key": "1×1 砖|中蓝色",
+            "count": 1
+          },
+          {
+            "key": "2×4 薄板|黄色",
+            "count": 1
+          },
+          {
+            "key": "1×4 薄板|黄色",
+            "count": 1
+          }
+        ]
+      },
+      "green": false,
+      "clicks": 54,
+      "actions": [
+        {
+          "screen": "results",
+          "control": "target-action",
+          "text": "先确认"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "2×4 砖 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×2 砖 中蓝色"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "confirm-batch",
+          "text": "这 3 块都对"
+        }
+      ],
+      "events": [
+        {
+          "id": "d4",
+          "source": "用户复审",
+          "outcome": "partial",
+          "choices": [
+            "3023",
+            "3004",
+            "54200"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d33",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3023",
+            "54200",
+            "85984"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d30",
+          "source": "用户复审",
+          "outcome": "false-positive",
+          "choices": [
+            "3023",
+            "3069",
+            "3001"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d17",
+          "source": "用户复审",
+          "outcome": "correct-visible",
+          "choices": [
+            "3021",
+            "3001",
+            "3020"
+          ],
+          "accepted": [
+            "d17"
+          ],
+          "selected": "3001"
+        },
+        {
+          "id": "d31",
+          "source": "用户复审",
+          "outcome": "ambiguous",
+          "choices": [
+            "3023",
+            "3005",
+            "3040"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d34",
+          "source": "用户复审",
+          "outcome": "ambiguous",
+          "choices": [
+            "3003",
+            "3022",
+            "3039"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d38",
+          "source": "用户复审",
+          "outcome": "merged",
+          "choices": [
+            "3666",
+            "3008",
+            "3460"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d51",
+          "source": "用户复审",
+          "outcome": "ambiguous",
+          "choices": [
+            "3022",
+            "3068",
+            "3039"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d18",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3022",
+            "3039",
+            "3003"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d1",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3022",
+            "3660",
+            "3003"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d61",
+          "source": "用户复审",
+          "outcome": "ambiguous",
+          "choices": [
+            "3005",
+            "3024",
+            "3039"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d62",
+          "source": "用户复审",
+          "outcome": "correct-visible",
+          "choices": [
+            "3003",
+            "3004",
+            "3039"
+          ],
+          "accepted": [
+            "d62"
+          ],
+          "selected": "3004"
+        },
+        {
+          "id": "d64",
+          "source": "用户复审",
+          "outcome": "ambiguous",
+          "choices": [
+            "3024",
+            "3068",
+            "3005"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d11",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3024",
+            "3665",
+            "6141"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d76",
+          "source": "用户复审",
+          "outcome": "other",
+          "choices": [
+            "3021",
+            "3069",
+            "2431"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d79",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3003",
+            "3001",
+            "2456"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d43",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3003",
+            "3622",
+            "3002"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d67",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3003",
+            "3039",
+            "3660"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d71",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3003",
+            "3660",
+            "2357"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d80",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3003",
+            "3039",
+            "3941"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d12",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3003",
+            "3622",
+            "3001"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d35",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3003",
+            "3039",
+            "3622"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d66",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3003",
+            "3660",
+            "3941"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d47",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3003",
+            "3622",
+            "3001"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d48",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3003",
+            "3001",
+            "2357"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d87",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3666",
+            "6636",
+            "3008"
+          ],
+          "accepted": []
+        },
+        {
+          "outcome": "verified-batch",
+          "accepted": [
+            "d39",
+            "d57",
+            "d86"
+          ],
+          "choices": [
+            {
+              "id": "d39",
+              "part": "3005",
+              "colour": 73
+            },
+            {
+              "id": "d57",
+              "part": "3710",
+              "colour": 14
+            },
+            {
+              "id": "d86",
+              "part": "3020",
+              "colour": 14
+            }
+          ]
+        }
+      ],
+      "reviewRounds": 27,
+      "singleChecks": 26,
+      "batchAccepts": 1,
+      "sheetOpens": 1,
+      "ballotScreens": 53,
+      "presented": [
+        "d4",
+        "d34",
+        "d38",
+        "d51",
+        "d33",
+        "d30",
+        "d17",
+        "d31",
+        "d57",
+        "d61",
+        "d62",
+        "d18",
+        "d1",
+        "d64",
+        "d39",
+        "d76",
+        "d11",
+        "d79",
+        "d86",
+        "d43",
+        "d67",
+        "d71",
+        "d80",
+        "d12",
+        "d35",
+        "d66",
+        "d47",
+        "d48",
+        "d87"
+      ],
+      "before": {
+        "usable": 0,
+        "pendingNamed": 19,
+        "unknown": 68,
+        "unresolved": 87,
+        "confirmed": []
+      },
+      "after": {
+        "usable": 5,
+        "pendingNamed": 16,
+        "unknown": 66,
+        "unresolved": 82,
+        "confirmed": [
+          {
+            "id": "d17",
+            "part": "3001",
+            "colour": 14,
+            "originalShape": "3001",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d39",
+            "part": "3005",
+            "colour": 73,
+            "originalShape": "other",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d57",
+            "part": "3710",
+            "colour": 14,
+            "originalShape": "3009",
+            "originalRank": 2,
+            "colourChanged": false
+          },
+          {
+            "id": "d62",
+            "part": "3004",
+            "colour": 73,
+            "originalShape": "other",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d86",
+            "part": "3020",
+            "colour": 14,
+            "originalShape": "3020",
+            "originalRank": 1,
+            "colourChanged": false
+          }
+        ]
+      },
+      "audit": {
+        "supported": [
+          {
+            "id": "d17",
+            "part": "3001",
+            "expected": "3001"
+          },
+          {
+            "id": "d39",
+            "part": "3005",
+            "expected": "3005"
+          },
+          {
+            "id": "d57",
+            "part": "3710",
+            "expected": "3710"
+          },
+          {
+            "id": "d62",
+            "part": "3004",
+            "expected": "3004"
+          },
+          {
+            "id": "d86",
+            "part": "3020",
+            "expected": "3020"
+          }
+        ],
+        "wrong": [],
+        "ambiguous": [],
+        "unreviewed": []
+      },
+      "wrongInGreen": 0,
+      "wrongInInventory": 0
+    },
+    {
+      "id": "base-a-frame",
+      "name": "小相框冰箱贴底座",
+      "initial": "小相框冰箱贴底座\n\n已找到 0 / 10 块\n\n确认 10 块就能拼\n先确认",
+      "final": "小相框冰箱贴底座\n\n已找到 1 / 10 块\n\n还差 9 块\n查看图纸",
+      "inventoryUI": {
+        "quantities": {
+          "ready": 4,
+          "missing": 16,
+          "unknown": 67
+        },
+        "rows": [
+          {
+            "key": "1×4 薄板|黄色",
+            "count": 2
+          },
+          {
+            "key": "2×4 砖|黄色",
+            "count": 1
+          },
+          {
+            "key": "1×1 砖|中蓝色",
+            "count": 1
+          }
+        ]
+      },
+      "green": false,
+      "clicks": 40,
+      "actions": [
+        {
+          "screen": "results",
+          "control": "target-action",
+          "text": "先确认"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "2×4 砖 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×4 薄板 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×4 薄板 黄色"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "review-piece",
+          "text": "改这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-none",
+          "text": "都不是，跳过这块"
+        },
+        {
+          "screen": "results",
+          "control": "target-candidate",
+          "text": "1×1 砖 中蓝色"
+        }
+      ],
+      "events": [
+        {
+          "id": "d17",
+          "source": "用户复审",
+          "outcome": "correct-visible",
+          "choices": [
+            "3032",
+            "3001",
+            "3020"
+          ],
+          "accepted": [
+            "d17"
+          ],
+          "selected": "3001"
+        },
+        {
+          "id": "d30",
+          "source": "用户复审",
+          "outcome": "false-positive",
+          "choices": [
+            "3069",
+            "3001",
+            "3023"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d31",
+          "source": "用户复审",
+          "outcome": "ambiguous",
+          "choices": [
+            "3005",
+            "3040",
+            "3024"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d20",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3005",
+            "2357",
+            "3665"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d36",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3032",
+            "3031",
+            "3008"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d56",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3005",
+            "15068",
+            "6091"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d57",
+          "source": "用户复审",
+          "outcome": "correct-visible",
+          "choices": [
+            "3009",
+            "3710",
+            "6636"
+          ],
+          "accepted": [
+            "d57"
+          ],
+          "selected": "3710"
+        },
+        {
+          "id": "d58",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3069",
+            "54200",
+            "63864"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d28",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3069",
+            "63864",
+            "2456"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d60",
+          "source": "用户复审",
+          "outcome": "correct-visible",
+          "choices": [
+            "3009",
+            "3010",
+            "3710"
+          ],
+          "accepted": [
+            "d60"
+          ],
+          "selected": "3710"
+        },
+        {
+          "id": "d10",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3009",
+            "2431",
+            "63864"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d14",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3009",
+            "3001",
+            "2456"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d61",
+          "source": "用户复审",
+          "outcome": "ambiguous",
+          "choices": [
+            "3005",
+            "3024",
+            "3039"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d64",
+          "source": "用户复审",
+          "outcome": "ambiguous",
+          "choices": [
+            "3005",
+            "3024",
+            "3068"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d69",
+          "source": "用户复审",
+          "outcome": "reviewed-shape-or-colour-unavailable",
+          "choices": [
+            "3009",
+            "3010",
+            "2431"
+          ],
+          "expected": "3666",
+          "accepted": []
+        },
+        {
+          "id": "d38",
+          "source": "用户复审",
+          "outcome": "merged",
+          "choices": [
+            "3009",
+            "3008",
+            "3460"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d72",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3009",
+            "3040",
+            "4286"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d73",
+          "source": "未评审",
+          "outcome": "unreviewed",
+          "choices": [
+            "3009",
+            "2456",
+            "3010"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d76",
+          "source": "用户复审",
+          "outcome": "other",
+          "choices": [
+            "3069",
+            "3021",
+            "2431"
+          ],
+          "accepted": []
+        },
+        {
+          "id": "d39",
+          "source": "用户复审",
+          "outcome": "accept-visible",
+          "choices": [
+            "3005",
+            "3665",
+            "3039"
+          ],
+          "accepted": [
+            "d39"
+          ],
+          "selected": "3005"
+        }
+      ],
+      "reviewRounds": 20,
+      "singleChecks": 20,
+      "batchAccepts": 0,
+      "sheetOpens": 1,
+      "ballotScreens": 39,
+      "presented": [
+        "d17",
+        "d30",
+        "d31",
+        "d39",
+        "d36",
+        "d57",
+        "d20",
+        "d56",
+        "d58",
+        "d60",
+        "d61",
+        "d28",
+        "d64",
+        "d10",
+        "d14",
+        "d69",
+        "d72",
+        "d73",
+        "d38",
+        "d76"
+      ],
+      "before": {
+        "usable": 0,
+        "pendingNamed": 19,
+        "unknown": 68,
+        "unresolved": 87,
+        "confirmed": []
+      },
+      "after": {
+        "usable": 4,
+        "pendingNamed": 16,
+        "unknown": 67,
+        "unresolved": 83,
+        "confirmed": [
+          {
+            "id": "d17",
+            "part": "3001",
+            "colour": 14,
+            "originalShape": "3001",
+            "originalRank": 1,
+            "colourChanged": false
+          },
+          {
+            "id": "d39",
+            "part": "3005",
+            "colour": 73,
+            "originalShape": "other",
+            "originalRank": 3,
+            "colourChanged": false
+          },
+          {
+            "id": "d57",
+            "part": "3710",
+            "colour": 14,
+            "originalShape": "3009",
+            "originalRank": 2,
+            "colourChanged": false
+          },
+          {
+            "id": "d60",
+            "part": "3710",
+            "colour": 14,
+            "originalShape": "3009",
+            "originalRank": 3,
+            "colourChanged": false
+          }
+        ]
+      },
+      "audit": {
+        "supported": [
+          {
+            "id": "d17",
+            "part": "3001",
+            "expected": "3001"
+          },
+          {
+            "id": "d39",
+            "part": "3005",
+            "expected": "3005"
+          },
+          {
+            "id": "d57",
+            "part": "3710",
+            "expected": "3710"
+          },
+          {
+            "id": "d60",
+            "part": "3710",
+            "expected": "3710"
+          }
+        ],
+        "wrong": [],
+        "ambiguous": [],
+        "unreviewed": []
+      },
+      "wrongInGreen": 0,
+      "wrongInInventory": 0
+    }
+  ]
+}

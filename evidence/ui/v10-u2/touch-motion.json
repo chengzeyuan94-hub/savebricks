@@ -1,0 +1,474 @@
+{
+  "css": {
+    "files": 10,
+    "keyframes": [
+      {
+        "file": "design/bricks.css",
+        "name": "brick-scan",
+        "properties": [
+          "color",
+          "transform"
+        ]
+      },
+      {
+        "file": "route-motion.css",
+        "name": "route-appear",
+        "properties": [
+          "opacity"
+        ]
+      },
+      {
+        "file": "route-motion.css",
+        "name": "route-slide",
+        "properties": [
+          "translate"
+        ]
+      },
+      {
+        "file": "screens/build-views.css",
+        "name": "kit-hop",
+        "properties": [
+          "transform"
+        ]
+      },
+      {
+        "file": "screens/build-views.css",
+        "name": "kit-paper",
+        "properties": [
+          "transform"
+        ]
+      },
+      {
+        "file": "screens/build-views.css",
+        "name": "find-point",
+        "properties": [
+          "transform"
+        ]
+      },
+      {
+        "file": "screens/build-views.css",
+        "name": "kit-step-pulse",
+        "properties": [
+          "transform"
+        ]
+      },
+      {
+        "file": "screens/build-views.css",
+        "name": "kit-step-reveal",
+        "properties": [
+          "opacity",
+          "transform"
+        ]
+      },
+      {
+        "file": "screens/build-views.css",
+        "name": "kit-finish-reveal",
+        "properties": [
+          "opacity",
+          "transform"
+        ]
+      },
+      {
+        "file": "screens/entry-views.css",
+        "name": "entry-scan",
+        "properties": [
+          "transform"
+        ]
+      },
+      {
+        "file": "screens/result-views.css",
+        "name": "rv-toast-in",
+        "properties": [
+          "opacity",
+          "transform"
+        ]
+      },
+      {
+        "file": "screens/result-views.css",
+        "name": "rv-toast-out",
+        "properties": [
+          "opacity",
+          "transform"
+        ]
+      },
+      {
+        "file": "styles.css",
+        "name": "ring",
+        "properties": [
+          "transform",
+          "opacity"
+        ]
+      },
+      {
+        "file": "styles.css",
+        "name": "pulse",
+        "properties": [
+          "opacity"
+        ]
+      },
+      {
+        "file": "styles.css",
+        "name": "light",
+        "properties": [
+          "stroke",
+          "fill"
+        ]
+      }
+    ],
+    "layoutProperties": []
+  },
+  "baselineCss": {
+    "files": 8,
+    "keyframes": [
+      {
+        "file": "design/bricks.css",
+        "name": "brick-scan",
+        "properties": [
+          "color",
+          "transform"
+        ]
+      },
+      {
+        "file": "screens/build-views.css",
+        "name": "kit-hop",
+        "properties": [
+          "transform"
+        ]
+      },
+      {
+        "file": "screens/build-views.css",
+        "name": "kit-paper",
+        "properties": [
+          "top",
+          "transform"
+        ]
+      },
+      {
+        "file": "screens/build-views.css",
+        "name": "find-point",
+        "properties": [
+          "transform"
+        ]
+      },
+      {
+        "file": "screens/entry-views.css",
+        "name": "entry-scan",
+        "properties": [
+          "top"
+        ]
+      },
+      {
+        "file": "styles.css",
+        "name": "scan",
+        "properties": [
+          "top"
+        ]
+      },
+      {
+        "file": "styles.css",
+        "name": "hop",
+        "properties": [
+          "transform"
+        ]
+      },
+      {
+        "file": "styles.css",
+        "name": "ring",
+        "properties": [
+          "transform",
+          "opacity"
+        ]
+      },
+      {
+        "file": "styles.css",
+        "name": "pulse",
+        "properties": [
+          "opacity"
+        ]
+      },
+      {
+        "file": "styles.css",
+        "name": "fade",
+        "properties": [
+          "opacity"
+        ]
+      },
+      {
+        "file": "styles.css",
+        "name": "up",
+        "properties": [
+          "transform"
+        ]
+      },
+      {
+        "file": "styles.css",
+        "name": "fall",
+        "properties": [
+          "transform"
+        ]
+      },
+      {
+        "file": "styles.css",
+        "name": "light",
+        "properties": [
+          "stroke",
+          "fill"
+        ]
+      }
+    ],
+    "layoutProperties": [
+      "screens/build-views.css kit-paper top",
+      "screens/entry-views.css entry-scan top",
+      "styles.css scan top",
+      "styles.css .progress-bar i width"
+    ]
+  },
+  "no-preference": {
+    "controls": {
+      "homeTile": {
+        "transform": "matrix(0.98, 0, 0, 0.98, 0, 2)",
+        "properties": "transform, background-color, color, box-shadow",
+        "duration": "0.11s, 0.13s, 0.13s, 0.11s"
+      },
+      "settingsIcon": {
+        "transform": "matrix(0.98, 0, 0, 0.98, 0, 2)",
+        "properties": "transform, background-color, color, box-shadow",
+        "duration": "0.11s, 0.13s, 0.13s, 0.11s"
+      },
+      "tab": {
+        "transform": "matrix(0.98, 0, 0, 0.98, 0, 2)",
+        "properties": "transform, background-color, color, box-shadow",
+        "duration": "0.11s, 0.13s, 0.13s, 0.11s"
+      },
+      "targetCard": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "properties": "transform, background-color, color, box-shadow",
+        "duration": "0.11s, 0.13s, 0.13s, 0.11s"
+      },
+      "filter": {
+        "transform": "matrix(0.98176, 0, 0, 0.98176, 0, 1.82399)",
+        "properties": "transform, background-color, color, box-shadow",
+        "duration": "0.11s, 0.13s, 0.13s, 0.11s"
+      },
+      "recommendationCard": {
+        "transform": "matrix(0.98, 0, 0, 0.98, 0, 2)",
+        "properties": "transform, background-color, color, box-shadow",
+        "duration": "0.11s, 0.13s, 0.13s, 0.11s"
+      },
+      "singleCandidate": {
+        "transform": "matrix(0.98, 0, 0, 0.98, 0, 2)",
+        "properties": "transform, background-color, color, box-shadow",
+        "duration": "0.11s, 0.13s, 0.13s, 0.11s"
+      },
+      "buildBack": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "properties": "transform, background-color, color, box-shadow",
+        "duration": "0.11s, 0.13s, 0.13s, 0.11s"
+      },
+      "workCard": {
+        "transform": "matrix(0.98, 0, 0, 0.98, 0, 2)",
+        "properties": "transform, background-color, color, box-shadow",
+        "duration": "0.11s, 0.13s, 0.13s, 0.11s"
+      },
+      "stockPlusMinus": {
+        "transform": "matrix(0.98, 0, 0, 0.98, 0, 2)",
+        "properties": "transform, background-color, color, box-shadow",
+        "duration": "0.11s, 0.13s, 0.13s, 0.11s"
+      }
+    },
+    "scan": "entry-scan",
+    "disclosure": [
+      {
+        "expanded": "true",
+        "animations": 1,
+        "followingAnimations": 1
+      },
+      {
+        "expanded": "false",
+        "animations": 1,
+        "followingAnimations": 1
+      },
+      {
+        "expanded": "true",
+        "animations": 1,
+        "followingAnimations": 1
+      }
+    ],
+    "steps": [
+      {
+        "direction": "forward",
+        "names": [
+          "kit-step-pulse",
+          "kit-step-pulse",
+          "kit-step-reveal"
+        ],
+        "duration": "0.15s"
+      },
+      {
+        "direction": "back",
+        "names": [
+          "kit-step-pulse",
+          "kit-step-pulse",
+          "kit-step-reveal"
+        ],
+        "duration": "0.15s"
+      },
+      {
+        "direction": "forward",
+        "names": [
+          "kit-step-pulse",
+          "kit-step-pulse",
+          "kit-step-reveal"
+        ],
+        "duration": "0.15s"
+      }
+    ],
+    "confetti": {
+      "animation": "kit-paper",
+      "display": "block"
+    },
+    "done": [
+      {
+        "animationName": "kit-finish-reveal",
+        "delay": 0,
+        "duration": 200
+      },
+      {
+        "animationName": "kit-finish-reveal",
+        "delay": 65,
+        "duration": 190
+      },
+      {
+        "animationName": "kit-finish-reveal",
+        "delay": 125,
+        "duration": 180
+      }
+    ],
+    "toastEnter": "rv-toast-in",
+    "undoRestoredDeletedRowAndKeptInterveningAddition": true
+  },
+  "reduce": {
+    "controls": {
+      "homeTile": {
+        "transform": "none",
+        "properties": "none",
+        "duration": "0s"
+      },
+      "settingsIcon": {
+        "transform": "none",
+        "properties": "none",
+        "duration": "0s"
+      },
+      "tab": {
+        "transform": "none",
+        "properties": "none",
+        "duration": "0s"
+      },
+      "targetCard": {
+        "transform": "none",
+        "properties": "none",
+        "duration": "0s"
+      },
+      "filter": {
+        "transform": "none",
+        "properties": "none",
+        "duration": "0s"
+      },
+      "recommendationCard": {
+        "transform": "none",
+        "properties": "none",
+        "duration": "0s"
+      },
+      "singleCandidate": {
+        "transform": "none",
+        "properties": "none",
+        "duration": "0s"
+      },
+      "buildBack": {
+        "transform": "none",
+        "properties": "none",
+        "duration": "0s"
+      },
+      "workCard": {
+        "transform": "none",
+        "properties": "none",
+        "duration": "0s"
+      },
+      "stockPlusMinus": {
+        "transform": "none",
+        "properties": "none",
+        "duration": "0s"
+      }
+    },
+    "scan": "none",
+    "disclosure": [
+      {
+        "expanded": "true",
+        "animations": 0,
+        "followingAnimations": 0
+      },
+      {
+        "expanded": "false",
+        "animations": 0,
+        "followingAnimations": 0
+      },
+      {
+        "expanded": "true",
+        "animations": 0,
+        "followingAnimations": 0
+      }
+    ],
+    "steps": [
+      {
+        "direction": "forward",
+        "names": [
+          "none",
+          "none",
+          "none"
+        ],
+        "duration": "0s"
+      },
+      {
+        "direction": "back",
+        "names": [
+          "none",
+          "none",
+          "none"
+        ],
+        "duration": "0s"
+      },
+      {
+        "direction": "forward",
+        "names": [
+          "none",
+          "none",
+          "none"
+        ],
+        "duration": "0s"
+      }
+    ],
+    "confetti": {
+      "animation": "none",
+      "display": "none"
+    },
+    "done": [
+      {
+        "animationName": "none",
+        "delay": 0,
+        "duration": 0
+      },
+      {
+        "animationName": "none",
+        "delay": 0,
+        "duration": 0
+      },
+      {
+        "animationName": "none",
+        "delay": 0,
+        "duration": 0
+      }
+    ],
+    "toastEnter": "none",
+    "undoRestoredDeletedRowAndKeptInterveningAddition": true
+  }
+}

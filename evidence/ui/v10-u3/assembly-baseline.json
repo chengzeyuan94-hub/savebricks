@@ -1,0 +1,75 @@
+{
+  "phase": "baseline",
+  "chromium": [
+    {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        375,
+        667
+      ],
+      "documentHeight": 700,
+      "horizontalOverflow": 0,
+      "buttonBottom": 684.5,
+      "railWidth": 347,
+      "railContent": 767,
+      "groups": 4,
+      "idle1s": {
+        "clear": 60,
+        "draw": 1260
+      },
+      "nativeRailScroll": 129,
+      "nativeRailHeldStep": true,
+      "pointerRailHeldStep": false
+    },
+    {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        390,
+        844
+      ],
+      "documentHeight": 844,
+      "horizontalOverflow": 0,
+      "buttonBottom": 829,
+      "railWidth": 362,
+      "railContent": 767,
+      "groups": 4,
+      "idle1s": {
+        "clear": 60,
+        "draw": 1260
+      },
+      "nativeRailScroll": 129,
+      "nativeRailHeldStep": true,
+      "pointerRailHeldStep": false
+    },
+    {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1280,
+        800
+      ],
+      "documentHeight": 800,
+      "horizontalOverflow": 0,
+      "buttonBottom": 785,
+      "railWidth": 842,
+      "railContent": 842,
+      "groups": 4,
+      "idle1s": {
+        "clear": 60,
+        "draw": 1260
+      },
+      "pointerRailHeldStep": false
+    }
+  ],
+  "detail": {
+    "originalGreenPixels": 0,
+    "assignedGreenPixels": 0
+  },
+  "done": {
+    "originalGreenPixels": 129,
+    "assignedGreenPixels": 125
+  },
+  "metadata": {
+    "mosaic-star-8": 1,
+    "box-small-solid": 1
+  }
+}

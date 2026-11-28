@@ -1,6 +1,6 @@
 // Mesh pack loader (docs/SPEC.md "Mesh pack") and part object factory.
 import * as THREE from "three";
-import { catalog, colourHex, edgeHex } from "../catalog";
+import { catalog, colourHex } from "../catalog";
 import type { RenderPlacement } from "../types";
 
 interface MeshEntry {
@@ -79,23 +79,41 @@ function boxGeom(id: string): PartGeom {
 
 const matCache = new Map<string, THREE.Material>();
 
-export function surfaceMaterial(colour: number, highlight = false, ghost = false): THREE.MeshStandardMaterial {
-  const key = `s${colour}${ghost ? "g" : ""}${highlight ? "h" : ""}`;
+export function surfaceMaterial(colour: number, highlight = false, ghost = false, bodyTop = 0): THREE.MeshStandardMaterial {
+  const key = `s${colour}:${bodyTop}${ghost ? "g" : ""}${highlight ? "h" : ""}`;
   let m = matCache.get(key) as THREE.MeshStandardMaterial | undefined;
   if (!m) {
     const hex = colourHex(colour);
     m = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(hex),
-      roughness: 0.42,
+      color: new THREE.Color(hex).lerp(new THREE.Color("#fff5dd"), 0.025),
+      roughness: 0.31,
       metalness: 0.0,
       side: THREE.DoubleSide,
       polygonOffset: true,
       polygonOffsetFactor: 1,
       polygonOffsetUnits: 1,
     });
+    // Stud caps sit above the body plane on the 20 LDU grid. Give their existing
+    // top triangles a small enamel glint without adding geometry or draw calls.
+    m.onBeforeCompile = shader => {
+      shader.uniforms.bodyTop = { value: bodyTop };
+      shader.vertexShader = shader.vertexShader.replace("#include <common>", `#include <common>
+        uniform float bodyTop;
+        varying float studCap;
+        varying vec2 studPlane;`).replace("#include <begin_vertex>", `#include <begin_vertex>
+        studCap = step(position.y + 0.5, bodyTop) * step(0.98, abs(normal.y));
+        studPlane = (modelMatrix * vec4(position, 1.0)).xz;`);
+      shader.fragmentShader = shader.fragmentShader.replace("#include <common>", `#include <common>
+        varying float studCap;
+        varying vec2 studPlane;`).replace("#include <opaque_fragment>", `
+        vec2 offset = (mod(studPlane, 20.0) - vec2(7.7, 11.8)) / vec2(2.3, 1.45);
+        float glint = studCap * (1.0 - smoothstep(0.2, 1.0, length(offset)));
+        outgoingLight = mix(outgoingLight, vec3(1.0, 0.96, 0.84), 0.55 * glint);
+        #include <opaque_fragment>`);
+    };
     if (ghost) {
       m.transparent = true;
-      m.opacity = 0.38;
+      m.opacity = 0.34;
       m.depthWrite = false;
     }
     if (highlight) {
@@ -108,13 +126,18 @@ export function surfaceMaterial(colour: number, highlight = false, ghost = false
   return m;
 }
 
-export function edgeMaterial(colour: number, highlight = false): THREE.LineBasicMaterial {
-  const key = `e${colour}${highlight ? "h" : ""}`;
+export function edgeMaterial(colour: number, highlight = false, ghost = false): THREE.LineBasicMaterial {
+  const key = `e${colour}${ghost ? "g" : ""}${highlight ? "h" : ""}`;
   let m = matCache.get(key) as THREE.LineBasicMaterial | undefined;
   if (!m) {
-    let c = new THREE.Color(edgeHex(colour));
-    if (colour === 0) c = new THREE.Color("#595959");
-    m = new THREE.LineBasicMaterial({ color: highlight ? new THREE.Color("#ff8c00") : c });
+    // Single-pixel lines stay crisp at thumbnail size. Tint them with the plastic hue.
+    const contour = new THREE.Color(colourHex(colour)).lerp(new THREE.Color("#302b3b"), 0.76);
+    m = new THREE.LineBasicMaterial({
+      color: highlight ? new THREE.Color("#a85d00") : contour,
+      transparent: ghost,
+      opacity: ghost ? 0.34 : 1,
+      depthWrite: !ghost,
+    });
     matCache.set(key, m);
   }
   return m;
@@ -146,9 +169,10 @@ export interface PartObject extends THREE.Group {
 
 export async function makePartObject(p: RenderPlacement, highlight = false): Promise<PartObject> {
   const g = await loadPartGeom(p.part);
-  const mats: THREE.Material[] = [surfaceMaterial(p.colour, highlight, p.ghost), ...g.fixed.map((f) => surfaceMaterial(f.colour, highlight, p.ghost))];
+  const bodyTop = catalog().partById.get(p.part)?.bbox.topY ?? 0;
+  const mats: THREE.Material[] = [surfaceMaterial(p.colour, highlight, p.ghost, bodyTop), ...g.fixed.map((f) => surfaceMaterial(f.colour, highlight, p.ghost, bodyTop))];
   const mesh = new THREE.Mesh(g.geometry, mats);
-  const lines = new THREE.LineSegments(g.edges, edgeMaterial(p.colour, highlight));
+  const lines = new THREE.LineSegments(g.edges, edgeMaterial(p.colour, highlight, p.ghost));
   const obj = new THREE.Group() as PartObject;
   obj.add(mesh, lines);
   if (highlight) obj.add(halo(g.bounds));
@@ -167,11 +191,10 @@ export function ldrawRoot(): THREE.Group {
 }
 
 export function addLights(scene: THREE.Scene) {
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a99, 1.6));
-  const d = new THREE.DirectionalLight(0xffffff, 1.9);
-  d.position.set(0.6, 1.0, 0.8);
-  scene.add(d);
-  const d2 = new THREE.DirectionalLight(0xffffff, 0.6);
-  d2.position.set(-0.8, 0.3, -0.5);
-  scene.add(d2);
+  scene.add(new THREE.HemisphereLight(0xfff9ed, 0xb5a48e, 1.42));
+  const key = new THREE.DirectionalLight(0xfff2d5, 2.26);
+  key.position.set(-1.1, 1.65, 1.35);
+  const rim = new THREE.DirectionalLight(0xe9f4ff, 0.85);
+  rim.position.set(1.4, 1.1, -0.6);
+  scene.add(key, rim);
 }

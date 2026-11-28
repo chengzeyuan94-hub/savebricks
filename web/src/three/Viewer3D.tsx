@@ -2,6 +2,7 @@
 // automatic camera turn when the new pieces would be hidden.
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { Icon } from "../design/UI";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { addLights, ldrawRoot, loadPartGeom, makePartObject, pulseHighlights, type PartObject } from "./meshes";
 import type { RenderPlacement } from "../types";
@@ -13,6 +14,9 @@ export interface ViewerProps {
   /** extent used for framing (so the camera does not jump between steps) */
   frame?: RenderPlacement[];
   autoRotate?: boolean;
+  resettable?: boolean;
+  /** The photo finder covers the model. Let the renderer sleep behind it. */
+  paused?: boolean;
   autoCamera?: boolean;
   className?: string;
   testId?: string;
@@ -22,6 +26,7 @@ export interface ViewerProps {
 const AZ_CANDIDATES = 8;
 const DROP = 70; // LDU above the final position
 const DROP_MS = 550;
+const PULSE_MS = 2500;
 
 export function Viewer3D(props: ViewerProps) {
   const host = useRef<HTMLDivElement>(null);
@@ -36,6 +41,11 @@ export function Viewer3D(props: ViewerProps) {
     turn: { from: number; to: number; t0: number } | null;
     raf: number;
     gen: number;
+    highlighted: boolean;
+    pulseUntil: number;
+    autoRotate: boolean;
+    paused: boolean;
+    requestFrame: () => void;
   } | null>(null);
 
   // one-time setup
@@ -49,14 +59,23 @@ export function Viewer3D(props: ViewerProps) {
     addLights(scene);
     const camera = new THREE.PerspectiveCamera(32, 1, 1, 100000);
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    controls.enableDamping = !motion.matches;
     controls.enablePan = false;
     controls.minPolarAngle = 0.15;
     controls.maxPolarAngle = Math.PI * 0.62;
     const root = ldrawRoot();
     scene.add(root);
-    const s = { renderer, scene, camera, controls, root, framed: false, anim: [], turn: null, raf: 0, gen: 0 } as NonNullable<typeof st.current>;
+    let inViewport = true;
+    let interacting = false;
+    const s: NonNullable<typeof st.current> = {
+      renderer, scene, camera, controls, root, framed: false, anim: [], turn: null,
+      raf: 0, gen: 0, highlighted: false, pulseUntil: 0, autoRotate: false, paused: false, requestFrame,
+    };
     st.current = s;
+    function requestFrame() {
+      if (!s.raf && inViewport && !s.paused && !document.hidden) s.raf = requestAnimationFrame(tick);
+    }
 
     const resize = () => {
       const w = el.clientWidth || 300, h = el.clientHeight || 300;
@@ -65,37 +84,63 @@ export function Viewer3D(props: ViewerProps) {
       renderer.domElement.style.height = "100%";
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      requestFrame();
     };
     const ro = new ResizeObserver(resize);
     ro.observe(el);
     resize();
 
-    const tick = (now: number) => {
-      s.raf = requestAnimationFrame(tick);
+    function tick(now: number) {
+      s.raf = 0;
+      if (!inViewport || s.paused || document.hidden) return;
       if (s.anim.length) {
         s.anim = s.anim.filter((a) => {
-          const k = Math.min(1, Math.max(0, (now - a.t0) / DROP_MS));
+          const k = motion.matches ? 1 : Math.min(1, Math.max(0, (now - a.t0) / DROP_MS));
           const e = 1 - Math.pow(1 - k, 3);
           a.obj.position.copy(a.obj.userData.basePos);
           a.obj.position.y -= DROP * (1 - e); // LDraw -Y is up
-          a.obj.visible = now >= a.t0;
+          a.obj.visible = motion.matches || now >= a.t0;
           return k < 1;
         });
       }
       if (s.turn) {
-        const k = Math.min(1, (now - s.turn.t0) / 700);
+        const k = motion.matches ? 1 : Math.min(1, Math.max(0, (now - s.turn.t0) / 700));
         const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
         setAzimuth(s.camera, s.controls, s.turn.from + (s.turn.to - s.turn.from) * e);
         if (k >= 1) s.turn = null;
       }
-      pulseHighlights(now / 1000);
+      const pulsing = s.highlighted && !motion.matches && now < s.pulseUntil;
+      if (s.highlighted) pulseHighlights(pulsing ? now / 1000 : 0);
+      controls.autoRotate = s.autoRotate && !motion.matches;
+      // OrbitControls emits "change" while position, orientation or target moves
+      // beyond its epsilon. Each such update requests the next damping frame.
       controls.update();
       renderer.render(scene, camera);
+      if (interacting || controls.autoRotate || s.turn || s.anim.length || pulsing) requestFrame();
+    }
+    const start = () => { interacting = true; s.turn = null; requestFrame(); };
+    const end = () => { interacting = false; s.pulseUntil = performance.now() + PULSE_MS; requestFrame(); };
+    controls.addEventListener("start", start);
+    controls.addEventListener("change", requestFrame);
+    controls.addEventListener("end", end);
+    const onMotion = () => {
+      controls.enableDamping = !motion.matches;
+      requestFrame();
     };
-    s.raf = requestAnimationFrame(tick);
+    motion.addEventListener("change", onMotion);
+    document.addEventListener("visibilitychange", requestFrame);
+    const visibility = new IntersectionObserver(([entry]) => { inViewport = entry.isIntersecting; requestFrame(); });
+    visibility.observe(el);
     return () => {
+      s.gen++;
       cancelAnimationFrame(s.raf);
       ro.disconnect();
+      visibility.disconnect();
+      document.removeEventListener("visibilitychange", requestFrame);
+      motion.removeEventListener("change", onMotion);
+      controls.removeEventListener("start", start);
+      controls.removeEventListener("change", requestFrame);
+      controls.removeEventListener("end", end);
       controls.dispose();
       renderer.dispose();
       renderer.domElement.remove();
@@ -104,14 +149,15 @@ export function Viewer3D(props: ViewerProps) {
   }, []);
 
   useEffect(() => {
-    if (st.current) {
-      st.current.controls.autoRotate = !!props.autoRotate;
-      st.current.controls.autoRotateSpeed = 2.2;
-    }
-  }, [props.autoRotate]);
+    const s = st.current!;
+    s.autoRotate = !!props.autoRotate;
+    s.controls.autoRotateSpeed = 2.2;
+    if (s.paused && !props.paused) s.pulseUntil = performance.now() + PULSE_MS;
+    s.paused = !!props.paused;
+    s.requestFrame();
+  }, [props.autoRotate, props.paused]);
 
   // (re)build content
-  const key = JSON.stringify([props.placements.length, props.highlight, props.placements.map((p) => p.part + p.colour + p.pos.join(","))]);
   useEffect(() => {
     const s = st.current!;
     const gen = ++s.gen;
@@ -127,10 +173,14 @@ export function Viewer3D(props: ViewerProps) {
         if (props.frame?.length) box.union(await placementsBox(props.frame));
         if (gen !== s.gen) return;
         frameCamera(s.camera, s.controls, box);
+        s.controls.saveState();
         s.framed = true;
       }
       const now = performance.now();
+      s.highlighted = hl.size > 0;
+      s.pulseUntil = now + PULSE_MS;
       s.anim = [];
+      s.turn = null;
       let n = 0;
       objs.forEach((o, i) => {
         if (hl.has(i)) {
@@ -152,11 +202,28 @@ export function Viewer3D(props: ViewerProps) {
           props.onAutoTurn?.();
         }
       }
+      s.requestFrame();
     })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [props.placements, props.frame, props.highlight, props.autoCamera, props.onAutoTurn]);
 
-  return <div ref={host} className={`viewer ${props.className ?? ""}`} data-testid={props.testId} />;
+  function resetView() {
+    const s = st.current;
+    if (!s?.framed) return;
+    s.turn = null;
+    // Flush the residual orbit delta before restoring the saved model framing.
+    const damping = s.controls.enableDamping;
+    s.controls.enableDamping = false;
+    s.controls.update();
+    s.controls.reset();
+    s.controls.enableDamping = damping;
+    s.pulseUntil = performance.now() + PULSE_MS;
+    s.requestFrame();
+  }
+  return <div ref={host} className={`viewer ${props.className ?? ""}`} data-testid={props.testId}>
+    {props.resettable && <button type="button" className="kit-reset-view" onClick={resetView}>
+      <Icon name="rotate" size={19} />回正视角
+    </button>}
+  </div>;
 }
 
 /** three.js world box of placements (LDraw → three: rotate π about X). */

@@ -1,0 +1,119 @@
+{
+  "baselinePending": {
+    "homeStillVisible": false,
+    "openingMessage": true
+  },
+  "normalMotion": {
+    "pending": {
+      "homeStillVisible": true,
+      "openingMessage": false
+    },
+    "transitions": [
+      {
+        "page": "home",
+        "direction": "initial",
+        "animation": "none",
+        "duration": "0s",
+        "offset": "",
+        "childrenSliding": 0
+      },
+      {
+        "page": "target",
+        "direction": "forward",
+        "animation": "route-appear",
+        "duration": "0.2s",
+        "offset": "12px",
+        "childrenSliding": 3
+      },
+      {
+        "page": "home",
+        "direction": "back",
+        "animation": "route-appear",
+        "duration": "0.2s",
+        "offset": "-12px",
+        "childrenSliding": 4
+      },
+      {
+        "page": "inventory",
+        "direction": "tab",
+        "animation": "route-appear",
+        "duration": "0.15s",
+        "offset": "",
+        "childrenSliding": 0
+      },
+      {
+        "page": "works",
+        "direction": "tab",
+        "animation": "route-appear",
+        "duration": "0.15s",
+        "offset": "",
+        "childrenSliding": 0
+      }
+    ]
+  },
+  "reducedMotion": {
+    "pending": {
+      "homeStillVisible": true,
+      "openingMessage": false
+    },
+    "transitions": [
+      {
+        "page": "home",
+        "direction": "initial",
+        "animation": "none",
+        "duration": "0s",
+        "offset": "",
+        "childrenSliding": 0
+      },
+      {
+        "page": "target",
+        "direction": "forward",
+        "animation": "none",
+        "duration": "0s",
+        "offset": "",
+        "childrenSliding": 0
+      },
+      {
+        "page": "home",
+        "direction": "back",
+        "animation": "none",
+        "duration": "0s",
+        "offset": "",
+        "childrenSliding": 0
+      },
+      {
+        "page": "inventory",
+        "direction": "tab",
+        "animation": "none",
+        "duration": "0s",
+        "offset": "",
+        "childrenSliding": 0
+      },
+      {
+        "page": "works",
+        "direction": "tab",
+        "animation": "none",
+        "duration": "0s",
+        "offset": "",
+        "childrenSliding": 0
+      }
+    ]
+  },
+  "lastTabAfterSlowResponse": "works",
+  "idleHome": {
+    "warmed": [
+      "Target",
+      "Results",
+      "Plans",
+      "Inventory",
+      "Assembly"
+    ],
+    "rendererScripts": []
+  },
+  "oldPhotoAfterLeavingHome": "inventory",
+  "oldPhotoAfterReturningHome": "home",
+  "newPhotoDuringPendingTab": "results",
+  "detailBackAfterInterruptedNavigation": "results",
+  "completedScanWhileOldPhotoDeletes": "results",
+  "lateReplayAfterCancel": "photo-guide"
+}
