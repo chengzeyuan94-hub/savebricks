@@ -1,4 +1,4 @@
-import { registerDialog, retireDialogEntry } from "./browser-history";
+import { registerDialog } from "./browser-history";
 import { useCallback, useLayoutEffect, useRef } from "react";
 import "./dialog-motion.css";
 
@@ -23,6 +23,7 @@ function openModal(node: HTMLDialogElement) {
   )).filter(element => element.getClientRects().length > 0);
   controls()[0]?.focus({ preventScroll: true });
   const keydown = (event: KeyboardEvent) => {
+    if (Array.from(document.querySelectorAll("dialog[open]")).at(-1) !== node) return;
     if (event.key === "Escape") {
       event.preventDefault();
       node.dispatchEvent(new Event("cancel", { cancelable: true }));
@@ -50,6 +51,7 @@ export function useDialogMotion() {
   const dialog = useRef<HTMLDialogElement>(null);
   const pending = useRef<(() => void) | null>(null);
   const timer = useRef<number | undefined>(undefined);
+  const historyEntry = useRef<ReturnType<typeof registerDialog> | null>(null);
 
   const finish = useCallback(() => {
     const action = pending.current;
@@ -63,7 +65,7 @@ export function useDialogMotion() {
     const node = dialog.current;
     if (!node) return;
     const close = openModal(node);
-    const unregister = registerDialog(() => node.dispatchEvent(new Event("cancel", { cancelable: true })));
+    historyEntry.current = registerDialog(() => node.dispatchEvent(new Event("cancel", { cancelable: true })));
     modalCount++;
     document.documentElement.classList.add("modal-scroll-lock");
     const media = matchMedia(reducedMotion);
@@ -76,7 +78,8 @@ export function useDialogMotion() {
     media.addEventListener("change", motionChanged);
     return () => {
       panel.removeEventListener("transitionend", transitionEnded);
-      unregister();
+      historyEntry.current?.unregister();
+      historyEntry.current = null;
       close();
       if (--modalCount === 0) document.documentElement.classList.remove("modal-scroll-lock");
       media.removeEventListener("change", motionChanged);
@@ -89,7 +92,7 @@ export function useDialogMotion() {
     const node = dialog.current;
     if (!node || pending.current) return;
     pending.current = action;
-    retireDialogEntry();
+    historyEntry.current?.retire();
     if (matchMedia(reducedMotion).matches) {
       finish();
       return;

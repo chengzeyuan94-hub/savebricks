@@ -7,8 +7,8 @@ import { renderPlacements } from "../engine";
 import { finishBuild, getState, setState, useApp } from "../state";
 import { PartThumb } from "../three/Thumb";
 import { Viewer3D } from "../three/LazyViewer";
-import type { Recognition } from "../types";
-import { cropAround, Photo, Sheet } from "../ui";
+import { Sheet } from "../ui";
+import { FocusPhoto } from "./FocusPhoto";
 import "./build-views.css";
 
 interface StepGroup {
@@ -204,95 +204,5 @@ function PhotoFind({ group, onReject, onClose }: { group: StepGroup; onReject: (
         </div>
       </div>
     </>}</Sheet>
-  </div>;
-}
-
-type ViewBox = [number, number, number, number];
-type Point = { x: number; y: number };
-
-function gesture(points: Map<number, Point>) {
-  const [a, b = a] = points.values();
-  return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, distance: Math.hypot(a.x - b.x, a.y - b.y) };
-}
-
-function FocusPhoto({ rec, active }: { rec: Recognition; active: string }) {
-  const stage = useRef<HTMLDivElement>(null);
-  const svg = useRef<SVGSVGElement>(null);
-  const touchRect = useRef<DOMRect | null>(null);
-  const points = useRef(new Map<number, Point>());
-  const anim = useRef(0);
-  const detection = rec.detections.find(d => d.id === active)!;
-  const frame = rec.photos?.find(p => p.id === (detection.photoId ?? "original")) ?? rec.image;
-  const [camera, setCamera] = useState<ViewBox>(() => cropAround(rec, [active], 2.55, 1, Math.min(112, frame.width * .13)));
-  const current = useRef(camera);
-  const [x, y, w, h] = detection.bbox;
-  const mapLeft = x + w / 2 > camera[0] + camera[2] * .56 && y + h / 2 > camera[1] + camera[3] * .65;
-  const apply = (box: ViewBox) => {
-    current.current = box;
-    svg.current?.setAttribute("viewBox", box.join(" "));
-  };
-  useEffect(() => {
-    const element = stage.current!;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const fit = () => {
-      const { width, height } = element.getBoundingClientRect();
-      if (!width || !height) return;
-      const ratio = width / height;
-      const end = cropAround(rec, [active], 2.55, ratio, Math.min(112, frame.width * .13));
-      const start = cropAround(rec, [active], 4, ratio, Math.min(440, frame.width * .52));
-      cancelAnimationFrame(anim.current);
-      if (motion.matches) {
-        apply(end);
-        setCamera(end);
-        return;
-      }
-      apply(start);
-      const from = performance.now();
-      const animate = (now: number) => {
-        const t = motion.matches ? 1 : Math.min(1, Math.max(0, (now - from) / 380));
-        apply(end.map((v, i) => v + (start[i] - v) * (1 - t) ** 3) as ViewBox);
-        if (t < 1) anim.current = requestAnimationFrame(animate);
-        else setCamera(current.current);
-      };
-      anim.current = requestAnimationFrame(animate);
-    };
-    const observer = new ResizeObserver(fit);
-    observer.observe(element);
-    return () => { observer.disconnect(); cancelAnimationFrame(anim.current); };
-  }, [frame.width, rec, active]);
-
-  const down = (e: React.PointerEvent<HTMLDivElement>) => {
-    cancelAnimationFrame(anim.current);
-    touchRect.current = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.setPointerCapture(e.pointerId);
-    points.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  };
-  const move = (e: React.PointerEvent<HTMLDivElement>) => {
-    const box = current.current;
-    const touches = points.current;
-    const rect = touchRect.current;
-    if (!rect || !touches.has(e.pointerId)) return;
-    const old = gesture(touches);
-    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    const next = gesture(touches);
-    const ratio = rect.width / rect.height;
-    const max = Math.min(frame.width, frame.height * ratio);
-    const delta = old.distance && next.distance ? old.distance / next.distance : 1;
-    const width = Math.min(max, Math.max(Math.min(max, 64), box[2] * delta));
-    const height = width / ratio;
-    const x = box[0] + (old.x - rect.left) * box[2] / rect.width - (next.x - rect.left) * width / rect.width;
-    const y = box[1] + (old.y - rect.top) * box[3] / rect.height - (next.y - rect.top) * height / rect.height;
-    apply([Math.max(0, Math.min(frame.width - width, x)), Math.max(0, Math.min(frame.height - height, y)), width, height]);
-  };
-  const up = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (points.current.delete(e.pointerId) && points.current.size === 0) {
-      touchRect.current = null;
-      setCamera(current.current);
-    }
-  };
-  return <div className="kit-find-stage" data-detection={active} ref={stage} onPointerDown={down} onPointerMove={move}
-    onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up}>
-    <Photo rec={rec} svgRef={svg} ids={[active]} circle={[active]} spotlight={active} crop={camera} className="kit-find-closeup" testId="find-zoom" />
-    <Photo rec={rec} ids={[active]} circle={[active]} className={`kit-find-overview ${mapLeft ? "map-left" : ""}`} />
   </div>;
 }

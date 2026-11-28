@@ -1,0 +1,269 @@
+{
+  "scope": "Diagnostic single pair before the final route warmup; not a median. U4 and U5 release both had preloaded viewer modules.",
+  "measurements": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u4",
+      "trial": 1,
+      "dwellMs": 2417,
+      "clickToDrawMs": 1534,
+      "clickToModelFrameMs": 1549,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2251,
+          "endMs": 2572
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2252,
+          "endMs": 3479
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2251,
+          "endMs": 2572
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2252,
+          "endMs": 3479
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 43,
+          "endMs": 274
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 43,
+          "endMs": 241
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 276,
+          "endMs": 451
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 279,
+          "endMs": 440
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 279,
+          "endMs": 440
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 282,
+          "endMs": 462
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 283,
+          "endMs": 451
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 462,
+          "endMs": 626
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 627,
+          "endMs": 915
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 627,
+          "endMs": 1200
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 627,
+          "endMs": 1299
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 627,
+          "endMs": 1025
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 627,
+          "endMs": 1167
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 627,
+          "endMs": 870
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 627,
+          "endMs": 1080
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u5",
+      "trial": 1,
+      "dwellMs": 2415,
+      "clickToDrawMs": 1904,
+      "clickToModelFrameMs": 1920,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BNVbk1t2.js",
+          "gzipBytes": 7071,
+          "startMs": 2279,
+          "endMs": 2662
+        },
+        {
+          "file": "meshes-B58WjijZ.js",
+          "gzipBytes": 134129,
+          "startMs": 2280,
+          "endMs": 3617
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BNVbk1t2.js",
+          "gzipBytes": 7071,
+          "startMs": 2279,
+          "endMs": 2662
+        },
+        {
+          "file": "meshes-B58WjijZ.js",
+          "gzipBytes": 134129,
+          "startMs": 2280,
+          "endMs": 3617
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-BuZ-JGb8.js",
+          "gzipBytes": 8057,
+          "startMs": 50,
+          "endMs": 283
+        },
+        {
+          "file": "Assembly-TeEmAe1y.css",
+          "gzipBytes": 3192,
+          "startMs": 50,
+          "endMs": 248
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 285,
+          "endMs": 474
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 291,
+          "endMs": 465
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 291,
+          "endMs": 465
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 297,
+          "endMs": 486
+        },
+        {
+          "file": "thumbs-dtwTdHYb.js",
+          "gzipBytes": 767,
+          "startMs": 298,
+          "endMs": 474
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 487,
+          "endMs": 650
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 651,
+          "endMs": 1209
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 651,
+          "endMs": 1309
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 652,
+          "endMs": 937
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 652,
+          "endMs": 1045
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 652,
+          "endMs": 1186
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 652,
+          "endMs": 893
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 652,
+          "endMs": 1098
+        }
+      ]
+    }
+  ]
+}

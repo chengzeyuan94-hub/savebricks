@@ -1,0 +1,498 @@
+[
+  {
+    "engine": "chromium",
+    "width": 375,
+    "height": 667,
+    "id": "d66",
+    "sourceBox": [
+      111,
+      197,
+      92,
+      93
+    ],
+    "photoWidth": 335,
+    "photoHeight": 140.0625,
+    "targetWidth": 72.34526062011719,
+    "targetHeight": 73.1402587890625,
+    "widthShare": 0.2159560018510961,
+    "centerOffset": [
+      -43.082054138183594,
+      -0.3975067138671875
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 1.5900056851718407,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 651,
+    "visibleChoices": 3,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 375,
+    "height": 667,
+    "id": "d119",
+    "sourceBox": [
+      597,
+      275,
+      30,
+      107
+    ],
+    "photoWidth": 335,
+    "photoHeight": 140.0625,
+    "targetWidth": 20.310150146484375,
+    "targetHeight": 74.23712158203125,
+    "widthShare": 0.06062731387010261,
+    "centerOffset": [
+      -0.3501739501953125,
+      -0.3501739501953125
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 1.4007003195357812,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 651,
+    "visibleChoices": 3,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 375,
+    "height": 667,
+    "id": "d374",
+    "sourceBox": [
+      0,
+      607,
+      15,
+      124
+    ],
+    "photoWidth": 335,
+    "photoHeight": 140.0625,
+    "targetWidth": 8.56643295288086,
+    "targetHeight": 75.26223754882812,
+    "widthShare": 0.025571441650390624,
+    "centerOffset": [
+      -163.21678352355957,
+      -0.3059234619140625
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 1.2237762159802346,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 651,
+    "visibleChoices": 3,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 375,
+    "height": 667,
+    "id": "d371",
+    "sourceBox": [
+      289,
+      659,
+      20,
+      18
+    ],
+    "photoWidth": 335,
+    "photoHeight": 140.0625,
+    "targetWidth": 19,
+    "targetHeight": 17,
+    "widthShare": 0.056716417910447764,
+    "centerOffset": [
+      -0.5,
+      -0.5
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 2,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 651,
+    "visibleChoices": 3,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "id": "d66",
+    "sourceBox": [
+      111,
+      197,
+      92,
+      93
+    ],
+    "photoWidth": 350,
+    "photoHeight": 165,
+    "targetWidth": 85.26405334472656,
+    "targetHeight": 86.20101928710938,
+    "widthShare": 0.24361158098493305,
+    "centerOffset": [
+      -28.36455535888672,
+      -0.4684906005859375
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 1.873935199105095,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 828,
+    "visibleChoices": 6,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "id": "d119",
+    "sourceBox": [
+      597,
+      275,
+      30,
+      107
+    ],
+    "photoWidth": 350,
+    "photoHeight": 165,
+    "targetWidth": 23.936981201171875,
+    "targetHeight": 87.49374389648438,
+    "widthShare": 0.06839137486049107,
+    "centerOffset": [
+      -0.4127197265625,
+      -0.4127044677734375
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 1.6508254091060393,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 828,
+    "visibleChoices": 6,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "id": "d374",
+    "sourceBox": [
+      0,
+      607,
+      15,
+      124
+    ],
+    "photoWidth": 350,
+    "photoHeight": 165,
+    "targetWidth": 10.096153259277344,
+    "targetHeight": 88.701904296875,
+    "widthShare": 0.02884615216936384,
+    "centerOffset": [
+      -169.95192337036133,
+      -0.360565185546875
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 1.4423076620771038,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 828,
+    "visibleChoices": 6,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "id": "d371",
+    "sourceBox": [
+      289,
+      659,
+      20,
+      18
+    ],
+    "photoWidth": 350,
+    "photoHeight": 165,
+    "targetWidth": 19,
+    "targetHeight": 17,
+    "widthShare": 0.054285714285714284,
+    "centerOffset": [
+      -0.5,
+      -0.5
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 2,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 828,
+    "visibleChoices": 6,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "height": 800,
+    "id": "d66",
+    "sourceBox": [
+      111,
+      197,
+      92,
+      93
+    ],
+    "photoWidth": 560,
+    "photoHeight": 165,
+    "targetWidth": 85.2640380859375,
+    "targetHeight": 86.20101928710938,
+    "widthShare": 0.15225721086774555,
+    "centerOffset": [
+      -133.36456298828125,
+      -0.4684906005859375
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 0.9369675995525475,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 752,
+    "visibleChoices": 10,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "height": 800,
+    "id": "d119",
+    "sourceBox": [
+      597,
+      275,
+      30,
+      107
+    ],
+    "photoWidth": 560,
+    "photoHeight": 165,
+    "targetWidth": 23.93695068359375,
+    "targetHeight": 87.49374389648438,
+    "widthShare": 0.0427445547921317,
+    "centerOffset": [
+      -0.412689208984375,
+      -0.4127044677734375
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 0.8254127045530196,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 752,
+    "visibleChoices": 10,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "height": 800,
+    "id": "d374",
+    "sourceBox": [
+      0,
+      607,
+      15,
+      124
+    ],
+    "photoWidth": 560,
+    "photoHeight": 165,
+    "targetWidth": 10.096160888671875,
+    "targetHeight": 88.70191955566406,
+    "widthShare": 0.018028858729771207,
+    "centerOffset": [
+      -274.95191955566406,
+      -0.36055755615234375
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 0.7211538365350225,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 752,
+    "visibleChoices": 10,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "height": 800,
+    "id": "d371",
+    "sourceBox": [
+      289,
+      659,
+      20,
+      18
+    ],
+    "photoWidth": 560,
+    "photoHeight": 165,
+    "targetWidth": 38,
+    "targetHeight": 34,
+    "widthShare": 0.06785714285714285,
+    "centerOffset": [
+      -1,
+      -1
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 2,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 752,
+    "visibleChoices": 10,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 375,
+    "height": 667,
+    "id": "d66",
+    "sourceBox": [
+      111,
+      197,
+      92,
+      93
+    ],
+    "photoWidth": 335,
+    "photoHeight": 140.0625,
+    "targetWidth": 72.34526062011719,
+    "targetHeight": 73.1402587890625,
+    "widthShare": 0.2159560018510961,
+    "centerOffset": [
+      -43.082054138183594,
+      -0.3975067138671875
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 1.5900056851718407,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 651,
+    "visibleChoices": 3,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 375,
+    "height": 667,
+    "id": "d119",
+    "sourceBox": [
+      597,
+      275,
+      30,
+      107
+    ],
+    "photoWidth": 335,
+    "photoHeight": 140.0625,
+    "targetWidth": 20.310150146484375,
+    "targetHeight": 74.23712158203125,
+    "widthShare": 0.06062731387010261,
+    "centerOffset": [
+      -0.3501739501953125,
+      -0.3501739501953125
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 1.4007003195357812,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 651,
+    "visibleChoices": 3,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 375,
+    "height": 667,
+    "id": "d374",
+    "sourceBox": [
+      0,
+      607,
+      15,
+      124
+    ],
+    "photoWidth": 335,
+    "photoHeight": 140.0625,
+    "targetWidth": 8.56643295288086,
+    "targetHeight": 75.26223754882812,
+    "widthShare": 0.025571441650390624,
+    "centerOffset": [
+      -163.21678352355957,
+      -0.3059234619140625
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 1.2237762159802346,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 651,
+    "visibleChoices": 3,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 375,
+    "height": 667,
+    "id": "d371",
+    "sourceBox": [
+      289,
+      659,
+      20,
+      18
+    ],
+    "photoWidth": 335,
+    "photoHeight": 140.0625,
+    "targetWidth": 19,
+    "targetHeight": 17,
+    "widthShare": 0.056716417910447764,
+    "centerOffset": [
+      -0.5,
+      -0.5
+    ],
+    "sourcePixels": 965,
+    "physicalPixelsPerSourcePixel": 2,
+    "outlineVisible": true,
+    "outlineInPhoto": true,
+    "bothTabsHit": true,
+    "saveHit": true,
+    "saveBottom": 651,
+    "visibleChoices": 3,
+    "outerScroll": 0,
+    "sheetScroll": 0
+  }
+]

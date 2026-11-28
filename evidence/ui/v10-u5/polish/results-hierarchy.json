@@ -1,0 +1,214 @@
+{
+  "baseline": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "plan": "a:pyramid",
+      "top": 247,
+      "bottom": 490.59375,
+      "right": 182,
+      "left": 16,
+      "viewport": 844,
+      "visibleHeight": 243.59375,
+      "cardHeight": 243.59375,
+      "windowScroll": 0,
+      "pageScroll": 0,
+      "horizontalOverflow": 0,
+      "summary": "可用 5 块",
+      "organize": "整理零件 · 待确认 4 块",
+      "advice": [
+        "照片太小，零件看不清。请用相机拍，别用截图或网图。"
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "plan": "a:pyramid",
+      "top": 247,
+      "bottom": 490.59375,
+      "right": 182,
+      "left": 16,
+      "viewport": 667,
+      "visibleHeight": 243.59375,
+      "cardHeight": 243.59375,
+      "windowScroll": 0,
+      "pageScroll": 0,
+      "horizontalOverflow": 0,
+      "summary": "可用 5 块",
+      "organize": "整理零件 · 待确认 4 块",
+      "advice": [
+        "照片太小，零件看不清。请用相机拍，别用截图或网图。"
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "plan": "a:pyramid",
+      "top": 247,
+      "bottom": 490.59375,
+      "right": 499,
+      "left": 333,
+      "viewport": 800,
+      "visibleHeight": 243.59375,
+      "cardHeight": 243.59375,
+      "windowScroll": 0,
+      "pageScroll": 0,
+      "horizontalOverflow": 0,
+      "summary": "可用 5 块",
+      "organize": "整理零件 · 待确认 4 块",
+      "advice": [
+        "照片太小，零件看不清。请用相机拍，别用截图或网图。"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "plan": "a:pyramid",
+      "top": 247,
+      "bottom": 490.59375,
+      "right": 182,
+      "left": 16,
+      "viewport": 667,
+      "visibleHeight": 243.59375,
+      "cardHeight": 243.59375,
+      "windowScroll": 0,
+      "pageScroll": 0,
+      "horizontalOverflow": 0,
+      "summary": "可用 5 块",
+      "organize": "整理零件 · 待确认 4 块",
+      "advice": [
+        "照片太小，零件看不清。请用相机拍，别用截图或网图。"
+      ]
+    }
+  ],
+  "current": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "plan": "a:pyramid",
+      "top": 247,
+      "bottom": 490.59375,
+      "right": 182,
+      "left": 16,
+      "viewport": 844,
+      "visibleHeight": 243.59375,
+      "cardHeight": 243.59375,
+      "windowScroll": 0,
+      "pageScroll": 0,
+      "horizontalOverflow": 0,
+      "summary": "可用 5 块",
+      "organize": "整理零件 · 待确认 4 块",
+      "advice": [
+        "照片太小，零件看不清。请用相机拍，别用截图或网图。"
+      ],
+      "inventory": {
+        "available": "可用 5 块",
+        "pending": "待确认\n4"
+      },
+      "home": "可用 5 块 · 待确认 4 块"
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "plan": "a:pyramid",
+      "top": 247,
+      "bottom": 490.59375,
+      "right": 182,
+      "left": 16,
+      "viewport": 667,
+      "visibleHeight": 243.59375,
+      "cardHeight": 243.59375,
+      "windowScroll": 0,
+      "pageScroll": 0,
+      "horizontalOverflow": 0,
+      "summary": "可用 5 块",
+      "organize": "整理零件 · 待确认 4 块",
+      "advice": [
+        "照片太小，零件看不清。请用相机拍，别用截图或网图。"
+      ],
+      "inventory": {
+        "available": "可用 5 块",
+        "pending": "待确认\n4"
+      },
+      "home": "可用 5 块 · 待确认 4 块"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "plan": "a:pyramid",
+      "top": 247,
+      "bottom": 490.59375,
+      "right": 499,
+      "left": 333,
+      "viewport": 800,
+      "visibleHeight": 243.59375,
+      "cardHeight": 243.59375,
+      "windowScroll": 0,
+      "pageScroll": 0,
+      "horizontalOverflow": 0,
+      "summary": "可用 5 块",
+      "organize": "整理零件 · 待确认 4 块",
+      "advice": [
+        "照片太小，零件看不清。请用相机拍，别用截图或网图。"
+      ],
+      "inventory": {
+        "available": "可用 5 块",
+        "pending": "待确认\n4"
+      },
+      "home": "可用 5 块 · 待确认 4 块"
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "plan": "a:pyramid",
+      "top": 247,
+      "bottom": 490.59375,
+      "right": 182,
+      "left": 16,
+      "viewport": 667,
+      "visibleHeight": 243.59375,
+      "cardHeight": 243.59375,
+      "windowScroll": 0,
+      "pageScroll": 0,
+      "horizontalOverflow": 0,
+      "summary": "可用 5 块",
+      "organize": "整理零件 · 待确认 4 块",
+      "advice": [
+        "照片太小，零件看不清。请用相机拍，别用截图或网图。"
+      ],
+      "inventory": {
+        "available": "可用 5 块",
+        "pending": "待确认\n4"
+      },
+      "home": "可用 5 块 · 待确认 4 块"
+    }
+  ],
+  "emptyCases": {
+    "emptyScan": {
+      "title": "这张照片没有认出零件",
+      "cardCount": 0,
+      "retakeOpenedGuide": true
+    },
+    "emptyLibrary": {
+      "title": "暂时没有可推荐的图纸",
+      "cardCount": 0,
+      "retakeOpenedGuide": true
+    },
+    "retainedInventory": {
+      "title": "这张照片没有认出零件",
+      "cardCount": 3,
+      "retakeOpenedGuide": true
+    },
+    "oneHintForSmallScan": true,
+    "noHintForOrdinaryScan": true,
+    "oneHintForCrowdedScan": true
+  }
+}

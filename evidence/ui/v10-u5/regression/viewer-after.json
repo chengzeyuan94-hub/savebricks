@@ -1,0 +1,89 @@
+{
+  "phase": "after",
+  "browser": "158.0.8127.37",
+  "viewport": "390x844",
+  "renderer": "ANGLE SwiftShader",
+  "fixture": "duck-small / recorded 01.jpg d134",
+  "idle1s": {
+    "clear": 0,
+    "framesWithDraws": 0,
+    "draws": 0
+  },
+  "drag": {
+    "clear": 24,
+    "framesWithDraws": 24,
+    "draws": 432
+  },
+  "dampingFirst200ms": {
+    "clear": 12,
+    "framesWithDraws": 12,
+    "draws": 216
+  },
+  "settled1s": {
+    "clear": 0,
+    "framesWithDraws": 0,
+    "draws": 0
+  },
+  "highlight200ms": {
+    "clear": 12,
+    "framesWithDraws": 12,
+    "draws": 36
+  },
+  "buildIdle1s": {
+    "clear": 0,
+    "framesWithDraws": 0,
+    "draws": 0
+  },
+  "covered250ms": {
+    "clear": 0,
+    "framesWithDraws": 0,
+    "draws": 0
+  },
+  "focusMountAndZoomCommits": 2,
+  "focusZoomViewBoxChanges": 26,
+  "gestureCommits": 2,
+  "firstBox": [
+    390.1,
+    197.57429378531072,
+    203.8,
+    306.85141242937857
+  ],
+  "panBox": [
+    371.6774011299435,
+    188.36299435028246,
+    203.8,
+    306.85141242937857
+  ],
+  "pinchBox": [
+    418.7081703607127,
+    259.3077140373751,
+    109.73846153846156,
+    165.22768361581925
+  ],
+  "afterFind200ms": {
+    "clear": 12,
+    "framesWithDraws": 12,
+    "draws": 36
+  },
+  "afterFindIdle1s": {
+    "clear": 0,
+    "framesWithDraws": 0,
+    "draws": 0
+  },
+  "reducedHighlight250ms": {
+    "clear": 0,
+    "framesWithDraws": 0,
+    "draws": 0
+  },
+  "reducedFinished250ms": {
+    "clear": 0,
+    "framesWithDraws": 0,
+    "draws": 0
+  },
+  "autoRotate250ms": {
+    "clear": 16,
+    "framesWithDraws": 16,
+    "draws": 288
+  },
+  "realRequests": []
+}

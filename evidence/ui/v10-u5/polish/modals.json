@@ -1,0 +1,362 @@
+[
+  {
+    "phase": "current",
+    "engine": "chromium",
+    "width": 375,
+    "height": 667,
+    "status": {
+      "text": "本次已辨认 0 块",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "buttonLike": false,
+      "role": "status"
+    },
+    "crop": {
+      "sourceWidth": 965,
+      "sourceHeight": 1024,
+      "frameWidth": 965,
+      "cropWidth": 180,
+      "displayPixelsPerSourcePixel": 2,
+      "dpr": 2
+    },
+    "untouched": {
+      "label": "完成",
+      "disabled": false
+    },
+    "actions": {
+      "save": {
+        "width": 231,
+        "height": 56,
+        "x": 126,
+        "background": "rgb(25, 116, 65)",
+        "border": "2px",
+        "shadow": "rgba(255, 255, 255, 0.32) 0px 2px 0px 0px inset, rgb(16, 84, 49) 0px 6px 0px 0px"
+      },
+      "del": {
+        "width": 66,
+        "height": 48,
+        "x": 18,
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none"
+      }
+    },
+    "confirmationAndUndo": true,
+    "adjacentStatuses": {
+      "missing": {
+        "text": "还差 9 块",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      },
+      "ready": {
+        "text": "能拼！",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      },
+      "alternate": {
+        "text": "换个颜色也能拼",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      },
+      "detail": {
+        "text": "换个颜色也能拼",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      }
+    },
+    "original": {
+      "currentVisit": {
+        "sourceWidth": 3072,
+        "sourceHeight": 2304,
+        "frameWidth": 2048,
+        "cropWidth": 453.6,
+        "displayPixelsPerSourcePixel": 0.53,
+        "dpr": 2
+      },
+      "svgDecodeFailure": {
+        "sourceWidth": 2048,
+        "sourceHeight": 1536,
+        "frameWidth": 2048,
+        "cropWidth": 453.6,
+        "displayPixelsPerSourcePixel": 0.79,
+        "dpr": 2
+      },
+      "afterReload": {
+        "sourceWidth": 2048,
+        "sourceHeight": 1536,
+        "frameWidth": 2048,
+        "cropWidth": 453.6,
+        "displayPixelsPerSourcePixel": 0.79,
+        "dpr": 2
+      }
+    },
+    "panorama": {
+      "currentVisit": {
+        "sourceWidth": 2048,
+        "sourceHeight": 80,
+        "frameWidth": 2048,
+        "cropWidth": 309.6,
+        "displayPixelsPerSourcePixel": 1.16,
+        "dpr": 2
+      }
+    }
+  },
+  {
+    "phase": "current",
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "status": {
+      "text": "本次已辨认 0 块",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "buttonLike": false,
+      "role": "status"
+    },
+    "crop": {
+      "sourceWidth": 965,
+      "sourceHeight": 1024,
+      "frameWidth": 965,
+      "cropWidth": 216,
+      "displayPixelsPerSourcePixel": 2,
+      "dpr": 2
+    },
+    "untouched": {
+      "label": "完成",
+      "disabled": false
+    },
+    "actions": {
+      "save": {
+        "width": 241,
+        "height": 56,
+        "x": 131,
+        "background": "rgb(25, 116, 65)",
+        "border": "2px",
+        "shadow": "rgba(255, 255, 255, 0.32) 0px 2px 0px 0px inset, rgb(16, 84, 49) 0px 6px 0px 0px"
+      },
+      "del": {
+        "width": 66,
+        "height": 48,
+        "x": 18,
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none"
+      }
+    },
+    "confirmationAndUndo": true,
+    "adjacentStatuses": {
+      "missing": {
+        "text": "还差 9 块",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      },
+      "ready": {
+        "text": "能拼！",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      },
+      "alternate": {
+        "text": "换个颜色也能拼",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      },
+      "detail": {
+        "text": "换个颜色也能拼",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      }
+    }
+  },
+  {
+    "phase": "current",
+    "engine": "chromium",
+    "width": 1280,
+    "height": 800,
+    "status": {
+      "text": "本次已辨认 0 块",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "buttonLike": false,
+      "role": "status"
+    },
+    "crop": {
+      "sourceWidth": 965,
+      "sourceHeight": 1024,
+      "frameWidth": 965,
+      "cropWidth": 108,
+      "displayPixelsPerSourcePixel": 2,
+      "dpr": 1
+    },
+    "untouched": {
+      "label": "完成",
+      "disabled": false
+    },
+    "actions": {
+      "save": {
+        "width": 384,
+        "height": 56,
+        "x": 538,
+        "background": "rgb(25, 116, 65)",
+        "border": "2px",
+        "shadow": "rgba(255, 255, 255, 0.32) 0px 2px 0px 0px inset, rgb(16, 84, 49) 0px 6px 0px 0px"
+      },
+      "del": {
+        "width": 66,
+        "height": 48,
+        "x": 358,
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none"
+      }
+    },
+    "confirmationAndUndo": true,
+    "adjacentStatuses": {
+      "missing": {
+        "text": "还差 9 块",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      },
+      "ready": {
+        "text": "能拼！",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      },
+      "alternate": {
+        "text": "换个颜色也能拼",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      },
+      "detail": {
+        "text": "换个颜色也能拼",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      }
+    }
+  },
+  {
+    "phase": "current",
+    "engine": "webkit",
+    "width": 375,
+    "height": 667,
+    "status": {
+      "text": "本次已辨认 0 块",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "radius": "0px",
+      "shadow": "none",
+      "buttonLike": false,
+      "role": "status"
+    },
+    "crop": {
+      "sourceWidth": 965,
+      "sourceHeight": 1024,
+      "frameWidth": 965,
+      "cropWidth": 180,
+      "displayPixelsPerSourcePixel": 2,
+      "dpr": 2
+    },
+    "untouched": {
+      "label": "完成",
+      "disabled": false
+    },
+    "actions": {
+      "save": {
+        "width": 231,
+        "height": 56,
+        "x": 126,
+        "background": "rgb(25, 116, 65)",
+        "border": "2px",
+        "shadow": "rgba(255, 255, 255, 0.32) 0px 2px 0px 0px inset, rgb(16, 84, 49) 0px 6px 0px 0px"
+      },
+      "del": {
+        "width": 66,
+        "height": 48,
+        "x": 18,
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none"
+      }
+    },
+    "confirmationAndUndo": true,
+    "adjacentStatuses": {
+      "missing": {
+        "text": "还差 9 块",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      },
+      "ready": {
+        "text": "能拼！",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      },
+      "alternate": {
+        "text": "换个颜色也能拼",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      },
+      "detail": {
+        "text": "换个颜色也能拼",
+        "border": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "shadow": "none"
+      }
+    },
+    "original": {
+      "currentVisit": {
+        "sourceWidth": 3072,
+        "sourceHeight": 2304,
+        "frameWidth": 2048,
+        "cropWidth": 453.6,
+        "displayPixelsPerSourcePixel": 0.53,
+        "dpr": 2
+      },
+      "svgDecodeFailure": {
+        "sourceWidth": 2048,
+        "sourceHeight": 1536,
+        "frameWidth": 2048,
+        "cropWidth": 453.6,
+        "displayPixelsPerSourcePixel": 0.79,
+        "dpr": 2
+      },
+      "afterReload": {
+        "sourceWidth": 2048,
+        "sourceHeight": 1536,
+        "frameWidth": 2048,
+        "cropWidth": 453.6,
+        "displayPixelsPerSourcePixel": 0.79,
+        "dpr": 2
+      }
+    },
+    "panorama": {
+      "currentVisit": {
+        "sourceWidth": 2048,
+        "sourceHeight": 80,
+        "frameWidth": 2048,
+        "cropWidth": 309.6,
+        "displayPixelsPerSourcePixel": 1.16,
+        "dpr": 2
+      }
+    }
+  }
+]

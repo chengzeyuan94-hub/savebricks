@@ -1,0 +1,338 @@
+[
+  {
+    "engine": "chromium",
+    "width": 375,
+    "height": 667,
+    "baseline": true,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 595,
+      "bottom": 651,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 451,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "baseline": true,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 772,
+      "bottom": 828,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 289,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "height": 800,
+    "baseline": true,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 696,
+      "bottom": 752,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 329,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "hasEditCrop": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 375,
+    "height": 667,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 595,
+      "bottom": 651,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 451,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "reviewPhotos": [
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 4.461904616582961,
+        "contextHeight": 2.6027776930067272
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 3.0526315789473686,
+        "contextHeight": 3.411764705882353
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 2.541463340201029,
+        "contextHeight": 4.341666539510091
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 3.4347826086956523,
+        "contextHeight": 2.7241379310344827
+      }
+    ],
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 90,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0,
+    "photoSources": {
+      "batchWhileDecoding": 0,
+      "eligibleFromOriginal": [
+        "d130",
+        "d371"
+      ],
+      "individualFromMissing": "d433"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 772,
+      "bottom": 828,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 289,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "reviewPhotos": [
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 4.461904616582961,
+        "contextHeight": 2.6027776930067272
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 3.0526315789473686,
+        "contextHeight": 3.411764705882353
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 2.541463340201029,
+        "contextHeight": 4.341666539510091
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 3.4347826086956523,
+        "contextHeight": 2.7241379310344827
+      }
+    ],
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 108,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "height": 800,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 696,
+      "bottom": 752,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 329,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "reviewPhotos": [
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 4.461904616582961,
+        "contextHeight": 2.6027776930067272
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 3.0526315789473686,
+        "contextHeight": 3.411764705882353
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 2.541463340201029,
+        "contextHeight": 4.341666539510091
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 3.4347826086956523,
+        "contextHeight": 2.7241379310344827
+      }
+    ],
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 108,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 375,
+    "height": 667,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 595,
+      "bottom": 651,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 435,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "reviewPhotos": [
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 4.461904616582961,
+        "contextHeight": 2.6027776930067272
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 3.0526315789473686,
+        "contextHeight": 3.411764705882353
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 2.541463340201029,
+        "contextHeight": 4.341666539510091
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 3.4347826086956523,
+        "contextHeight": 2.7241379310344827
+      }
+    ],
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 90,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0,
+    "photoSources": {
+      "batchWhileDecoding": 0,
+      "eligibleFromOriginal": [
+        "d130",
+        "d371"
+      ],
+      "individualFromMissing": "d433"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "height": 844,
+    "baseline": false,
+    "yellowInTarget": 1,
+    "ballot": {
+      "pieces": "这 4 块都对",
+      "top": 772,
+      "bottom": 828,
+      "touchHeight": 56,
+      "scrollTop": 0,
+      "scrollable": 273,
+      "hit": true,
+      "horizontalOverflow": 0
+    },
+    "reviewPhotos": [
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 4.461904616582961,
+        "contextHeight": 2.6027776930067272
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 3.0526315789473686,
+        "contextHeight": 3.411764705882353
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 2.541463340201029,
+        "contextHeight": 4.341666539510091
+      },
+      {
+        "width": 156,
+        "height": 156,
+        "contextWidth": 3.4347826086956523,
+        "contextHeight": 2.7241379310344827
+      }
+    ],
+    "hasEditCrop": true,
+    "editPhoto": {
+      "crop": 108,
+      "full": 965,
+      "imageWidth": 965
+    },
+    "undoRestoresConfirmedPiece": true,
+    "secondPlansButton": 0,
+    "oldReviewCards": 0
+  }
+]

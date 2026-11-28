@@ -10,10 +10,11 @@ interface SheetProps {
   children: ReactNode | ((close: CloseAfterExit) => ReactNode);
   footer?: ReactNode | ((close: CloseAfterExit) => ReactNode);
   testId?: string;
+  className?: string;
   open?: boolean;
 }
 
-export function Sheet({ title, onClose, children, footer, testId, open = true }: SheetProps) {
+export function Sheet({ title, onClose, children, footer, testId, className, open = true }: SheetProps) {
   const { dialog, exit } = useDialogMotion();
   const drag = useRef<{ id: number; startY: number; previousY: number; previousTime: number; velocity: number }>(null);
   useLayoutEffect(() => { if (!open) exit(onClose); }, [open, exit, onClose]);
@@ -46,9 +47,9 @@ export function Sheet({ title, onClose, children, footer, testId, open = true }:
     node.style.removeProperty("--drag-y");
   }
   return <dialog ref={dialog} className="sheet-backdrop" aria-label={title} aria-modal="true"
-    onCancel={e => { e.preventDefault(); exit(onClose); }}
+    onCancel={e => { if (e.target === e.currentTarget) { e.preventDefault(); exit(onClose); } }}
     onClick={e => { if (e.target === e.currentTarget) exit(onClose); }}>
-    <BrickCard as="div" className="sheet" data-testid={testId}>
+    <BrickCard as="div" className={className ? `sheet ${className}` : "sheet"} data-testid={testId}>
       <div className="sheet-head" onPointerDown={down} onPointerMove={move}
         onPointerUp={e => release(e)} onLostPointerCapture={e => release(e, true)} onPointerCancel={e => release(e, true)}>
         <i className="sheet-handle" aria-hidden="true" />

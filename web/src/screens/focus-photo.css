@@ -1,0 +1,14 @@
+.kit-find-stage { touch-action: none; position: relative; flex: 1; min-height: min(40dvh,280px); border-radius: var(--radius-card); overflow: hidden; background: #353333; }
+.kit-find-stage .kit-find-closeup { position: absolute; width: 100%; height: 100%; inset: 0; border-radius: 0; background: #353333; }
+.kit-find-stage .kit-find-overview { position: absolute; pointer-events: none; right: 10px; bottom: 10px; width: min(24%,110px); max-height: 27%; border-radius: 8px; border: 2px solid white; background: #2a2825; }
+.kit-find-stage .find-ring { stroke: var(--brick-yellow); }
+.kit-find-stage .det.hl { stroke: var(--brick-yellow); }
+.kit-focus-arrow { fill: var(--brick-yellow); stroke: var(--ink); stroke-width: 2.5; filter: drop-shadow(0 2px 1px white); animation: find-point .9s ease-in-out infinite alternate; }
+.kit-ring-core, .kit-ring-halo { fill: none; vector-effect: non-scaling-stroke; }
+.kit-ring-core { stroke: var(--brick-yellow); stroke-width: 5px; }
+.kit-ring-halo { stroke: white; stroke-width: 8px; filter: drop-shadow(0 0 5px #ffc83d); }
+.kit-find-overview .find-ring, .kit-find-overview .find-ring2 { animation: none; stroke: var(--brick-yellow); vector-effect: non-scaling-stroke; stroke-width: 2px; }
+@keyframes find-point { to { transform: translate(5px,5px); } }
+@media (prefers-reduced-motion: reduce) { .kit-focus-arrow { animation: none; } }
+.kit-find-stage .kit-find-overview.map-left { right: auto; left: 10px; }
+@media (prefers-reduced-motion: reduce) { .kit-find-stage .find-ring2 { animation: none; } }

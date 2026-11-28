@@ -13,9 +13,11 @@ interface Entry {
   targetView?: TargetView;
   base?: boolean;
   dialog?: boolean;
+  dialogDepth?: number;
 }
 let current: Entry | undefined;
-let dismiss: (() => void) | undefined;
+const dialogs: (() => void)[] = [];
+const depth = (entry?: Entry) => entry?.dialog ? entry.dialogDepth ?? 1 : 0;
 let closingMarker = false;
 let deferredCommit: (() => void) | undefined;
 let programBack: { anchor?: string } | undefined;
@@ -77,7 +79,7 @@ export function startBrowserHistory(state: AppState, validScreen: (screen: Scree
   history.scrollRestoration = "manual";
   if (isEntry(existing) && !existing.base && existing.route.screen === initial.screen) {
     current = existing;
-    if (existing.dialog) { closingMarker = true; history.back(); }
+    if (existing.dialog) { closingMarker = true; history.go(-depth(existing)); }
     // The Blob for an in-flight scan lives only in this document. A refresh returns to
     // the existing capture origin rather than leaving two identical routes on Back.
     else if (existing.route.screen === "recognizing" && state.screen !== "recognizing") {
@@ -109,8 +111,9 @@ export function startBrowserHistory(state: AppState, validScreen: (screen: Scree
       apply?.();
       return;
     }
-    if (previous?.dialog && !next.dialog && dismiss && previous.trail.length === next.trail.length && previous.route.screen === next.route.screen) {
-      dismiss();
+    if (previous?.dialog && depth(next) < depth(previous) && dialogs.length &&
+        previous.trail.length === next.trail.length && previous.route.screen === next.route.screen) {
+      dialogs.slice(depth(next), depth(previous)).reverse().forEach(close => close());
       return;
     }
     // A discarded transient dialog cannot be reopened by the browser's forward button.
@@ -185,18 +188,21 @@ export function commitBrowserRoute(state: AppState, nav: Navigation) {
 }
 
 export function registerDialog(close: () => void) {
-  if (!current) return () => {};
   rememberScroll();
-  dismiss = close;
-  write({ ...current, dialog: true }, true);
-  return () => {
-    if (dismiss !== close) return;
-    dismiss = undefined;
-    retireDialogEntry();
+  dialogs.push(close);
+  const level = dialogs.length;
+  if (current) write({ ...current, dialog: true, dialogDepth: level }, true);
+  function retire() {
+    if (depth(current) !== level || closingMarker) return;
+    closingMarker = true;
+    history.back();
+  }
+  return {
+    retire,
+    unregister() {
+      retire();
+      const i = dialogs.indexOf(close);
+      if (i >= 0) dialogs.splice(i, 1);
+    },
   };
-}
-export function retireDialogEntry() {
-  if (!current?.dialog || closingMarker) return;
-  closingMarker = true;
-  history.back();
 }

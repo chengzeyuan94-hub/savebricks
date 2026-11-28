@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { worldShape } from "@core/geometry";
-import { refreshRejectedPlan } from "../build-rematch";
+import { refreshRejectedPlan, reviewedFinderPieces } from "../build-rematch";
 import { catalog, colourHex, colourName, partName } from "../catalog";
 import { bom, hasAssignedColourChange, pieceCount, renderPlacements } from "../engine";
 import { assignDetections, getState, inventory, setState, useApp } from "../state";
@@ -45,9 +45,9 @@ export function Detail() {
   const s = useApp();
   const selected = useMemo(() => {
     const choice = s.selected!;
-    if (!Object.values(s.edits).some(edit => edit.noCandidate && edit.deleted)) return choice;
-    // Back and Forward can restore a drawing snapshot from before a floor patch was rejected.
-    if ("detFor" in choice && s.plan?.key === choice.key && !s.plan.workId) return refreshRejectedPlan(s, s.plan);
+    const reviewed = reviewedFinderPieces(s);
+    if (!reviewed.size) return choice;
+    if ("detFor" in choice && s.plan?.key === choice.key && !s.plan.workId) return refreshRejectedPlan(s, s.plan, reviewed);
     return { ...choice, match: matchInventory(choice.model, inventory(s)) };
   }, [s]);
   const { model, match } = selected;

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { PhotoDecodeError, prepareImage } from "../api";
+import { PhotoDecodeError } from "../photo-quality";
 import guideArt from "../assets/illustrations/photo-guide.svg?url";
 import { BrickButton, BrickCard } from "../design/Bricks";
 import { Icon } from "../design/UI";
@@ -15,6 +15,7 @@ const SAMPLES = [
 ];
 
 export async function startWithBlob(blob: Blob, ready = () => true) {
+  const { prepareImage } = await import("../api");
   const prepared = await prepareImage(blob);
   if (ready()) {
     await beginRecognition(prepared.blob, { width: prepared.width, height: prepared.height }, prepared.blob === blob ? undefined : blob);

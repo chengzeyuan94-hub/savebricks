@@ -1,0 +1,11 @@
+{"version":"baseline","trial":1,"jsGzipBytes":82609,"scripts":["index-DAfjKUTB.js","rolldown-runtime-4tVxZq34.js","types-DVcPa9xx.js"],"visibleMs":1047,"lastCameraClickMs":1580,"guideMs":1286,"consentMs":1602,"promptAfterTapMs":22}
+{"version":"current","trial":1,"jsGzipBytes":81148,"scripts":["index-uoe7igma.js"],"visibleMs":1001,"lastCameraClickMs":1286,"guideMs":1237,"consentMs":1316,"promptAfterTapMs":30}
+{"version":"current","trial":2,"jsGzipBytes":81148,"scripts":["index-uoe7igma.js"],"visibleMs":1002,"lastCameraClickMs":1285,"guideMs":1228,"consentMs":1311,"promptAfterTapMs":26}
+{"version":"baseline","trial":2,"jsGzipBytes":82609,"scripts":["index-DAfjKUTB.js","rolldown-runtime-4tVxZq34.js","types-DVcPa9xx.js"],"visibleMs":1030,"lastCameraClickMs":1305,"guideMs":1252,"consentMs":1329,"promptAfterTapMs":24}
+{"version":"baseline","trial":3,"jsGzipBytes":82609,"scripts":["index-DAfjKUTB.js","rolldown-runtime-4tVxZq34.js","types-DVcPa9xx.js"],"visibleMs":1033,"lastCameraClickMs":1315,"guideMs":1251,"consentMs":1340,"promptAfterTapMs":25}
+{"version":"current","trial":3,"jsGzipBytes":81148,"scripts":["index-uoe7igma.js"],"visibleMs":1008,"lastCameraClickMs":1282,"guideMs":1225,"consentMs":1306,"promptAfterTapMs":24}
+{"version":"current","trial":4,"jsGzipBytes":81148,"scripts":["index-uoe7igma.js"],"visibleMs":1008,"lastCameraClickMs":1288,"guideMs":1236,"consentMs":1316,"promptAfterTapMs":28}
+{"version":"baseline","trial":4,"jsGzipBytes":82609,"scripts":["index-DAfjKUTB.js","rolldown-runtime-4tVxZq34.js","types-DVcPa9xx.js"],"visibleMs":1260,"lastCameraClickMs":1569,"guideMs":1500,"consentMs":1598,"promptAfterTapMs":29}
+{"version":"baseline","trial":5,"jsGzipBytes":82609,"scripts":["index-DAfjKUTB.js","rolldown-runtime-4tVxZq34.js","types-DVcPa9xx.js"],"visibleMs":1033,"lastCameraClickMs":1326,"guideMs":1258,"consentMs":1349,"promptAfterTapMs":23}
+{"version":"current","trial":5,"jsGzipBytes":81148,"scripts":["index-uoe7igma.js"],"visibleMs":1015,"lastCameraClickMs":1309,"guideMs":1251,"consentMs":1341,"promptAfterTapMs":32}
+{"medians":{"baseline":{"jsGzipBytes":82609,"visibleMs":1033,"guideMs":1258,"consentMs":1349,"promptAfterTapMs":24},"current":{"jsGzipBytes":81148,"visibleMs":1008,"guideMs":1236,"consentMs":1316,"promptAfterTapMs":28}}}

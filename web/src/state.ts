@@ -234,6 +234,11 @@ export interface EffDet {
   edited: boolean;
 }
 
+/** An explicit shape choice also covers older edits that predate the confirmed flag. */
+export function needsShapeReview(det: Detection, edit?: DetectionEdit): boolean {
+  return (det.uncertain || det.background_risk === true) && edit?.confirmed !== true && edit?.part === undefined;
+}
+
 export function effectiveDetections(s: AppState): EffDet[] {
   const used = new Set(s.consumedDetections);
   return (s.recognition?.detections ?? []).map((det) => {
@@ -246,7 +251,7 @@ export function effectiveDetections(s: AppState): EffDet[] {
       noCandidate,
       colour: e.colour ?? det.colour,
       // a colour pick alone does not settle an uncertain brick; a shape pick (or confirm) does
-      uncertain: det.uncertain && !e.confirmed && e.part === undefined,
+      uncertain: needsShapeReview(det, e),
       deleted: !!e.deleted,
       consumed: used.has(det.id),
       edited,

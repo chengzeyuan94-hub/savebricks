@@ -45,16 +45,17 @@ const MIN_BATCH_SCORE = 0.05;
 
 /** The single-piece ballot follows the recogniser, never the drawing's wish list. */
 export function reviewCandidates(d: UncertainLike): Detection["candidates"] {
-  const raw = (d.det.background_risk && d.det.manual_candidates?.length
+  const raw = (d.det.background_risk === true && Array.isArray(d.det.manual_candidates) && d.det.manual_candidates.length
     ? d.det.manual_candidates : d.det.candidates) ?? [];
   const ranked = raw.length ? raw.slice(0, 3) : [{ part: d.det.part, score: d.det.confidence }];
-  return ranked.filter((c, i) => c.part !== "other" && ranked.findIndex(other => other.part === c.part) === i);
+  return ranked.filter((c, i) => typeof c?.part === "string" && c.part !== "other" && Number.isFinite(c.score)
+    && ranked.findIndex(other => other?.part === c.part) === i);
 }
 
 export function canBatchReview(item: PendingBrick): boolean {
   const d = item.detection;
   const first = d.det.candidates?.[0];
-  return !d.det.background_risk && !!first && first.part !== "other" && first.part === item.choice.part
+  return d.det.background_risk !== true && !!first && first.part !== "other" && first.part === item.choice.part
     && Number.isFinite(first.score) && first.score >= MIN_BATCH_SCORE && item.choice.colour === d.colour;
 }
 

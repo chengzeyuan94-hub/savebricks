@@ -1,5 +1,7 @@
 import type { Detection, Recognition } from "./types";
 import { catalog } from "./catalog";
+import { PhotoDecodeError } from "./photo-quality";
+export { PhotoDecodeError };
 
 export const API_BASE: string = (import.meta.env.VITE_API as string | undefined) ?? (typeof location === "undefined" ? "http://localhost:8273" : `${location.protocol}//${location.hostname}:8273`);
 export const TIMEOUT_MS = 120_000;
@@ -21,8 +23,6 @@ export class RecognizeError extends Error {
     super(message);
   }
 }
-
-export class PhotoDecodeError extends Error {}
 
 /** Decode on the device. WebKit's image element may accept HEIC when its bitmap decoder cannot. */
 async function decodePhoto(blob: Blob) {

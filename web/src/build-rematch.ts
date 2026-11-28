@@ -1,5 +1,5 @@
 import { matchInventory } from "./recommend";
-import { assignDetections, inventory, type ActivePlan, type AppState } from "./state";
+import { assignDetections, inventory, needsShapeReview, type ActivePlan, type AppState } from "./state";
 import type { InventoryItem } from "./types";
 
 /** Keep earlier steps in place. Their physical IDs and hand-added stock cannot be picked again. */
@@ -55,9 +55,29 @@ export function rematchBuild(state: AppState, plan: ActivePlan, start: number): 
   } };
 }
 
-/** Older browser-history entries may still refer to the rejected physical detection. */
-export function refreshRejectedPlan(state: AppState, plan: ActivePlan): ActivePlan {
-  const first = plan.detFor.findIndex(row => row.some(id => id && state.edits[id]?.deleted && state.edits[id]?.noCandidate));
+/** Stored assignments can predate a rejection or the recogniser's background-risk flag. */
+export function reviewedFinderPieces(state: AppState) {
+  const reviewed = new Map<string, Pick<InventoryItem, "part" | "colour"> | null>();
+  for (const [id, edit] of Object.entries(state.edits)) {
+    if (edit.deleted && edit.noCandidate) reviewed.set(id, null);
+  }
+  for (const det of state.recognition?.detections ?? []) {
+    if (det.background_risk !== true) continue;
+    const edit = state.edits[det.id];
+    const blocked = needsShapeReview(det, edit) || edit?.deleted || (edit?.noCandidate && edit.part === undefined);
+    reviewed.set(det.id, blocked ? null : { part: edit?.part ?? det.part, colour: edit?.colour ?? det.colour });
+  }
+  return reviewed;
+}
+
+export function refreshRejectedPlan(state: AppState, plan: ActivePlan, reviewed = reviewedFinderPieces(state)): ActivePlan {
+  if (!reviewed.size) return plan;
+  const first = plan.detFor.findIndex((row, step) => row.some((id, slot) => {
+    if (!id) return false;
+    const piece = reviewed.get(id);
+    if (piece === undefined) return false;
+    return !piece || piece.part !== plan.model.steps[step][slot].part || piece.colour !== plan.match.assignment[step][slot];
+  }));
   return first < 0 ? plan : rematchBuild(state, plan, Math.min(plan.step, first));
 }
 

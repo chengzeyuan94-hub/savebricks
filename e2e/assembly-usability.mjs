@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { webkit } from "playwright";
-import { uiEvidenceDir, launchBrowser, serveBuild } from "./ui-browser.mjs";
+import { uiEvidenceDir, launchBrowser, serveBuild, touchInput } from "./ui-browser.mjs";
 
 const [phase = "after", directory = "web/dist"] = process.argv.slice(2);
 assert(["baseline", "after"].includes(phase));
@@ -77,18 +77,6 @@ async function seededPage(browser, width, height, screen, id, step, changeColour
   return { page, errors };
 }
 
-async function touchInput(page, engine) {
-  // Playwright exposes CDP publicly. WK's local inspector transport supplies the native
-  // multi-contact command, which its high-level touchscreen API currently limits to taps.
-  const session = engine === "webkit" ? page._connection.toImpl(page).delegate._pageProxySession : await page.context().newCDPSession(page);
-  let active = [];
-  return (type, points = []) => {
-    if (points.length) active = points;
-    // CDP describes the remaining contacts. WK's release event names the contacts lifted.
-    const touchPoints = engine === "webkit" && type === "touchEnd" ? active : points;
-    return session.send("Input.dispatchTouchEvent", {type, modifiers:0, touchPoints});
-  };
-}
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve,ms));
 
 async function buildCheck(browser, engine, width, height) {

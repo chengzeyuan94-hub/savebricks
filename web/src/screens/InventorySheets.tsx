@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BrickButton } from "../design/Bricks";
 import { Icon } from "../design/UI";
 import { describe } from "../catalog";
@@ -6,7 +6,8 @@ import { ColourPicker, PartPicker } from "../pickers";
 import { effectiveDetections, getOriginalPhotoUrl, getPhotoUrl, getState, inventory, setState, usableDetections, useApp, type AppState } from "../state";
 import type { UndoDeletion } from "./UndoToast";
 import type { Detection, DetectionEdit, Recognition } from "../types";
-import { Photo, cropAround, PartLabel, Sheet } from "../ui";
+import { Photo, PartLabel, Sheet } from "../ui";
+import { editCrop, FocusPhoto, type PhotoSource } from "./FocusPhoto";
 
 export interface Group {
   key: string;
@@ -54,9 +55,10 @@ function EditPhoto({ rec, det }: { rec: Recognition; det: Detection }) {
   const frame = rec.photos?.find(photo => photo.id === id) ?? rec.image;
   const original = getOriginalPhotoUrl(id);
   const stored = getPhotoUrl(id);
-  const [source, setSource] = useState<{ url: string; width: number; height: number }>();
+  const [source, setSource] = useState<PhotoSource>();
+  const [expanded, setExpanded] = useState(false);
   const svg = useRef<SVGSVGElement>(null);
-  const [viewport, setViewport] = useState({ width: 0, height: 0 });
+  const [side, setSide] = useState(180);
 
   useEffect(() => {
     let live = true;
@@ -81,7 +83,7 @@ function EditPhoto({ rec, det }: { rec: Recognition; det: Detection }) {
 
   useLayoutEffect(() => {
     const node = svg.current!;
-    const measure = () => setViewport({ width: node.clientWidth, height: node.clientHeight });
+    const measure = () => setSide(node.clientWidth);
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(node);
@@ -89,15 +91,29 @@ function EditPhoto({ rec, det }: { rec: Recognition; det: Detection }) {
   }, []);
 
   // At most two physical display pixels per source pixel, including Retina displays.
-  const cssScale = 2 / (window.devicePixelRatio || 1);
-  const sourceWidth = source?.width ?? frame.width;
-  const sourceHeight = source?.height ?? frame.height;
-  const aspect = viewport.height ? viewport.width / viewport.height : 1.8;
-  const minWidth = viewport.width ? viewport.width * frame.width / (cssScale * sourceWidth) : frame.width;
-  return <div className="rv-edit-photo rv-crop" style={{ maxWidth: sourceWidth * cssScale, "--edit-source-height": sourceHeight * cssScale + "px" } as CSSProperties}>
-    <Photo svgRef={svg} imageUrl={source?.url} onImageError={source?.url === original && original ? () => setSource(undefined) : undefined} rec={rec} ids={[det.id]} highlight={new Set([det.id])} spotlight={det.id}
-      crop={cropAround(rec, [det.id], 1.7, aspect, 18, minWidth)} testId="edit-crop" />
-  </div>;
+  const cssScale = 2 * (source?.width ?? frame.width) / (frame.width * (window.devicePixelRatio || 1));
+  const [, , w, h] = det.bbox;
+  // A quarter turn keeps long vertical pieces intact and gives them the same space as horizontal ones.
+  const quarterTurn = h > 1.25 * w;
+  const desired = 2.4 * (quarterTurn ? h : w);
+  const cropWidth = Math.max(desired, side / cssScale);
+  const limited = cropWidth > desired + 1;
+  const onImageError = source?.url === original && original && stored
+    ? () => setSource({ url: stored, width: frame.width, height: frame.height }) : undefined;
+  return <>
+    <button type="button" className="rv-edit-photo rv-crop" aria-label="全屏查看零件照片" data-testid="edit-photo-expand"
+      onClick={() => setExpanded(true)} disabled={!source}>
+      <Photo svgRef={svg} imageUrl={source?.url} onImageError={onImageError} rec={rec} ids={[det.id]}
+        highlight={new Set([det.id])} spotlight={det.id} className={quarterTurn ? "rv-quarter-turn" : ""}
+        crop={editCrop(det.bbox, cropWidth)} testId="edit-crop" />
+      {limited && <small className="rv-edit-limited">原图细节有限</small>}
+      <span className="rv-edit-expand"><Icon name="search" size={18} />放大</span>
+    </button>
+    {expanded && source && <Sheet title="零件照片" className="rv-edit-full" testId="edit-photo-fullscreen" onClose={() => setExpanded(false)}>
+      <FocusPhoto rec={rec} active={det.id} editSource={source} onImageError={onImageError} />
+      <p className="rv-photo-gestures">双指缩放，拖动查看周围</p>
+    </Sheet>}
+  </>;
 }
 
 export function EditSheet({ target, onClose, onDelete }: { target: EditTarget; onClose: () => void; onDelete: (undo: UndoDeletion) => void }) {
@@ -154,15 +170,17 @@ export function EditSheet({ target, onClose, onDelete }: { target: EditTarget; o
           <Icon name="check" />{!changed ? "完成" : chosenPart ? "保存" : "先选形状再保存"}
         </BrickButton>
       </div>}>
-      {n === 1 && detected && s.recognition && <EditPhoto key={detected.det.id} rec={s.recognition} det={detected.det} />}
-      <div className="edit-current">
-        {chosenPart ? <PartLabel part={chosenPart} colour={chosenColour} size={56} /> : <strong>选出照片里的零件</strong>}
+      <div className="rv-edit-overview">
+        {n === 1 && detected && s.recognition && <EditPhoto key={detected.det.id} rec={s.recognition} det={detected.det} />}
+        <div className="edit-current">
+          {chosenPart ? <PartLabel part={chosenPart} colour={chosenColour} size={56} /> : <strong>选出照片里的零件</strong>}
+        </div>
       </div>
       <div className="tabs">
         <button className={`tab ${tab === "shape" ? "on" : ""}`} aria-pressed={tab === "shape"} onClick={() => setTab("shape")}>换形状</button>
         <button className={`tab ${tab === "colour" ? "on" : ""}`} aria-pressed={tab === "colour"} onClick={() => setTab("colour")}>换颜色</button>
       </div>
-      {tab === "shape" ? <PartPicker value={chosenPart} colour={chosenColour} onPick={setPart} /> : <ColourPicker value={chosenColour} onPick={setColour} />}
+      <div className="rv-edit-choices">{tab === "shape" ? <PartPicker value={chosenPart} colour={chosenColour} onPick={setPart} /> : <ColourPicker value={chosenColour} onPick={setColour} />}</div>
     </Sheet>
   );
 }

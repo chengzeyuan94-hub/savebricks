@@ -1,5 +1,8 @@
 // node e2e/detail-entry.mjs <U4 production build> <frozen U3 production build>
 // --smoke runs one A/B pair per viewport. --policy-only just checks the idle guards and recovery.
+// --preloaded-baseline compares two releases that both preload. Add --viewport=chromium:390
+// to repeat five matched pairs at one size without changing the original four-viewport regression.
+// --webkit-first runs the same complete matrix beginning with the iPhone timing check.
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -10,7 +13,11 @@ const [currentDir, beforeDir] = process.argv.slice(2);
 assert(currentDir && beforeDir, "Pass both production directories");
 const smoke = process.argv.includes("--smoke");
 const onlyPolicy = process.argv.includes("--policy-only");
-const out = path.resolve("evidence/ui/v10-u4");
+const preloadedBaseline = process.argv.includes("--preloaded-baseline");
+const selectedViewport = process.argv.find(arg => arg.startsWith("--viewport="))?.slice("--viewport=".length);
+const baselineVersion = preloadedBaseline ? "u4" : "u3";
+const currentVersion = preloadedBaseline ? "u5" : "u4";
+const out = path.resolve(process.env.UI_EVIDENCE_DIR ?? "evidence/ui/v10-u4");
 const trials = smoke ? 1 : 5;
 const dwellMs = 2400;
 const profile = { latencyMs: 150, bytesPerSecond: 200000, tickMs: 10 };
@@ -87,6 +94,9 @@ function probe({ stock, screen, planKey }) {
   }
 }
 const shapes = [["chromium",390,844], ["chromium",375,667], ["chromium",1280,800], ["webkit",375,667]];
+const requestedShapes = selectedViewport ? shapes.filter(([browser,width]) => browser + ":" + width === selectedViewport) : shapes;
+assert(requestedShapes.length && (!selectedViewport || preloadedBaseline), "Viewport selection is for a matched preloaded comparison");
+if (process.argv.includes("--webkit-first")) requestedShapes.sort(([a],[b]) => Number(b === "webkit") - Number(a === "webkit"));
 async function inspectIdlePolicy(browser) {
   const site = await serveBuild(currentDir);
   const result = {};
@@ -167,7 +177,7 @@ try {
     after = await serveBuild(currentDir, fourGLink());
     browsers.webkit = await webkit.launch();
     async function measure(engine, w, h, version, trial, screen) {
-      const server = version === "u3" ? before : after;
+      const server = version === baselineVersion ? before : after;
       const context = await browsers[engine].newContext({viewport:{width:w,height:h}, isMobile:w<600, hasTouch:w<600, locale:"zh-CN"});
       try {
         const page = await context.newPage();
@@ -186,26 +196,35 @@ try {
         const r = await page.evaluate(() => window.detailProbe);
         assert.deepEqual(errors, []); assert.deepEqual(real, []);
         const names = new Set(r.modulesBeforeClick.map(x => x.file.split("-")[0]));
-        if (version === "u4") assert.deepEqual(names, new Set(["Viewer3D","meshes"]));
+        if (version === currentVersion || preloadedBaseline) assert.deepEqual(names, new Set(["Viewer3D","meshes"]),
+          JSON.stringify({engine, width:w, version, trial, clickMs:Math.round(r.click), byFirstFrame:r.modules}));
         else assert(!names.has("Viewer3D"));
         // This fixed drawing uses a published thumbnail and needs no offscreen renderer.
         assert.equal(r.glBeforeClick,0);
         const metric = {engine, width:w, height:h, screen, version, trial, dwellMs:Math.round(r.click-arrival),
           clickToDrawMs:Math.round(r.draw-r.click), clickToModelFrameMs:Math.round(r.frame-r.click), glBeforeClick:r.glBeforeClick,
           beforeClick:r.modulesBeforeClick, byFirstFrame:r.modules};
+        if (preloadedBaseline) {
+          metric.afterClickResources = await page.evaluate(() => {
+            const {click, frame} = window.detailProbe;
+            return performance.getEntriesByType("resource").filter(entry => entry.startTime >= click && entry.startTime <= frame)
+              .map(entry => ({file:new URL(entry.name).pathname.split("/").pop(), gzipBytes:entry.encodedBodySize,
+                startMs:Math.round(entry.startTime-click), endMs:Math.round(entry.responseEnd-click)}));
+          });
+        }
         assert.equal(new Set(r.modules.map(x=>x.file.split("-")[0])).size,2);
-        if (!smoke && version === "u4" && trial === 1) {
+        if (!smoke && version === currentVersion && trial === 1) {
           await page.screenshot({path:path.join(out,"detail-" + engine + "-" + w + ".png"), scale:"css"});
         }
         console.log(JSON.stringify(metric));return metric;
       } finally { await context.close(); }
     }
     const medians = [];
-    for (const [engine,w,h] of shapes) {
+    for (const [engine,w,h] of requestedShapes) {
       // Both routes share the same effect; timing stays comparable within each viewport.
       const screen = w === 1280 ? "plans" : "results";
       for (let i=1; i<=trials; i++) {
-        for (const version of i%2 ? ["u3","u4"] : ["u4","u3"]) {
+        for (const version of i%2 ? [baselineVersion,currentVersion] : [currentVersion,baselineVersion]) {
           data.push(await measure(engine,w,h,version,i,screen));
         }
       }
@@ -214,14 +233,17 @@ try {
           .map(r=>r.clickToModelFrameMs).sort((a,b)=>a-b);
         return times[Math.floor(times.length / 2)];
       };
-      const row = {engine,width:w,height:h,screen,beforeMs:median("u3"),afterMs:median("u4")};
-      if (!smoke) assert(row.afterMs < row.beforeMs,JSON.stringify(row));
+      const row = {engine,width:w,height:h,screen,beforeMs:median(baselineVersion),afterMs:median(currentVersion)};
       medians.push(row);
     }
     if (!smoke) await writeFile(path.join(out,"detail-entry.json"), JSON.stringify({planKey, stock, dwellMs,
       trialsPerVersion:trials, profile, endpoint:"first animation frame after a nonempty triangle draw in Detail",
       medians, measurements:data},null,2)+"\n");
     console.log("Medians",medians);
+    // Write all observations even if a timing assertion fails.
+    if (!smoke) for (const row of medians) {
+      assert(preloadedBaseline ? row.afterMs <= row.beforeMs : row.afterMs < row.beforeMs, JSON.stringify(row));
+    }
   }
 } finally {
   await browsers.chromium.close(); await browsers.webkit?.close();before?.close();after?.close();

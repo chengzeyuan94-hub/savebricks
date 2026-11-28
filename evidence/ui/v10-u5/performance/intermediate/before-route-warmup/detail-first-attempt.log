@@ -1,0 +1,25 @@
+{"engine":"chromium","width":390,"height":844,"screen":"results","version":"u3","trial":1,"dwellMs":2445,"clickToDrawMs":2561,"clickToModelFrameMs":2576,"glBeforeClick":0,"beforeClick":[],"byFirstFrame":[{"file":"Viewer3D-DqjDc2Ml.js","gzipBytes":7070,"startMs":5541,"endMs":5787},{"file":"meshes-B2mev3Y-.js","gzipBytes":134130,"startMs":5541,"endMs":6517}]}
+{"engine":"chromium","width":390,"height":844,"screen":"results","version":"u4","trial":1,"dwellMs":2462,"clickToDrawMs":2924,"clickToModelFrameMs":2941,"glBeforeClick":0,"beforeClick":[{"file":"Viewer3D-CI9aBOC_.js","gzipBytes":7070,"startMs":2956,"endMs":3332},{"file":"meshes-CUqrpKgb.js","gzipBytes":134128,"startMs":2957,"endMs":4172}],"byFirstFrame":[{"file":"Viewer3D-CI9aBOC_.js","gzipBytes":7070,"startMs":2956,"endMs":3332},{"file":"meshes-CUqrpKgb.js","gzipBytes":134128,"startMs":2957,"endMs":4172}]}
+{"engine":"chromium","width":390,"height":844,"screen":"results","version":"u4","trial":2,"dwellMs":2475,"clickToDrawMs":2746,"clickToModelFrameMs":2763,"glBeforeClick":0,"beforeClick":[{"file":"Viewer3D-CI9aBOC_.js","gzipBytes":7070,"startMs":2503,"endMs":2843},{"file":"meshes-CUqrpKgb.js","gzipBytes":134128,"startMs":2503,"endMs":3781}],"byFirstFrame":[{"file":"Viewer3D-CI9aBOC_.js","gzipBytes":7070,"startMs":2503,"endMs":2843},{"file":"meshes-CUqrpKgb.js","gzipBytes":134128,"startMs":2503,"endMs":3781}]}
+{"engine":"chromium","width":390,"height":844,"screen":"results","version":"u3","trial":2,"dwellMs":2431,"clickToDrawMs":3113,"clickToModelFrameMs":3129,"glBeforeClick":0,"beforeClick":[],"byFirstFrame":[{"file":"Viewer3D-DqjDc2Ml.js","gzipBytes":7070,"startMs":5487,"endMs":5701},{"file":"meshes-B2mev3Y-.js","gzipBytes":134130,"startMs":5487,"endMs":6484}]}
+{"engine":"chromium","width":390,"height":844,"screen":"results","version":"u3","trial":3,"dwellMs":2416,"clickToDrawMs":2708,"clickToModelFrameMs":2723,"glBeforeClick":0,"beforeClick":[],"byFirstFrame":[{"file":"Viewer3D-DqjDc2Ml.js","gzipBytes":7070,"startMs":5654,"endMs":5908},{"file":"meshes-B2mev3Y-.js","gzipBytes":134130,"startMs":5654,"endMs":6622}]}
+{"engine":"chromium","width":390,"height":844,"screen":"results","version":"u4","trial":3,"dwellMs":2467,"clickToDrawMs":2743,"clickToModelFrameMs":2757,"glBeforeClick":0,"beforeClick":[{"file":"Viewer3D-CI9aBOC_.js","gzipBytes":7070,"startMs":2540,"endMs":2866},{"file":"meshes-CUqrpKgb.js","gzipBytes":134128,"startMs":2540,"endMs":3802}],"byFirstFrame":[{"file":"Viewer3D-CI9aBOC_.js","gzipBytes":7070,"startMs":2540,"endMs":2866},{"file":"meshes-CUqrpKgb.js","gzipBytes":134128,"startMs":2540,"endMs":3802}]}
+{"engine":"chromium","width":390,"height":844,"screen":"results","version":"u4","trial":4,"dwellMs":2417,"clickToDrawMs":1561,"clickToModelFrameMs":1578,"glBeforeClick":0,"beforeClick":[{"file":"Viewer3D-CI9aBOC_.js","gzipBytes":7070,"startMs":2521,"endMs":2914},{"file":"meshes-CUqrpKgb.js","gzipBytes":134128,"startMs":2521,"endMs":3727}],"byFirstFrame":[{"file":"Viewer3D-CI9aBOC_.js","gzipBytes":7070,"startMs":2521,"endMs":2914},{"file":"meshes-CUqrpKgb.js","gzipBytes":134128,"startMs":2521,"endMs":3727}]}
+{"engine":"chromium","width":390,"height":844,"screen":"results","version":"u3","trial":4,"dwellMs":2422,"clickToDrawMs":2336,"clickToModelFrameMs":2352,"glBeforeClick":0,"beforeClick":[],"byFirstFrame":[{"file":"Viewer3D-DqjDc2Ml.js","gzipBytes":7070,"startMs":5249,"endMs":5506},{"file":"meshes-B2mev3Y-.js","gzipBytes":134130,"startMs":5249,"endMs":6222}]}
+{"engine":"chromium","width":390,"height":844,"screen":"results","version":"u3","trial":5,"dwellMs":2422,"clickToDrawMs":2157,"clickToModelFrameMs":2174,"glBeforeClick":0,"beforeClick":[],"byFirstFrame":[{"file":"Viewer3D-DqjDc2Ml.js","gzipBytes":7070,"startMs":5231,"endMs":5498},{"file":"meshes-B2mev3Y-.js","gzipBytes":134130,"startMs":5231,"endMs":6209}]}
+{"engine":"chromium","width":390,"height":844,"screen":"results","version":"u4","trial":5,"dwellMs":2424,"clickToDrawMs":1481,"clickToModelFrameMs":1496,"glBeforeClick":0,"beforeClick":[{"file":"Viewer3D-CI9aBOC_.js","gzipBytes":7070,"startMs":2488,"endMs":2901},{"file":"meshes-CUqrpKgb.js","gzipBytes":134128,"startMs":2488,"endMs":3755}],"byFirstFrame":[{"file":"Viewer3D-CI9aBOC_.js","gzipBytes":7070,"startMs":2488,"endMs":2901},{"file":"meshes-CUqrpKgb.js","gzipBytes":134128,"startMs":2488,"endMs":3755}]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"engine":"chromium","width":390,"height":844,"screen":"results","beforeMs":2576,"afterMs":2757}
+    at file:///Users/chengzeyuan/Developer/savebrick/e2e/detail-entry.mjs:218:19 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.0

@@ -83,7 +83,7 @@ export function distinctDetections(
   }
   const global = surface(pixels, occupied, [0, 0, pixels.width, pixels.height]);
   for (const d of detections) {
-    if (d.background_risk || !d.uncertain) continue;
+    if (d.background_risk === true || !d.uncertain) continue;
     const [x, y, w, h] = d.bbox;
     if (!(w > 0 && h > 0)) continue;
     const local = surface(pixels, occupied, bounds(pixels, frame, [x - w * 0.6, y - h * 0.6, 2.2 * w, 2.2 * h]));

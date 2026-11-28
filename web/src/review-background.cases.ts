@@ -65,6 +65,15 @@ describe("background contrast gates the batch ballot", () => {
     ).toBe(false);
   });
 
+  it.each([null, "", "false", "review", 1])("uses the photo contrast gate when the risk flag is unfamiliar: %j", risk => {
+    const recorded: Detection = JSON.parse(JSON.stringify({ ...det, background_risk: risk }));
+    const item = { detection: { det: recorded, part: det.part, colour: det.colour }, choice: { part: det.part, colour: det.colour } };
+    const clear = image(pale, () => red);
+    expect(canBatchWithPhoto(item, distinctDetections(clear, clear, [recorded], hex))).toBe(true);
+    const floor = image(pale, () => pale);
+    expect(canBatchWithPhoto(item, distinctDetections(floor, floor, [recorded], hex))).toBe(false);
+  });
+
   it("samples the segmentation polygon in recognition coordinates and counts solid pieces inside loose boxes", () => {
     const pixels = image(pale, (x, y) => (x + y < 40 ? red : pale));
     const triangle: Detection = {

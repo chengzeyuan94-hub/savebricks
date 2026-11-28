@@ -1,0 +1,5434 @@
+{
+  "planKey": "f:house-small",
+  "stock": [
+    {
+      "part": "3039",
+      "colour": 4,
+      "count": 4
+    },
+    {
+      "part": "3004",
+      "colour": 15,
+      "count": 3
+    },
+    {
+      "part": "3010",
+      "colour": 15,
+      "count": 3
+    },
+    {
+      "part": "3004",
+      "colour": 70,
+      "count": 2
+    },
+    {
+      "part": "3004",
+      "colour": 72,
+      "count": 2
+    },
+    {
+      "part": "3005",
+      "colour": 15,
+      "count": 2
+    },
+    {
+      "part": "3020",
+      "colour": 2,
+      "count": 2
+    },
+    {
+      "part": "3069",
+      "colour": 4,
+      "count": 2
+    },
+    {
+      "part": "3070",
+      "colour": 4,
+      "count": 2
+    }
+  ],
+  "dwellMs": 2400,
+  "trialsPerVersion": 5,
+  "profile": {
+    "latencyMs": 150,
+    "bytesPerSecond": 200000,
+    "tickMs": 10
+  },
+  "endpoint": "first animation frame after a nonempty triangle draw in Detail",
+  "medians": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "beforeMs": 1690,
+      "afterMs": 1363
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "beforeMs": 1399,
+      "afterMs": 1233
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "beforeMs": 1377,
+      "afterMs": 1315
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "beforeMs": 1296,
+      "afterMs": 1059
+    }
+  ],
+  "measurements": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u4",
+      "trial": 1,
+      "dwellMs": 2416,
+      "clickToDrawMs": 1372,
+      "clickToModelFrameMs": 1387,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2276,
+          "endMs": 2604
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2276,
+          "endMs": 3575
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2276,
+          "endMs": 2604
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2276,
+          "endMs": 3575
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 59,
+          "endMs": 294
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 59,
+          "endMs": 259
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 296,
+          "endMs": 464
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 299,
+          "endMs": 464
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 299,
+          "endMs": 464
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 302,
+          "endMs": 475
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 314,
+          "endMs": 475
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 486,
+          "endMs": 650
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 651,
+          "endMs": 947
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 651,
+          "endMs": 1356
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 651,
+          "endMs": 1079
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 651,
+          "endMs": 899
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 651,
+          "endMs": 1115
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 651,
+          "endMs": 1221
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 651,
+          "endMs": 1256
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u5",
+      "trial": 1,
+      "dwellMs": 2417,
+      "clickToDrawMs": 1310,
+      "clickToModelFrameMs": 1328,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2378,
+          "endMs": 2829
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2378,
+          "endMs": 3745
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2378,
+          "endMs": 2829
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2378,
+          "endMs": 3745
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 49,
+          "endMs": 216
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 52,
+          "endMs": 216
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 52,
+          "endMs": 216
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 56,
+          "endMs": 228
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 64,
+          "endMs": 228
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 245,
+          "endMs": 412
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 413,
+          "endMs": 970
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 413,
+          "endMs": 708
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 413,
+          "endMs": 1111
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 413,
+          "endMs": 663
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 413,
+          "endMs": 827
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 413,
+          "endMs": 1006
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 413,
+          "endMs": 880
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u5",
+      "trial": 2,
+      "dwellMs": 2421,
+      "clickToDrawMs": 1364,
+      "clickToModelFrameMs": 1381,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2357,
+          "endMs": 2818
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2357,
+          "endMs": 3724
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2357,
+          "endMs": 2818
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2357,
+          "endMs": 3724
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 135,
+          "endMs": 313
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 138,
+          "endMs": 302
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 138,
+          "endMs": 302
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 142,
+          "endMs": 324
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 144,
+          "endMs": 313
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 324,
+          "endMs": 491
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 492,
+          "endMs": 920
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 492,
+          "endMs": 1200
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 492,
+          "endMs": 791
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 492,
+          "endMs": 1096
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 492,
+          "endMs": 1062
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 492,
+          "endMs": 742
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 492,
+          "endMs": 955
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u4",
+      "trial": 2,
+      "dwellMs": 2417,
+      "clickToDrawMs": 1573,
+      "clickToModelFrameMs": 1588,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2330,
+          "endMs": 2672
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2330,
+          "endMs": 3639
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2330,
+          "endMs": 2672
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2330,
+          "endMs": 3639
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 48,
+          "endMs": 284
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 48,
+          "endMs": 248
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 286,
+          "endMs": 462
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 289,
+          "endMs": 451
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 289,
+          "endMs": 451
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 292,
+          "endMs": 474
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 296,
+          "endMs": 462
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 477,
+          "endMs": 644
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 644,
+          "endMs": 1240
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 644,
+          "endMs": 932
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 644,
+          "endMs": 1063
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 644,
+          "endMs": 1206
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 644,
+          "endMs": 1344
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 644,
+          "endMs": 886
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 644,
+          "endMs": 1099
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u4",
+      "trial": 3,
+      "dwellMs": 2419,
+      "clickToDrawMs": 1676,
+      "clickToModelFrameMs": 1690,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2344,
+          "endMs": 2684
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2345,
+          "endMs": 3644
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2344,
+          "endMs": 2684
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2345,
+          "endMs": 3644
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 52,
+          "endMs": 291
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 53,
+          "endMs": 257
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 293,
+          "endMs": 470
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 296,
+          "endMs": 458
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 296,
+          "endMs": 459
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 299,
+          "endMs": 481
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 300,
+          "endMs": 470
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 480,
+          "endMs": 647
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 647,
+          "endMs": 1352
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 648,
+          "endMs": 945
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 648,
+          "endMs": 1058
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 648,
+          "endMs": 1249
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 648,
+          "endMs": 897
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 648,
+          "endMs": 1213
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 648,
+          "endMs": 1118
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u5",
+      "trial": 3,
+      "dwellMs": 2415,
+      "clickToDrawMs": 1328,
+      "clickToModelFrameMs": 1342,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2360,
+          "endMs": 2803
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2360,
+          "endMs": 3741
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2360,
+          "endMs": 2803
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2360,
+          "endMs": 3741
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 47,
+          "endMs": 214
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 50,
+          "endMs": 214
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 50,
+          "endMs": 214
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 53,
+          "endMs": 226
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 64,
+          "endMs": 226
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 237,
+          "endMs": 402
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 403,
+          "endMs": 980
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 403,
+          "endMs": 684
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 403,
+          "endMs": 793
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 403,
+          "endMs": 1088
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 403,
+          "endMs": 639
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 403,
+          "endMs": 850
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 403,
+          "endMs": 944
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u5",
+      "trial": 4,
+      "dwellMs": 2443,
+      "clickToDrawMs": 1425,
+      "clickToModelFrameMs": 1438,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2347,
+          "endMs": 2834
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2347,
+          "endMs": 3733
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2347,
+          "endMs": 2834
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2347,
+          "endMs": 3733
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 43,
+          "endMs": 209
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 45,
+          "endMs": 209
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 45,
+          "endMs": 209
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 48,
+          "endMs": 218
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 64,
+          "endMs": 219
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 228,
+          "endMs": 395
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 396,
+          "endMs": 1093
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 396,
+          "endMs": 685
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 396,
+          "endMs": 640
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 396,
+          "endMs": 802
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 396,
+          "endMs": 859
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 396,
+          "endMs": 951
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 396,
+          "endMs": 988
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u4",
+      "trial": 4,
+      "dwellMs": 2418,
+      "clickToDrawMs": 1923,
+      "clickToModelFrameMs": 2074,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2371,
+          "endMs": 2708
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2372,
+          "endMs": 3613
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2371,
+          "endMs": 2708
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2372,
+          "endMs": 3613
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 50,
+          "endMs": 288
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 50,
+          "endMs": 252
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 290,
+          "endMs": 455
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 292,
+          "endMs": 455
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 292,
+          "endMs": 455
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 295,
+          "endMs": 466
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 314,
+          "endMs": 479
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 492,
+          "endMs": 659
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 660,
+          "endMs": 958
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 660,
+          "endMs": 1366
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 660,
+          "endMs": 1086
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 660,
+          "endMs": 1222
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 660,
+          "endMs": 1258
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 660,
+          "endMs": 910
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 660,
+          "endMs": 1121
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u4",
+      "trial": 5,
+      "dwellMs": 2419,
+      "clickToDrawMs": 1695,
+      "clickToModelFrameMs": 1708,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2350,
+          "endMs": 2685
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2350,
+          "endMs": 3665
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2350,
+          "endMs": 2685
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2350,
+          "endMs": 3665
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 41,
+          "endMs": 279
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 41,
+          "endMs": 244
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 282,
+          "endMs": 445
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 284,
+          "endMs": 445
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 285,
+          "endMs": 445
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 287,
+          "endMs": 456
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 296,
+          "endMs": 456
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 481,
+          "endMs": 649
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 651,
+          "endMs": 1366
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 651,
+          "endMs": 952
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 651,
+          "endMs": 1082
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 651,
+          "endMs": 1226
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 651,
+          "endMs": 1262
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 651,
+          "endMs": 905
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 651,
+          "endMs": 1117
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u5",
+      "trial": 5,
+      "dwellMs": 2416,
+      "clickToDrawMs": 1349,
+      "clickToModelFrameMs": 1363,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2338,
+          "endMs": 2799
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2338,
+          "endMs": 3702
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2338,
+          "endMs": 2799
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2338,
+          "endMs": 3702
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 49,
+          "endMs": 214
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 51,
+          "endMs": 214
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 52,
+          "endMs": 214
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 55,
+          "endMs": 224
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 65,
+          "endMs": 225
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 237,
+          "endMs": 405
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 406,
+          "endMs": 1008
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 406,
+          "endMs": 1116
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 406,
+          "endMs": 656
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 406,
+          "endMs": 703
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 406,
+          "endMs": 819
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 406,
+          "endMs": 973
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 406,
+          "endMs": 880
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 1,
+      "dwellMs": 2419,
+      "clickToDrawMs": 1468,
+      "clickToModelFrameMs": 1481,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2336,
+          "endMs": 2674
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2336,
+          "endMs": 3614
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2336,
+          "endMs": 2674
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2336,
+          "endMs": 3614
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 44,
+          "endMs": 281
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 44,
+          "endMs": 246
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 283,
+          "endMs": 450
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 285,
+          "endMs": 450
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 285,
+          "endMs": 450
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 288,
+          "endMs": 461
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 296,
+          "endMs": 461
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 472,
+          "endMs": 639
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 640,
+          "endMs": 889
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 640,
+          "endMs": 935
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 640,
+          "endMs": 1348
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 640,
+          "endMs": 1052
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 640,
+          "endMs": 1110
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 640,
+          "endMs": 1206
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 640,
+          "endMs": 1243
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u5",
+      "trial": 1,
+      "dwellMs": 2420,
+      "clickToDrawMs": 1158,
+      "clickToModelFrameMs": 1171,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2346,
+          "endMs": 2659
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2346,
+          "endMs": 3749
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2346,
+          "endMs": 2659
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2346,
+          "endMs": 3749
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 46,
+          "endMs": 212
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 49,
+          "endMs": 212
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 49,
+          "endMs": 212
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 52,
+          "endMs": 223
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 63,
+          "endMs": 223
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 234,
+          "endMs": 401
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 402,
+          "endMs": 644
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 402,
+          "endMs": 1102
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 402,
+          "endMs": 690
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 402,
+          "endMs": 806
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 402,
+          "endMs": 996
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 402,
+          "endMs": 866
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 402,
+          "endMs": 960
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u5",
+      "trial": 2,
+      "dwellMs": 2413,
+      "clickToDrawMs": 1219,
+      "clickToModelFrameMs": 1233,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2373,
+          "endMs": 2814
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2373,
+          "endMs": 3728
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2373,
+          "endMs": 2814
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2373,
+          "endMs": 3728
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 57,
+          "endMs": 233
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 59,
+          "endMs": 222
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 60,
+          "endMs": 222
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 65,
+          "endMs": 245
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 66,
+          "endMs": 234
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 245,
+          "endMs": 411
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 412,
+          "endMs": 827
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 413,
+          "endMs": 710
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 413,
+          "endMs": 1013
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 413,
+          "endMs": 1135
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 413,
+          "endMs": 662
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 413,
+          "endMs": 979
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 413,
+          "endMs": 884
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 2,
+      "dwellMs": 2417,
+      "clickToDrawMs": 1384,
+      "clickToModelFrameMs": 1399,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2276,
+          "endMs": 2598
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2276,
+          "endMs": 3503
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2276,
+          "endMs": 2598
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2276,
+          "endMs": 3503
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 44,
+          "endMs": 273
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 44,
+          "endMs": 241
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 275,
+          "endMs": 449
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 278,
+          "endMs": 438
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 278,
+          "endMs": 439
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 282,
+          "endMs": 460
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 283,
+          "endMs": 449
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 461,
+          "endMs": 626
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 627,
+          "endMs": 1021
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 627,
+          "endMs": 1292
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 627,
+          "endMs": 912
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 627,
+          "endMs": 1193
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 627,
+          "endMs": 868
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 627,
+          "endMs": 1162
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 627,
+          "endMs": 1076
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 3,
+      "dwellMs": 2437,
+      "clickToDrawMs": 1354,
+      "clickToModelFrameMs": 1368,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2276,
+          "endMs": 2714
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2276,
+          "endMs": 3485
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2276,
+          "endMs": 2714
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2276,
+          "endMs": 3485
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 43,
+          "endMs": 274
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 43,
+          "endMs": 241
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 276,
+          "endMs": 441
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 279,
+          "endMs": 441
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 279,
+          "endMs": 441
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 282,
+          "endMs": 450
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 292,
+          "endMs": 451
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 461,
+          "endMs": 627
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 628,
+          "endMs": 1021
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 628,
+          "endMs": 1297
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 628,
+          "endMs": 869
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 628,
+          "endMs": 913
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 628,
+          "endMs": 1197
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 628,
+          "endMs": 1165
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 628,
+          "endMs": 1076
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u5",
+      "trial": 3,
+      "dwellMs": 2418,
+      "clickToDrawMs": 1092,
+      "clickToModelFrameMs": 1106,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2286,
+          "endMs": 2710
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2286,
+          "endMs": 3569
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2286,
+          "endMs": 2710
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2286,
+          "endMs": 3569
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 44,
+          "endMs": 210
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 47,
+          "endMs": 210
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 47,
+          "endMs": 210
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 50,
+          "endMs": 219
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 63,
+          "endMs": 219
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 230,
+          "endMs": 395
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 396,
+          "endMs": 637
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 396,
+          "endMs": 682
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 396,
+          "endMs": 1060
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 396,
+          "endMs": 789
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 396,
+          "endMs": 843
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 396,
+          "endMs": 929
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 396,
+          "endMs": 963
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u5",
+      "trial": 4,
+      "dwellMs": 2415,
+      "clickToDrawMs": 1398,
+      "clickToModelFrameMs": 1411,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2300,
+          "endMs": 2756
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2300,
+          "endMs": 3598
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2300,
+          "endMs": 2756
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2300,
+          "endMs": 3598
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 49,
+          "endMs": 215
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 52,
+          "endMs": 215
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 52,
+          "endMs": 215
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 55,
+          "endMs": 224
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 66,
+          "endMs": 225
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 238,
+          "endMs": 403
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 404,
+          "endMs": 1070
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 404,
+          "endMs": 647
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 404,
+          "endMs": 688
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 404,
+          "endMs": 799
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 404,
+          "endMs": 942
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 404,
+          "endMs": 974
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 404,
+          "endMs": 854
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 4,
+      "dwellMs": 2417,
+      "clickToDrawMs": 1313,
+      "clickToModelFrameMs": 1325,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2256,
+          "endMs": 2608
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2256,
+          "endMs": 3523
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2256,
+          "endMs": 2608
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2256,
+          "endMs": 3523
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 44,
+          "endMs": 274
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 44,
+          "endMs": 241
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 275,
+          "endMs": 449
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 278,
+          "endMs": 437
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 279,
+          "endMs": 437
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 282,
+          "endMs": 461
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 283,
+          "endMs": 449
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 461,
+          "endMs": 624
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 625,
+          "endMs": 868
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 625,
+          "endMs": 911
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 625,
+          "endMs": 1020
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 625,
+          "endMs": 1290
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 625,
+          "endMs": 1193
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 625,
+          "endMs": 1075
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 625,
+          "endMs": 1161
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 5,
+      "dwellMs": 2418,
+      "clickToDrawMs": 1477,
+      "clickToModelFrameMs": 1490,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2264,
+          "endMs": 2630
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2264,
+          "endMs": 3485
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2264,
+          "endMs": 2630
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2264,
+          "endMs": 3485
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 51,
+          "endMs": 281
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 51,
+          "endMs": 248
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 283,
+          "endMs": 448
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 285,
+          "endMs": 451
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 285,
+          "endMs": 451
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 288,
+          "endMs": 457
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 297,
+          "endMs": 457
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 588,
+          "endMs": 754
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 754,
+          "endMs": 996
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 754,
+          "endMs": 1405
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 754,
+          "endMs": 1039
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 754,
+          "endMs": 1146
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 754,
+          "endMs": 1309
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 757,
+          "endMs": 1288
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 757,
+          "endMs": 1201
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u5",
+      "trial": 5,
+      "dwellMs": 2418,
+      "clickToDrawMs": 1272,
+      "clickToModelFrameMs": 1286,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2273,
+          "endMs": 2714
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2273,
+          "endMs": 3565
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2273,
+          "endMs": 2714
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2273,
+          "endMs": 3565
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 46,
+          "endMs": 212
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 48,
+          "endMs": 212
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 49,
+          "endMs": 212
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 53,
+          "endMs": 222
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 64,
+          "endMs": 223
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 233,
+          "endMs": 398
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 399,
+          "endMs": 687
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 399,
+          "endMs": 935
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 399,
+          "endMs": 1070
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 399,
+          "endMs": 795
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 399,
+          "endMs": 642
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 399,
+          "endMs": 848
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 399,
+          "endMs": 970
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u4",
+      "trial": 1,
+      "dwellMs": 2418,
+      "clickToDrawMs": 1569,
+      "clickToModelFrameMs": 1584,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2270,
+          "endMs": 2734
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2270,
+          "endMs": 3466
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2270,
+          "endMs": 2734
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2270,
+          "endMs": 3466
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 44,
+          "endMs": 276
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 45,
+          "endMs": 243
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 278,
+          "endMs": 441
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 281,
+          "endMs": 442
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 281,
+          "endMs": 442
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 284,
+          "endMs": 451
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 297,
+          "endMs": 453
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 529,
+          "endMs": 694
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 696,
+          "endMs": 1231
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 696,
+          "endMs": 981
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 696,
+          "endMs": 1090
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 696,
+          "endMs": 1348
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 696,
+          "endMs": 1251
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 696,
+          "endMs": 938
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 696,
+          "endMs": 1144
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u5",
+      "trial": 1,
+      "dwellMs": 2417,
+      "clickToDrawMs": 1161,
+      "clickToModelFrameMs": 1174,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2225,
+          "endMs": 2784
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2225,
+          "endMs": 3522
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2225,
+          "endMs": 2784
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2225,
+          "endMs": 3522
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 46,
+          "endMs": 211
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 49,
+          "endMs": 211
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 49,
+          "endMs": 211
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 52,
+          "endMs": 221
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 64,
+          "endMs": 222
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 231,
+          "endMs": 397
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 398,
+          "endMs": 683
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 398,
+          "endMs": 793
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 398,
+          "endMs": 966
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 398,
+          "endMs": 1066
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 398,
+          "endMs": 933
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 398,
+          "endMs": 639
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 398,
+          "endMs": 848
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u5",
+      "trial": 2,
+      "dwellMs": 2419,
+      "clickToDrawMs": 1141,
+      "clickToModelFrameMs": 1156,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2210,
+          "endMs": 2754
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2210,
+          "endMs": 3476
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2210,
+          "endMs": 2754
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2210,
+          "endMs": 3476
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 49,
+          "endMs": 214
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 51,
+          "endMs": 214
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 52,
+          "endMs": 214
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 55,
+          "endMs": 225
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 63,
+          "endMs": 226
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 236,
+          "endMs": 401
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 401,
+          "endMs": 796
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 401,
+          "endMs": 689
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 401,
+          "endMs": 957
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 401,
+          "endMs": 1053
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 402,
+          "endMs": 645
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 402,
+          "endMs": 936
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 402,
+          "endMs": 849
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u4",
+      "trial": 2,
+      "dwellMs": 2418,
+      "clickToDrawMs": 1424,
+      "clickToModelFrameMs": 1439,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2241,
+          "endMs": 2659
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2241,
+          "endMs": 3394
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2241,
+          "endMs": 2659
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2241,
+          "endMs": 3394
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 52,
+          "endMs": 282
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 52,
+          "endMs": 248
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 283,
+          "endMs": 448
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 286,
+          "endMs": 448
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 286,
+          "endMs": 448
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 289,
+          "endMs": 458
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 298,
+          "endMs": 459
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 469,
+          "endMs": 635
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 636,
+          "endMs": 920
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 636,
+          "endMs": 1036
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 636,
+          "endMs": 1313
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 636,
+          "endMs": 1213
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 636,
+          "endMs": 876
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 636,
+          "endMs": 1180
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 636,
+          "endMs": 1091
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u4",
+      "trial": 3,
+      "dwellMs": 2416,
+      "clickToDrawMs": 1355,
+      "clickToModelFrameMs": 1368,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2323,
+          "endMs": 2785
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2323,
+          "endMs": 3514
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2323,
+          "endMs": 2785
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2323,
+          "endMs": 3514
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 51,
+          "endMs": 282
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 51,
+          "endMs": 248
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 283,
+          "endMs": 448
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 286,
+          "endMs": 448
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 286,
+          "endMs": 448
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 289,
+          "endMs": 458
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 298,
+          "endMs": 459
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 469,
+          "endMs": 634
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 635,
+          "endMs": 1031
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 635,
+          "endMs": 1301
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 635,
+          "endMs": 922
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 635,
+          "endMs": 1205
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 635,
+          "endMs": 1172
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 635,
+          "endMs": 877
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 635,
+          "endMs": 1085
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u5",
+      "trial": 3,
+      "dwellMs": 2418,
+      "clickToDrawMs": 1310,
+      "clickToModelFrameMs": 1324,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2236,
+          "endMs": 2786
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2236,
+          "endMs": 3531
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2236,
+          "endMs": 2786
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2236,
+          "endMs": 3531
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 58,
+          "endMs": 222
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 61,
+          "endMs": 222
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 61,
+          "endMs": 222
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 64,
+          "endMs": 232
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 79,
+          "endMs": 233
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 250,
+          "endMs": 415
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 416,
+          "endMs": 987
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 416,
+          "endMs": 1083
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 416,
+          "endMs": 701
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 416,
+          "endMs": 810
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 416,
+          "endMs": 657
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 416,
+          "endMs": 953
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 416,
+          "endMs": 866
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u5",
+      "trial": 4,
+      "dwellMs": 2421,
+      "clickToDrawMs": 1394,
+      "clickToModelFrameMs": 1407,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2212,
+          "endMs": 2774
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2213,
+          "endMs": 3507
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2212,
+          "endMs": 2774
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2213,
+          "endMs": 3507
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 48,
+          "endMs": 212
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 50,
+          "endMs": 212
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 51,
+          "endMs": 213
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 54,
+          "endMs": 223
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 62,
+          "endMs": 224
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 234,
+          "endMs": 399
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 402,
+          "endMs": 1075
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 402,
+          "endMs": 692
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 402,
+          "endMs": 801
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 402,
+          "endMs": 974
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 402,
+          "endMs": 647
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 402,
+          "endMs": 942
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 402,
+          "endMs": 854
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u4",
+      "trial": 4,
+      "dwellMs": 2417,
+      "clickToDrawMs": 1363,
+      "clickToModelFrameMs": 1377,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2216,
+          "endMs": 2683
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2216,
+          "endMs": 3415
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2216,
+          "endMs": 2683
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2216,
+          "endMs": 3415
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 44,
+          "endMs": 275
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 44,
+          "endMs": 243
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 277,
+          "endMs": 441
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 280,
+          "endMs": 441
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 280,
+          "endMs": 441
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 283,
+          "endMs": 451
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 297,
+          "endMs": 451
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 465,
+          "endMs": 629
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 630,
+          "endMs": 1025
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 630,
+          "endMs": 916
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 630,
+          "endMs": 1298
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 630,
+          "endMs": 873
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 630,
+          "endMs": 1200
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 630,
+          "endMs": 1167
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 630,
+          "endMs": 1079
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u4",
+      "trial": 5,
+      "dwellMs": 2418,
+      "clickToDrawMs": 1349,
+      "clickToModelFrameMs": 1361,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2210,
+          "endMs": 2685
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2210,
+          "endMs": 3424
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2210,
+          "endMs": 2685
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2210,
+          "endMs": 3424
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 43,
+          "endMs": 274
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 43,
+          "endMs": 241
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 275,
+          "endMs": 451
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 278,
+          "endMs": 441
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 278,
+          "endMs": 441
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 281,
+          "endMs": 462
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 282,
+          "endMs": 451
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 465,
+          "endMs": 630
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 631,
+          "endMs": 1025
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 631,
+          "endMs": 916
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 631,
+          "endMs": 1201
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 631,
+          "endMs": 1300
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 631,
+          "endMs": 873
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 631,
+          "endMs": 1168
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 631,
+          "endMs": 1080
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u5",
+      "trial": 5,
+      "dwellMs": 2417,
+      "clickToDrawMs": 1301,
+      "clickToModelFrameMs": 1315,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2229,
+          "endMs": 2795
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2230,
+          "endMs": 3531
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2229,
+          "endMs": 2795
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2230,
+          "endMs": 3531
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 51,
+          "endMs": 215
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 54,
+          "endMs": 215
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 54,
+          "endMs": 215
+        },
+        {
+          "file": "wave-iDDWS6Dq.svg",
+          "gzipBytes": 1210,
+          "startMs": 56,
+          "endMs": 224
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 65,
+          "endMs": 225
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 235,
+          "endMs": 401
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 402,
+          "endMs": 973
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 402,
+          "endMs": 687
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 402,
+          "endMs": 1073
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 402,
+          "endMs": 644
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 402,
+          "endMs": 797
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 402,
+          "endMs": 941
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 402,
+          "endMs": 853
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 1,
+      "dwellMs": 2450,
+      "clickToDrawMs": 1301,
+      "clickToModelFrameMs": 1309,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2302,
+          "endMs": 3570
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2302,
+          "endMs": 4694
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2302,
+          "endMs": 3570
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2302,
+          "endMs": 4694
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 3,
+          "endMs": 231
+        },
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 4,
+          "endMs": 199
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 237,
+          "endMs": 411
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 247,
+          "endMs": 412
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 247,
+          "endMs": 412
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 247,
+          "endMs": 412
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 247,
+          "endMs": 412
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 247,
+          "endMs": 413
+        },
+        {
+          "file": "back-BALDIrVb.svg",
+          "gzipBytes": 177,
+          "startMs": 247,
+          "endMs": 574
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 247,
+          "endMs": 574
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 247,
+          "endMs": 575
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 268,
+          "endMs": 585
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 269,
+          "endMs": 584
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 589,
+          "endMs": 828
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 589,
+          "endMs": 872
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 589,
+          "endMs": 981
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 589,
+          "endMs": 1034
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 589,
+          "endMs": 1121
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 589,
+          "endMs": 1155
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 589,
+          "endMs": 1254
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u5",
+      "trial": 1,
+      "dwellMs": 2442,
+      "clickToDrawMs": 1053,
+      "clickToModelFrameMs": 1059,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2291,
+          "endMs": 3607
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2291,
+          "endMs": 4743
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2291,
+          "endMs": 3607
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2291,
+          "endMs": 4743
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 9,
+          "endMs": 184
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 9,
+          "endMs": 184
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 9,
+          "endMs": 185
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 9,
+          "endMs": 185
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 18,
+          "endMs": 186
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 18,
+          "endMs": 186
+        },
+        {
+          "file": "back-BALDIrVb.svg",
+          "gzipBytes": 177,
+          "startMs": 18,
+          "endMs": 348
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 18,
+          "endMs": 348
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 18,
+          "endMs": 348
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 32,
+          "endMs": 359
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 33,
+          "endMs": 359
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 363,
+          "endMs": 603
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 363,
+          "endMs": 647
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 363,
+          "endMs": 756
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 363,
+          "endMs": 811
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 363,
+          "endMs": 897
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 363,
+          "endMs": 930
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 363,
+          "endMs": 1031
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u5",
+      "trial": 2,
+      "dwellMs": 2441,
+      "clickToDrawMs": 1055,
+      "clickToModelFrameMs": 1061,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2299,
+          "endMs": 3584
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2300,
+          "endMs": 4734
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2299,
+          "endMs": 3584
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2300,
+          "endMs": 4734
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 7,
+          "endMs": 183
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 7,
+          "endMs": 184
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 7,
+          "endMs": 184
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 7,
+          "endMs": 184
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 7,
+          "endMs": 185
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 8,
+          "endMs": 185
+        },
+        {
+          "file": "back-BALDIrVb.svg",
+          "gzipBytes": 177,
+          "startMs": 19,
+          "endMs": 347
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 19,
+          "endMs": 348
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 19,
+          "endMs": 348
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 27,
+          "endMs": 359
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 37,
+          "endMs": 359
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 360,
+          "endMs": 1024
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 363,
+          "endMs": 600
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 363,
+          "endMs": 645
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 363,
+          "endMs": 754
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 363,
+          "endMs": 808
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 363,
+          "endMs": 895
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 363,
+          "endMs": 927
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 2,
+      "dwellMs": 2442,
+      "clickToDrawMs": 1288,
+      "clickToModelFrameMs": 1296,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2293,
+          "endMs": 3549
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2293,
+          "endMs": 4676
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2293,
+          "endMs": 3549
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2293,
+          "endMs": 4676
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 3,
+          "endMs": 200
+        },
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 3,
+          "endMs": 233
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 240,
+          "endMs": 415
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 240,
+          "endMs": 416
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 240,
+          "endMs": 416
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 240,
+          "endMs": 417
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 240,
+          "endMs": 417
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 240,
+          "endMs": 418
+        },
+        {
+          "file": "back-BALDIrVb.svg",
+          "gzipBytes": 177,
+          "startMs": 254,
+          "endMs": 579
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 254,
+          "endMs": 579
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 254,
+          "endMs": 579
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 268,
+          "endMs": 590
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 269,
+          "endMs": 590
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 591,
+          "endMs": 1255
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 593,
+          "endMs": 875
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 593,
+          "endMs": 984
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 594,
+          "endMs": 831
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 594,
+          "endMs": 1037
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 594,
+          "endMs": 1124
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 594,
+          "endMs": 1157
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 3,
+      "dwellMs": 2448,
+      "clickToDrawMs": 1275,
+      "clickToModelFrameMs": 1283,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2293,
+          "endMs": 3557
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2294,
+          "endMs": 4684
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2293,
+          "endMs": 3557
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2294,
+          "endMs": 4684
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 4,
+          "endMs": 201
+        },
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 4,
+          "endMs": 234
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 240,
+          "endMs": 415
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 248,
+          "endMs": 415
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 248,
+          "endMs": 416
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 248,
+          "endMs": 417
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 248,
+          "endMs": 417
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 248,
+          "endMs": 418
+        },
+        {
+          "file": "back-BALDIrVb.svg",
+          "gzipBytes": 177,
+          "startMs": 249,
+          "endMs": 578
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 249,
+          "endMs": 578
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 249,
+          "endMs": 578
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 261,
+          "endMs": 588
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 262,
+          "endMs": 588
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 590,
+          "endMs": 1252
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 593,
+          "endMs": 827
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 593,
+          "endMs": 871
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 593,
+          "endMs": 980
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 593,
+          "endMs": 1035
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 593,
+          "endMs": 1124
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 593,
+          "endMs": 1155
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u5",
+      "trial": 3,
+      "dwellMs": 2441,
+      "clickToDrawMs": 1014,
+      "clickToModelFrameMs": 1023,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2296,
+          "endMs": 3603
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2296,
+          "endMs": 4739
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2296,
+          "endMs": 3603
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2296,
+          "endMs": 4739
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 8,
+          "endMs": 172
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 8,
+          "endMs": 172
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 8,
+          "endMs": 174
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 8,
+          "endMs": 174
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 23,
+          "endMs": 186
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 23,
+          "endMs": 186
+        },
+        {
+          "file": "back-BALDIrVb.svg",
+          "gzipBytes": 177,
+          "startMs": 23,
+          "endMs": 337
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 23,
+          "endMs": 337
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 24,
+          "endMs": 337
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 41,
+          "endMs": 347
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 43,
+          "endMs": 348
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 349,
+          "endMs": 633
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 349,
+          "endMs": 995
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 352,
+          "endMs": 589
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 352,
+          "endMs": 739
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 352,
+          "endMs": 791
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 352,
+          "endMs": 879
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 352,
+          "endMs": 900
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u5",
+      "trial": 4,
+      "dwellMs": 2443,
+      "clickToDrawMs": 1058,
+      "clickToModelFrameMs": 1067,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2299,
+          "endMs": 3608
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2299,
+          "endMs": 4751
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2299,
+          "endMs": 3608
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2299,
+          "endMs": 4751
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 7,
+          "endMs": 181
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 7,
+          "endMs": 181
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 7,
+          "endMs": 182
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 8,
+          "endMs": 182
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 8,
+          "endMs": 183
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 8,
+          "endMs": 183
+        },
+        {
+          "file": "back-BALDIrVb.svg",
+          "gzipBytes": 177,
+          "startMs": 18,
+          "endMs": 342
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 18,
+          "endMs": 343
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 18,
+          "endMs": 343
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 33,
+          "endMs": 353
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 35,
+          "endMs": 354
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 358,
+          "endMs": 598
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 358,
+          "endMs": 642
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 358,
+          "endMs": 751
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 358,
+          "endMs": 806
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 358,
+          "endMs": 892
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 358,
+          "endMs": 924
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 358,
+          "endMs": 1022
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 4,
+      "dwellMs": 2447,
+      "clickToDrawMs": 1317,
+      "clickToModelFrameMs": 1325,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2297,
+          "endMs": 3558
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2297,
+          "endMs": 4676
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2297,
+          "endMs": 3558
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2297,
+          "endMs": 4676
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 5,
+          "endMs": 202
+        },
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 5,
+          "endMs": 234
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 240,
+          "endMs": 415
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 240,
+          "endMs": 415
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 240,
+          "endMs": 415
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 240,
+          "endMs": 416
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 240,
+          "endMs": 416
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 249,
+          "endMs": 417
+        },
+        {
+          "file": "back-BALDIrVb.svg",
+          "gzipBytes": 177,
+          "startMs": 249,
+          "endMs": 578
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 249,
+          "endMs": 578
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 249,
+          "endMs": 578
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 264,
+          "endMs": 588
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 265,
+          "endMs": 588
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 592,
+          "endMs": 832
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 592,
+          "endMs": 875
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 592,
+          "endMs": 983
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 592,
+          "endMs": 1037
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 592,
+          "endMs": 1126
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 592,
+          "endMs": 1147
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 592,
+          "endMs": 1246
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 5,
+      "dwellMs": 2447,
+      "clickToDrawMs": 1281,
+      "clickToModelFrameMs": 1293,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2292,
+          "endMs": 3547
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2292,
+          "endMs": 4676
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BCa2J-cB.js",
+          "gzipBytes": 7071,
+          "startMs": 2292,
+          "endMs": 3547
+        },
+        {
+          "file": "meshes-DNUkHcco.js",
+          "gzipBytes": 134131,
+          "startMs": 2292,
+          "endMs": 4676
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "Assembly-kemvPr6H.css",
+          "gzipBytes": 3511,
+          "startMs": 5,
+          "endMs": 203
+        },
+        {
+          "file": "Assembly-DvvcdYw5.js",
+          "gzipBytes": 8750,
+          "startMs": 5,
+          "endMs": 236
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 242,
+          "endMs": 417
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 242,
+          "endMs": 417
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 242,
+          "endMs": 418
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 250,
+          "endMs": 418
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 251,
+          "endMs": 419
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 251,
+          "endMs": 419
+        },
+        {
+          "file": "back-BALDIrVb.svg",
+          "gzipBytes": 177,
+          "startMs": 251,
+          "endMs": 580
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 251,
+          "endMs": 580
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 251,
+          "endMs": 581
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 263,
+          "endMs": 591
+        },
+        {
+          "file": "thumbs-dBwyWwAd.js",
+          "gzipBytes": 767,
+          "startMs": 264,
+          "endMs": 591
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 594,
+          "endMs": 879
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 594,
+          "endMs": 988
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 594,
+          "endMs": 1258
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 595,
+          "endMs": 836
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 595,
+          "endMs": 1043
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 595,
+          "endMs": 1127
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 595,
+          "endMs": 1158
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u5",
+      "trial": 5,
+      "dwellMs": 2446,
+      "clickToDrawMs": 1051,
+      "clickToModelFrameMs": 1055,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2290,
+          "endMs": 3601
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2290,
+          "endMs": 4742
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-BjFfAfaW.js",
+          "gzipBytes": 7069,
+          "startMs": 2290,
+          "endMs": 3601
+        },
+        {
+          "file": "meshes-BKjprBl2.js",
+          "gzipBytes": 134126,
+          "startMs": 2290,
+          "endMs": 4742
+        }
+      ],
+      "afterClickResources": [
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 11,
+          "endMs": 185
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 21,
+          "endMs": 186
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 21,
+          "endMs": 186
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 22,
+          "endMs": 186
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 22,
+          "endMs": 187
+        },
+        {
+          "file": "stud-strip-Cn2B1pUJ.svg",
+          "gzipBytes": 414,
+          "startMs": 22,
+          "endMs": 195
+        },
+        {
+          "file": "back-BALDIrVb.svg",
+          "gzipBytes": 177,
+          "startMs": 22,
+          "endMs": 349
+        },
+        {
+          "file": "rotate-gesture-BST6RQNj.svg",
+          "gzipBytes": 286,
+          "startMs": 22,
+          "endMs": 349
+        },
+        {
+          "file": "play-Cm9He9-E.svg",
+          "gzipBytes": 173,
+          "startMs": 22,
+          "endMs": 349
+        },
+        {
+          "file": "index.json",
+          "gzipBytes": 945,
+          "startMs": 38,
+          "endMs": 360
+        },
+        {
+          "file": "thumbs-CvJtjmZi.js",
+          "gzipBytes": 766,
+          "startMs": 41,
+          "endMs": 362
+        },
+        {
+          "file": "3069.bin",
+          "gzipBytes": 2448,
+          "startMs": 366,
+          "endMs": 605
+        },
+        {
+          "file": "3005.bin",
+          "gzipBytes": 4080,
+          "startMs": 366,
+          "endMs": 649
+        },
+        {
+          "file": "3004.bin",
+          "gzipBytes": 9072,
+          "startMs": 366,
+          "endMs": 759
+        },
+        {
+          "file": "3070.bin",
+          "gzipBytes": 2448,
+          "startMs": 366,
+          "endMs": 814
+        },
+        {
+          "file": "3039.bin",
+          "gzipBytes": 16608,
+          "startMs": 366,
+          "endMs": 902
+        },
+        {
+          "file": "3010.bin",
+          "gzipBytes": 19056,
+          "startMs": 366,
+          "endMs": 935
+        },
+        {
+          "file": "3020.bin",
+          "gzipBytes": 36528,
+          "startMs": 366,
+          "endMs": 1031
+        }
+      ]
+    }
+  ]
+}

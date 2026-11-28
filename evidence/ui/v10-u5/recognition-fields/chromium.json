@@ -1,0 +1,78 @@
+{
+  "engine": "chromium",
+  "fixture": {
+    "input": ".tmp/xhs/pile.json",
+    "source": "original local recording plus in-memory optional-field variants",
+    "sha256": "a3fe724d413beac0fb0bf19ab6b6771dcec79959808448400e6f09c94a27f3bd"
+  },
+  "cases": [
+    {
+      "case": "missing",
+      "totalDetections": 333,
+      "quality": "照片太小，零件看不清。请用相机拍，别用截图或网图。",
+      "grouped": [
+        "d4",
+        "d9",
+        "d31"
+      ],
+      "single": [],
+      "interceptedRecognitions": 1
+    },
+    {
+      "case": "present",
+      "totalDetections": 333,
+      "quality": "截图里的零件看不清。请用相机直接拍。",
+      "grouped": [
+        "d9",
+        "d31"
+      ],
+      "single": [
+        "d4",
+        "d110"
+      ],
+      "finder": {
+        "afterIndividualConfirmation": "d110",
+        "staleRiskOnlyColourEdit": null,
+        "staleRiskConfirmedAs3001": null,
+        "staleMissingCount": 1
+      },
+      "interceptedRecognitions": 1
+    },
+    {
+      "case": "null",
+      "totalDetections": 333,
+      "quality": "照片太小，零件看不清。请用相机拍，别用截图或网图。",
+      "grouped": [
+        "d4",
+        "d9",
+        "d31"
+      ],
+      "single": [],
+      "interceptedRecognitions": 1
+    },
+    {
+      "case": "unknown",
+      "totalDetections": 333,
+      "quality": "照片太小，零件看不清。请用相机拍，别用截图或网图。",
+      "grouped": [
+        "d4",
+        "d9",
+        "d31"
+      ],
+      "single": [],
+      "interceptedRecognitions": 1
+    },
+    {
+      "case": "invalid-reasons",
+      "totalDetections": 333,
+      "quality": "照片太小，零件看不清。请用相机拍，别用截图或网图。",
+      "grouped": [
+        "d4",
+        "d9",
+        "d31"
+      ],
+      "single": [],
+      "interceptedRecognitions": 1
+    }
+  ]
+}

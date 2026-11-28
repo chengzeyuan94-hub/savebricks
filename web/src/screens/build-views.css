@@ -86,11 +86,6 @@
 .kit-find-photos { display: flex; overflow-x: auto; gap: 8px; }
 .kit-find-photos button { min-height: 48px; padding: 0 12px; border-radius: var(--radius-thumbnail); border: 1px solid var(--surface-edge); background: var(--surface); }
 .kit-find-photos button[aria-pressed=true] { background: var(--brick-yellow); }
-.kit-find-stage { touch-action: none; position: relative; flex: 1; min-height: min(40dvh,280px); border-radius: var(--radius-card); overflow: hidden; background: #353333; }
-.kit-find-stage .kit-find-closeup { position: absolute; width: 100%; height: 100%; inset: 0; border-radius: 0; background: #353333; }
-.kit-find-stage .kit-find-overview { position: absolute; pointer-events: none; right: 10px; bottom: 10px; width: min(24%,110px); max-height: 27%; border-radius: 8px; border: 2px solid white; background: #2a2825; }
-.kit-find-stage .find-ring { stroke: var(--brick-yellow); }
-.kit-find-stage .det.hl { stroke: var(--brick-yellow); }
 .kit-find-note { margin: 0; padding: 9px 12px; background: #ffedbd; border-radius: var(--radius-thumbnail); font-size: var(--font-label); }
 .kit-find-actions { display: grid; gap: 8px; margin-top: auto; }
 .kit-find-alternatives { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; }
@@ -112,7 +107,7 @@
   .kit-model-card { position: sticky; top: 75px; }
   .kit-model-window { height: min(54dvh,490px); }
 }
-@media (prefers-reduced-motion: reduce) { .kit-cheer, .kit-find-stage .find-ring2 { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .kit-cheer { animation: none; } }
 .kit-find .sheet-body { flex: 1; min-height: 0; }
 .kit-find .kit-find-stage { flex: 1 1 auto; }
 .kit-podium {
@@ -144,13 +139,6 @@
 .kit-finish-actions .brick-button { padding-inline: 7px; }
 .kit-finish-actions > :first-child { min-height: 62px; }
 .kit-find-note { font-size: var(--font-label); }
-.kit-focus-arrow { fill: var(--brick-yellow); stroke: var(--ink); stroke-width: 2.5; filter: drop-shadow(0 2px 1px white); animation: find-point .9s ease-in-out infinite alternate; }
-.kit-ring-core, .kit-ring-halo { fill: none; vector-effect: non-scaling-stroke; }
-.kit-ring-core { stroke: var(--brick-yellow); stroke-width: 5px; }
-.kit-ring-halo { stroke: white; stroke-width: 8px; filter: drop-shadow(0 0 5px #ffc83d); }
-.kit-find-overview .find-ring, .kit-find-overview .find-ring2 { animation: none; stroke: var(--brick-yellow); vector-effect: non-scaling-stroke; stroke-width: 2px; }
-@keyframes find-point { to { transform: translate(5px,5px); } }
-@media (prefers-reduced-motion: reduce) { .kit-focus-arrow { animation: none; } }
 .kit-preview-note { color: var(--text); font-size: var(--font-label); line-height: 1.4; }
 .kit-finish-actions > .brick-button-secondary { font-size: var(--font-control); gap: 5px; padding-inline: 4px; }
 .kit-model-card > .kit-colour-toggle { margin: 0 14px 13px; }
@@ -163,7 +151,6 @@
   .kit-model-card > .kit-colour-toggle { grid-column: 1/-1; justify-self: stretch; margin-top: 4px; }
   .kit-model-card > .kit-preview-note { grid-column: 1/-1; }
 }
-.kit-find-stage .kit-find-overview.map-left { right: auto; left: 10px; }
 .kit-heading h2 { text-wrap: balance; }
 .kit-cheer { width: 46%; left: -3%; bottom: 2%; }
 

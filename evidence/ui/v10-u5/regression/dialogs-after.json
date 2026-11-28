@@ -1,0 +1,61 @@
+{
+  "phase": "after",
+  "viewport": "390×640 CSS px",
+  "realRequests": 0,
+  "open": {
+    "overflow": "hidden",
+    "rootOverflow": "hidden",
+    "sheetOverscroll": "contain",
+    "modal": true
+  },
+  "sheetEntrance": {
+    "maxOffsetPx": 441,
+    "minBackdropOpacity": 0,
+    "minScale": 1,
+    "settled": {
+      "dy": 0,
+      "scale": 1,
+      "backdrop": 1
+    }
+  },
+  "backgroundWheelDeltaPx": 0,
+  "clickExitMs": 217.9,
+  "shortPullPx": 43,
+  "afterSnapbackPx": 0,
+  "fullPullPx": 106,
+  "fastFlickPx": 62,
+  "backdropDismissed": true,
+  "variantNavigationExitMs": 216,
+  "privacyOpen": {
+    "nativeModal": true,
+    "overflow": "hidden",
+    "transition": "0.18s, 0.24s",
+    "backdropTransition": "0.2s"
+  },
+  "privacyEntrance": {
+    "maxOffsetPx": 12,
+    "minBackdropOpacity": 0,
+    "minScale": 0.985,
+    "settled": {
+      "dy": 0,
+      "scale": 1,
+      "backdrop": 1
+    }
+  },
+  "privacyExitMs": 215,
+  "albumPickerOpenedAfterConsent": true,
+  "scrollableSheet": {
+    "maxScroll": 601,
+    "backgroundDeltaAtEnd": 0
+  },
+  "reducedExitMs": 1.1,
+  "lockReleased": true,
+  "reducedNavigationCompleted": true,
+  "missingNativeDialogMethods": {
+    "sheetEsc": true,
+    "privacyScrim": true,
+    "lockReleased": true,
+    "focusRestored": true
+  },
+  "unlockedWhilePrivacyRoutePending": true
+}

@@ -124,9 +124,36 @@
 .rv-quality p { flex: 1; margin: 0; color: var(--text-muted); font-size: var(--font-label); line-height: 1.5; }
 .rv-quality .brick-button { flex: none; min-height: 48px; padding-inline: 10px; font-size: var(--font-label); }
 .rv-result-stock + .rv-empty, .rv-recommendations + .rv-empty { margin-top: 16px; }
-.rv-edit-photo { margin-bottom: 8px; }
-.rv-edit-photo .photo { display: block; height: 21vh; max-height: min(165px, var(--edit-source-height)); }
-.rv-edit-photo .photo .det.hl { stroke-width: 1px; stroke-dasharray: none; filter: none; }
+.rv-edit-overview { flex: none; display: flex; align-items: center; gap: 12px; }
+.rv-edit-overview .edit-current { padding: 0; margin: 0; min-width: 0; }
+.rv-edit-overview .part-label { flex-wrap: wrap; }
+.rv-edit-photo {
+  position: relative; flex: none; width: clamp(180px, 27dvh, 216px); aspect-ratio: 1;
+  border: 0; padding: 0; color: white; cursor: zoom-in;
+}
+.rv-edit-photo .photo { width: 100%; height: 100%; max-height: none; border-radius: 0; }
+.rv-edit-photo .rv-quarter-turn { transform: rotate(90deg); }
+.rv-edit-photo .photo .det.hl, .rv-edit-full .photo .det.hl {
+  vector-effect: non-scaling-stroke; stroke: white; stroke-width: 1px; stroke-dasharray: none;
+  filter: drop-shadow(0 0 1px #302b24);
+}
+.rv-edit-limited, .rv-edit-expand {
+  position: absolute; display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 7px; background: #28251fed; color: white; font-size: var(--font-small); border-radius: 9px;
+}
+.rv-edit-limited { top: 6px; left: 6px; }
+.rv-edit-expand { bottom: 6px; right: 6px; }
+.sheet:has(> .sheet-body > .rv-edit-overview) { height: min(92dvh, 720px); }
+.sheet-body:has(> .rv-edit-overview) { display: flex; flex-direction: column; flex: 1; gap: 8px; overflow: hidden; }
+.sheet-body:has(> .rv-edit-overview) > .tabs { flex: none; }
+.rv-edit-choices { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.sheet.rv-edit-full {
+  width: 100%; max-width: none; height: 100dvh; max-height: 100dvh; border-radius: 0;
+}
+.sheet.rv-edit-full > .sheet-body {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 12px max(12px, env(safe-area-inset-bottom));
+}
+.rv-photo-gestures { margin: 0; color: var(--text-muted); font-size: var(--font-small); text-align: center; }
 .rv-edit-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .rv-edit-actions .brick-button { flex: 0 1 68%; min-width: 0; }
 .rv-edit-delete { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 48px; min-height: 48px; padding: 0 6px; color: var(--action-danger-ink); background: transparent; border: 0; font-size: var(--font-label); font-weight: 650; }

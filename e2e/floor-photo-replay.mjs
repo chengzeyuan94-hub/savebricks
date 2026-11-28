@@ -7,13 +7,13 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { webkit } from "playwright";
-import { launchBrowser, serveBuild } from "./ui-browser.mjs";
+import { launchBrowser, serveBuild, uiEvidenceDir } from "./ui-browser.mjs";
 
 const [directory, ...options] = process.argv.slice(2);
 assert(directory, "Pass a production build made with VITE_API=/replay");
 const baseline = options.includes("--baseline");
 const engine = options.includes("--webkit") ? "webkit" : "chromium";
-const output = "evidence/ui/v10-u4/photo-quality";
+const output = path.join(uiEvidenceDir, "photo-quality");
 const photo = path.resolve(".tmp/xhs/pile.jpg");
 const responseBytes = await readFile(".tmp/xhs/pile.json");
 const recording = JSON.parse(responseBytes);

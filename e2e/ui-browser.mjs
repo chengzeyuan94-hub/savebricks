@@ -10,6 +10,18 @@ export const softwareArgs = ["--use-gl=angle", "--use-angle=swiftshader", "--ena
 export const launchBrowser = () => chromium.launch({ channel: "chrome", args: softwareArgs });
 export const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "zh-CN" };
 
+export async function touchInput(page, engine) {
+  // Playwright exposes CDP publicly. WK's local inspector transport supplies the native
+  // multi-contact command, which its high-level touchscreen API currently limits to taps.
+  const session = engine === "webkit" ? page._connection.toImpl(page).delegate._pageProxySession : await page.context().newCDPSession(page);
+  let active = [];
+  return (type, points = []) => {
+    if (points.length) active = points;
+    // CDP describes the remaining contacts. WK's release event names the contacts lifted.
+    const touchPoints = engine === "webkit" && type === "touchEnd" ? active : points;
+    return session.send("Input.dispatchTouchEvent", {type, modifiers:0, touchPoints});
+  };
+}
 export async function serveBuild(directory, link) {
   const root = path.resolve(directory);
   const mime = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg" };

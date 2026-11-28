@@ -1137,3 +1137,110 @@ Vite 仍提示按需加载的 3D 网格模块较大（135.03 kB gzip）；这一
 | `mock.spec.ts`、`review-inventory-u3.mjs` | 原混合计数字样替换为可用及待确认两行断言，增加与实际库存 Tab 计数相等及直达待确认的断言 |
 | `assembly-usability.mjs`、`history-flow.mjs`、`library-usability.mjs`、`measure-viewer.mjs`、`route-motion.mjs`、`touch-motion.mjs`、`dialog-motion.mjs` | 支持把新产物写入 U4 目录，保留旧版证据和回归阈值 |
 | `real-fixtures.mjs`、`robust.spec.ts` | 旧回放等待条件兼容只有「最接近」推荐的结果，真实套件的数量和拥挤提示文案跟进页面；本轮只运行 mock 与拦截回放 |
+
+## PROGRESS v10-U5 — 编辑照片放大与识别字段接入
+
+基线为已提交的 v10-U4（`3a2f229`）。编辑测量使用同一张公开示例照片和原始检测多边形。占宽按轮廓顶点投影到屏幕后的实际宽度除以可见照片宽度计算，包含设备像素比及竖长件的旋转。
+
+### 编辑照片与小屏操作
+
+| 浏览器、视口 | U4 → U5 照片宽×高（CSS px） | 同一块 d66 的轮廓占宽 | U5 竖长件 d119 占宽 | U5 保存按钮底边 | 截图 |
+| --- | --- | ---: | ---: | ---: | --- |
+| Chromium 375×667 | 335×140 → 180×180 | 21.6% → 41.2% | 41.3% | 651 px | [改前](evidence/ui/v10-u5/edit/before-edit-chromium-375-d66.png) · [改后](evidence/ui/v10-u5/edit/after-edit-chromium-375-d66.png) |
+| Chromium 390×844 | 350×165 → 216×216 | 24.4% → 41.2% | 41.3% | 828 px | [编辑](evidence/ui/v10-u5/edit/after-edit-chromium-390-d66.png) |
+| Chromium 1280×800 | 560×165 → 216×216 | 15.2% → 41.2% | 41.3% | 744 px | [编辑](evidence/ui/v10-u5/edit/after-edit-chromium-1280-d66.png) |
+| WebKit 375×667 | 335×140 → 180×180 | 21.6% → 41.2% | 41.3% | 651 px | [编辑](evidence/ui/v10-u5/edit/after-edit-webkit-375-d66.png) · [全屏](evidence/ui/v10-u5/edit/after-fullscreen-webkit-375.png) |
+
+常规清晰件裁剪约为检测边长的 2.4 倍。较长的竖件在预览中横向摆放，照片和轮廓同步转动。全屏按拍摄方向呈现。触及原图左边缘的 d374 在开发版一度偏离中心 85.8 px，改为在原图外留边后，四端轮廓中心偏差均小于 0.4 px。375 屏幕首屏可以切换形状、颜色，能直接点到 3 个零件选项和保存。选项区可独立滚到最后一种颜色，照片和保存按钮的位置保持不动。查看照片或取消不会提交正在编辑的内容。[改前实测](evidence/ui/v10-u5/edit/before.json) · [改后实测](evidence/ui/v10-u5/edit/after.json) · [贴边件](evidence/ui/v10-u5/edit/after-edit-chromium-375-d374.png)
+
+**低清例外。** 原复审截图的 d371 检测框只有 20×18 个源像素。375 手机按每个源像素最多 2 个物理屏幕像素的上限，描边实宽为 19 CSS px，占宽从 5.7% 到 10.6%。界面显示「原图细节有限」，轮廓内保留原曝光。3072 原图在当前会话优先使用，解码失败或刷新后回退至 2048 识别图。[原复审小件](evidence/ui/v10-u5/edit/after-edit-chromium-375-d371.png) · [原图、回退及极端长图测量](evidence/ui/v10-u5/polish/modals.json)
+
+点照片进入覆盖整个视口的查看器，和搭建找件共用 FocusPhoto。两种 375 手机浏览器的双指操作使视野宽度从 347 变为 950 再回到 347 个识别坐标单位，单指可平移。系统返回、关闭按钮均先退回编辑，保留草稿和背景锁滚。[打开时的照片](evidence/ui/v10-u5/edit/open-chromium-375-d66.png) · [全屏查看](evidence/ui/v10-u5/edit/after-fullscreen-chromium-375.png)
+
+### 识别字段和旧库存
+
+识别侧给出的字段为 `quality`（`ok` / `low`）、`quality_reasons` 和逐框布尔值 `background_risk`，风险框可另带供人工选择的 `manual_candidates`。本机尚无识别侧完整的新协议回包，用本地原始 333 框 `.tmp/xhs/pile.json` 在内存中构造变体，保留原照片和原 JSON 在忽略目录中。Chromium 和 WebKit 各回放 5 种输入。下表列出测试图纸的实际操作分流。
+
+| 回包 | 结果页提示 | 批量与找件行为 |
+| --- | --- | --- |
+| 缺字段、null 或未知字段值 | 依 1024 像素长边提示照片太小 | 沿用本地照片对比，d4、d9、d31 可在批量页核对 |
+| 原因字段类型异常 | 旧照片仍提示照片太小 | 两端均能走完流程，未识别的风险值沿用原门槛 |
+| 合法低质量及风险标记 | 按 screenshot_metadata 提示用相机直接拍 | d9、d31 可批量。d4、d110 只能逐件核对。单件页沿用无预选及「都不是」 |
+
+d110 人工确认为模具 3039 后可以在该模具的位置定位。旧存档仅改过颜色、或后来人工改认成 3001 时，原 3039 位置均撤销定位、缺 1 块。即使旧回包同时标为「确定」，真实的背景风险仍须人工核对。[Chromium 回放](evidence/ui/v10-u5/recognition-fields/chromium.json) · [WebKit 回放](evidence/ui/v10-u5/recognition-fields/webkit.json) · [字段缺失](evidence/ui/v10-u5/recognition-fields/webkit-missing.png) · [字段存在](evidence/ui/v10-u5/recognition-fields/webkit-present.png)
+
+### 既有流程回归
+
+- 原始木地板回放仍为 Chromium 180 批量／135 单件、WebKit 182／133。独立取样的 8 个地板过半检测、复审点名的 3 个及 29 个近背景米色均为 0 入批。找件排除 d233 后跳到 d249，再排除后缺 1。家庭 IMG_7620 仍按原复审目测口径，三张图纸分别 12／27／22 次点击，错误入库 0，均未误亮绿色。切换图纸沿用确认记录。[木地板 Chromium](evidence/ui/v10-u5/photo-quality/pile-after-chromium.json) · [WebKit](evidence/ui/v10-u5/photo-quality/pile-after-webkit.json) · [照实核对](evidence/ui/v10-u5/regression/honest-after.json)
+- 搭建和详情静止 1 秒均为 0 clear、0 draw，找件拉近及手势各 2 次 React 提交。375 搭建页高 667 px、下一步底边 652 px。横滑只滚动零件条。返回先关弹层再退页，Sheet 触底背景位移 0 px，减弱动效、退场解锁及 15 个 CSS 关键帧检查通过。[渲染](evidence/ui/v10-u5/regression/viewer-after.json) · [搭建](evidence/ui/v10-u5/regression/assembly-after.json) · [历史](evidence/ui/v10-u5/regression/history-flow.json) · [Sheet](evidence/ui/v10-u5/regression/dialogs-after.json) · [切页](evidence/ui/v10-u5/regression/navigation.json) · [触控](evidence/ui/v10-u5/regression/touch-motion.json)
+- 375 无目标结果页第一张推荐卡底边仍为 490.6 px。首页、结果页和库存的计数保持一致。四端验证库存编辑保存、删除、撤销以及重拍保留较早库存。[结果页](evidence/ui/v10-u5/polish/results-hierarchy.json) · [图库](evidence/ui/v10-u5/regression/library-usability.json) · [重拍](evidence/ui/v10-u5/photo-quality/retake.json)
+
+### 4G、检查与复现
+
+开发版在 Chromium 390 的五对同机测试中，点击推荐卡到模型首帧曾为 1,555 ms，U4 对照为 1,406 ms。在有推荐且页面空闲时同时预载详情路由和渲染器后，四端点击后的请求数各少两项。继续按 U4 原脚本测试时，WebKit 有一次在点击时网格仍在下载。终版给推荐卡保留 50 ms 绘制时间，随后进入原有空闲调度。验收仍要求模拟 4G 下同样停留 2.4 秒后，点击前已下载两个 3D 模块，且 WebGL 上下文数为 0。[开发版的 390 对照](evidence/ui/v10-u5/performance/intermediate/before-route-warmup/paired-390/detail-entry.json) · [250 ms 等待时的 WebKit 记录](evidence/ui/v10-u5/performance/intermediate/route-warmup-250ms/detail-shipping-first-attempt.log)
+
+同机交替运行两个版本各五次。下表为点击结果或推荐卡到详情画出模型首帧的中位数。
+
+| 浏览器与视口 | 已提交 U4 | 最终 U5 |
+| --- | ---: | ---: |
+| WebKit 375×667 | 1,333 ms | 1,089 ms |
+| Chromium 390×844 | 1,426 ms | 1,223 ms |
+| Chromium 375×667 | 1,416 ms | 1,156 ms |
+| Chromium 1280×800 | 1,467 ms | 1,216 ms |
+
+U4 原有的冻结 U3 对照也已重跑，四端共 40 次，原有的预载完成、空结果、提前退页、失败重试与首帧断言全部保留。两组计时均在本机模拟 1.6 Mbps 下行和 150 ms 延迟。[U4 与 U5 的逐次对照](evidence/ui/v10-u5/performance/accepted-vs-u4/detail-entry.json) · [冻结 U3 对照](evidence/ui/v10-u5/performance/accepted-vs-u3/detail-entry.json) · [预载边界及恢复](evidence/ui/v10-u5/performance/accepted-vs-u3/detail-idle-policy.json)
+
+冷首屏 JavaScript gzip 从 82,609 降至 **81,146 字节**。关闭缓存并将 CPU 降速四倍后，首页按钮可操作中位数从 982 到 967 ms，打开引导从 1,189 到 1,179 ms。点击相机到隐私确认的单独观察值为 20 → 21 ms。照片解码模块在用户选定文件后加载。[冷首屏逐次数据](evidence/ui/v10-u5/performance/cold-accepted-attempt-1.jsonl)
+
+核心 411／411、前端 274／274、离线标签工具 8／8。普通 mock 和 IMG_7620 回放均在 Chromium 手机、桌面和 WebKit 手机上走通，共 6／6。根与 web 的 TypeScript 检查、生产构建、14 px 最小字号及 20 组对比度检查通过，最低对比度 5.17∶1。核心匹配器的 100 ms 时限在并发首跑测得 106.7 ms，完整复跑通过，阈值保持原值。测试使用独立回环端口，未调用真实识别，未提交 Git。[构建指纹与检查结果](evidence/ui/v10-u5/checks.json)
+
+新增 `edit-photo.mjs` 测量真实多边形、照片和操作区，覆盖超小件、竖件、贴边件、全屏手势和返回草稿。新增 `recognition-fields.mjs` 对五种回包做黑盒验证，包括旧图纸对风险框的错误指派。`assembly-usability.mjs` 与新用例共用 `ui-browser.mjs` 的原生双指输入。`floor-photo-replay.mjs` 支持定向保存本轮证据。`detail-entry.mjs` 保留原始 U3 对照，增加两个已预载版本的直接交替计时以及点击后资源明细。
+
+## 识别 — 地板等背景误检、近背景色核对与拍摄质量
+
+分割后从照片边缘与候选空隙估计背景颜色和纹理，检查候选内部凸点、高光和边沿。CPU 二元形状头学习纯背景、阴影和零件缝隙，为候选计算 `not-a-brick` 分数。正式选型使用 270 张旧验证图、21 张材质挑战，以及 6 张低清密堆。既有组合和分类后近背景色单件核对分别通过预定门槛，最终配置为 `review-head-colour-review`。两张家庭实拍和小红书照片只参与最终回归。详见[训练与阈值](evidence/recog-background/nonbrick.md)、[完整配对评测](evidence/recog-background/paired-validation.md)、[最终逐项选型](evidence/recog-background/release-selection.json)及[模型与代码指纹](evidence/recog-background/paired-provenance.json)。
+
+### 合成验证
+
+| 数据 | 图数 | 匹配数（前 → 后）/ 目标数 | 检测召回（前 → 后） | 变化（百分点） | 自信错误（前 → 后） |
+|---|---:|---|---|---:|---|
+| synth | 180 | 4195 → 4193 / 5245 | 79.98% → 79.94% | -0.04 | 75 → 75 |
+| synth-bl | 90 | 2247 → 2245 / 2768 | 81.18% → 81.11% | -0.07 | 69 → 68 |
+
+背景误检按 SAM 掩膜中超过一半像素属于渲染背景计算。潜在批量误检要求 `uncertain`，且第一候选是实际模具、分数 ≥ 0.05。这是 API 层的上限。网页还检查原照片与局部背景的对比，并要求当前图纸确实需要相应模具和颜色。
+
+| 材质 | 图数 | 背景误检（前 → 后） | 每张（前 → 后） | 潜在批量误检（前 → 后） | 召回（前 → 后） |
+|---|---:|---|---|---|---|
+| 木地板 | 7 | 8 → 7 | 1.14 → 1.00 | 3 → 1 | 84.03% → 84.03% |
+| 地毯 | 7 | 5 → 5 | 0.71 → 0.71 | 1 → 1 | 83.19% → 83.19% |
+| 浅桌面 | 7 | 11 → 9 | 1.57 → 1.29 | 7 → 5 | 81.51% → 81.51% |
+| 低清密堆，三种材质 | 6 | 7 → 7 | 1.17 → 1.17 | 2 → 0 | 56.13% → 56.13% |
+
+6 张低清图中，背景同色真件的匹配数保持 84/231，其他真件保持 763/1,278，逐个核对实例 ID 均一致。[逐图结果](evidence/recog-background/dense-challenge.md)
+
+原先先删背景提案再计算同图尺度投票的组合在 synth 出现 1 个新增自信错。场景 train-crowded/000015 的 d83 从 other/待定变为 3460（0.869），真值是 3008。该组合未入选。最终选择还检验了原提案提供上下文以及只让训练头硬拒、其余风险单件核对两种方法。
+
+### 实拍配对回归
+
+复现手机旧响应的 333 个候选并逐项核对所有旧公开字段。逐框查看原图、孤立掩膜和周围环境后先锁定标注，再运行所选策略。两张家庭照片是同一木地板积木堆的两个视角，长边 1024 像素。家庭标注用于计算地板误检，无法推算整堆真实零件召回。[家庭标注](evidence/recog-background/home-floor-labels.json) · [小红书框标注](evidence/recog-background/xhs-manual-labels.json) · [逐项数字](evidence/recog-background/real-regression.json)
+
+| 照片 / 判据 | 返回框（前 → 后） | 地板或同色框（前 → 后） | 潜在批量误检（前 → 后） |
+|---|---|---|---|
+| 小红书，目视木地板及阴影 | 333 → 333 | 3 → 3 | 0 → 0 |
+| 小红书，六处裸地板 RGB ±2σ | 333 → 333 | 8 → 8 | 5 → 4 |
+| 家庭 IMG_7619，目视木地板及阴影 | 208 → 207 | 27 → 26 | 19 → 18 |
+| 家庭 IMG_7621，目视木地板及阴影 | 105 → 104 | 22 → 21 | 12 → 12 |
+
+仅用原响应和报告中的 3 个像素比例、25 个过半、6 个超过八成、16 个米色及 16 个公开模具名约束，得到 5 组候选 ID。在每组 25 个框中，逐框复核看到 21–22 个积木或其局部、2 个地板和 1–2 个难判框。按这些近似定义，颜色过半数从 25 变为 **25**，按 API 第一候选分数门槛为 **19–20 → 17–18**。本地材料中未找到原始取样位置和完整的 25 个 ID，无法把“25/16 → ≤3/0”记为通过。[基线还原方法与全部候选集合](evidence/recog-background/floor-baseline-reconstruction.json)
+
+原图三个示例中，d117 有两颗凸点，d155 有规则凸点阵列，d233 有方框及底部圆管。检出一个实体与猜中它的模具是两项不同判断。目视为砖或零件局部的 316 个旧候选中，新策略保留 316 个。小红书上传估计 8.8 像素/凸点，质量为 `low`，原因为 `small_studs`、`dense_pile`。
+
+同一版本 Chromium 使用网页的 640 像素画布、调色板和照片对比函数复测。小红书五组中符合当前网页批量门槛的数量分别为 3→3、2→2、4→4、3→3、4→4，残留来自 d250、d252、d277、d313，目视均有积木。两张家庭照片的真实地板仍有 13→12、10→10 个可能进入批量。此计数还要受用户所选图纸和缺件颜色约束。[网页复测方法](evidence/recog-background/web-photo-batch.md) · [当前网页与旧 API](evidence/recog-background/web-photo-current-before.json) · [当前网页与候选 API](evidence/recog-background/web-photo-current-after.json)
+
+### API 返回与界面接入
+
+`POST /recognize` 新增 `image.long_side`（上传图片长边像素）、`pixels_per_stud`（估计凸点间距，缺可靠证据时为 null）、`pixel_scale_source`（measurement / stud_geometry / mould_vote 或 null）、`quality`（ok / low）、`quality_reasons`（small_studs / low_resolution / dense_pile / screenshot_metadata）。截图原因只在元数据明确标记截图时返回。训练头判为非积木的候选从返回中剔除，需单件核对的候选使用 `background_risk=true`、`uncertain=true` 和空 `candidates`；`manual_candidates` 保留真实模具分数供单件核对，现有批量门槛也会排除该项。
+
+最终配置中，训练头负责硬拒；从画面估计的表面色、纹理、凸点及轮廓证据用于把可疑候选转为逐件确认。分类后近色复核在常规材质验证中再挡住 3 个批量背景项，原可批量的 229 个已匹配真件全部保留资格。6 张低清密堆中 696 个同类真件有 2 个改为单件。旧验证集 270 张的 API 潜在批量背景总数由 762 降至 593。[最终逐项检查](evidence/recog-background/release-selection.json)
+
+**实拍验收未通过，候选保留为可选模式。** 从项目根目录运行 `source env.sh && uv run --frozen uvicorn api.foreground_service:app --host 127.0.0.1 --port 18274` 可独立复测。该入口默认运行 `review-head-colour-review`，复用原服务的模型加载与跨域配置。原手机入口 `api.server:app` 仍服务于 8273，其他评测持续导入该模块，本轮未修改它，也未重启 8273。独立 HTTP 回归直接上传原 JPEG、重新运行 SAM 并核对 333 个候选的全部公开字段，均与配对输出相同；空上传和坏图均返回 400。项目证据只保存数字、ID 与指纹，实拍原图和回归裁剪均未加入 Git。识别单测 11/11、核心测试 411/411、根目录和生成器 TypeScript 检查通过。本轮未提交 Git。[真实 HTTP 回归](evidence/recog-background/http-smoke.json)

@@ -1,0 +1,1434 @@
+{
+  "planKey": "f:house-small",
+  "stock": [
+    {
+      "part": "3039",
+      "colour": 4,
+      "count": 4
+    },
+    {
+      "part": "3004",
+      "colour": 15,
+      "count": 3
+    },
+    {
+      "part": "3010",
+      "colour": 15,
+      "count": 3
+    },
+    {
+      "part": "3004",
+      "colour": 70,
+      "count": 2
+    },
+    {
+      "part": "3004",
+      "colour": 72,
+      "count": 2
+    },
+    {
+      "part": "3005",
+      "colour": 15,
+      "count": 2
+    },
+    {
+      "part": "3020",
+      "colour": 2,
+      "count": 2
+    },
+    {
+      "part": "3069",
+      "colour": 4,
+      "count": 2
+    },
+    {
+      "part": "3070",
+      "colour": 4,
+      "count": 2
+    }
+  ],
+  "dwellMs": 2400,
+  "trialsPerVersion": 5,
+  "profile": {
+    "latencyMs": 150,
+    "bytesPerSecond": 200000,
+    "tickMs": 10
+  },
+  "endpoint": "first animation frame after a nonempty triangle draw in Detail",
+  "medians": [
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "beforeMs": 2699,
+      "afterMs": 1117
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "beforeMs": 2265,
+      "afterMs": 1339
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "beforeMs": 2267,
+      "afterMs": 1209
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "beforeMs": 2367,
+      "afterMs": 1301
+    }
+  ],
+  "measurements": [
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u3",
+      "trial": 1,
+      "dwellMs": 2450,
+      "clickToDrawMs": 2692,
+      "clickToModelFrameMs": 2699,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5259,
+          "endMs": 5555
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5259,
+          "endMs": 6777
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 1,
+      "dwellMs": 2444,
+      "clickToDrawMs": 1075,
+      "clickToModelFrameMs": 1087,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2162,
+          "endMs": 3691
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2162,
+          "endMs": 4934
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2162,
+          "endMs": 3691
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2162,
+          "endMs": 4934
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 2,
+      "dwellMs": 2443,
+      "clickToDrawMs": 1111,
+      "clickToModelFrameMs": 1117,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2168,
+          "endMs": 3691
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2168,
+          "endMs": 4942
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2168,
+          "endMs": 3691
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2168,
+          "endMs": 4942
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u3",
+      "trial": 2,
+      "dwellMs": 2450,
+      "clickToDrawMs": 2704,
+      "clickToModelFrameMs": 2713,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5195,
+          "endMs": 5497
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5195,
+          "endMs": 6740
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u3",
+      "trial": 3,
+      "dwellMs": 2449,
+      "clickToDrawMs": 2682,
+      "clickToModelFrameMs": 2691,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5233,
+          "endMs": 5531
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5233,
+          "endMs": 6750
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 3,
+      "dwellMs": 2445,
+      "clickToDrawMs": 1091,
+      "clickToModelFrameMs": 1100,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2158,
+          "endMs": 3708
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2158,
+          "endMs": 4915
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2158,
+          "endMs": 3708
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2158,
+          "endMs": 4915
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 4,
+      "dwellMs": 2443,
+      "clickToDrawMs": 1145,
+      "clickToModelFrameMs": 1152,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2156,
+          "endMs": 3680
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2156,
+          "endMs": 4919
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2156,
+          "endMs": 3680
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2156,
+          "endMs": 4919
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u3",
+      "trial": 4,
+      "dwellMs": 2445,
+      "clickToDrawMs": 2719,
+      "clickToModelFrameMs": 2729,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5282,
+          "endMs": 5579
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5282,
+          "endMs": 6806
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u3",
+      "trial": 5,
+      "dwellMs": 2443,
+      "clickToDrawMs": 2680,
+      "clickToModelFrameMs": 2687,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5213,
+          "endMs": 5506
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5213,
+          "endMs": 6736
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 5,
+      "dwellMs": 2442,
+      "clickToDrawMs": 1154,
+      "clickToModelFrameMs": 1160,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2170,
+          "endMs": 3722
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2170,
+          "endMs": 4936
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2170,
+          "endMs": 3722
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2170,
+          "endMs": 4936
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u3",
+      "trial": 1,
+      "dwellMs": 2417,
+      "clickToDrawMs": 2214,
+      "clickToModelFrameMs": 2226,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5218,
+          "endMs": 5477
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5218,
+          "endMs": 6223
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u4",
+      "trial": 1,
+      "dwellMs": 2417,
+      "clickToDrawMs": 1415,
+      "clickToModelFrameMs": 1428,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2163,
+          "endMs": 2606
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2163,
+          "endMs": 3682
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2163,
+          "endMs": 2606
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2163,
+          "endMs": 3682
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u4",
+      "trial": 2,
+      "dwellMs": 2418,
+      "clickToDrawMs": 1159,
+      "clickToModelFrameMs": 1174,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2170,
+          "endMs": 2609
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2170,
+          "endMs": 3683
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2170,
+          "endMs": 2609
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2170,
+          "endMs": 3683
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u3",
+      "trial": 2,
+      "dwellMs": 2417,
+      "clickToDrawMs": 2369,
+      "clickToModelFrameMs": 2383,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5212,
+          "endMs": 5467
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5212,
+          "endMs": 6219
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u3",
+      "trial": 3,
+      "dwellMs": 2416,
+      "clickToDrawMs": 2251,
+      "clickToModelFrameMs": 2264,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5217,
+          "endMs": 5477
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5217,
+          "endMs": 6236
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u4",
+      "trial": 3,
+      "dwellMs": 2416,
+      "clickToDrawMs": 1326,
+      "clickToModelFrameMs": 1339,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2162,
+          "endMs": 2608
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2162,
+          "endMs": 3674
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2162,
+          "endMs": 2608
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2162,
+          "endMs": 3674
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u4",
+      "trial": 4,
+      "dwellMs": 2416,
+      "clickToDrawMs": 1216,
+      "clickToModelFrameMs": 1229,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2160,
+          "endMs": 2608
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2160,
+          "endMs": 3677
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2160,
+          "endMs": 2608
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2160,
+          "endMs": 3677
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u3",
+      "trial": 4,
+      "dwellMs": 2418,
+      "clickToDrawMs": 2258,
+      "clickToModelFrameMs": 2270,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5214,
+          "endMs": 5474
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5214,
+          "endMs": 6223
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u3",
+      "trial": 5,
+      "dwellMs": 2417,
+      "clickToDrawMs": 2251,
+      "clickToModelFrameMs": 2265,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5244,
+          "endMs": 5499
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5244,
+          "endMs": 6254
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "version": "u4",
+      "trial": 5,
+      "dwellMs": 2417,
+      "clickToDrawMs": 1334,
+      "clickToModelFrameMs": 1348,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2140,
+          "endMs": 2582
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2140,
+          "endMs": 3655
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2140,
+          "endMs": 2582
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2140,
+          "endMs": 3655
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u3",
+      "trial": 1,
+      "dwellMs": 2437,
+      "clickToDrawMs": 2255,
+      "clickToModelFrameMs": 2267,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5231,
+          "endMs": 5491
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5231,
+          "endMs": 6246
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 1,
+      "dwellMs": 2418,
+      "clickToDrawMs": 1297,
+      "clickToModelFrameMs": 1312,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2183,
+          "endMs": 2636
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2183,
+          "endMs": 3710
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2183,
+          "endMs": 2636
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2183,
+          "endMs": 3710
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 2,
+      "dwellMs": 2419,
+      "clickToDrawMs": 1369,
+      "clickToModelFrameMs": 1383,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2178,
+          "endMs": 2621
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2178,
+          "endMs": 3684
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2178,
+          "endMs": 2621
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2178,
+          "endMs": 3684
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u3",
+      "trial": 2,
+      "dwellMs": 2417,
+      "clickToDrawMs": 2223,
+      "clickToModelFrameMs": 2239,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5237,
+          "endMs": 5499
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5238,
+          "endMs": 6241
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u3",
+      "trial": 3,
+      "dwellMs": 2436,
+      "clickToDrawMs": 2376,
+      "clickToModelFrameMs": 2390,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5222,
+          "endMs": 5479
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5222,
+          "endMs": 6239
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 3,
+      "dwellMs": 2418,
+      "clickToDrawMs": 1176,
+      "clickToModelFrameMs": 1189,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2171,
+          "endMs": 2615
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2172,
+          "endMs": 3694
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2171,
+          "endMs": 2615
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2172,
+          "endMs": 3694
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 4,
+      "dwellMs": 2416,
+      "clickToDrawMs": 1155,
+      "clickToModelFrameMs": 1168,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2138,
+          "endMs": 2579
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2138,
+          "endMs": 3664
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2138,
+          "endMs": 2579
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2138,
+          "endMs": 3664
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u3",
+      "trial": 4,
+      "dwellMs": 2420,
+      "clickToDrawMs": 2381,
+      "clickToModelFrameMs": 2395,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5200,
+          "endMs": 5459
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5200,
+          "endMs": 6216
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u3",
+      "trial": 5,
+      "dwellMs": 2418,
+      "clickToDrawMs": 2196,
+      "clickToModelFrameMs": 2209,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5197,
+          "endMs": 5455
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5197,
+          "endMs": 6209
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "version": "u4",
+      "trial": 5,
+      "dwellMs": 2418,
+      "clickToDrawMs": 1197,
+      "clickToModelFrameMs": 1209,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2152,
+          "endMs": 2587
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2152,
+          "endMs": 3657
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2152,
+          "endMs": 2587
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2152,
+          "endMs": 3657
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u3",
+      "trial": 1,
+      "dwellMs": 2419,
+      "clickToDrawMs": 2336,
+      "clickToModelFrameMs": 2350,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5214,
+          "endMs": 5470
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5214,
+          "endMs": 6217
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u4",
+      "trial": 1,
+      "dwellMs": 2417,
+      "clickToDrawMs": 1162,
+      "clickToModelFrameMs": 1176,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2115,
+          "endMs": 2563
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2115,
+          "endMs": 3629
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2115,
+          "endMs": 2563
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2115,
+          "endMs": 3629
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u4",
+      "trial": 2,
+      "dwellMs": 2419,
+      "clickToDrawMs": 1292,
+      "clickToModelFrameMs": 1306,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2069,
+          "endMs": 2514
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2069,
+          "endMs": 3599
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2069,
+          "endMs": 2514
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2069,
+          "endMs": 3599
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u3",
+      "trial": 2,
+      "dwellMs": 2417,
+      "clickToDrawMs": 2505,
+      "clickToModelFrameMs": 2518,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5210,
+          "endMs": 5467
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5210,
+          "endMs": 6220
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u3",
+      "trial": 3,
+      "dwellMs": 2415,
+      "clickToDrawMs": 2353,
+      "clickToModelFrameMs": 2367,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5205,
+          "endMs": 5464
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5205,
+          "endMs": 6212
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u4",
+      "trial": 3,
+      "dwellMs": 2416,
+      "clickToDrawMs": 1288,
+      "clickToModelFrameMs": 1301,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2080,
+          "endMs": 2524
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2080,
+          "endMs": 3595
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2080,
+          "endMs": 2524
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2080,
+          "endMs": 3595
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u4",
+      "trial": 4,
+      "dwellMs": 2417,
+      "clickToDrawMs": 1207,
+      "clickToModelFrameMs": 1220,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2110,
+          "endMs": 2553
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2110,
+          "endMs": 3627
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2110,
+          "endMs": 2553
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2110,
+          "endMs": 3627
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u3",
+      "trial": 4,
+      "dwellMs": 2417,
+      "clickToDrawMs": 2500,
+      "clickToModelFrameMs": 2512,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5217,
+          "endMs": 5478
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5218,
+          "endMs": 6239
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u3",
+      "trial": 5,
+      "dwellMs": 2420,
+      "clickToDrawMs": 2227,
+      "clickToModelFrameMs": 2240,
+      "glBeforeClick": 0,
+      "beforeClick": [],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-DqjDc2Ml.js",
+          "gzipBytes": 7070,
+          "startMs": 5212,
+          "endMs": 5469
+        },
+        {
+          "file": "meshes-B2mev3Y-.js",
+          "gzipBytes": 134130,
+          "startMs": 5212,
+          "endMs": 6229
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "version": "u4",
+      "trial": 5,
+      "dwellMs": 2418,
+      "clickToDrawMs": 1326,
+      "clickToModelFrameMs": 1340,
+      "glBeforeClick": 0,
+      "beforeClick": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2111,
+          "endMs": 2558
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2111,
+          "endMs": 3628
+        }
+      ],
+      "byFirstFrame": [
+        {
+          "file": "Viewer3D-CdWLJGUH.js",
+          "gzipBytes": 7070,
+          "startMs": 2111,
+          "endMs": 2558
+        },
+        {
+          "file": "meshes-C1OoO_uV.js",
+          "gzipBytes": 134128,
+          "startMs": 2111,
+          "endMs": 3628
+        }
+      ]
+    }
+  ]
+}

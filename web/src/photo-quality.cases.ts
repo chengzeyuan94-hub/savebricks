@@ -23,4 +23,14 @@ describe("photo quality advice", () => {
   it("handles a low flag without reasons", () => {
     expect(photoQualityAdvice({ ...clear, quality: "low" })).toContain("细节看不清");
   });
+  it.each([null, "", "medium", { score: 0.2 }])("falls back to photo size for unfamiliar quality %j", quality => {
+    const payload = JSON.parse(JSON.stringify({ ...clear, quality, quality_reasons: ["screenshot_metadata"] }));
+    expect(photoQualityAdvice(payload)).toBeUndefined();
+    expect(photoQualityAdvice(payload, { width: 1499, height: 900 })).toContain("照片太小");
+  });
+  it.each([null, false, { code: "dense_pile" }, "screenshot_metadata"])("ignores malformed reason lists %j", reasons => {
+    const payload = JSON.parse(JSON.stringify({ ...clear, quality: "low", quality_reasons: reasons }));
+    expect(photoQualityAdvice(payload)).toContain("细节看不清");
+    expect(photoQualityAdvice(payload, { width: 1024, height: 706 })).toContain("照片太小");
+  });
 });

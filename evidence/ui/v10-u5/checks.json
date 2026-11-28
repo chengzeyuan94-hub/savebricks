@@ -1,0 +1,106 @@
+{
+  "baseline": "3a2f229",
+  "productionEntrySha256": "4449e966218de4a68e41fe92a0f4eb49c72b8cb1f3aab3d5165e5dd63ee3c478",
+  "coreTests": 411,
+  "webTests": 274,
+  "homeReplayTruthTests": 8,
+  "mockBrowserProjects": {
+    "builtIn": 3,
+    "familyRecording": 3
+  },
+  "rootAndWebTypecheck": "passed",
+  "minFontCssPx": 14,
+  "checkedContrastPairs": 20,
+  "minContrastRatio": 5.17,
+  "cold4g": {
+    "baseline": {
+      "jsGzipBytes": 82609,
+      "visibleMs": 982,
+      "guideMs": 1189,
+      "consentMs": 1262,
+      "promptAfterTapMs": 20
+    },
+    "current": {
+      "jsGzipBytes": 81146,
+      "visibleMs": 967,
+      "guideMs": 1179,
+      "consentMs": 1257,
+      "promptAfterTapMs": 21
+    }
+  },
+  "coldFile": "performance/cold-accepted-attempt-1.jsonl",
+  "sameDeviceDetailMedians": [
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "beforeMs": 1333,
+      "afterMs": 1089
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "beforeMs": 1426,
+      "afterMs": 1223
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "beforeMs": 1416,
+      "afterMs": 1156
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "beforeMs": 1467,
+      "afterMs": 1216
+    }
+  ],
+  "frozenU3DetailMedians": [
+    {
+      "engine": "webkit",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "beforeMs": 2699,
+      "afterMs": 1117
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "screen": "results",
+      "beforeMs": 2265,
+      "afterMs": 1339
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "height": 667,
+      "screen": "results",
+      "beforeMs": 2267,
+      "afterMs": 1209
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "height": 800,
+      "screen": "plans",
+      "beforeMs": 2367,
+      "afterMs": 1301
+    }
+  ],
+  "editBrowserCases": {
+    "chromium": 12,
+    "webkit": 4
+  },
+  "optionalPayloadVariantsPerBrowser": 5,
+  "liveRecognitionRequests": 0
+}
