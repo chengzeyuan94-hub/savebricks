@@ -17,6 +17,22 @@ function similar(a: Sample, b: Sample) {
   return Math.abs(a.y - b.y) <= 48 && (a.cb - b.cb) ** 2 + (a.cr - b.cr) ** 2 <= 24 ** 2;
 }
 
+/** Compare a darker mask pixel with a lit surface under shadow and reflected light. */
+function sameMaterial(pixel: Sample, surface: Sample) {
+  if (surface.y < 16 || pixel.y >= surface.y * 0.8) return false;
+  const scale = pixel.y / surface.y;
+  const surfaceChroma = surface.cb ** 2 + surface.cr ** 2;
+  const chromaError = (pixel.cb - scale * surface.cb) ** 2 + (pixel.cr - scale * surface.cr) ** 2;
+  if (surfaceChroma >= (0.18 * surface.y) ** 2 && chromaError <= (8 + pixel.y * 0.10) ** 2) return true;
+
+  // Pale reflected light dilutes the lit surface's chroma. Deep shadows can
+  // preserve its hue even when their relative saturation no longer matches.
+  const pixelChroma = pixel.cb ** 2 + pixel.cr ** 2;
+  const hueDot = pixel.cb * surface.cb + pixel.cr * surface.cr;
+  return pixel.y <= 48 && scale < 0.5 && Math.min(pixelChroma, surfaceChroma) >= 4 ** 2 &&
+    hueDot > 0 && hueDot ** 2 >= 0.70 * pixelChroma * surfaceChroma;
+}
+
 function sampleAt(pixels: Pixels, x: number, y: number) {
   const i = (y * pixels.width + x) * 4;
   return sample(pixels.data[i], pixels.data[i + 1], pixels.data[i + 2]);
@@ -112,7 +128,10 @@ export function distinctDetections(
           continue;
         if (pixels.data[4 * (py * pixels.width + px) + 3] < 240) continue;
         total++;
-        if (matchesSurface(sampleAt(pixels, px, py))) matching++;
+        const observed = sampleAt(pixels, px, py);
+        if (surfaces.some(background => similar(observed, background) || sameMaterial(observed, background))) {
+          matching++;
+        }
       }
     }
     if (total >= 4 && matching * 2 < total) distinct.add(d.id);

@@ -1,0 +1,36 @@
+[
+  {
+    "engine": "chromium",
+    "scenario": "timeout",
+    "interceptedRequests": 2,
+    "timeoutMs": 120008,
+    "replyMs": 120094,
+    "uploads": [
+      {
+        "name": "photo.jpg",
+        "type": "image/jpeg",
+        "bytes": 35736,
+        "sha256": "7040fd65e53d3b32e97ecefce98c6e52796e6c32fcac3df212a7900aeb80c304"
+      },
+      {
+        "name": "photo.jpg",
+        "type": "image/jpeg",
+        "bytes": 35736,
+        "sha256": "7040fd65e53d3b32e97ecefce98c6e52796e6c32fcac3df212a7900aeb80c304"
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "scenario": "slow",
+    "interceptedRequests": 1,
+    "busyMs": 30469,
+    "replyMs": 35001
+  },
+  {
+    "engine": "chromium",
+    "scenario": "offline",
+    "interceptedRequests": 1,
+    "attemptedAddress": "127.0.0.1:8273/recognize"
+  }
+]

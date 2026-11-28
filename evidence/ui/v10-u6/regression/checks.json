@@ -1,0 +1,16 @@
+{
+  "coreTests": 411,
+  "webTests": 276,
+  "labelMappingTests": 8,
+  "mockE2E": 3,
+  "familyE2E": 3,
+  "typecheck": {
+    "root": true,
+    "web": true
+  },
+  "minimumFontCssPx": 14,
+  "contrastPairs": 20,
+  "minimumContrast": 5.17,
+  "productionIndexSHA256": "4fb717ab1ed76521fc14ea33bc4599ed2d911b5f554645e221e004f1f9517200",
+  "coldJSGzipBytes": 81440
+}

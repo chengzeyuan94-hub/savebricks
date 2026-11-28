@@ -1,0 +1,28 @@
+[
+  {
+    "engine": "chromium",
+    "intercepted": [
+      {
+        "method": "POST",
+        "path": "/recognize"
+      }
+    ],
+    "sampleBytesVerified": true,
+    "available": 7,
+    "pending": 0,
+    "demoNotice": false
+  },
+  {
+    "engine": "webkit",
+    "intercepted": [
+      {
+        "method": "POST",
+        "path": "/recognize"
+      }
+    ],
+    "sampleBytesVerified": true,
+    "available": 7,
+    "pending": 0,
+    "demoNotice": false
+  }
+]

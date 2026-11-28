@@ -5,6 +5,7 @@ import { Icon } from "../design/UI";
 import { BrickButton, BrickCard, StatusBadge } from "../design/Bricks";
 import type { Plan, Recommendations } from "../engine";
 import { importantColours } from "../recommend";
+import { demoPhotoNotice, isMock } from "../demo-mode";
 import { photoQualityAdvice } from "../photo-quality";
 import { inventoryCounts, unreviewedDetections, setState, useApp, type EffDet } from "../state";
 import { LibraryThumb } from "../three/Thumb";
@@ -199,8 +200,13 @@ export function Results() {
   const s = useApp();
   const { recs } = useRecommendations();
   const quality = photoQualityAdvice(s.recognition, s.photoSize);
+  const photos = s.recognition?.photos;
+  const demoNote = photos?.some(photo => photo.demoSource === "upload") ? demoPhotoNotice
+    : !isMock() && (photos?.some(photo => photo.demoSource === "sample") || s.recognition?.version === "mock")
+      ? "这份库存含有上次演示的零件" : undefined;
   return <main className="screen rv-screen rv-results">
     <TopBar title="识别结果" onBack={() => setState({ screen: "home" }, "back")} right={s.target && <button className="rv-icon-btn" aria-label="我的零件" onClick={() => setState({ screen: "inventory" })}><Icon name="inventory" size={22} /></button>} />
+    {demoNote && <p className="demo-photo-note">{demoNote}</p>}
     {quality && <aside className="rv-quality" aria-label="照片质量">
       <p data-testid="photo-quality">{quality}</p>
       <BrickButton variant="secondary" data-testid="quality-retake" onClick={() => setState({ screen: "photo-guide", photoMode: "replace-latest" })}>

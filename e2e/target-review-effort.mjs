@@ -31,6 +31,7 @@ function counts(s) {
 }
 
 async function thumbnail(page,name) {
+  if (process.argv.includes("--no-photos")) return;
   // The full-viewport capture exists only in RAM. Save an unlabelled reduced UI screenshot.
   const input=await page.screenshot({scale:"css",animations:"disabled"});
   const python=process.env.PYTHON || path.join(root,".venv/bin/python");

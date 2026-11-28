@@ -1,0 +1,36 @@
+[
+  {
+    "engine": "webkit",
+    "scenario": "timeout",
+    "interceptedRequests": 2,
+    "timeoutMs": 120501,
+    "replyMs": 120570,
+    "uploads": [
+      {
+        "name": "photo.jpg",
+        "type": "image/jpeg",
+        "bytes": 57781,
+        "sha256": "de6301ab88fb9501dc35ef8b1c29464a33530877b188296c46fe2b6135a79823"
+      },
+      {
+        "name": "photo.jpg",
+        "type": "image/jpeg",
+        "bytes": 57781,
+        "sha256": "de6301ab88fb9501dc35ef8b1c29464a33530877b188296c46fe2b6135a79823"
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "scenario": "slow",
+    "interceptedRequests": 1,
+    "busyMs": 30482,
+    "replyMs": 35001
+  },
+  {
+    "engine": "webkit",
+    "scenario": "offline",
+    "interceptedRequests": 1,
+    "attemptedAddress": "127.0.0.1:8273/recognize"
+  }
+]

@@ -183,3 +183,24 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--sky-shade); out
 }
 #root:has(> .main-nav) .screen { min-height: 100%; padding-bottom: 16px; }
 html.modal-scroll-lock #root:has(> .main-nav) > .route-frame { overflow: hidden; }
+
+.demo-banner {
+  position: sticky; top: 0; z-index: 40; flex: none;
+  display: flex; justify-content: center; align-items: center; gap: 14px;
+  padding: env(safe-area-inset-top) 10px 0; background: var(--ink); color: var(--paper);
+  font-size: var(--font-small); line-height: 1.35;
+}
+.demo-banner button {
+  flex: none; min-height: 48px; border: 0; padding: 0 4px; background: transparent;
+  color: var(--brick-yellow); font-weight: 750; text-decoration: underline; text-underline-offset: 4px; cursor: pointer;
+}
+.demo-photo-note {
+  margin: 0 0 12px; padding: 6px 10px; border-inline-start: 3px solid var(--stud-shade);
+  color: var(--ink); font-size: var(--font-label); line-height: 1.45;
+}
+/* The banner shares the viewport with full-height assembly screens, including when text wraps. */
+#root:has(> .demo-banner):has(.screen:is(.kit-build, .kit-finish)) {
+  display: flex; flex-direction: column; height: 100dvh;
+}
+#root:has(> .demo-banner) > .route-frame:has(> :is(.kit-build, .kit-finish)) { flex: 1; min-height: 0; }
+#root:has(> .demo-banner) .screen:is(.kit-build, .kit-finish) { height: 100%; min-height: 0; }

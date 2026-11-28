@@ -1,0 +1,122 @@
+[
+  {
+    "engine": "chromium",
+    "mode": "1",
+    "viewport": {
+      "width": 375,
+      "height": 667
+    },
+    "screens": [
+      "home",
+      "settings",
+      "target",
+      "inventory",
+      "works",
+      "photo-guide",
+      "recognizing",
+      "results",
+      "detail",
+      "build",
+      "done",
+      "plans"
+    ],
+    "personalUploadNotice": [
+      "recognizing",
+      "results"
+    ],
+    "sampleMislabelled": false,
+    "retainedDemoProvenance": true,
+    "switched": "?from=phone&tag=a&tag=b#results",
+    "recognitionRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "mode": "real01",
+    "viewport": {
+      "width": 375,
+      "height": 667
+    },
+    "screens": [
+      "home",
+      "settings",
+      "target",
+      "inventory",
+      "works",
+      "photo-guide",
+      "recognizing",
+      "results",
+      "detail",
+      "build",
+      "done",
+      "plans"
+    ],
+    "personalUploadNotice": [
+      "recognizing",
+      "results"
+    ],
+    "sampleMislabelled": false,
+    "retainedDemoProvenance": true,
+    "switched": "?from=phone&tag=a&tag=b#results",
+    "recognitionRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "mode": "1",
+    "viewport": {
+      "width": 375,
+      "height": 667
+    },
+    "screens": [
+      "home",
+      "settings",
+      "target",
+      "inventory",
+      "works",
+      "photo-guide",
+      "recognizing",
+      "results",
+      "detail",
+      "build",
+      "done",
+      "plans"
+    ],
+    "personalUploadNotice": [
+      "recognizing",
+      "results"
+    ],
+    "sampleMislabelled": false,
+    "retainedDemoProvenance": true,
+    "switched": "?from=phone&tag=a&tag=b#results",
+    "recognitionRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "mode": "real01",
+    "viewport": {
+      "width": 375,
+      "height": 667
+    },
+    "screens": [
+      "home",
+      "settings",
+      "target",
+      "inventory",
+      "works",
+      "photo-guide",
+      "recognizing",
+      "results",
+      "detail",
+      "build",
+      "done",
+      "plans"
+    ],
+    "personalUploadNotice": [
+      "recognizing",
+      "results"
+    ],
+    "sampleMislabelled": false,
+    "retainedDemoProvenance": true,
+    "switched": "?from=phone&tag=a&tag=b#results",
+    "recognitionRequests": 0
+  }
+]

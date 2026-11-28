@@ -1,0 +1,350 @@
+{
+  "IMG_7619": [
+    {
+      "variant": "original",
+      "exposedShadowOnly": {
+        "batch": 111,
+        "batchFloorIds": []
+      },
+      "bothIntensityDirections": {
+        "batch": 52,
+        "batchFloorIds": []
+      },
+      "cappedAt48": {
+        "batch": 111,
+        "batchFloorIds": []
+      },
+      "relativeExposure": {
+        "batch": 111,
+        "batchFloorIds": []
+      },
+      "combined": {
+        "batch": 111,
+        "batchFloorIds": []
+      },
+      "selected": {
+        "batch": 111,
+        "batchFloorIds": []
+      }
+    },
+    {
+      "variant": "masked-shadow",
+      "exposedShadowOnly": {
+        "batch": 134,
+        "batchFloorIds": [
+          "d7",
+          "d9",
+          "d12",
+          "d18",
+          "d22",
+          "d29",
+          "d41",
+          "d63",
+          "d118",
+          "d123",
+          "d138",
+          "d139",
+          "d156",
+          "d166",
+          "d169",
+          "d173",
+          "d174"
+        ]
+      },
+      "bothIntensityDirections": {
+        "batch": 70,
+        "batchFloorIds": []
+      },
+      "cappedAt48": {
+        "batch": 115,
+        "batchFloorIds": []
+      },
+      "relativeExposure": {
+        "batch": 114,
+        "batchFloorIds": []
+      },
+      "combined": {
+        "batch": 114,
+        "batchFloorIds": []
+      },
+      "selected": {
+        "batch": 114,
+        "batchFloorIds": []
+      }
+    },
+    {
+      "variant": "mixed-exposure",
+      "exposedShadowOnly": {
+        "batch": 109,
+        "batchFloorIds": [
+          "d7",
+          "d9",
+          "d12",
+          "d18",
+          "d22",
+          "d41",
+          "d118",
+          "d139",
+          "d166"
+        ]
+      },
+      "bothIntensityDirections": {
+        "batch": 70,
+        "batchFloorIds": []
+      },
+      "cappedAt48": {
+        "batch": 99,
+        "batchFloorIds": []
+      },
+      "relativeExposure": {
+        "batch": 99,
+        "batchFloorIds": []
+      },
+      "combined": {
+        "batch": 99,
+        "batchFloorIds": []
+      },
+      "selected": {
+        "batch": 99,
+        "batchFloorIds": []
+      }
+    },
+    {
+      "variant": "warm-light",
+      "exposedShadowOnly": {
+        "batch": 107,
+        "batchFloorIds": []
+      },
+      "bothIntensityDirections": {
+        "batch": 55,
+        "batchFloorIds": []
+      },
+      "cappedAt48": {
+        "batch": 107,
+        "batchFloorIds": []
+      },
+      "relativeExposure": {
+        "batch": 107,
+        "batchFloorIds": []
+      },
+      "combined": {
+        "batch": 107,
+        "batchFloorIds": []
+      },
+      "selected": {
+        "batch": 108,
+        "batchFloorIds": []
+      }
+    },
+    {
+      "variant": "cool-light",
+      "exposedShadowOnly": {
+        "batch": 112,
+        "batchFloorIds": []
+      },
+      "bothIntensityDirections": {
+        "batch": 52,
+        "batchFloorIds": []
+      },
+      "cappedAt48": {
+        "batch": 112,
+        "batchFloorIds": []
+      },
+      "relativeExposure": {
+        "batch": 112,
+        "batchFloorIds": []
+      },
+      "combined": {
+        "batch": 112,
+        "batchFloorIds": []
+      },
+      "selected": {
+        "batch": 112,
+        "batchFloorIds": []
+      }
+    },
+    {
+      "variant": "pastel",
+      "cappedAt48": {
+        "batch": 106,
+        "batchFloorIds": []
+      },
+      "relativeExposure": {
+        "batch": 106,
+        "batchFloorIds": []
+      },
+      "combined": {
+        "batch": 106,
+        "batchFloorIds": []
+      },
+      "selected": {
+        "batch": 106,
+        "batchFloorIds": []
+      }
+    },
+    {
+      "variant": "light",
+      "cappedAt48": {
+        "batch": 115,
+        "batchFloorIds": []
+      },
+      "relativeExposure": {
+        "batch": 114,
+        "batchFloorIds": []
+      },
+      "combined": {
+        "batch": 114,
+        "batchFloorIds": []
+      },
+      "selected": {
+        "batch": 114,
+        "batchFloorIds": []
+      }
+    },
+    {
+      "variant": "cool-shadows",
+      "cappedAt48": {
+        "batch": 116,
+        "batchFloorIds": []
+      },
+      "relativeExposure": {
+        "batch": 116,
+        "batchFloorIds": []
+      },
+      "combined": {
+        "batch": 116,
+        "batchFloorIds": []
+      },
+      "selected": {
+        "batch": 116,
+        "batchFloorIds": []
+      }
+    },
+    {
+      "variant": "warm-reflection",
+      "cappedAt48": {
+        "batch": 116,
+        "batchFloorIds": [
+          "d118",
+          "d166"
+        ]
+      },
+      "relativeExposure": {
+        "batch": 114,
+        "batchFloorIds": []
+      },
+      "combined": {
+        "batch": 114,
+        "batchFloorIds": []
+      },
+      "selected": {
+        "batch": 114,
+        "batchFloorIds": []
+      }
+    },
+    {
+      "variant": "bright",
+      "cappedAt48": {
+        "batch": 119,
+        "batchFloorIds": [
+          "d18",
+          "d41",
+          "d82",
+          "d118",
+          "d139",
+          "d166"
+        ]
+      },
+      "relativeExposure": {
+        "batch": 113,
+        "batchFloorIds": []
+      },
+      "combined": {
+        "batch": 113,
+        "batchFloorIds": []
+      },
+      "selected": {
+        "batch": 113,
+        "batchFloorIds": []
+      }
+    },
+    {
+      "variant": "window-40",
+      "relativeExposure": {
+        "batch": 137,
+        "batchFloorIds": [
+          "d7",
+          "d9",
+          "d12",
+          "d18",
+          "d22",
+          "d29",
+          "d82",
+          "d123",
+          "d138",
+          "d139",
+          "d156",
+          "d166",
+          "d173",
+          "d174"
+        ]
+      },
+      "combined": {
+        "batch": 121,
+        "batchFloorIds": []
+      },
+      "selected": {
+        "batch": 121,
+        "batchFloorIds": []
+      }
+    },
+    {
+      "variant": "window-70",
+      "relativeExposure": {
+        "batch": 134,
+        "batchFloorIds": [
+          "d7",
+          "d9",
+          "d12",
+          "d18",
+          "d22",
+          "d29",
+          "d41",
+          "d63",
+          "d82",
+          "d118",
+          "d123",
+          "d138",
+          "d139",
+          "d156",
+          "d166",
+          "d169",
+          "d173",
+          "d174"
+        ]
+      },
+      "combined": {
+        "batch": 115,
+        "batchFloorIds": []
+      },
+      "selected": {
+        "batch": 115,
+        "batchFloorIds": []
+      }
+    }
+  ],
+  "firstFrozenShadowOnly_IMG_7621_originalAPI": {
+    "batchFloorIds": [
+      "d7",
+      "d11",
+      "d36",
+      "d46",
+      "d55",
+      "d57",
+      "d73",
+      "d86",
+      "d88",
+      "d93"
+    ]
+  }
+}

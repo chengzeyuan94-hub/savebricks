@@ -1,0 +1,43 @@
+{
+  "basis": "IMG_7620 原复审目测",
+  "results": [
+    {
+      "id": "mini-bench-four",
+      "clicks": 12,
+      "green": false,
+      "wrongInInventory": 0,
+      "wrongInGreen": 0,
+      "confirmedIds": [
+        "d60",
+        "d62",
+        "d86"
+      ]
+    },
+    {
+      "id": "handful-canal-boat",
+      "clicks": 27,
+      "green": false,
+      "wrongInInventory": 0,
+      "wrongInGreen": 0,
+      "confirmedIds": [
+        "d39",
+        "d57",
+        "d62",
+        "d86"
+      ]
+    },
+    {
+      "id": "base-a-frame",
+      "clicks": 22,
+      "green": false,
+      "wrongInInventory": 0,
+      "wrongInGreen": 0,
+      "confirmedIds": [
+        "d17",
+        "d39",
+        "d57",
+        "d60"
+      ]
+    }
+  ]
+}

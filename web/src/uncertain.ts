@@ -60,7 +60,8 @@ export function canBatchReview(item: PendingBrick): boolean {
 }
 
 export function canBatchWithPhoto(item: PendingBrick, distinct?: ReadonlySet<string>): boolean {
-  return distinct?.has(item.detection.det.id) === true && canBatchReview(item);
+  const { det } = item.detection;
+  return det.uncertain && distinct?.has(det.id) === true && canBatchReview(item);
 }
 
 /** One uncertain physical brick can fill at most one missing position. Only

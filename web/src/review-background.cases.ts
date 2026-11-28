@@ -56,6 +56,7 @@ describe("background contrast gates the batch ballot", () => {
     expect(canBatchWithPhoto(item, new Set())).toBe(false);
     const distinct = new Set([det.id]);
     expect(canBatchWithPhoto(item, distinct)).toBe(true);
+    expect(canBatchWithPhoto({ ...item, detection: { ...item.detection, det: { ...det, uncertain: false } } }, distinct)).toBe(false);
     expect(canBatchWithPhoto({ ...item, choice: { ...item.choice, part: "3023" } }, distinct)).toBe(false);
     expect(
       canBatchWithPhoto(
@@ -89,5 +90,28 @@ describe("background contrast gates the batch ballot", () => {
     expect(distinctDetections(pixels, { width: 80, height: 80 }, [{ ...triangle, polygon: [] }], hex).size).toBe(
       0,
     );
+  });
+
+  it("compares with shadows observed elsewhere on the surface while keeping a dark contrasting piece eligible", () => {
+    const board: RGB = [122, 77, 38];
+    const shade: RGB = [29, 18, 9];
+    const shadowed = (piece: RGB) => {
+      const pixels = image(board, () => piece);
+      // A strip of the same cast shadow is visible away from the proposed piece.
+      for (let y = 0; y < 4; y++) {
+        for (let x = 0; x < pixels.width; x++) pixels.data.set([...shade, 255], (y * pixels.width + x) * 4);
+      }
+      return distinctDetections(pixels, pixels, [det], hex);
+    };
+    expect(shadowed(shade)).toEqual(new Set());
+    expect(shadowed([7, 10, 64])).toEqual(new Set([det.id]));
+    const shadeHiddenOutsideBoxes = image(board, () => shade);
+    expect(distinctDetections(shadeHiddenOutsideBoxes, shadeHiddenOutsideBoxes, [det], hex)).toEqual(new Set());
+    const glare = image([215, 202, 189], () => shade);
+    expect(distinctDetections(glare, glare, [det], hex)).toEqual(new Set());
+    const contrastingBlue = image(board, () => [7, 10, 64]);
+    expect(distinctDetections(contrastingBlue, contrastingBlue, [det], hex)).toEqual(new Set([det.id]));
+    const neutralSurface = image([190, 190, 190], () => [35, 35, 35]);
+    expect(distinctDetections(neutralSurface, neutralSurface, [det], hex)).toEqual(new Set([det.id]));
   });
 });

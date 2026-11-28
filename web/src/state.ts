@@ -1,6 +1,7 @@
 // App state: one store, persisted to IndexedDB (photo blob stored separately).
 import { canonicalScreen, clearHistoryAssembly, historyAssembly, previousScreen, rememberScroll, startBrowserHistory, traverseBack, type HistoryRoute } from "./browser-history";
 import { createContext, useContext } from "react";
+import { isMock } from "./demo-mode";
 import { kvClear, kvDelete, kvGet, kvSet, loadPhoto, savePhoto } from "./persist";
 import type { Detection, DetectionEdit, InventoryItem, MatchResult, Model, Recognition, TargetChoice } from "./types";
 
@@ -63,7 +64,7 @@ const photoUrls = new Map<string, string>();
 // Original camera/album files are available to the editor for this visit only.
 const originalUrls = new Map<string, string>();
 const originalPhoto = "original";
-let pending: { blob: Blob; original?: Blob; url: string; size: { width: number; height: number } } | undefined;
+let pending: { blob: Blob; original?: Blob; url: string; size: { width: number; height: number }; demoSource?: "upload" | "sample" } | undefined;
 const blobKey = (id: string) => id === originalPhoto ? "photo" : `photo:${id}`;
 export type RouteMotion = "forward" | "back" | "tab" | "initial";
 export interface Navigation { motion: RouteMotion; anchor?: string }
@@ -131,15 +132,16 @@ export function getOriginalPhotoUrl(photoId: string) { return originalUrls.get(p
 
 export function getPendingPhotoUrl() { return pending?.url; }
 export function getPendingPhotoSize() { return pending?.size; }
+export function getPendingDemoUpload() { return pending?.demoSource === "upload"; }
 
 function discardPending() {
   if (pending) URL.revokeObjectURL(pending.url);
   pending = undefined;
 }
 
-export function beginRecognition(blob: Blob, size: { width: number; height: number }, original?: Blob) {
+export function beginRecognition(blob: Blob, size: { width: number; height: number }, original?: Blob, userUpload = true) {
   discardPending();
-  pending = { blob, size, original, url: URL.createObjectURL(blob) };
+  pending = { blob, size, original, url: URL.createObjectURL(blob), demoSource: isMock() ? (userUpload ? "upload" : "sample") : undefined };
   const source = state.screen === "photo-guide" ? previousScreen("photo-guide") : state.screen;
   const recognitionOrigin = state.screen === "home" ? "home"
     : state.photoMode === "replace-latest" ? "results"
@@ -359,7 +361,7 @@ export async function completeRecognition(rec: Recognition) {
     ? oldDetections.filter(d => (d.photoId ?? originalPhoto) !== removedPhotos[0]?.id) : [];
   const recognition: Recognition = {
     ...rec,
-    photos: [...keptPhotos, { id, ...rec.image }],
+    photos: [...keptPhotos, { id, ...rec.image, demoSource: shot.demoSource }],
     detections: [
       ...keptDetections,
       ...rec.detections.map(d => ({ ...d, id: id + ":" + d.id, photoId: id })),

@@ -16,10 +16,10 @@ const output = path.resolve(process.env.UI_EVIDENCE_DIR ?? "evidence/ui/v10-u5",
 const photo = path.resolve(".tmp/xhs/pile.jpg");
 const raw = await readFile(".tmp/xhs/pile.json");
 const original = JSON.parse(raw);
-const ids = ["d110", "d4", "d9", "d31"];
+const ids = ["d110", "d4", "d9", "d31", "d64"];
 const parts = new Map(ids.map(id => [id, original.detections.find(d => d.id === id).candidates[0].part]));
 const model = {
-  id: "recognition-fields-4", name: "回放图纸", category: "toy", difficulty: 1,
+  id: "recognition-fields-5", name: "回放图纸", category: "toy", difficulty: 1,
   image: "thumb/apple-tree.webp", steps: 1, pieces: parts.size,
   placements: [Array.from(parts.values(), (part, i) => ({part, colour: "any", x: i * 8, z: 0, layer: 0, rot: 0}))],
 };
@@ -103,27 +103,31 @@ async function run(kind) {
     }
     await el("target-action").click();
 
-    // Of the four model slots, three had uncertain top-ranked, high-contrast parts on the original
-    // replay. The fourth (d110) was the only automatically available 3039.
+    // d31 is a dark brown crop that now needs an individual decision, with or without
+    // new response fields. d64 provides the third clear first guess on both UI versions.
+    // d110 is the only automatically available 3039 in the unflagged recording.
     const group = el("review-piece");
     await expect(group).toHaveCount(present ? 2 : 3);
     const grouped = await group.evaluateAll(nodes => nodes.map(node => node.dataset.detection.split(":").at(-1)));
-    assert.deepEqual([...grouped].sort(), (present ? ["d9", "d31"] : ["d4", "d9", "d31"]).sort());
+    assert.deepEqual([...grouped].sort(), (present ? ["d9", "d64"] : ["d4", "d9", "d64"]).sort());
     await el("confirm-batch").click();
     const single = [];
-    if (present) {
-      for (let i = 0; i < 2; i++) {
-        const ballot = el("single-review");
-        await expect(ballot).toBeVisible();
-        const id = rawId(await ballot.getAttribute("data-detection"));
-        assert(["d4", "d110"].includes(id) && !single.includes(id), "Unexpected single ballot " + id);
-        const ranked = rec.detections.find(d => d.id === id).manual_candidates.slice(0, 3).map(c => c.part);
-        assert.deepEqual(await el("target-candidate").evaluateAll(nodes => nodes.map(n => n.dataset.part)), ranked);
-        single.push(id);
-        await ballot.locator('[data-testid="target-candidate"][data-part="' + parts.get(id) + '"]').click();
-      }
-      assert.deepEqual([...single].sort(), ["d110", "d4"]);
+    const expectedSingle = present ? ["d110", "d31", "d4"] : ["d31"];
+    for (let i = 0; i < expectedSingle.length; i++) {
+      const ballot = el("single-review");
+      await expect(ballot).toBeVisible();
+      const id = rawId(await ballot.getAttribute("data-detection"));
+      assert(expectedSingle.includes(id) && !single.includes(id), "Unexpected single ballot " + id);
+      const detection = rec.detections.find(d => d.id === id);
+      const ranked = (detection.background_risk === true ? detection.manual_candidates : detection.candidates)
+        .slice(0, 3).map(c => c.part);
+      assert.deepEqual(await el("target-candidate").evaluateAll(nodes => nodes.map(n => n.dataset.part)), ranked);
+      await expect(ballot.locator(".review-option:is(.selected, [aria-pressed=true], [aria-selected=true])")).toHaveCount(0);
+      await expect(el("target-none")).toBeVisible();
+      single.push(id);
+      await ballot.locator('[data-testid="target-candidate"][data-part="' + parts.get(id) + '"]').click();
     }
+    assert.deepEqual([...single].sort(), expectedSingle);
     await expect(el("confirm-part-sheet")).toHaveCount(0);
     await expect(el("target-result")).toContainText("能拼！");
 

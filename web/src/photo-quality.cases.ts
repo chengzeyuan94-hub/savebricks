@@ -20,6 +20,11 @@ describe("photo quality advice", () => {
     expect(photoQualityAdvice({ ...clear, quality: "low", quality_reasons: [reason] })).toContain(words);
     expect(photoQualityAdvice({ ...clear, quality: "ok", quality_reasons: [reason] })).toBeUndefined();
   });
+  it("shows each reported cause together with a practical retake tip", () => {
+    const advice = photoQualityAdvice({ ...clear, quality: "low",
+      quality_reasons: ["small_studs", "low_resolution", "dense_pile", "dense_pile", "unknown"] });
+    expect(advice).toBe("照片太小，分辨率太低。零件太小，看不清凸点。零件挤得太密。铺一张白纸或纯色布，把零件摊开一点再拍。");
+  });
   it("handles a low flag without reasons", () => {
     expect(photoQualityAdvice({ ...clear, quality: "low" })).toContain("细节看不清");
   });

@@ -1,18 +1,21 @@
 import { useEffect, useState } from "react";
 import { RecognizeError, recognize } from "../api";
+import { demoPhotoNotice } from "../demo-mode";
 import { BrickButton, BrickCard, BrickProgress } from "../design/Bricks";
 import searching from "../assets/mascot/search.svg";
 import { Icon } from "../design/UI";
-import { cancelRecognition, completeRecognition, getPendingPhotoSize, getPendingPhotoUrl } from "../state";
+import { cancelRecognition, completeRecognition, getPendingDemoUpload, getPendingPhotoSize, getPendingPhotoUrl } from "../state";
 import "./entry-views.css";
 
 export function Recognizing() {
-  const [elapsed, setElapsed] = useState(0);
+  const [wait, setWait] = useState<"starting" | "busy" | "retryable">("starting");
   const [error, setError] = useState<RecognizeError | null>(null);
   const [attempt, setAttempt] = useState(0);
   // Results can still be loading after the store has moved this photo into inventory.
   // Timers and retries on the visible scan screen belong to the photo that opened it.
-  const [{ photo, size }] = useState(() => ({ photo: getPendingPhotoUrl(), size: getPendingPhotoSize() }));
+  const [{ photo, size, demoUpload }] = useState(() => ({
+    photo: getPendingPhotoUrl(), size: getPendingPhotoSize(), demoUpload: getPendingDemoUpload(),
+  }));
 
   useEffect(() => {
     if (!photo || !size) {
@@ -20,10 +23,14 @@ export function Recognizing() {
       return;
     }
     const controller = new AbortController();
-    const start = performance.now();
     setError(null);
-    setElapsed(0);
-    const timer = window.setInterval(() => setElapsed(Math.floor((performance.now() - start) / 1000)), 400);
+    setWait("starting");
+    const busyTimer = window.setTimeout(() => setWait("busy"), 30_000);
+    const retryTimer = window.setTimeout(() => setWait("retryable"), 60_000);
+    function stopWaitTimers() {
+      window.clearTimeout(busyTimer);
+      window.clearTimeout(retryTimer);
+    }
     async function run() {
       try {
         const response = await fetch(photo!, { signal: controller.signal });
@@ -34,17 +41,16 @@ export function Recognizing() {
           setError(e instanceof RecognizeError ? e : new RecognizeError("server", "识别失败了，请再试一次"));
         }
       } finally {
-        window.clearInterval(timer);
+        stopWaitTimers();
       }
     }
     void run();
     return () => {
       controller.abort();
-      window.clearInterval(timer);
+      stopWaitTimers();
     };
   }, [attempt, photo, size]);
 
-  const slow = elapsed >= 60;
   // The API returns a single completed result; the moving cells indicate ongoing work.
   return (
     <main className="screen entry-screen entry-recognizing">
@@ -52,6 +58,7 @@ export function Recognizing() {
         <h1>{error ? "识别遇到问题" : "识别中"}</h1>
         <button className="entry-icon-button" onClick={() => cancelRecognition()} aria-label="取消识别"><Icon name="cross" /></button>
       </header>
+      {demoUpload && <p className="demo-photo-note">{demoPhotoNotice}</p>}
       <div className="entry-scan-stage">
         <BrickCard as="div" className="entry-scan-photo">
           <div className="entry-scan-crop">
@@ -64,15 +71,16 @@ export function Recognizing() {
       {error ? (
         <section className="entry-scan-status" role="alert" data-testid="recognize-error">
           <h2>{error.message}</h2>
-          <BrickButton variant="primary" onClick={() => setAttempt(n => n + 1)} data-testid="retry">再试一次</BrickButton>
+          {error.detail && <p>{error.detail}</p>}
+          <BrickButton variant="primary" onClick={() => setAttempt(n => n + 1)} data-testid="retry">重试</BrickButton>
           <BrickButton variant="secondary" onClick={() => cancelRecognition()}>换一张照片</BrickButton>
         </section>
       ) : (
         <section className="entry-scan-status" data-testid="recognizing">
           <h2>正在找零件…</h2>
           <BrickProgress max={10} />
-          <p role="status">{slow ? "已经超过 60 秒，可以重试" : elapsed < 20 ? "大约 20 秒" : `已经 ${elapsed} 秒`}</p>
-          {slow && <BrickButton variant="secondary" data-testid="retry" onClick={() => setAttempt(n => n + 1)}>重试</BrickButton>}
+          <p role="status">{wait === "starting" ? "识别完成后会自动显示结果。" : "电脑正在忙，可能要两分钟"}</p>
+          {wait === "retryable" && <BrickButton variant="secondary" data-testid="retry" onClick={() => setAttempt(n => n + 1)}>重试</BrickButton>}
           <BrickCard as="div" className="entry-tip-card"><Icon name="bulb" /> 2×4 的积木有 8 颗凸点</BrickCard>
         </section>
       )}

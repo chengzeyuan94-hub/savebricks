@@ -48,7 +48,7 @@ async function run(browser, name) {
     await expect(el("crowded-hint")).toHaveCount(0);
     if (target) await expect(el("target-result")).toBeVisible();
     await el("quality-retake").click();
-    await expect(page.getByText("把零件摊在单色桌面或纸上，认得更准。")).toBeVisible();
+    await expect(page.getByText("铺一张白纸或纯色布，把零件摊开一点再拍。")).toBeVisible();
     await page.screenshot({ path: path.join(out, "guide-" + name + "-375.png"), scale: "css", animations: "disabled" });
     await page.evaluate(() => history.back());
     await expect(el("photo-quality")).toBeVisible();

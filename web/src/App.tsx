@@ -4,6 +4,7 @@ import { BrickButton } from "./design/Bricks";
 import { AppSnapshot, getNavigation, getState, restore, setState, subscribeApp, type AppState, type Navigation } from "./state";
 import { commitBrowserRoute, previousScreen, restoredScroll } from "./browser-history";
 import { BottomNav } from "./design/UI";
+import { isMock, switchToRealRecognition } from "./demo-mode";
 import { Home } from "./screens/Home";
 import { PhotoGuide } from "./screens/PhotoGuide";
 import "./route-motion.css";
@@ -128,10 +129,15 @@ export function App() {
     void restore().then(() => { if (live) setBoot({ catalogReady }); }, fail);
     return () => { live = false; };
   }, []);
-  if (error) return <div className="screen center">
+  const loading = <div className="screen center muted" role="status">加载中…</div>;
+  return <>
+    {isMock() && <aside className="demo-banner" aria-label="演示模式">
+      <strong>演示模式：照片不会被识别</strong>
+      <button type="button" onClick={switchToRealRecognition}>切换到真实识别</button>
+    </aside>}
+    {error ? <div className="screen center">
     <p className="big-text">😕 零件资料没有加载成功，请刷新页面再试</p>
     <BrickButton onClick={() => location.reload()}>刷新</BrickButton>
-  </div>;
-  const loading = <div className="screen center muted" role="status">加载中…</div>;
-  return boot ? <Suspense fallback={loading}><Routes catalogReady={boot.catalogReady} /></Suspense> : loading;
+    </div> : boot ? <Suspense fallback={loading}><Routes catalogReady={boot.catalogReady} /></Suspense> : loading}
+  </>;
 }

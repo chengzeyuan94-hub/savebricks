@@ -49,7 +49,7 @@ export interface Detection {
 
 export interface Recognition {
   /** The latest exposure is last. Unversioned detections belong to the original photo. */
-  photos?: { id: string; width: number; height: number }[];
+  photos?: { id: string; width: number; height: number; demoSource?: "upload" | "sample" }[];
   image: { width: number; height: number };
   detections: Detection[];
   crowded: boolean;

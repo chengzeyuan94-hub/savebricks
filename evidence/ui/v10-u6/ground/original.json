@@ -1,0 +1,202 @@
+[
+  {
+    "name": "xhs",
+    "returned": 333,
+    "eligibleBeforePhoto": 248,
+    "oldAllBatch": 181,
+    "newAllBatch": 166,
+    "groups": [
+      {
+        "name": "fit-1",
+        "oldBatchFloorIds": [
+          "d250",
+          "d252",
+          "d313"
+        ],
+        "newBatchFloorIds": [
+          "d250",
+          "d252",
+          "d313"
+        ]
+      },
+      {
+        "name": "fit-2",
+        "oldBatchFloorIds": [
+          "d250",
+          "d313"
+        ],
+        "newBatchFloorIds": [
+          "d250",
+          "d313"
+        ]
+      },
+      {
+        "name": "fit-3",
+        "oldBatchFloorIds": [
+          "d250",
+          "d252",
+          "d277",
+          "d313"
+        ],
+        "newBatchFloorIds": [
+          "d250",
+          "d252",
+          "d277",
+          "d313"
+        ]
+      },
+      {
+        "name": "fit-4",
+        "oldBatchFloorIds": [
+          "d250",
+          "d252",
+          "d313"
+        ],
+        "newBatchFloorIds": [
+          "d250",
+          "d252",
+          "d313"
+        ]
+      },
+      {
+        "name": "fit-5",
+        "oldBatchFloorIds": [
+          "d250",
+          "d252",
+          "d277",
+          "d313"
+        ],
+        "newBatchFloorIds": [
+          "d250",
+          "d252",
+          "d277",
+          "d313"
+        ]
+      }
+    ],
+    "movedToSingle": [
+      "d12",
+      "d15",
+      "d26",
+      "d31",
+      "d73",
+      "d82",
+      "d92",
+      "d154",
+      "d156",
+      "d211",
+      "d234",
+      "d279",
+      "d304",
+      "d320",
+      "d328"
+    ],
+    "movedOutsideLabelledFloor": [
+      "d12",
+      "d15",
+      "d26",
+      "d31",
+      "d73",
+      "d82",
+      "d92",
+      "d154",
+      "d156",
+      "d211",
+      "d234",
+      "d279",
+      "d304",
+      "d320",
+      "d328"
+    ]
+  },
+  {
+    "name": "IMG_7619",
+    "returned": 208,
+    "eligibleBeforePhoto": 146,
+    "oldAllBatch": 126,
+    "newAllBatch": 111,
+    "groups": [
+      {
+        "name": "labelled-floor",
+        "oldBatchFloorIds": [
+          "d7",
+          "d9",
+          "d12",
+          "d18",
+          "d22",
+          "d29",
+          "d42",
+          "d63",
+          "d123",
+          "d139",
+          "d156",
+          "d173",
+          "d174"
+        ],
+        "newBatchFloorIds": []
+      }
+    ],
+    "movedToSingle": [
+      "d7",
+      "d9",
+      "d12",
+      "d18",
+      "d22",
+      "d29",
+      "d42",
+      "d63",
+      "d123",
+      "d139",
+      "d156",
+      "d173",
+      "d174",
+      "d181",
+      "d195"
+    ],
+    "movedOutsideLabelledFloor": [
+      "d181",
+      "d195"
+    ]
+  },
+  {
+    "name": "IMG_7621",
+    "returned": 105,
+    "eligibleBeforePhoto": 67,
+    "oldAllBatch": 61,
+    "newAllBatch": 50,
+    "groups": [
+      {
+        "name": "labelled-floor",
+        "oldBatchFloorIds": [
+          "d7",
+          "d11",
+          "d36",
+          "d46",
+          "d55",
+          "d57",
+          "d73",
+          "d86",
+          "d88",
+          "d93"
+        ],
+        "newBatchFloorIds": []
+      }
+    ],
+    "movedToSingle": [
+      "d7",
+      "d10",
+      "d11",
+      "d36",
+      "d46",
+      "d55",
+      "d57",
+      "d73",
+      "d86",
+      "d88",
+      "d93"
+    ],
+    "movedOutsideLabelledFloor": [
+      "d10"
+    ]
+  }
+]

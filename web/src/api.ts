@@ -1,25 +1,18 @@
 import type { Detection, Recognition } from "./types";
 import { catalog } from "./catalog";
 import { PhotoDecodeError } from "./photo-quality";
+import { mockMode } from "./demo-mode";
+export { isMock, mockMode } from "./demo-mode";
 export { PhotoDecodeError };
 
 export const API_BASE: string = (import.meta.env.VITE_API as string | undefined) ?? (typeof location === "undefined" ? "http://localhost:8273" : `${location.protocol}//${location.hostname}:8273`);
 export const TIMEOUT_MS = 120_000;
 
-/** `?mock=1`: synthetic detections; `?mock=real01|real02|real03`: recorded API responses (evidence/real). */
-export function mockMode(): string | null {
-  return new URLSearchParams(location.search).get("mock");
-}
-
-export function isMock(): boolean {
-  return mockMode() !== null;
-}
-
 // recorded responses of the real recogniser, loaded lazily and only in mock mode
 const FIXTURES = import.meta.glob("../../evidence/real/recognize-0[1-3]-r1.json", { import: "default" });
 
 export class RecognizeError extends Error {
-  constructor(public kind: "offline" | "timeout" | "server" | "aborted", message: string) {
+  constructor(public kind: "offline" | "timeout" | "server" | "aborted", message: string, public detail?: string) {
     super(message);
   }
 }
@@ -99,10 +92,11 @@ export async function recognize(image: Blob, size: { width: number; height: numb
   } catch (e) {
     if (e instanceof RecognizeError) throw e;
     if (ctl.signal.aborted) {
-      if (ctl.signal.reason === "timeout") throw new RecognizeError("timeout", "识别太久了（超过 2 分钟），请再试一次，或者少放一些零件");
+      if (ctl.signal.reason === "timeout") throw new RecognizeError("timeout", "识别超过两分钟了", "可以稍后重试，会重新发送同一张照片。");
       throw new RecognizeError("aborted", "已取消");
     }
-    throw new RecognizeError("offline", "连不上识别服务，请检查电脑上的服务和网络");
+    const endpoint = new URL(`${API_BASE}/recognize`, location.href);
+    throw new RecognizeError("offline", "连不上识别服务", `连接地址：${endpoint.host}${endpoint.pathname}。电脑和手机要在同一个 Wi-Fi，电脑上的服务要开着。`);
   } finally {
     clearTimeout(timer);
     signal.removeEventListener("abort", onAbort);

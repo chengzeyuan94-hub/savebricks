@@ -1,0 +1,45 @@
+{
+  "trials": [
+    {
+      "version": "current",
+      "trial": 1,
+      "jsGzipBytes": 81440,
+      "scripts": [
+        "index-BC7098bZ.js"
+      ],
+      "visibleMs": 958,
+      "lastCameraClickMs": 1432,
+      "guideMs": 1162,
+      "consentMs": 1448,
+      "promptAfterTapMs": 16
+    },
+    {
+      "version": "current",
+      "trial": 2,
+      "jsGzipBytes": 81440,
+      "scripts": [
+        "index-BC7098bZ.js"
+      ],
+      "visibleMs": 938,
+      "lastCameraClickMs": 1191,
+      "guideMs": 1141,
+      "consentMs": 1210,
+      "promptAfterTapMs": 19
+    },
+    {
+      "version": "current",
+      "trial": 3,
+      "jsGzipBytes": 81440,
+      "scripts": [
+        "index-BC7098bZ.js"
+      ],
+      "visibleMs": 960,
+      "lastCameraClickMs": 1188,
+      "guideMs": 1137,
+      "consentMs": 1207,
+      "promptAfterTapMs": 19
+    }
+  ],
+  "medianGzipBytes": 81440,
+  "medianHomeInteractiveMs": 958
+}
