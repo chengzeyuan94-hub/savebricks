@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>积木素材册 · 拯救零碎积木</title>
+  <link rel="stylesheet" href="../../web/src/design/tokens.css">
+  <style>
+* { box-sizing: border-box; }
+html { color-scheme: light; scroll-padding-top: 16px; }
+body { margin: 0; color: var(--ink); background: #fbf7ed; font: 16px/1.5 "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--brick-blue); outline-offset: 2px; }
+header, main, footer { max-width: 1640px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 72px); }
+header { padding-top: 32px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 750; }
+.brand img { width: 34px; height: 34px; }
+.brand small { border-left: 1px solid #c5bfb4; padding-left: 11px; font: 600 12px ui-monospace, monospace; }
+.hero { display: flex; align-items: center; justify-content: space-between; padding: 24px 0 20px; gap: 16px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(40px, 4.5vw, 72px); font-weight: 880; line-height: 1.13; letter-spacing: -.04em; }
+.hero p { margin: 12px 0 0; color: #585463; font-size: 16px; }
+.hero img { width: clamp(100px, 12vw, 170px); height: auto; }
+nav { display: flex; align-items: center; flex-wrap: wrap; border-top: 1px solid #c7c0b4; gap: 8px 26px; padding: 15px 0; font-size: 14px; font-weight: 680; }
+nav a:hover, .token-source:hover { text-decoration: underline; text-underline-offset: 4px; }
+.palette-section { padding-top: 14px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 12px; }
+h2 { font-size: clamp(22px, 2vw, 30px); line-height: 1.25; letter-spacing: -.04em; }
+.section-head > span, .token-source { color: #585463; font: 600 13px ui-monospace, monospace; }
+.palette { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); background: #fffdfa; border: 1px solid #d7d0c4; border-radius: 17px; overflow: hidden; }
+.swatch { min-width: 0; padding: 14px; border-right: 1px solid #e5dfd3; }
+.swatch:last-child { border: 0; }
+.swatch i { display: block; height: 19px; border-radius: 6px; box-shadow: inset 0 0 0 1px #2a2a3c24; margin-bottom: 7px; }
+.swatch b, .swatch code { display: block; }
+.swatch b { font-size: 14px; }
+code { font: 11px/1.6 ui-monospace, monospace; color: #555463; }
+.collection { margin-top: 28px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.theme { min-width: 0; padding: 14px; border: 1px solid var(--rule); border-radius: 18px; background: var(--theme); color: var(--fg); }
+.light { --theme: #fffdf7; --fg: #2a2a3c; --rule: #e2dac9; --panel: #fff7e8; }
+.dark { --theme: #292938; --fg: #fff7e8; --rule: #4b4b5c; --panel: #343444; }
+h3 { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 13px; font-weight: 650; }
+h3 i { width: 11px; height: 11px; border: 1px solid currentColor; background: var(--panel); border-radius: 50%; }
+.grid { display: grid; gap: 6px; }
+.icons { grid-template-columns: repeat(6, minmax(0,1fr)); }
+.mascot, .illustrations, .deco { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.sample { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; text-align: center; border-radius: 7px; padding: 8px 2px 6px; background: var(--panel); }
+.sample:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.sample img { display: block; width: 100%; height: 120px; object-fit: contain; }
+.icons img { width: 29px; height: 29px; }
+.dark .icons img { filter: invert(96%) sepia(9%) saturate(600%) hue-rotate(320deg); }
+.deco img { height: 52px; max-width: 125px; }
+.illustrations img { height: 115px; }
+.sample span { font: 11px/1.35 ui-monospace, "SFMono-Regular", Menlo, monospace; overflow-wrap: anywhere; }
+footer { display: flex; justify-content: flex-end; padding-block: 22px 32px; font-size: 13px; color: #585463; }
+@media (max-width: 1050px) {
+  .icons { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .mascot img, .illustrations img { height: 90px; }
+}
+@media (max-width: 740px) {
+  .pair { grid-template-columns: 1fr; }
+  .palette { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .swatch { padding: 8px; border: 0; }
+  .icons { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .sample span { font-size: 10px; }
+  header { padding-top: 20px; }
+}
+@media (max-width: 410px) {
+  .icons { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .illustrations { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="brand"><img src="../../web/src/assets/icons/brick.svg" alt=""><span>拯救零碎积木</span><small>Save_Brick</small></div>
+  <div class="hero"><div><h1>积木素材册</h1><p>57 件 SVG 素材 · 浅色与深色对照</p></div><img src="../../web/src/assets/mascot/wave.svg" alt="砖砖挥手"></div>
+  <nav aria-label="素材分类"><a href="#palette">设计变量</a><a href="#icons">界面图标</a><a href="#mascot">吉祥物动作</a><a href="#illustrations">场景插画</a><a href="#deco">积木装饰</a></nav>
+</header>
+<main>
+  <section class="palette-section" id="palette">
+    <div class="section-head"><h2>设计变量</h2><a class="token-source" href="../../web/src/design/tokens.css">tokens.css ↗</a></div>
+    <div class="palette">
+      <div class="swatch"><i style="background: var(--brick-red);"></i><b>积木红</b><code>#E3342F</code></div>
+      <div class="swatch"><i style="background: var(--brick-yellow);"></i><b>阳光黄</b><code>#FFC531</code></div>
+      <div class="swatch"><i style="background: var(--brick-blue);"></i><b>天空蓝</b><code>#2D8CFF</code></div>
+      <div class="swatch"><i style="background: var(--brick-green);"></i><b>草绿</b><code>#3DB46D</code></div>
+      <div class="swatch"><i style="background: var(--ink);"></i><b>墨色</b><code>#2A2A3C</code></div>
+      <div class="swatch"><i style="background: var(--cream);"></i><b>奶油</b><code>#FFF7E8</code></div>
+      <div class="swatch"><i style="background: var(--warm-gray);"></i><b>暖灰</b><code>#E9E4DA</code></div>
+    </div>
+  </section>
+  <section class="collection" id="icons" aria-labelledby="icons-title">
+    <div class="section-head"><h2 id="icons-title">界面图标</h2><span>39 件</span></div>
+    <div class="pair">
+      <div class="theme light">
+        <h3><i></i>浅色背景</h3>
+        <div class="grid icons">
+          <a class="sample" href="../../web/src/assets/icons/camera.svg">
+            <img src="../../web/src/assets/icons/camera.svg" alt="" decoding="sync" />
+            <span>camera.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/album.svg">
+            <img src="../../web/src/assets/icons/album.svg" alt="" decoding="sync" />
+            <span>album.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/search.svg">
+            <img src="../../web/src/assets/icons/search.svg" alt="" decoding="sync" />
+            <span>search.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/brick.svg">
+            <img src="../../web/src/assets/icons/brick.svg" alt="" decoding="sync" />
+            <span>brick.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/storage-box.svg">
+            <img src="../../web/src/assets/icons/storage-box.svg" alt="" decoding="sync" />
+            <span>storage-box.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/magnet.svg">
+            <img src="../../web/src/assets/icons/magnet.svg" alt="" decoding="sync" />
+            <span>magnet.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/duck.svg">
+            <img src="../../web/src/assets/icons/duck.svg" alt="" decoding="sync" />
+            <span>duck.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/star.svg">
+            <img src="../../web/src/assets/icons/star.svg" alt="" decoding="sync" />
+            <span>star.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/check.svg">
+            <img src="../../web/src/assets/icons/check.svg" alt="" decoding="sync" />
+            <span>check.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/trash.svg">
+            <img src="../../web/src/assets/icons/trash.svg" alt="" decoding="sync" />
+            <span>trash.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/lock.svg">
+            <img src="../../web/src/assets/icons/lock.svg" alt="" decoding="sync" />
+            <span>lock.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/settings.svg">
+            <img src="../../web/src/assets/icons/settings.svg" alt="" decoding="sync" />
+            <span>settings.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/home.svg">
+            <img src="../../web/src/assets/icons/home.svg" alt="" decoding="sync" />
+            <span>home.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/works.svg">
+            <img src="../../web/src/assets/icons/works.svg" alt="" decoding="sync" />
+            <span>works.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/back.svg">
+            <img src="../../web/src/assets/icons/back.svg" alt="" decoding="sync" />
+            <span>back.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/arrow-down.svg">
+            <img src="../../web/src/assets/icons/arrow-down.svg" alt="" decoding="sync" />
+            <span>arrow-down.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/award.svg">
+            <img src="../../web/src/assets/icons/award.svg" alt="" decoding="sync" />
+            <span>award.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/build-progress.svg">
+            <img src="../../web/src/assets/icons/build-progress.svg" alt="" decoding="sync" />
+            <span>build-progress.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/bulb.svg">
+            <img src="../../web/src/assets/icons/bulb.svg" alt="" decoding="sync" />
+            <span>bulb.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/calendar.svg">
+            <img src="../../web/src/assets/icons/calendar.svg" alt="" decoding="sync" />
+            <span>calendar.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/chevron-left.svg">
+            <img src="../../web/src/assets/icons/chevron-left.svg" alt="" decoding="sync" />
+            <span>chevron-left.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/chevron-right.svg">
+            <img src="../../web/src/assets/icons/chevron-right.svg" alt="" decoding="sync" />
+            <span>chevron-right.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/cloud.svg">
+            <img src="../../web/src/assets/icons/cloud.svg" alt="" decoding="sync" />
+            <span>cloud.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/cloud-server.svg">
+            <img src="../../web/src/assets/icons/cloud-server.svg" alt="" decoding="sync" />
+            <span>cloud-server.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/cross.svg">
+            <img src="../../web/src/assets/icons/cross.svg" alt="" decoding="sync" />
+            <span>cross.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/inventory.svg">
+            <img src="../../web/src/assets/icons/inventory.svg" alt="" decoding="sync" />
+            <span>inventory.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/minus.svg">
+            <img src="../../web/src/assets/icons/minus.svg" alt="" decoding="sync" />
+            <span>minus.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/next.svg">
+            <img src="../../web/src/assets/icons/next.svg" alt="" decoding="sync" />
+            <span>next.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/palette.svg">
+            <img src="../../web/src/assets/icons/palette.svg" alt="" decoding="sync" />
+            <span>palette.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/parts-stack.svg">
+            <img src="../../web/src/assets/icons/parts-stack.svg" alt="" decoding="sync" />
+            <span>parts-stack.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/phone.svg">
+            <img src="../../web/src/assets/icons/phone.svg" alt="" decoding="sync" />
+            <span>phone.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/play.svg">
+            <img src="../../web/src/assets/icons/play.svg" alt="" decoding="sync" />
+            <span>play.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/plus.svg">
+            <img src="../../web/src/assets/icons/plus.svg" alt="" decoding="sync" />
+            <span>plus.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/question.svg">
+            <img src="../../web/src/assets/icons/question.svg" alt="" decoding="sync" />
+            <span>question.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/rotate.svg">
+            <img src="../../web/src/assets/icons/rotate.svg" alt="" decoding="sync" />
+            <span>rotate.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/rotate-gesture.svg">
+            <img src="../../web/src/assets/icons/rotate-gesture.svg" alt="" decoding="sync" />
+            <span>rotate-gesture.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/save.svg">
+            <img src="../../web/src/assets/icons/save.svg" alt="" decoding="sync" />
+            <span>save.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/shield-lock.svg">
+            <img src="../../web/src/assets/icons/shield-lock.svg" alt="" decoding="sync" />
+            <span>shield-lock.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/storage-any.svg">
+            <img src="../../web/src/assets/icons/storage-any.svg" alt="" decoding="sync" />
+            <span>storage-any.svg</span>
+          </a>
+        </div>
+      </div>
+      <div class="theme dark">
+        <h3><i></i>深色背景</h3>
+        <div class="grid icons">
+          <a class="sample" href="../../web/src/assets/icons/camera.svg">
+            <img src="../../web/src/assets/icons/camera.svg" alt="" decoding="sync" />
+            <span>camera.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/album.svg">
+            <img src="../../web/src/assets/icons/album.svg" alt="" decoding="sync" />
+            <span>album.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/search.svg">
+            <img src="../../web/src/assets/icons/search.svg" alt="" decoding="sync" />
+            <span>search.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/brick.svg">
+            <img src="../../web/src/assets/icons/brick.svg" alt="" decoding="sync" />
+            <span>brick.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/storage-box.svg">
+            <img src="../../web/src/assets/icons/storage-box.svg" alt="" decoding="sync" />
+            <span>storage-box.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/magnet.svg">
+            <img src="../../web/src/assets/icons/magnet.svg" alt="" decoding="sync" />
+            <span>magnet.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/duck.svg">
+            <img src="../../web/src/assets/icons/duck.svg" alt="" decoding="sync" />
+            <span>duck.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/star.svg">
+            <img src="../../web/src/assets/icons/star.svg" alt="" decoding="sync" />
+            <span>star.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/check.svg">
+            <img src="../../web/src/assets/icons/check.svg" alt="" decoding="sync" />
+            <span>check.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/trash.svg">
+            <img src="../../web/src/assets/icons/trash.svg" alt="" decoding="sync" />
+            <span>trash.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/lock.svg">
+            <img src="../../web/src/assets/icons/lock.svg" alt="" decoding="sync" />
+            <span>lock.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/settings.svg">
+            <img src="../../web/src/assets/icons/settings.svg" alt="" decoding="sync" />
+            <span>settings.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/home.svg">
+            <img src="../../web/src/assets/icons/home.svg" alt="" decoding="sync" />
+            <span>home.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/works.svg">
+            <img src="../../web/src/assets/icons/works.svg" alt="" decoding="sync" />
+            <span>works.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/back.svg">
+            <img src="../../web/src/assets/icons/back.svg" alt="" decoding="sync" />
+            <span>back.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/arrow-down.svg">
+            <img src="../../web/src/assets/icons/arrow-down.svg" alt="" decoding="sync" />
+            <span>arrow-down.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/award.svg">
+            <img src="../../web/src/assets/icons/award.svg" alt="" decoding="sync" />
+            <span>award.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/build-progress.svg">
+            <img src="../../web/src/assets/icons/build-progress.svg" alt="" decoding="sync" />
+            <span>build-progress.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/bulb.svg">
+            <img src="../../web/src/assets/icons/bulb.svg" alt="" decoding="sync" />
+            <span>bulb.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/calendar.svg">
+            <img src="../../web/src/assets/icons/calendar.svg" alt="" decoding="sync" />
+            <span>calendar.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/chevron-left.svg">
+            <img src="../../web/src/assets/icons/chevron-left.svg" alt="" decoding="sync" />
+            <span>chevron-left.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/chevron-right.svg">
+            <img src="../../web/src/assets/icons/chevron-right.svg" alt="" decoding="sync" />
+            <span>chevron-right.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/cloud.svg">
+            <img src="../../web/src/assets/icons/cloud.svg" alt="" decoding="sync" />
+            <span>cloud.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/cloud-server.svg">
+            <img src="../../web/src/assets/icons/cloud-server.svg" alt="" decoding="sync" />
+            <span>cloud-server.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/cross.svg">
+            <img src="../../web/src/assets/icons/cross.svg" alt="" decoding="sync" />
+            <span>cross.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/inventory.svg">
+            <img src="../../web/src/assets/icons/inventory.svg" alt="" decoding="sync" />
+            <span>inventory.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/minus.svg">
+            <img src="../../web/src/assets/icons/minus.svg" alt="" decoding="sync" />
+            <span>minus.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/next.svg">
+            <img src="../../web/src/assets/icons/next.svg" alt="" decoding="sync" />
+            <span>next.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/palette.svg">
+            <img src="../../web/src/assets/icons/palette.svg" alt="" decoding="sync" />
+            <span>palette.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/parts-stack.svg">
+            <img src="../../web/src/assets/icons/parts-stack.svg" alt="" decoding="sync" />
+            <span>parts-stack.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/phone.svg">
+            <img src="../../web/src/assets/icons/phone.svg" alt="" decoding="sync" />
+            <span>phone.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/play.svg">
+            <img src="../../web/src/assets/icons/play.svg" alt="" decoding="sync" />
+            <span>play.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/plus.svg">
+            <img src="../../web/src/assets/icons/plus.svg" alt="" decoding="sync" />
+            <span>plus.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/question.svg">
+            <img src="../../web/src/assets/icons/question.svg" alt="" decoding="sync" />
+            <span>question.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/rotate.svg">
+            <img src="../../web/src/assets/icons/rotate.svg" alt="" decoding="sync" />
+            <span>rotate.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/rotate-gesture.svg">
+            <img src="../../web/src/assets/icons/rotate-gesture.svg" alt="" decoding="sync" />
+            <span>rotate-gesture.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/save.svg">
+            <img src="../../web/src/assets/icons/save.svg" alt="" decoding="sync" />
+            <span>save.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/shield-lock.svg">
+            <img src="../../web/src/assets/icons/shield-lock.svg" alt="" decoding="sync" />
+            <span>shield-lock.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/icons/storage-any.svg">
+            <img src="../../web/src/assets/icons/storage-any.svg" alt="" decoding="sync" />
+            <span>storage-any.svg</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="collection" id="mascot" aria-labelledby="mascot-title">
+    <div class="section-head"><h2 id="mascot-title">吉祥物动作</h2><span>6 件</span></div>
+    <div class="pair">
+      <div class="theme light">
+        <h3><i></i>浅色背景</h3>
+        <div class="grid mascot">
+          <a class="sample" href="../../web/src/assets/mascot/wave.svg">
+            <img src="../../web/src/assets/mascot/wave.svg" alt="" decoding="sync" />
+            <span>wave.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/mascot/search.svg">
+            <img src="../../web/src/assets/mascot/search.svg" alt="" decoding="sync" />
+            <span>search.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/mascot/lift.svg">
+            <img src="../../web/src/assets/mascot/lift.svg" alt="" decoding="sync" />
+            <span>lift.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/mascot/think.svg">
+            <img src="../../web/src/assets/mascot/think.svg" alt="" decoding="sync" />
+            <span>think.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/mascot/cheer.svg">
+            <img src="../../web/src/assets/mascot/cheer.svg" alt="" decoding="sync" />
+            <span>cheer.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/mascot/carry.svg">
+            <img src="../../web/src/assets/mascot/carry.svg" alt="" decoding="sync" />
+            <span>carry.svg</span>
+          </a>
+        </div>
+      </div>
+      <div class="theme dark">
+        <h3><i></i>深色背景</h3>
+        <div class="grid mascot">
+          <a class="sample" href="../../web/src/assets/mascot/wave.svg">
+            <img src="../../web/src/assets/mascot/wave.svg" alt="" decoding="sync" />
+            <span>wave.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/mascot/search.svg">
+            <img src="../../web/src/assets/mascot/search.svg" alt="" decoding="sync" />
+            <span>search.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/mascot/lift.svg">
+            <img src="../../web/src/assets/mascot/lift.svg" alt="" decoding="sync" />
+            <span>lift.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/mascot/think.svg">
+            <img src="../../web/src/assets/mascot/think.svg" alt="" decoding="sync" />
+            <span>think.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/mascot/cheer.svg">
+            <img src="../../web/src/assets/mascot/cheer.svg" alt="" decoding="sync" />
+            <span>cheer.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/mascot/carry.svg">
+            <img src="../../web/src/assets/mascot/carry.svg" alt="" decoding="sync" />
+            <span>carry.svg</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="collection" id="illustrations" aria-labelledby="illustrations-title">
+    <div class="section-head"><h2 id="illustrations-title">场景插画</h2><span>9 件</span></div>
+    <div class="pair">
+      <div class="theme light">
+        <h3><i></i>浅色背景</h3>
+        <div class="grid illustrations">
+          <a class="sample" href="../../web/src/assets/illustrations/entry-duck.svg">
+            <img src="../../web/src/assets/illustrations/entry-duck.svg" alt="" decoding="sync" />
+            <span>entry-duck.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/entry-magnet.svg">
+            <img src="../../web/src/assets/illustrations/entry-magnet.svg" alt="" decoding="sync" />
+            <span>entry-magnet.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/entry-holder.svg">
+            <img src="../../web/src/assets/illustrations/entry-holder.svg" alt="" decoding="sync" />
+            <span>entry-holder.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/entry-discover.svg">
+            <img src="../../web/src/assets/illustrations/entry-discover.svg" alt="" decoding="sync" />
+            <span>entry-discover.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/photo-guide.svg">
+            <img src="../../web/src/assets/illustrations/photo-guide.svg" alt="" decoding="sync" />
+            <span>photo-guide.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/recognizing.svg">
+            <img src="../../web/src/assets/illustrations/recognizing.svg" alt="" decoding="sync" />
+            <span>recognizing.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/photo-lifecycle.svg">
+            <img src="../../web/src/assets/illustrations/photo-lifecycle.svg" alt="" decoding="sync" />
+            <span>photo-lifecycle.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/empty-works.svg">
+            <img src="../../web/src/assets/illustrations/empty-works.svg" alt="" decoding="sync" />
+            <span>empty-works.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/celebration.svg">
+            <img src="../../web/src/assets/illustrations/celebration.svg" alt="" decoding="sync" />
+            <span>celebration.svg</span>
+          </a>
+        </div>
+      </div>
+      <div class="theme dark">
+        <h3><i></i>深色背景</h3>
+        <div class="grid illustrations">
+          <a class="sample" href="../../web/src/assets/illustrations/entry-duck.svg">
+            <img src="../../web/src/assets/illustrations/entry-duck.svg" alt="" decoding="sync" />
+            <span>entry-duck.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/entry-magnet.svg">
+            <img src="../../web/src/assets/illustrations/entry-magnet.svg" alt="" decoding="sync" />
+            <span>entry-magnet.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/entry-holder.svg">
+            <img src="../../web/src/assets/illustrations/entry-holder.svg" alt="" decoding="sync" />
+            <span>entry-holder.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/entry-discover.svg">
+            <img src="../../web/src/assets/illustrations/entry-discover.svg" alt="" decoding="sync" />
+            <span>entry-discover.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/photo-guide.svg">
+            <img src="../../web/src/assets/illustrations/photo-guide.svg" alt="" decoding="sync" />
+            <span>photo-guide.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/recognizing.svg">
+            <img src="../../web/src/assets/illustrations/recognizing.svg" alt="" decoding="sync" />
+            <span>recognizing.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/photo-lifecycle.svg">
+            <img src="../../web/src/assets/illustrations/photo-lifecycle.svg" alt="" decoding="sync" />
+            <span>photo-lifecycle.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/empty-works.svg">
+            <img src="../../web/src/assets/illustrations/empty-works.svg" alt="" decoding="sync" />
+            <span>empty-works.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/illustrations/celebration.svg">
+            <img src="../../web/src/assets/illustrations/celebration.svg" alt="" decoding="sync" />
+            <span>celebration.svg</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="collection" id="deco" aria-labelledby="deco-title">
+    <div class="section-head"><h2 id="deco-title">积木装饰</h2><span>3 件</span></div>
+    <div class="pair">
+      <div class="theme light">
+        <h3><i></i>浅色背景</h3>
+        <div class="grid deco">
+          <a class="sample" href="../../web/src/assets/deco/stud-strip.svg">
+            <img src="../../web/src/assets/deco/stud-strip.svg" alt="" decoding="sync" />
+            <span>stud-strip.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/deco/pixel-squares.svg">
+            <img src="../../web/src/assets/deco/pixel-squares.svg" alt="" decoding="sync" />
+            <span>pixel-squares.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/deco/progress-cells.svg">
+            <img src="../../web/src/assets/deco/progress-cells.svg" alt="" decoding="sync" />
+            <span>progress-cells.svg</span>
+          </a>
+        </div>
+      </div>
+      <div class="theme dark">
+        <h3><i></i>深色背景</h3>
+        <div class="grid deco">
+          <a class="sample" href="../../web/src/assets/deco/stud-strip.svg">
+            <img src="../../web/src/assets/deco/stud-strip.svg" alt="" decoding="sync" />
+            <span>stud-strip.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/deco/pixel-squares.svg">
+            <img src="../../web/src/assets/deco/pixel-squares.svg" alt="" decoding="sync" />
+            <span>pixel-squares.svg</span>
+          </a>
+          <a class="sample" href="../../web/src/assets/deco/progress-cells.svg">
+            <img src="../../web/src/assets/deco/progress-cells.svg" alt="" decoding="sync" />
+            <span>progress-cells.svg</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>
