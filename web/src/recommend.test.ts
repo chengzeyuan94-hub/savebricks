@@ -2,6 +2,7 @@ import "./target-review.cases";
 import "./build-rematch.cases";
 import "./inventory-counts.cases";
 import "./photo-quality.cases";
+import "./recognition-gateway.cases";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Detection, Model } from "./types";

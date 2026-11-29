@@ -6,6 +6,7 @@ import { Icon } from "../design/UI";
 import { beginRecognition, getNavigation, getState, inventoryCount, setState, useApp } from "../state";
 import { TopBar } from "../design/PageChrome";
 import { useDialogMotion } from "../dialog-motion";
+import { privacyCopy } from "../privacy-copy";
 import "./entry-views.css";
 
 const SAMPLES = [
@@ -153,11 +154,13 @@ export function PhotoGuide({ consented, onConsent, onPrivacy, onBack, onReuse }:
 
 function ConsentDialog({ onDismiss, onPrivacy, onAgree }: { onDismiss: () => void; onPrivacy: () => void; onAgree: () => void }) {
   const { dialog, exit } = useDialogMotion();
+  const copy = privacyCopy();
   return <dialog className="entry-consent" ref={dialog} aria-modal="true" aria-labelledby="entry-consent-title"
     onCancel={e => { e.preventDefault(); exit(onDismiss); }} data-testid="photo-consent">
     <BrickCard as="div" className="entry-consent-card">
       <span className="entry-shield"><Icon name="shield-lock" size={34} /></span>
-      <h2 id="entry-consent-title">照片会发到识别服务器，<br />识别完立即删除</h2>
+      <h2 id="entry-consent-title">{copy.consentTitle[0]}<br />{copy.consentTitle[1]}</h2>
+      {copy.consentNote && <p className="entry-consent-note" data-testid="consent-note">{copy.consentNote}</p>}
       <BrickButton variant="next" className="entry-accept" autoFocus data-testid="agree" onClick={() => {
         if (dialog.current?.dataset.closing) return;
         onAgree();

@@ -1439,3 +1439,40 @@ Chromium 和 WebKit 各在 375×667 通过普通操作走过全部 12 个路由�
 新增 `demo-mode.mjs`、`recognition-wait.mjs` 与共享的上传摘要观测，分别覆盖演示来源与实际等待／重发。新增 `home-floor-guard.mjs` 驱动未修改的识别侧离线脚本，按同一份回包比较冻结的 U5 和当前网页。原拍照质量测试跟进新的拍法文案。实拍 `recognition-fields.mjs` 保留棕色 d31 并要求其五种字段回包中都走单件，另加两版均可批量的 d64 作对照，维持原先 3／2 个批量件及风险件、无预选与旧存档断言。纯 mock 的批量用例保持原样。[五种字段的双端分流](evidence/ui/v10-u6/regression/optional-fields.json)
 
 `target-review-effort.mjs --no-photos` 跳过写实拍截图，保留图片解码和原有核对断言。
+
+## PROGRESS R1 — 远程识别：一个前端，家里电脑优先，lego-moc 兜底
+
+需求见 `docs/prompts/remote-recognition-r1.md`。起因是 2026-11-29 试用平台发布版时发现的问题：示例照片报英文"重复照片"、GPU 冷启动 12 分钟后结果被 8 分钟硬超时丢掉、重试永远失败、隐私说明与 lego-moc 的实际做法不符。
+
+### 做了什么
+
+| 部分 | 文件 | 说明 |
+|---|---|---|
+| 家里电脑的任务服务 | `api/remote_service.py`，测试 `eval/test_remote_service.py` | 端口 8274。`POST /v1/tasks`、`GET /v1/tasks/{id}` 必须带 `Bearer` token（至少 24 位）；`GET /v1/health` 公开，只报告是否在线、是否预热、排队数。单线程排队，按 SHA-256 去重，结果保留 30 分钟，12 MB 上限，错误码配中文说明。照片转发给 8273 的 `/recognize`，不重复加载模型，也不改 `api/server.py`。 |
+| 外网通道 | `scripts/remote-start.sh` | 启动 8274 和 Cloudflare 临时隧道，把隧道地址登记到网关（`POST ?register`，用同一个 token 认证），之后每 10 分钟再登记一次，失败时 1 分钟后重试。Ctrl-C 会同时停掉隧道和任务服务。 |
+| 平台网关 | `deploy/stepx/`（说明见 `deploy/stepx/README.md`） | 替换平台原来的 `lego-proxy` 云函数。先查照片指纹缓存，再用 2.5 秒检查家里电脑，最后才用 lego-moc（每天上限 `LEGO_DAILY_LIMIT`，按上海时间算；被 lego-moc 判为重复的照片复用它原来的任务）。lego-moc 的结果会转换成本项目格式：只保留 51 种目录零件，颜色就近映射到 16 色色板，轮廓用矩形，最多 300 个检测，只有 lego-moc 确认过且首选候选一致的零件才算"有把握"，`pile_photo` 提示会转成 `quality: low` + `dense_pile`。 |
+| 前端 | `web/src/recognition-gateway.ts`、`api.ts`、`state.ts`、`Recognizing.tsx`、`privacy-copy.ts`、`PhotoGuide.tsx`、`Settings.tsx` | 用 `VITE_RECOGNITION=gateway` 或设置 `VITE_GATEWAY_URL` 开启网关模式；不设置时仍是直连 8273，与以前完全一样。照片和任务号存在手机里（30 分钟），刷新或回到页面后接着等同一个任务，不重新上传。每 4 秒查询一次，连续 180 秒连不上才提示断网，并且保留任务；手机挂起造成的计时空档不计入。等待页显示真实阶段、排队人数、预计时间、用的是哪台识别服务器。同意弹层和设置页按模式显示隐私说明：网关模式会写明照片可能发给第三方 lego.groundrl.com，并且对方会保存识别记录。 |
+
+### 决定
+
+- **D-R1-1 本机服务不直接加载模型，而是转发给 8273。** 这样不会占用第二份显存，8273 照常给局域网用，识别结果与直连完全一致。代价是 8273 必须开着，`remote-start.sh` 启动前会检查。
+- **D-R1-2 家里电脑主动登记地址，而不是把地址写在平台密钥里。** 临时隧道每次启动地址都会变。改由家里电脑用 token 登记后，重启电脑不用改平台配置。`LOCAL_BACKEND_URL` 仍可作为固定地址使用，但登记的地址优先。登记只接受 `https://host`。
+- **D-R1-3 重试不再重新上传。** 网关按 SHA-256 返回原任务，lego-moc 判重时也复用原任务，所以示例照片可以无限次使用，重试也不会因为"重复照片"失败。
+- **D-R1-4 断网不等于失败。** 前端只在连续 180 秒收不到响应时报错，报错后仍保留任务号，下次点"再试一次"接着查询。只有服务器明确说任务过期或无效（`resubmit=true`）时，才丢掉任务号重新上传。
+
+### 验证（2026-11-29）
+
+- 单元测试：`make test` 411/411；`vitest --config web/vite.config.ts` 283/283；`eval.test_remote_service` 6/6；`deno test gateway.test.ts` 6/6（缓存、本机优先、lego 用量和判重、lego 结果转换、上海日期边界、地址登记的 token 和 https 校验）；网页和 `deno check` 类型检查通过。
+- 家里电脑经隧道：不带 token 返回 401；同一张照片重复提交返回原任务；结果与直连 8273 一致（252 个检测，只有耗时字段不同）。
+- 网关 `local,lego` 经隧道：一张照片 27 秒得到 279 个检测，再次提交直接返回缓存。用全新的网关（不配置本机地址）运行 `remote-start.sh`：登记后网关显示 `local_online: true`，经新隧道识别一张合成照片得到 125 个检测；按 Ctrl-C 后隧道进程一并退出。
+- 网关只用 lego：判重的照片复用原任务（205 个检测，35 个有把握）；新照片 GPU 已热时 36 秒（140 个，5 个有把握）。
+- 浏览器端到端测试 `e2e/gateway-resume.mjs`：上传后刷新页面，Chromium 与 WebKit 都继续等待同一个任务，只上传一次，分别在 33 秒、36 秒出结果。
+- 构建：`--base ./` 加网关变量的构建产物使用相对路径（与平台现有发布一致），函数地址和 anon 公钥已注入。
+
+### 已知限制
+
+- 临时隧道依赖这台电脑醒着、`remote-start.sh` 开着。电脑睡眠或脚本停止时，网关会自动改用 lego-moc。需要长期稳定的话，可以改用 Cloudflare 命名隧道（要在 Cloudflare 登录一次）并配成开机启动。
+- lego-moc 只返回方框，所以照片上的框和找件高亮会比真实零件大，地板也会被框进去。只有家里电脑识别的结果才有精细轮廓。
+- lego-moc 每个用户 ID 每天 60 张，网关默认最多用 50 张；用完后只能用家里电脑，家里电脑也不在线时显示"今天的云端识别次数用完了"。
+- 本机开代理且使用 fake-IP DNS 时，本机可能访问不到刚建好的隧道地址（TLS 握手被断开），外网访问不受影响。脚本因此以网关返回的 `local_online` 判断是否上线。
+- 平台上的发布（替换云函数、执行迁移、设置密钥、用新前端重新发布）需要在 StepX 上操作，步骤见 `deploy/stepx/README.md`。

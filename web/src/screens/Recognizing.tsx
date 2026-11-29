@@ -4,13 +4,18 @@ import { demoPhotoNotice } from "../demo-mode";
 import { BrickButton, BrickCard, BrickProgress } from "../design/Bricks";
 import searching from "../assets/mascot/search.svg";
 import { Icon } from "../design/UI";
-import { cancelRecognition, completeRecognition, getPendingDemoUpload, getPendingPhotoSize, getPendingPhotoUrl } from "../state";
+import { cancelRecognition, completeRecognition, getPendingDemoUpload, getPendingPhotoSize, getPendingPhotoUrl, getPendingTaskId, setPendingTaskId } from "../state";
+import { isMock } from "../demo-mode";
+import { backendText, etaText, progressText, recognitionMode, type TaskProgress } from "../recognition-gateway";
 import "./entry-views.css";
 
 export function Recognizing() {
   const [wait, setWait] = useState<"starting" | "busy" | "retryable">("starting");
   const [error, setError] = useState<RecognizeError | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [progress, setProgress] = useState<TaskProgress | undefined>();
+  const [elapsed, setElapsed] = useState(0);
+  const gateway = recognitionMode() === "gateway" && !isMock();
   // Results can still be loading after the store has moved this photo into inventory.
   // Timers and retries on the visible scan screen belong to the photo that opened it.
   const [{ photo, size, demoUpload }] = useState(() => ({
@@ -25,20 +30,32 @@ export function Recognizing() {
     const controller = new AbortController();
     setError(null);
     setWait("starting");
-    const busyTimer = window.setTimeout(() => setWait("busy"), 30_000);
-    const retryTimer = window.setTimeout(() => setWait("retryable"), 60_000);
+    const started = Date.now();
+    setElapsed(0);
+    const clock = window.setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
+    // The gateway reports real progress, so it needs neither the "busy" guess nor a manual retry while waiting.
+    const busyTimer = gateway ? undefined : window.setTimeout(() => setWait("busy"), 30_000);
+    const retryTimer = gateway ? undefined : window.setTimeout(() => setWait("retryable"), 60_000);
     function stopWaitTimers() {
       window.clearTimeout(busyTimer);
       window.clearTimeout(retryTimer);
+      window.clearInterval(clock);
     }
     async function run() {
       try {
         const response = await fetch(photo!, { signal: controller.signal });
-        const result = await recognize(await response.blob(), size!, controller.signal);
+        const result = await recognize(await response.blob(), size!, controller.signal, {
+          taskId: getPendingTaskId(),
+          onTask: setPendingTaskId,
+          onProgress: p => { if (!controller.signal.aborted) setProgress(p); },
+        });
         if (!controller.signal.aborted) await completeRecognition(result);
       } catch (e) {
         if (!controller.signal.aborted) {
-          setError(e instanceof RecognizeError ? e : new RecognizeError("server", "识别失败了，请再试一次"));
+          const failure = e instanceof RecognizeError ? e : new RecognizeError("server", "识别失败了，请再试一次");
+          // An unreachable gateway keeps the task: the retry continues waiting for the same photo.
+          if (failure.resubmit) setPendingTaskId(undefined);
+          setError(failure);
         }
       } finally {
         stopWaitTimers();
@@ -77,9 +94,15 @@ export function Recognizing() {
         </section>
       ) : (
         <section className="entry-scan-status" data-testid="recognizing">
-          <h2>正在找零件…</h2>
+          <h2>{gateway ? progressText(progress) : "正在找零件…"}</h2>
           <BrickProgress max={10} />
-          <p role="status">{wait === "starting" ? "识别完成后会自动显示结果。" : "电脑正在忙，可能要两分钟"}</p>
+          {gateway ? <>
+            <p role="status" data-testid="recognition-progress">
+              {[etaText(progress), `已经 ${elapsed} 秒`].filter(Boolean).join(" · ")}
+            </p>
+            {backendText(progress) && <p className="entry-scan-backend" data-testid="recognition-backend">{backendText(progress)}</p>}
+            {elapsed >= 20 && <p className="entry-scan-leave">可以先去做别的，回来结果还在。</p>}
+          </> : <p role="status">{wait === "starting" ? "识别完成后会自动显示结果。" : "电脑正在忙，可能要两分钟"}</p>}
           {wait === "retryable" && <BrickButton variant="secondary" data-testid="retry" onClick={() => setAttempt(n => n + 1)}>重试</BrickButton>}
           <BrickCard as="div" className="entry-tip-card"><Icon name="bulb" /> 2×4 的积木有 8 颗凸点</BrickCard>
         </section>

@@ -2,6 +2,7 @@ import type { Detection, Recognition } from "./types";
 import { catalog } from "./catalog";
 import { PhotoDecodeError } from "./photo-quality";
 import { mockMode } from "./demo-mode";
+import { GatewayError, recognitionMode, recognizeViaGateway, type GatewayOptions } from "./recognition-gateway";
 export { isMock, mockMode } from "./demo-mode";
 export { PhotoDecodeError };
 
@@ -12,10 +13,14 @@ export const TIMEOUT_MS = 120_000;
 const FIXTURES = import.meta.glob("../../evidence/real/recognize-0[1-3]-r1.json", { import: "default" });
 
 export class RecognizeError extends Error {
-  constructor(public kind: "offline" | "timeout" | "server" | "aborted", message: string, public detail?: string) {
+  constructor(public kind: "offline" | "timeout" | "server" | "aborted", message: string, public detail?: string,
+    /** Gateway only: the task cannot continue, so a retry uploads the photo again. */
+    public resubmit = true) {
     super(message);
   }
 }
+
+export interface RecognizeOptions extends GatewayOptions {}
 
 /** Decode on the device. WebKit's image element may accept HEIC when its bitmap decoder cannot. */
 async function decodePhoto(blob: Blob) {
@@ -67,7 +72,7 @@ export async function prepareImage(src: Blob, maxSide = 2048): Promise<{ blob: B
   }
 }
 
-export async function recognize(image: Blob, size: { width: number; height: number }, signal: AbortSignal): Promise<Recognition> {
+export async function recognize(image: Blob, size: { width: number; height: number }, signal: AbortSignal, options: RecognizeOptions = {}): Promise<Recognition> {
   const mode = mockMode();
   const fx = mode?.match(/^real(0[1-3])$/);
   if (fx) {
@@ -77,6 +82,16 @@ export async function recognize(image: Blob, size: { width: number; height: numb
     return (await load()) as Recognition;
   }
   if (mode !== null) return mockRecognize(size, signal);
+  if (recognitionMode() === "gateway") {
+    try {
+      const result = await recognizeViaGateway(image, size, signal, options);
+      if (!result || !Array.isArray(result.detections)) throw new RecognizeError("server", "识别服务返回的数据看不懂，请再试一次");
+      return result;
+    } catch (e) {
+      if (e instanceof GatewayError) throw new RecognizeError(e.kind, e.message, e.detail, e.resubmit);
+      throw e;
+    }
+  }
   const fd = new FormData();
   fd.append("image", image, "photo.jpg");
   const ctl = new AbortController();

@@ -42,6 +42,16 @@ pnpm dev:lan
 - iPhone 用 Safari 的「共享」菜单选择「添加到主屏幕」，打开「作为网页 App 打开」（如有此选项），再点「添加」。[Apple 操作说明](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)
 - Android 在 Chrome 菜单中选择「添加到主屏幕」或「安装应用」（以设备实际显示为准）。图标是黄色砖砖。局域网 HTTP 地址上的 Android 快捷方式可能仍带浏览器工具栏；Chrome 的自动安装提示和网页屏幕常亮需要 HTTPS。[Chrome 安装条件](https://web.dev/articles/install-criteria)
 
+### 线上版本：让家里的电脑当识别服务器
+
+线上发布的网页通过平台上的识别网关识别照片：家里的电脑在线时优先用它，不在线时改用第三方识别服务 lego.groundrl.com（对方会保存识别记录，网页里有说明）。识别服务开着时，在这台电脑上运行：
+
+```bash
+scripts/remote-start.sh
+```
+
+脚本会开一个 Cloudflare 临时隧道，并把地址登记到网关，需要先 `brew install cloudflared`。网关的发布方法和配置见 [`deploy/stepx/README.md`](deploy/stepx/README.md)。
+
 ## 使用流程
 
 1. 可以先选小玩意、冰箱贴底座或收纳盒，再拍照。已有库存时点「用上次的零件」即可选目标。首页也可直接拍照或试试内置示例。
@@ -77,6 +87,8 @@ make eval            # 识别评测（需要先生成合成数据：make synth�
 | `tools/` | LDraw 解析、目录和网格打包、模型库编译 |
 | `eval/` | 识别评测脚本和结果 |
 | `evidence/` | 截图、识别叠加图、渲染图等证据 |
+| `deploy/stepx/` | 线上版本的识别网关（平台云函数）和发布说明 |
+| `scripts/` | 家里电脑上线脚本 `remote-start.sh` 和训练脚本 |
 
 重新生成数据：`python3 tools/ldraw/build_catalog.py`（目录 + 网格包），`npx tsx models/src/build.ts`（固定模型），
 `npx tsx tools/build-library.ts`（模型库），`make synth`（合成照片），`make weights`（重新训练分类头）。

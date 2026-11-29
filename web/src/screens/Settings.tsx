@@ -4,19 +4,21 @@ import { Icon } from "../design/UI";
 import { Footer, Sheet, TopBar } from "../ui";
 import { resetAll, setState, useApp } from "../state";
 import lifecycle from "../assets/illustrations/photo-lifecycle.svg";
+import { privacyCopy } from "../privacy-copy";
 import "./collection-views.css";
 
 export function Settings() {
   const s = useApp();
   const [confirm, setConfirm] = useState(false);
   const [clearing, setClearing] = useState(false);
+  const copy = privacyCopy();
   const back = () => setState({ screen: s.privacyReturn ?? "home", privacyReturn: undefined }, "back");
   return <main className="screen privacy-screen">
     <TopBar title="设置与隐私" onBack={back} />
     <BrickCard as="section" className="privacy-card privacy-flow">
       <h2>照片去哪了？</h2>
-      <img src={lifecycle} alt="手机将照片发给识别服务器，识别后删除" />
-      <p>识别完立即删除，服务器不会保存。</p>
+      <img src={lifecycle} alt={copy.flowAlt} />
+      {copy.flow.map(line => <p key={line}>{line}</p>)}
     </BrickCard>
     <BrickCard as="section" className="privacy-card">
       <h2>这台设备上存了</h2>

@@ -2,6 +2,7 @@
 import { canonicalScreen, clearHistoryAssembly, historyAssembly, previousScreen, rememberScroll, startBrowserHistory, traverseBack, type HistoryRoute } from "./browser-history";
 import { createContext, useContext } from "react";
 import { isMock } from "./demo-mode";
+import { recognitionMode } from "./recognition-gateway";
 import { kvClear, kvDelete, kvGet, kvSet, loadPhoto, savePhoto } from "./persist";
 import type { Detection, DetectionEdit, InventoryItem, MatchResult, Model, Recognition, TargetChoice } from "./types";
 
@@ -64,7 +65,7 @@ const photoUrls = new Map<string, string>();
 // Original camera/album files are available to the editor for this visit only.
 const originalUrls = new Map<string, string>();
 const originalPhoto = "original";
-let pending: { blob: Blob; original?: Blob; url: string; size: { width: number; height: number }; demoSource?: "upload" | "sample" } | undefined;
+let pending: { blob: Blob; original?: Blob; url: string; size: { width: number; height: number }; demoSource?: "upload" | "sample"; taskId?: string } | undefined;
 const blobKey = (id: string) => id === originalPhoto ? "photo" : `photo:${id}`;
 export type RouteMotion = "forward" | "back" | "tab" | "initial";
 export interface Navigation { motion: RouteMotion; anchor?: string }
@@ -133,15 +134,54 @@ export function getOriginalPhotoUrl(photoId: string) { return originalUrls.get(p
 export function getPendingPhotoUrl() { return pending?.url; }
 export function getPendingPhotoSize() { return pending?.size; }
 export function getPendingDemoUpload() { return pending?.demoSource === "upload"; }
+export function getPendingTaskId() { return pending?.taskId; }
+
+// Gateway recognition can take minutes. The photo and its task id survive a reload or a killed tab,
+// so the scan screen continues the same task instead of uploading again.
+const PENDING_PHOTO = "pending-photo";
+const PENDING_META = "pending-meta";
+interface PendingMeta { size: { width: number; height: number }; taskId?: string; savedAt: number }
+const RESUME_MS = 30 * 60_000;
+
+function persistPendingMeta() {
+  if (!pending || recognitionMode() !== "gateway" || pending.demoSource) return;
+  const meta: PendingMeta = { size: pending.size, taskId: pending.taskId, savedAt: Date.now() };
+  void kvSet(PENDING_META, meta).catch(() => { /* resume is best effort */ });
+}
+
+export function setPendingTaskId(taskId: string | undefined) {
+  if (!pending || pending.taskId === taskId) return;
+  pending.taskId = taskId;
+  persistPendingMeta();
+}
 
 function discardPending() {
-  if (pending) URL.revokeObjectURL(pending.url);
+  if (pending) {
+    URL.revokeObjectURL(pending.url);
+    void kvDelete([PENDING_PHOTO, PENDING_META]);
+  }
   pending = undefined;
+}
+
+async function restorePending(): Promise<boolean> {
+  if (recognitionMode() !== "gateway" || isMock()) return false;
+  const meta = await kvGet<PendingMeta>(PENDING_META);
+  const blob = meta && Date.now() - meta.savedAt < RESUME_MS ? await loadPhoto(PENDING_PHOTO) : undefined;
+  if (!meta || !blob) {
+    if (meta) void kvDelete([PENDING_PHOTO, PENDING_META]);
+    return false;
+  }
+  pending = { blob, size: meta.size, url: URL.createObjectURL(blob), taskId: meta.taskId };
+  return true;
 }
 
 export function beginRecognition(blob: Blob, size: { width: number; height: number }, original?: Blob, userUpload = true) {
   discardPending();
   pending = { blob, size, original, url: URL.createObjectURL(blob), demoSource: isMock() ? (userUpload ? "upload" : "sample") : undefined };
+  if (recognitionMode() === "gateway" && !pending.demoSource) {
+    const shot = pending;
+    void savePhoto(PENDING_PHOTO, blob).then(() => { if (shot === pending) persistPendingMeta(); }).catch(() => { /* best effort */ });
+  }
   const source = state.screen === "photo-guide" ? previousScreen("photo-guide") : state.screen;
   const recognitionOrigin = state.screen === "home" ? "home"
     : state.photoMode === "replace-latest" ? "results"
@@ -201,6 +241,10 @@ export async function restore(): Promise<void> {
   applyEntry(entry);
   navigation = { motion: "initial" };
   notify();
+  if (state.screen !== "recognizing" && await restorePending()) {
+    const recognitionOrigin = state.screen === "home" ? "home" : state.recognitionOrigin ?? "photo-guide";
+    setState({ screen: "recognizing", recognitionOrigin });
+  }
 }
 
 export async function resetAll() {
@@ -393,6 +437,7 @@ export async function completeRecognition(rec: Recognition) {
   photoUrls.set(id, shot.url);
   if (shot.original) originalUrls.set(id, URL.createObjectURL(shot.original));
   pending = undefined;
+  void kvDelete([PENDING_PHOTO, PENDING_META]);
   setState(change);
   if (removedPhotos.length) {
     for (const { id } of removedPhotos) {
