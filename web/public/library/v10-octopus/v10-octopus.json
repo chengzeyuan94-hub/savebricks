@@ -1,0 +1,83 @@
+{
+ "id": "v10-octopus",
+ "name": "八爪小章鱼",
+ "theme": "海洋",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-octopus",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-octopus",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 6,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-octopus/v10-octopus.ldr",
+ "image": "v10-octopus/v10-octopus.png",
+ "csv": "v10-octopus/v10-octopus.csv",
+ "metadata": "v10-octopus/v10-octopus.json",
+ "recognition": "full",
+ "newMoulds": [
+  "3005pe1",
+  "30367"
+ ],
+ "newMouldPieces": 3,
+ "classes41Only": false,
+ "pieces": 14,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "water": {
+    "colourImportant": false
+   },
+   "tentacle-orange": {
+    "colourImportant": false
+   },
+   "tentacle-yellow": {
+    "colourImportant": false
+   },
+   "eye": {
+    "colourImportant": true
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "head": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "water"
+   ],
+   [
+    "tentacle-orange",
+    "tentacle-orange"
+   ],
+   [
+    "tentacle-orange",
+    "tentacle-orange",
+    "tentacle-yellow",
+    "tentacle-yellow"
+   ],
+   [
+    "tentacle-yellow",
+    "eye",
+    "eye",
+    "body"
+   ],
+   [
+    "tentacle-yellow",
+    "head"
+   ],
+   [
+    "head"
+   ]
+  ]
+ }
+}

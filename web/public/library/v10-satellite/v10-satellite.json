@@ -1,0 +1,91 @@
+{
+ "id": "v10-satellite",
+ "name": "太阳能卫星",
+ "theme": "太空",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-satellite",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-satellite",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 8,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-satellite/v10-satellite.ldr",
+ "image": "v10-satellite/v10-satellite.png",
+ "csv": "v10-satellite/v10-satellite.csv",
+ "metadata": "v10-satellite/v10-satellite.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 13,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "stand": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "wing": {
+    "colourImportant": false
+   },
+   "solar": {
+    "colourImportant": true
+   },
+   "bar-azure": {
+    "colourImportant": true
+   },
+   "dish": {
+    "colourImportant": false
+   },
+   "antenna": {
+    "colourImportant": false
+   },
+   "light-red": {
+    "colourImportant": false
+   },
+   "light-lime": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "stand"
+   ],
+   [
+    "body"
+   ],
+   [
+    "wing"
+   ],
+   [
+    "solar",
+    "bar-azure",
+    "body",
+    "bar-azure"
+   ],
+   [
+    "solar",
+    "dish"
+   ],
+   [
+    "antenna",
+    "light-red",
+    "light-lime"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "id": "figstand-desk-space-l",
+ "name": "太空舱手办台",
+ "theme": "桌面展示",
+ "difficulty": 3,
+ "category": "display",
+ "series": "F",
+ "family": "figstand-desk-space-l",
+ "style": "figure-space",
+ "size": "手办大号",
+ "variant": "classic",
+ "variantLabel": "手办大号 · 太空舱门台",
+ "width": 12,
+ "depth": 10,
+ "maxPieces": 50,
+ "tallBackdrop": true,
+ "backdropHeightCm": 7.7,
+ "figureFootprintCm": {
+  "width": 8,
+  "depth": 6.4
+ },
+ "figureClearanceCm": 10.5,
+ "figureStand": {
+  "tier": "large",
+  "deckTileLayer": 4,
+  "minClearancePlates": 33,
+  "tallBackdrop": true
+ },
+ "features": {
+  "standType": "desktop",
+  "tier": "large",
+  "tallBackdrop": true,
+  "backdropHeightCm": 7.7,
+  "clearanceCm": 10.5,
+  "loadVerification": "待验证"
+ },
+ "ldr": "figstand-desk-space-l/figstand-desk-space-l.ldr",
+ "image": "figstand-desk-space-l/figstand-desk-space-l.png",
+ "csv": "figstand-desk-space-l/figstand-desk-space-l.csv",
+ "metadata": "figstand-desk-space-l/figstand-desk-space-l.json",
+ "recognition": "full",
+ "newMoulds": [
+  "2412"
+ ],
+ "newMouldPieces": 2,
+ "classes41Only": false,
+ "pieces": 46,
+ "steps": 16,
+ "待实物试拼": true,
+ "figureFit": "适合底面不超过 8×6.4 厘米、高不超过 10.5 厘米的手办",
+ "colourPolicy": {
+  "regions": {
+   "plinth": {
+    "colourImportant": false
+   },
+   "deck": {
+    "colourImportant": false
+   },
+   "standing-tile": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "bulkhead": {
+    "colourImportant": false
+   },
+   "buttress": {
+    "colourImportant": false
+   },
+   "header": {
+    "colourImportant": false
+   },
+   "grill": {
+    "colourImportant": false
+   },
+   "beacon": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "plinth",
+    "plinth",
+    "plinth",
+    "plinth"
+   ],
+   [
+    "deck",
+    "deck",
+    "deck",
+    "deck"
+   ],
+   [
+    "deck"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "rim",
+    "rim",
+    "rim",
+    "rim"
+   ],
+   [
+    "rim",
+    "rim"
+   ],
+   [
+    "bulkhead",
+    "bulkhead",
+    "buttress",
+    "buttress"
+   ],
+   [
+    "bulkhead",
+    "bulkhead"
+   ],
+   [
+    "bulkhead",
+    "bulkhead"
+   ],
+   [
+    "bulkhead",
+    "bulkhead"
+   ],
+   [
+    "bulkhead",
+    "bulkhead"
+   ],
+   [
+    "header",
+    "header"
+   ],
+   [
+    "header"
+   ],
+   [
+    "grill",
+    "grill",
+    "beacon",
+    "beacon"
+   ]
+  ]
+ }
+}

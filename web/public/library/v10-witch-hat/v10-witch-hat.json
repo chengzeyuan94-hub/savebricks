@@ -1,0 +1,64 @@
+{
+ "id": "v10-witch-hat",
+ "name": "万圣女巫帽",
+ "theme": "节日",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-witch-hat",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-witch-hat",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 4,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-witch-hat/v10-witch-hat.ldr",
+ "image": "v10-witch-hat/v10-witch-hat.png",
+ "csv": "v10-witch-hat/v10-witch-hat.csv",
+ "metadata": "v10-witch-hat/v10-witch-hat.json",
+ "recognition": "full",
+ "newMoulds": [
+  "3942"
+ ],
+ "newMouldPieces": 1,
+ "classes41Only": false,
+ "pieces": 9,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "hat": {
+    "colourImportant": false
+   },
+   "buckle": {
+    "colourImportant": true
+   },
+   "band": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "hat"
+   ],
+   [
+    "hat",
+    "buckle",
+    "hat",
+    "hat"
+   ],
+   [
+    "band",
+    "hat",
+    "hat"
+   ],
+   [
+    "hat"
+   ]
+  ]
+ }
+}

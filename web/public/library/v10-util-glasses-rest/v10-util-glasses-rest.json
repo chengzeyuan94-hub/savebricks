@@ -1,0 +1,84 @@
+{
+ "id": "v10-util-glasses-rest",
+ "name": "眼镜鼻托立架",
+ "theme": "日常用品",
+ "difficulty": 2,
+ "category": "desk",
+ "series": "F",
+ "style": "glasses-rest",
+ "variant": "v10-util",
+ "family": "v10-util-glasses-rest",
+ "variantLabel": "6x4",
+ "size": "6x4",
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "utility": true,
+  "storageKind": "desk",
+  "usage": "把眼镜架在立柱鼻梁上，镜片悬空不刮花桌面"
+ },
+ "ldr": "v10-util-glasses-rest/v10-util-glasses-rest.ldr",
+ "image": "v10-util-glasses-rest/v10-util-glasses-rest.png",
+ "csv": "v10-util-glasses-rest/v10-util-glasses-rest.csv",
+ "metadata": "v10-util-glasses-rest/v10-util-glasses-rest.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 16,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "accent": {
+    "colourImportant": false
+   },
+   "head": {
+    "colourImportant": false
+   },
+   "nose": {
+    "colourImportant": true
+   },
+   "eye": {
+    "colourImportant": true
+   },
+   "cap": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "accent",
+    "head",
+    "nose",
+    "head"
+   ],
+   [
+    "head",
+    "nose"
+   ],
+   [
+    "head",
+    "head",
+    "head"
+   ],
+   [
+    "eye",
+    "nose",
+    "eye",
+    "head"
+   ],
+   [
+    "head"
+   ],
+   [
+    "cap"
+   ]
+  ]
+ }
+}

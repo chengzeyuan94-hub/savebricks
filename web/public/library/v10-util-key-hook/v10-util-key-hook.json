@@ -1,0 +1,92 @@
+{
+ "id": "v10-util-key-hook",
+ "name": "桌面钥匙挂架",
+ "theme": "日常用品",
+ "difficulty": 2,
+ "category": "desk",
+ "series": "F",
+ "style": "key-hook",
+ "variant": "v10-util",
+ "family": "v10-util-key-hook",
+ "variantLabel": "6x4",
+ "size": "6x4",
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "utility": true,
+  "storageKind": "desk",
+  "usage": "双钩挂门禁卡或车钥匙，底座托盘可顺手放硬币"
+ },
+ "ldr": "v10-util-key-hook/v10-util-key-hook.ldr",
+ "image": "v10-util-key-hook/v10-util-key-hook.png",
+ "csv": "v10-util-key-hook/v10-util-key-hook.csv",
+ "metadata": "v10-util-key-hook/v10-util-key-hook.json",
+ "recognition": "mvp23",
+ "classes41Only": true,
+ "pieces": 16,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "tray": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "pillar": {
+    "colourImportant": false
+   },
+   "beam": {
+    "colourImportant": false
+   },
+   "hook": {
+    "colourImportant": false
+   },
+   "cap-brown": {
+    "colourImportant": false
+   },
+   "cap-tan": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "tray",
+    "wall",
+    "wall"
+   ],
+   [
+    "pillar",
+    "pillar"
+   ],
+   [
+    "pillar",
+    "pillar"
+   ],
+   [
+    "beam"
+   ],
+   [
+    "hook",
+    "hook"
+   ],
+   [
+    "hook",
+    "hook",
+    "cap-brown"
+   ],
+   [
+    "cap-tan",
+    "cap-tan"
+   ]
+  ]
+ }
+}

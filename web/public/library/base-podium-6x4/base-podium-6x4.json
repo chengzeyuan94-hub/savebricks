@@ -74,5 +74,11 @@
     "caps"
    ]
   ]
- }
+ },
+ "figureFootprintCm": {
+  "width": 4.8,
+  "depth": 1.6
+ },
+ "figureFit": "适合底面不超过 4.8×1.6 厘米的公仔",
+ "rimmedPlatform": false
 }

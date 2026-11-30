@@ -1,0 +1,80 @@
+{
+ "id": "v10-trophy",
+ "name": "冠军金奖杯",
+ "theme": "运动",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-trophy",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-trophy",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-trophy/v10-trophy.ldr",
+ "image": "v10-trophy/v10-trophy.png",
+ "csv": "v10-trophy/v10-trophy.csv",
+ "metadata": "v10-trophy/v10-trophy.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 11,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "plinth": {
+    "colourImportant": false
+   },
+   "stem": {
+    "colourImportant": false
+   },
+   "cup": {
+    "colourImportant": false
+   },
+   "rim-yellow": {
+    "colourImportant": false
+   },
+   "handle": {
+    "colourImportant": false
+   },
+   "rim-orange": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "plinth"
+   ],
+   [
+    "stem"
+   ],
+   [
+    "stem"
+   ],
+   [
+    "cup",
+    "cup"
+   ],
+   [
+    "rim-yellow",
+    "rim-yellow"
+   ],
+   [
+    "handle",
+    "rim-orange",
+    "handle"
+   ]
+  ]
+ }
+}

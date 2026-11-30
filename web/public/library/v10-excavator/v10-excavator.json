@@ -1,0 +1,107 @@
+{
+ "id": "v10-excavator",
+ "name": "黄色挖掘机",
+ "theme": "交通",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-excavator",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-excavator",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 7,
+ "depth": 3,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-excavator/v10-excavator.ldr",
+ "image": "v10-excavator/v10-excavator.png",
+ "csv": "v10-excavator/v10-excavator.csv",
+ "metadata": "v10-excavator/v10-excavator.json",
+ "recognition": "mvp23",
+ "classes41Only": true,
+ "pieces": 19,
+ "steps": 9,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "treads": {
+    "colourImportant": false
+   },
+   "cup-dgrey": {
+    "colourImportant": false
+   },
+   "cup-black": {
+    "colourImportant": false
+   },
+   "hull": {
+    "colourImportant": false
+   },
+   "arm-dgrey": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "window": {
+    "colourImportant": false
+   },
+   "cabin": {
+    "colourImportant": false
+   },
+   "arm-yellow": {
+    "colourImportant": false
+   },
+   "roof": {
+    "colourImportant": false
+   },
+   "light": {
+    "colourImportant": false
+   },
+   "arm-black": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "treads",
+    "cup-dgrey",
+    "treads"
+   ],
+   [
+    "cup-black",
+    "cup-dgrey"
+   ],
+   [
+    "hull",
+    "arm-dgrey"
+   ],
+   [
+    "body",
+    "body"
+   ],
+   [
+    "window",
+    "body",
+    "cabin",
+    "arm-yellow"
+   ],
+   [
+    "arm-yellow",
+    "roof"
+   ],
+   [
+    "arm-yellow",
+    "light"
+   ],
+   [
+    "arm-black"
+   ],
+   [
+    "arm-yellow"
+   ]
+  ]
+ }
+}

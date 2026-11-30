@@ -1,0 +1,85 @@
+{
+ "id": "v10-fish",
+ "name": "珊瑚小丑鱼",
+ "theme": "海洋",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-fish",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-fish",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 5,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-fish/v10-fish.ldr",
+ "image": "v10-fish/v10-fish.png",
+ "csv": "v10-fish/v10-fish.csv",
+ "metadata": "v10-fish/v10-fish.json",
+ "recognition": "full",
+ "newMoulds": [
+  "3005pe1",
+  "49668",
+  "93273"
+ ],
+ "newMouldPieces": 4,
+ "classes41Only": false,
+ "pieces": 11,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "water-azure": {
+    "colourImportant": false
+   },
+   "water-mblue": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "eye": {
+    "colourImportant": true
+   },
+   "stripe-w": {
+    "colourImportant": true
+   },
+   "fin": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "water-azure"
+   ],
+   [
+    "water-mblue"
+   ],
+   [
+    "water-mblue"
+   ],
+   [
+    "body"
+   ],
+   [
+    "eye",
+    "stripe-w",
+    "body",
+    "fin"
+   ],
+   [
+    "stripe-w"
+   ],
+   [
+    "fin"
+   ],
+   [
+    "body"
+   ]
+  ]
+ }
+}

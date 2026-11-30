@@ -1,0 +1,106 @@
+{
+ "id": "v10-panda",
+ "name": "坐姿小熊猫",
+ "theme": "动物",
+ "difficulty": 3,
+ "category": "mini",
+ "style": "v10-panda",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-panda",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 5,
+ "depth": 3,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-panda/v10-panda.ldr",
+ "image": "v10-panda/v10-panda.png",
+ "csv": "v10-panda/v10-panda.csv",
+ "metadata": "v10-panda/v10-panda.json",
+ "recognition": "full",
+ "newMoulds": [
+  "3005pe1",
+  "49307"
+ ],
+ "newMouldPieces": 4,
+ "classes41Only": false,
+ "pieces": 23,
+ "steps": 10,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "foot": {
+    "colourImportant": false
+   },
+   "belly": {
+    "colourImportant": false
+   },
+   "panda-band": {
+    "colourImportant": true
+   },
+   "muzzle": {
+    "colourImportant": false
+   },
+   "head": {
+    "colourImportant": false
+   },
+   "nose": {
+    "colourImportant": true
+   },
+   "eye": {
+    "colourImportant": true
+   },
+   "panda-ear": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "foot",
+    "foot",
+    "belly"
+   ],
+   [
+    "foot",
+    "foot",
+    "belly"
+   ],
+   [
+    "belly"
+   ],
+   [
+    "panda-band",
+    "panda-band",
+    "panda-band"
+   ],
+   [
+    "panda-band"
+   ],
+   [
+    "muzzle",
+    "head",
+    "head"
+   ],
+   [
+    "nose",
+    "eye",
+    "head",
+    "eye"
+   ],
+   [
+    "head"
+   ],
+   [
+    "head"
+   ],
+   [
+    "panda-ear",
+    "head",
+    "panda-ear"
+   ]
+  ]
+ }
+}

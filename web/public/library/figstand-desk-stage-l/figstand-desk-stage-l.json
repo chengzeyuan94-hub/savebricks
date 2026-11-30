@@ -1,0 +1,132 @@
+{
+ "id": "figstand-desk-stage-l",
+ "name": "大号星光舞台",
+ "theme": "桌面展示",
+ "difficulty": 3,
+ "category": "display",
+ "series": "F",
+ "family": "figstand-desk-stage-l",
+ "style": "figure-stage",
+ "size": "手办大号",
+ "variant": "classic",
+ "variantLabel": "手办大号 · 星光舞台",
+ "width": 12,
+ "depth": 10,
+ "maxPieces": 40,
+ "figureFootprintCm": {
+  "width": 8,
+  "depth": 6.4
+ },
+ "figureClearanceCm": 10.5,
+ "figureStand": {
+  "tier": "large",
+  "deckTileLayer": 4,
+  "minClearancePlates": 33
+ },
+ "features": {
+  "standType": "desktop",
+  "tier": "large",
+  "clearanceCm": 10.5,
+  "loadVerification": "待验证"
+ },
+ "ldr": "figstand-desk-stage-l/figstand-desk-stage-l.ldr",
+ "image": "figstand-desk-stage-l/figstand-desk-stage-l.png",
+ "csv": "figstand-desk-stage-l/figstand-desk-stage-l.csv",
+ "metadata": "figstand-desk-stage-l/figstand-desk-stage-l.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 39,
+ "steps": 12,
+ "待实物试拼": true,
+ "figureFit": "适合底面不超过 8×6.4 厘米、高不超过 10.5 厘米的手办",
+ "colourPolicy": {
+  "regions": {
+   "plinth": {
+    "colourImportant": false
+   },
+   "deck": {
+    "colourImportant": false
+   },
+   "standing-tile": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "curtains": {
+    "colourImportant": false
+   },
+   "backdrop": {
+    "colourImportant": false
+   },
+   "bulbs": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "plinth",
+    "plinth",
+    "plinth",
+    "plinth"
+   ],
+   [
+    "deck",
+    "deck",
+    "deck",
+    "deck"
+   ],
+   [
+    "deck"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "rim",
+    "rim",
+    "rim",
+    "rim"
+   ],
+   [
+    "rim",
+    "rim"
+   ],
+   [
+    "curtains",
+    "backdrop",
+    "curtains",
+    "bulbs"
+   ],
+   [
+    "bulbs"
+   ],
+   [
+    "curtains",
+    "backdrop",
+    "curtains"
+   ],
+   [
+    "bulbs",
+    "bulbs",
+    "bulbs",
+    "bulbs"
+   ]
+  ]
+ }
+}

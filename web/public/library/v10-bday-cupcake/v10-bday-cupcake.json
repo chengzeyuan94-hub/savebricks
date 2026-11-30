@@ -1,0 +1,80 @@
+{
+ "id": "v10-bday-cupcake",
+ "name": "奶油纸杯蛋糕",
+ "theme": "节日",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-bday-cupcake",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-bday-cupcake",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-bday-cupcake/v10-bday-cupcake.ldr",
+ "image": "v10-bday-cupcake/v10-bday-cupcake.png",
+ "csv": "v10-bday-cupcake/v10-bday-cupcake.csv",
+ "metadata": "v10-bday-cupcake/v10-bday-cupcake.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 12,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "cup": {
+    "colourImportant": false
+   },
+   "icing": {
+    "colourImportant": false
+   },
+   "cream": {
+    "colourImportant": false
+   },
+   "candle": {
+    "colourImportant": false
+   },
+   "berry": {
+    "colourImportant": true
+   },
+   "flame": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "cup"
+   ],
+   [
+    "cup"
+   ],
+   [
+    "cup",
+    "cup"
+   ],
+   [
+    "icing"
+   ],
+   [
+    "icing",
+    "cream",
+    "icing"
+   ],
+   [
+    "icing"
+   ],
+   [
+    "candle",
+    "berry"
+   ],
+   [
+    "flame"
+   ]
+  ]
+ }
+}

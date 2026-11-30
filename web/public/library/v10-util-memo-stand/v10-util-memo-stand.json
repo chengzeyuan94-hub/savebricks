@@ -1,0 +1,80 @@
+{
+ "id": "v10-util-memo-stand",
+ "name": "便签纸收纳盒",
+ "theme": "日常用品",
+ "difficulty": 2,
+ "category": "desk",
+ "series": "F",
+ "style": "memo-tray",
+ "variant": "v10-util",
+ "family": "v10-util-memo-stand",
+ "variantLabel": "10x8",
+ "size": "10x8",
+ "cavityCm": {
+  "width": 6.4,
+  "depth": 5.6,
+  "height": 1.9
+ },
+ "width": 10,
+ "depth": 8,
+ "maxPieces": 30,
+ "features": {
+  "utility": true,
+  "storageKind": "box",
+  "usage": "前缘开口设计，放小号便利贴或名片一抽即取"
+ },
+ "ldr": "v10-util-memo-stand/v10-util-memo-stand.ldr",
+ "image": "v10-util-memo-stand/v10-util-memo-stand.png",
+ "csv": "v10-util-memo-stand/v10-util-memo-stand.csv",
+ "metadata": "v10-util-memo-stand/v10-util-memo-stand.json",
+ "recognition": "mvp23",
+ "classes41Only": true,
+ "pieces": 17,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "cap": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base",
+    "base",
+    "base",
+    "base"
+   ],
+   [
+    "rim",
+    "rim",
+    "rim",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "cap",
+    "cap"
+   ]
+  ]
+ }
+}

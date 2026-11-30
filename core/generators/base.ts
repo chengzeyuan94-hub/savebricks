@@ -196,6 +196,7 @@ function buildBase(options: BaseOptions, catalogue: Catalogue): BaseCandidate {
 
   const steps = courseSteps(courses);
   const pieces = steps.flat().length;
+  const openDeckDepth = figures > 1 || style === "eaves" ? 2 : depth - wallDepth;
   return {
     model: {
       id: `base-${size.toLowerCase()}-${style}`,
@@ -209,7 +210,9 @@ function buildBase(options: BaseOptions, catalogue: Catalogue): BaseCandidate {
       suggestion: "建议直径 10 毫米钕磁片，规格与粘接待验证", verification: "待验证",
     },
     loadVerification: "待验证",
-    ...(rimmed ? { figureFootprintCm: { width: (width - 2) * 8 / 10, depth: (depth - wallDepth - 1) * 8 / 10 } } : {}),
+    ...(rimmed
+      ? { figureFootprintCm: { width: (width - 2) * 8 / 10, depth: (depth - wallDepth - 1) * 8 / 10 } }
+      : { figureFootprintCm: { width: width * 8 / 10, depth: openDeckDepth * 8 / 10 }, rimmedPlatform: false }),
   };
 }
 
@@ -351,6 +354,8 @@ export function themedFridgeBase(style: FridgeStyle, wide: boolean, alternate: b
   const family = `base-${style}`;
   const variantLabel = `${width}×${depth} · ${figures} 人`;
   const id = `${family}-${width}x${depth}`;
+  const deckW = style === "bench" && !wide ? 4 : width;
+  const deckD = wide && (style === "podium" || style === "window" || style === "tree") ? 1 : 2;
   return {
     category: "base", style, size: wide ? "B" : "A", series: "D", family, variantLabel, figures, width, depth,
     variant: alternate ? "alternate" : "classic", maxPieces: 20, wallDepth,
@@ -358,5 +363,7 @@ export function themedFridgeBase(style: FridgeStyle, wide: boolean, alternate: b
     magnet: { face: "maxZ", x: patchX, layer: 1, widthStuds: patchWidth, heightPlates: patchHeight,
       suggestion: "建议直径 10 毫米钕磁片，规格与粘接待验证", verification: "待验证" },
     loadVerification: "待验证",
+    figureFootprintCm: { width: deckW * 8 / 10, depth: deckD * 8 / 10 },
+    rimmedPlatform: false,
   };
 }

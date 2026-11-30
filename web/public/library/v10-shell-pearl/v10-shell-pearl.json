@@ -1,0 +1,76 @@
+{
+ "id": "v10-shell-pearl",
+ "name": "珍珠贝壳",
+ "theme": "海洋",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-shell-pearl",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-shell-pearl",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 4,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-shell-pearl/v10-shell-pearl.ldr",
+ "image": "v10-shell-pearl/v10-shell-pearl.png",
+ "csv": "v10-shell-pearl/v10-shell-pearl.csv",
+ "metadata": "v10-shell-pearl/v10-shell-pearl.json",
+ "recognition": "full",
+ "newMoulds": [
+  "30367"
+ ],
+ "newMouldPieces": 1,
+ "classes41Only": false,
+ "pieces": 12,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "water": {
+    "colourImportant": false
+   },
+   "shell": {
+    "colourImportant": false
+   },
+   "accent": {
+    "colourImportant": false
+   },
+   "pearl": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "water"
+   ],
+   [
+    "shell"
+   ],
+   [
+    "accent",
+    "shell",
+    "accent",
+    "pearl"
+   ],
+   [
+    "shell",
+    "pearl"
+   ],
+   [
+    "shell"
+   ],
+   [
+    "shell"
+   ],
+   [
+    "shell",
+    "shell"
+   ]
+  ]
+ }
+}

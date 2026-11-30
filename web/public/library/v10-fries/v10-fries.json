@@ -1,0 +1,70 @@
+{
+ "id": "v10-fries",
+ "name": "脆皮薯条盒",
+ "theme": "食物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-fries",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-fries",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-fries/v10-fries.ldr",
+ "image": "v10-fries/v10-fries.png",
+ "csv": "v10-fries/v10-fries.csv",
+ "metadata": "v10-fries/v10-fries.json",
+ "recognition": "mvp23",
+ "classes41Only": true,
+ "pieces": 15,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "box": {
+    "colourImportant": false
+   },
+   "band": {
+    "colourImportant": true
+   },
+   "cheese": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "box"
+   ],
+   [
+    "box",
+    "band",
+    "box",
+    "box"
+   ],
+   [
+    "band",
+    "box"
+   ],
+   [
+    "cheese",
+    "cheese",
+    "cheese"
+   ],
+   [
+    "cheese",
+    "cheese",
+    "cheese"
+   ],
+   [
+    "cheese",
+    "cheese"
+   ]
+  ]
+ }
+}

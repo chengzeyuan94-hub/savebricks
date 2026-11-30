@@ -71,6 +71,47 @@ def add_files(lib: Library, list_path: str) -> int:
     return 0
 
 
+def merge_catalog(lib: Library, shadow: str | None) -> int:
+    """Additively copy any missing catalogue & shadow files into ldraw/ without wiping existing files."""
+    names = [lib.resolve_moved(stem + ".dat") for _, stem, *_ in PARTS]
+    shadow_rels: set[str] = set()
+    for n in names:
+        shadow_rels |= lib.shadow_files(n)
+    # Shadow SNAP_INCL may reference LDraw files outside the geometry closure (e.g. 3942c -> 3942a).
+    extra_names = [r[len("parts/"):] for r in shadow_rels if r.startswith("parts/")]
+    rels = sorted(lib.closure(names + extra_names))
+    sub = os.path.join(DEST, "SUBSET.txt")
+    with open(sub, encoding="utf-8") as fh:
+        listed = {ln.strip() for ln in fh}
+    added: list[str] = []
+    for rel in rels:
+        key = rel.lower()
+        out = os.path.join(DEST, key)
+        if not os.path.isfile(out):
+            loc = lib._find(lib.root, rel)
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            shutil.copyfile(loc, out)
+        if key not in listed:
+            added.append(key)
+    if shadow:
+        for rel in sorted(shadow_rels):
+            key = "shadow/" + rel.lower()
+            out = os.path.join(DEST, key)
+            if not os.path.isfile(out):
+                loc = lib._find(lib.shadow_root, rel)
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                shutil.copyfile(loc, out)
+            if key not in listed:
+                added.append(key)
+    if added:
+        with open(sub, "a", encoding="utf-8") as fh:
+            fh.write("\n# added by copy_subset.py --merge (catalogue expansion)\n")
+            for rel in added:
+                fh.write(rel + "\n")
+    print(f"merged {len(PARTS)} catalogue parts: {len(added)} newly added files in {DEST}")
+    return 0
+
+
 def main() -> int:
     src = os.environ.get("LDRAW_SRC")
     shadow = os.environ.get("SHADOW_SRC")
@@ -78,15 +119,18 @@ def main() -> int:
         print("set LDRAW_SRC to the official LDraw library (source env.sh)", file=sys.stderr)
         return 2
     lib = Library(src, shadow)
+    if len(sys.argv) >= 2 and sys.argv[1] == "--merge":
+        return merge_catalog(lib, shadow)
     if len(sys.argv) >= 3 and sys.argv[1] == "--add":
         return add_files(lib, os.path.abspath(sys.argv[2]))
     names = []
     for pid, stem, *_ in PARTS:
         names.append(lib.resolve_moved(stem + ".dat"))
-    rels = sorted(lib.closure(names))
     shadow_rels = set()
     for n in names:
         shadow_rels |= lib.shadow_files(n)
+    extra_names = [r[len("parts/"):] for r in shadow_rels if r.startswith("parts/")]
+    rels = sorted(lib.closure(names + extra_names))
 
     if os.path.isdir(DEST):
         shutil.rmtree(DEST)

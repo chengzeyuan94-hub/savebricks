@@ -1,0 +1,72 @@
+{
+ "id": "v10-bowling",
+ "name": "保龄球瓶组",
+ "theme": "运动",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-bowling",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-bowling",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-bowling/v10-bowling.ldr",
+ "image": "v10-bowling/v10-bowling.png",
+ "csv": "v10-bowling/v10-bowling.csv",
+ "metadata": "v10-bowling/v10-bowling.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 13,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "rail": {
+    "colourImportant": false
+   },
+   "ball": {
+    "colourImportant": false
+   },
+   "pin": {
+    "colourImportant": false
+   },
+   "band": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "floor"
+   ],
+   [
+    "rail",
+    "ball",
+    "rail",
+    "pin"
+   ],
+   [
+    "pin",
+    "pin"
+   ],
+   [
+    "band",
+    "band",
+    "band"
+   ],
+   [
+    "pin",
+    "pin",
+    "pin"
+   ]
+  ]
+ }
+}

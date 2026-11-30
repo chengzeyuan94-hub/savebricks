@@ -5,6 +5,7 @@ import { deskCandidates } from "../../core/generators/desk";
 import { displayCandidates } from "../../core/generators/display";
 import { miniatureCandidates } from "./miniatures";
 import { mosaicCandidates } from "./patterns";
+import { v10PhaseACandidates } from "./v10-designs";
 
 export const seriesGenerators: Record<Series, (catalogue: Catalogue) => LibraryCandidate[]> = {
   A: mosaicCandidates,
@@ -12,4 +13,5 @@ export const seriesGenerators: Record<Series, (catalogue: Catalogue) => LibraryC
   C: extendedBoxCandidates,
   D: displayCandidates,
   E: miniatureCandidates,
+  F: v10PhaseACandidates,
 };

@@ -1,0 +1,88 @@
+{
+ "id": "v10-whale",
+ "name": "喷水蓝鲸",
+ "theme": "海洋",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-whale",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-whale",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-whale/v10-whale.ldr",
+ "image": "v10-whale/v10-whale.png",
+ "csv": "v10-whale/v10-whale.csv",
+ "metadata": "v10-whale/v10-whale.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 17,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "belly": {
+    "colourImportant": false
+   },
+   "fin": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "head": {
+    "colourImportant": false
+   },
+   "tail": {
+    "colourImportant": false
+   },
+   "water-azure": {
+    "colourImportant": false
+   },
+   "water-white": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "belly"
+   ],
+   [
+    "fin",
+    "body",
+    "body"
+   ],
+   [
+    "body",
+    "body"
+   ],
+   [
+    "head",
+    "body",
+    "tail",
+    "tail"
+   ],
+   [
+    "tail",
+    "water-azure"
+   ],
+   [
+    "tail",
+    "tail"
+   ],
+   [
+    "water-white"
+   ],
+   [
+    "water-azure",
+    "water-azure"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "id": "v10-alien-bot",
+ "name": "独眼外星人",
+ "theme": "太空",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-alien-bot",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-alien-bot",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 3,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-alien-bot/v10-alien-bot.ldr",
+ "image": "v10-alien-bot/v10-alien-bot.png",
+ "csv": "v10-alien-bot/v10-alien-bot.csv",
+ "metadata": "v10-alien-bot/v10-alien-bot.json",
+ "recognition": "full",
+ "newMoulds": [
+  "3005pe1"
+ ],
+ "newMouldPieces": 1,
+ "classes41Only": false,
+ "pieces": 13,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "feet": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "collar": {
+    "colourImportant": false
+   },
+   "head": {
+    "colourImportant": false
+   },
+   "eye": {
+    "colourImportant": true
+   },
+   "antenna": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "feet",
+    "feet"
+   ],
+   [
+    "body"
+   ],
+   [
+    "body"
+   ],
+   [
+    "collar"
+   ],
+   [
+    "head",
+    "eye",
+    "head",
+    "head"
+   ],
+   [
+    "head"
+   ],
+   [
+    "head",
+    "antenna",
+    "antenna"
+   ]
+  ]
+ }
+}

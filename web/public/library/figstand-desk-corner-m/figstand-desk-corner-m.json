@@ -1,0 +1,107 @@
+{
+ "id": "figstand-desk-corner-m",
+ "name": "转角画廊台",
+ "theme": "桌面展示",
+ "difficulty": 3,
+ "category": "display",
+ "series": "F",
+ "family": "figstand-desk-corner-m",
+ "style": "figure-corner",
+ "size": "手办中号",
+ "variant": "classic",
+ "variantLabel": "手办中号 · 转角画廊",
+ "width": 10,
+ "depth": 8,
+ "maxPieces": 30,
+ "figureFootprintCm": {
+  "width": 6.4,
+  "depth": 4.8
+ },
+ "figureClearanceCm": 10.5,
+ "figureStand": {
+  "tier": "medium",
+  "deckTileLayer": 1,
+  "minClearancePlates": 33
+ },
+ "features": {
+  "standType": "desktop",
+  "tier": "medium",
+  "clearanceCm": 10.5,
+  "loadVerification": "待验证"
+ },
+ "ldr": "figstand-desk-corner-m/figstand-desk-corner-m.ldr",
+ "image": "figstand-desk-corner-m/figstand-desk-corner-m.png",
+ "csv": "figstand-desk-corner-m/figstand-desk-corner-m.csv",
+ "metadata": "figstand-desk-corner-m/figstand-desk-corner-m.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 25,
+ "steps": 8,
+ "待实物试拼": true,
+ "figureFit": "适合底面不超过 6.4×4.8 厘米、高不超过 10.5 厘米的手办",
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "standing-tile": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "art": {
+    "colourImportant": false
+   },
+   "cap": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck",
+    "deck",
+    "deck",
+    "deck"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "rim",
+    "rim"
+   ],
+   [
+    "rim",
+    "rim",
+    "rim",
+    "rim"
+   ],
+   [
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall"
+   ],
+   [
+    "art",
+    "art",
+    "art"
+   ],
+   [
+    "cap",
+    "cap"
+   ]
+  ]
+ }
+}

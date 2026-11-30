@@ -1,0 +1,124 @@
+{
+ "id": "figstand-fridge-wing-m",
+ "name": "机甲飞翼贴",
+ "theme": "冰箱贴底座",
+ "difficulty": 3,
+ "category": "base",
+ "series": "F",
+ "family": "figstand-fridge-wing-m",
+ "style": "figure-wing",
+ "size": "figure-medium",
+ "variant": "classic",
+ "variantLabel": "手办中号 · 双翼斜撑贴",
+ "figures": 1,
+ "width": 10,
+ "depth": 8,
+ "maxPieces": 30,
+ "wallDepth": 1,
+ "platformLayer": 9,
+ "figureFootprintCm": {
+  "width": 6.4,
+  "depth": 4.8
+ },
+ "figureClearanceCm": 10.5,
+ "magnet": {
+  "face": "maxZ",
+  "x": 2,
+  "layer": 0,
+  "widthStuds": 6,
+  "heightPlates": 16,
+  "suggestion": "先用轻的公仔试，确认不掉再放手办；建议大面积强磁贴片并做实物承重验证",
+  "verification": "承重待实物验证"
+ },
+ "loadVerification": "承重待实物验证",
+ "loadNote": "先用轻的公仔试，确认不掉再放手办",
+ "features": {
+  "standType": "fridge",
+  "tier": "medium",
+  "clearanceCm": 10.5,
+  "corbelBraced": true
+ },
+ "ldr": "figstand-fridge-wing-m/figstand-fridge-wing-m.ldr",
+ "image": "figstand-fridge-wing-m/figstand-fridge-wing-m.png",
+ "csv": "figstand-fridge-wing-m/figstand-fridge-wing-m.csv",
+ "metadata": "figstand-fridge-wing-m/figstand-fridge-wing-m.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 30,
+ "steps": 9,
+ "待实物试拼": true,
+ "figureFit": "适合底面不超过 6.4×4.8 厘米、高不超过 10.5 厘米的手办",
+ "magnetLocation": "面对背墙外侧，从右往左数第 3–8 列，从底面向上数第 1–16 层板。",
+ "colourPolicy": {
+  "regions": {
+   "wall": {
+    "colourImportant": false
+   },
+   "brace": {
+    "colourImportant": false
+   },
+   "deck": {
+    "colourImportant": false
+   },
+   "standing-tile": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "wing": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "brace",
+    "brace"
+   ],
+   [
+    "brace",
+    "brace",
+    "brace",
+    "wall"
+   ],
+   [
+    "deck",
+    "deck",
+    "deck",
+    "deck"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "rim",
+    "rim"
+   ],
+   [
+    "rim",
+    "rim",
+    "rim",
+    "rim"
+   ],
+   [
+    "wall",
+    "wing",
+    "wing"
+   ],
+   [
+    "wing",
+    "wing"
+   ]
+  ]
+ }
+}

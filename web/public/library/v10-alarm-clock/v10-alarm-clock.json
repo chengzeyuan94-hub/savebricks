@@ -1,0 +1,99 @@
+{
+ "id": "v10-alarm-clock",
+ "name": "双铃小闹钟",
+ "theme": "日常用品",
+ "difficulty": 3,
+ "category": "mini",
+ "style": "v10-alarm-clock",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-alarm-clock",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-alarm-clock/v10-alarm-clock.ldr",
+ "image": "v10-alarm-clock/v10-alarm-clock.png",
+ "csv": "v10-alarm-clock/v10-alarm-clock.csv",
+ "metadata": "v10-alarm-clock/v10-alarm-clock.json",
+ "recognition": "full",
+ "newMoulds": [
+  "30367"
+ ],
+ "newMouldPieces": 2,
+ "classes41Only": false,
+ "pieces": 24,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "feet": {
+    "colourImportant": false
+   },
+   "clock-red": {
+    "colourImportant": false
+   },
+   "dial-white": {
+    "colourImportant": false
+   },
+   "dial-black": {
+    "colourImportant": false
+   },
+   "clock-lgrey": {
+    "colourImportant": false
+   },
+   "clock-yellow": {
+    "colourImportant": false
+   },
+   "clock-black": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "feet",
+    "feet",
+    "feet",
+    "feet"
+   ],
+   [
+    "clock-red"
+   ],
+   [
+    "clock-red",
+    "dial-white",
+    "clock-red",
+    "clock-red"
+   ],
+   [
+    "clock-red",
+    "dial-white",
+    "dial-black",
+    "dial-white"
+   ],
+   [
+    "clock-red",
+    "clock-red"
+   ],
+   [
+    "clock-red",
+    "clock-red",
+    "clock-red"
+   ],
+   [
+    "clock-lgrey",
+    "clock-lgrey",
+    "clock-lgrey"
+   ],
+   [
+    "clock-yellow",
+    "clock-black",
+    "clock-yellow"
+   ]
+  ]
+ }
+}

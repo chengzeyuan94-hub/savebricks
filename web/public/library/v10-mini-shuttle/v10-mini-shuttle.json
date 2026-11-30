@@ -1,0 +1,95 @@
+{
+ "id": "v10-mini-shuttle",
+ "name": "航天飞机",
+ "theme": "太空",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-mini-shuttle",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-mini-shuttle",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-mini-shuttle/v10-mini-shuttle.ldr",
+ "image": "v10-mini-shuttle/v10-mini-shuttle.png",
+ "csv": "v10-mini-shuttle/v10-mini-shuttle.csv",
+ "metadata": "v10-mini-shuttle/v10-mini-shuttle.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 15,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "hull-black": {
+    "colourImportant": false
+   },
+   "wing-white": {
+    "colourImportant": false
+   },
+   "nose": {
+    "colourImportant": true
+   },
+   "wing-black": {
+    "colourImportant": false
+   },
+   "engine": {
+    "colourImportant": false
+   },
+   "hull-white": {
+    "colourImportant": false
+   },
+   "window": {
+    "colourImportant": false
+   },
+   "hull-lgrey": {
+    "colourImportant": false
+   },
+   "fin-white": {
+    "colourImportant": false
+   },
+   "fin-black": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "hull-black"
+   ],
+   [
+    "wing-white",
+    "nose"
+   ],
+   [
+    "wing-black",
+    "wing-white",
+    "engine",
+    "hull-white"
+   ],
+   [
+    "wing-black",
+    "wing-white",
+    "engine"
+   ],
+   [
+    "window",
+    "hull-lgrey"
+   ],
+   [
+    "fin-white"
+   ],
+   [
+    "fin-white"
+   ],
+   [
+    "fin-black"
+   ]
+  ]
+ }
+}

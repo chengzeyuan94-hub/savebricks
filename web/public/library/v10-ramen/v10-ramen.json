@@ -1,0 +1,93 @@
+{
+ "id": "v10-ramen",
+ "name": "拉面小碗",
+ "theme": "食物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-ramen",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-ramen",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-ramen/v10-ramen.ldr",
+ "image": "v10-ramen/v10-ramen.png",
+ "csv": "v10-ramen/v10-ramen.csv",
+ "metadata": "v10-ramen/v10-ramen.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 16,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "cup": {
+    "colourImportant": false
+   },
+   "rim-red": {
+    "colourImportant": false
+   },
+   "rim-black": {
+    "colourImportant": false
+   },
+   "cheese": {
+    "colourImportant": true
+   },
+   "handle": {
+    "colourImportant": false
+   },
+   "egg": {
+    "colourImportant": true
+   },
+   "lettuce": {
+    "colourImportant": true
+   },
+   "accent": {
+    "colourImportant": false
+   },
+   "yolk": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "cup"
+   ],
+   [
+    "cup"
+   ],
+   [
+    "cup",
+    "cup"
+   ],
+   [
+    "rim-red"
+   ],
+   [
+    "rim-black",
+    "rim-black",
+    "cheese",
+    "rim-black"
+   ],
+   [
+    "rim-black",
+    "handle"
+   ],
+   [
+    "egg",
+    "lettuce",
+    "accent",
+    "handle"
+   ],
+   [
+    "yolk"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "id": "v10-basketball-hoop",
+ "name": "街头篮球架",
+ "theme": "运动",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-basketball-hoop",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-basketball-hoop",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 4,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-basketball-hoop/v10-basketball-hoop.ldr",
+ "image": "v10-basketball-hoop/v10-basketball-hoop.png",
+ "csv": "v10-basketball-hoop/v10-basketball-hoop.csv",
+ "metadata": "v10-basketball-hoop/v10-basketball-hoop.json",
+ "recognition": "mvp23",
+ "classes41Only": true,
+ "pieces": 13,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "floor": {
+    "colourImportant": false
+   },
+   "ball": {
+    "colourImportant": false
+   },
+   "base": {
+    "colourImportant": false
+   },
+   "pole": {
+    "colourImportant": false
+   },
+   "backboard-white": {
+    "colourImportant": false
+   },
+   "hoop": {
+    "colourImportant": false
+   },
+   "backboard-red": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "floor"
+   ],
+   [
+    "ball",
+    "base"
+   ],
+   [
+    "ball",
+    "pole"
+   ],
+   [
+    "pole"
+   ],
+   [
+    "pole"
+   ],
+   [
+    "backboard-white"
+   ],
+   [
+    "hoop",
+    "backboard-white",
+    "backboard-red",
+    "backboard-white"
+   ],
+   [
+    "backboard-white"
+   ]
+  ]
+ }
+}

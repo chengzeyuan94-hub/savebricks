@@ -1,0 +1,75 @@
+{
+ "id": "v10-util-pen-bridge",
+ "name": "双笔横卧架",
+ "theme": "日常用品",
+ "difficulty": 2,
+ "category": "desk",
+ "series": "F",
+ "style": "pen-bridge",
+ "variant": "v10-util",
+ "family": "v10-util-pen-bridge",
+ "variantLabel": "6x5",
+ "size": "6x5",
+ "width": 6,
+ "depth": 5,
+ "maxPieces": 30,
+ "features": {
+  "utility": true,
+  "storageKind": "desk",
+  "usage": "两道光滑凹槽水平承托钢笔、中性笔或触控笔，防止滚落"
+ },
+ "ldr": "v10-util-pen-bridge/v10-util-pen-bridge.ldr",
+ "image": "v10-util-pen-bridge/v10-util-pen-bridge.png",
+ "csv": "v10-util-pen-bridge/v10-util-pen-bridge.csv",
+ "metadata": "v10-util-pen-bridge/v10-util-pen-bridge.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 14,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "rail-black": {
+    "colourImportant": false
+   },
+   "rail-orange": {
+    "colourImportant": false
+   },
+   "slot": {
+    "colourImportant": false
+   },
+   "cap": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base",
+    "base"
+   ],
+   [
+    "rail-black",
+    "rail-orange",
+    "rail-black",
+    "slot"
+   ],
+   [
+    "rail-black",
+    "rail-black",
+    "slot",
+    "rail-black"
+   ],
+   [
+    "rail-orange",
+    "cap"
+   ],
+   [
+    "cap",
+    "cap"
+   ]
+  ]
+ }
+}

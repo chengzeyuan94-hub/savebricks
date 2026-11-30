@@ -1,0 +1,76 @@
+{
+ "id": "v10-fried-egg",
+ "name": "平底锅煎蛋",
+ "theme": "食物",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-fried-egg",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-fried-egg",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 7,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-fried-egg/v10-fried-egg.ldr",
+ "image": "v10-fried-egg/v10-fried-egg.png",
+ "csv": "v10-fried-egg/v10-fried-egg.csv",
+ "metadata": "v10-fried-egg/v10-fried-egg.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 11,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "tray": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "egg": {
+    "colourImportant": true
+   },
+   "handle-black": {
+    "colourImportant": false
+   },
+   "handle-dgrey": {
+    "colourImportant": false
+   },
+   "yolk": {
+    "colourImportant": true
+   },
+   "bar-orange": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "tray"
+   ],
+   [
+    "rim",
+    "rim",
+    "egg",
+    "handle-black"
+   ],
+   [
+    "rim",
+    "egg"
+   ],
+   [
+    "handle-dgrey",
+    "egg",
+    "yolk"
+   ],
+   [
+    "bar-orange"
+   ]
+  ]
+ }
+}

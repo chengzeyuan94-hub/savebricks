@@ -1,0 +1,90 @@
+{
+ "id": "v10-bonsai",
+ "name": "樱花小盆景",
+ "theme": "植物",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-bonsai",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-bonsai",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-bonsai/v10-bonsai.ldr",
+ "image": "v10-bonsai/v10-bonsai.png",
+ "csv": "v10-bonsai/v10-bonsai.csv",
+ "metadata": "v10-bonsai/v10-bonsai.json",
+ "recognition": "full",
+ "newMoulds": [
+  "24866"
+ ],
+ "newMouldPieces": 2,
+ "classes41Only": false,
+ "pieces": 12,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "pot": {
+    "colourImportant": false
+   },
+   "soil": {
+    "colourImportant": false
+   },
+   "trunk": {
+    "colourImportant": false
+   },
+   "canopy-green": {
+    "colourImportant": false
+   },
+   "flower-pink": {
+    "colourImportant": false
+   },
+   "canopy-pink": {
+    "colourImportant": false
+   },
+   "leaf": {
+    "colourImportant": false
+   },
+   "flower-white": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "pot"
+   ],
+   [
+    "soil"
+   ],
+   [
+    "trunk"
+   ],
+   [
+    "trunk"
+   ],
+   [
+    "trunk"
+   ],
+   [
+    "canopy-green"
+   ],
+   [
+    "flower-pink",
+    "canopy-pink",
+    "leaf"
+   ],
+   [
+    "canopy-pink",
+    "flower-white",
+    "flower-pink"
+   ]
+  ]
+ }
+}

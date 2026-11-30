@@ -1,0 +1,79 @@
+{
+ "id": "v10-util-card-stand",
+ "name": "名片照片立架",
+ "theme": "日常用品",
+ "difficulty": 1,
+ "category": "desk",
+ "series": "F",
+ "style": "card-stand",
+ "variant": "v10-util",
+ "family": "v10-util-card-stand",
+ "variantLabel": "6x4",
+ "size": "6x4",
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "utility": true,
+  "storageKind": "desk",
+  "usage": "前槽卡名片、小照片或明信片，倾斜稳立桌面"
+ },
+ "ldr": "v10-util-card-stand/v10-util-card-stand.ldr",
+ "image": "v10-util-card-stand/v10-util-card-stand.png",
+ "csv": "v10-util-card-stand/v10-util-card-stand.csv",
+ "metadata": "v10-util-card-stand/v10-util-card-stand.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 12,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "slot": {
+    "colourImportant": false
+   },
+   "backrest-white": {
+    "colourImportant": false
+   },
+   "accent": {
+    "colourImportant": false
+   },
+   "backrest-blue": {
+    "colourImportant": false
+   },
+   "cap": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "rim",
+    "slot",
+    "slot",
+    "backrest-white"
+   ],
+   [
+    "backrest-white",
+    "accent"
+   ],
+   [
+    "backrest-blue",
+    "backrest-blue",
+    "backrest-blue"
+   ],
+   [
+    "cap",
+    "cap"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "id": "v10-popsicle",
+ "name": "彩虹小冰棒",
+ "theme": "食物",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-popsicle",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-popsicle",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-popsicle/v10-popsicle.ldr",
+ "image": "v10-popsicle/v10-popsicle.png",
+ "csv": "v10-popsicle/v10-popsicle.csv",
+ "metadata": "v10-popsicle/v10-popsicle.json",
+ "recognition": "mvp23",
+ "classes41Only": true,
+ "pieces": 10,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "stem": {
+    "colourImportant": false
+   },
+   "bar-lime": {
+    "colourImportant": true
+   },
+   "cream": {
+    "colourImportant": false
+   },
+   "flesh": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "stem"
+   ],
+   [
+    "bar-lime"
+   ],
+   [
+    "bar-lime"
+   ],
+   [
+    "cream"
+   ],
+   [
+    "flesh"
+   ],
+   [
+    "flesh"
+   ],
+   [
+    "flesh",
+    "flesh",
+    "flesh"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "id": "v10-biplane",
+ "name": "红色双翼机",
+ "theme": "交通",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-biplane",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-biplane",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 8,
+ "depth": 8,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-biplane/v10-biplane.ldr",
+ "image": "v10-biplane/v10-biplane.png",
+ "csv": "v10-biplane/v10-biplane.csv",
+ "metadata": "v10-biplane/v10-biplane.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 19,
+ "steps": 9,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "wheels": {
+    "colourImportant": false
+   },
+   "wing": {
+    "colourImportant": false
+   },
+   "hull-red": {
+    "colourImportant": false
+   },
+   "pillar": {
+    "colourImportant": false
+   },
+   "hull-yellow": {
+    "colourImportant": false
+   },
+   "rotor-black": {
+    "colourImportant": false
+   },
+   "fin-red": {
+    "colourImportant": false
+   },
+   "rotor-yellow": {
+    "colourImportant": false
+   },
+   "fin-white": {
+    "colourImportant": false
+   },
+   "wing-stripe": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "wheels",
+    "wheels"
+   ],
+   [
+    "wing",
+    "hull-red"
+   ],
+   [
+    "pillar",
+    "hull-red",
+    "pillar"
+   ],
+   [
+    "hull-yellow",
+    "hull-red",
+    "hull-red"
+   ],
+   [
+    "pillar",
+    "pillar"
+   ],
+   [
+    "rotor-black",
+    "fin-red"
+   ],
+   [
+    "rotor-yellow",
+    "fin-white"
+   ],
+   [
+    "wing"
+   ],
+   [
+    "wing-stripe",
+    "wing-stripe"
+   ]
+  ]
+ }
+}

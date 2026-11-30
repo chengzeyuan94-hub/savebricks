@@ -1,0 +1,131 @@
+{
+ "id": "figstand-desk-tree-m",
+ "name": "大树手办台",
+ "theme": "桌面展示",
+ "difficulty": 3,
+ "category": "display",
+ "series": "F",
+ "family": "figstand-desk-tree-m",
+ "style": "figure-tree",
+ "size": "手办中号",
+ "variant": "classic",
+ "variantLabel": "手办中号 · 高大苹果树",
+ "width": 10,
+ "depth": 8,
+ "maxPieces": 40,
+ "tallBackdrop": true,
+ "backdropHeightCm": 8.3,
+ "figureFootprintCm": {
+  "width": 6.4,
+  "depth": 4.8
+ },
+ "figureClearanceCm": 10.5,
+ "figureStand": {
+  "tier": "medium",
+  "deckTileLayer": 1,
+  "minClearancePlates": 33,
+  "tallBackdrop": true
+ },
+ "features": {
+  "standType": "desktop",
+  "tier": "medium",
+  "tallBackdrop": true,
+  "backdropHeightCm": 8.3,
+  "clearanceCm": 10.5,
+  "loadVerification": "待验证"
+ },
+ "ldr": "figstand-desk-tree-m/figstand-desk-tree-m.ldr",
+ "image": "figstand-desk-tree-m/figstand-desk-tree-m.png",
+ "csv": "figstand-desk-tree-m/figstand-desk-tree-m.csv",
+ "metadata": "figstand-desk-tree-m/figstand-desk-tree-m.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 30,
+ "steps": 12,
+ "待实物试拼": true,
+ "figureFit": "适合底面不超过 6.4×4.8 厘米、高不超过 10.5 厘米的手办",
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "standing-tile": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "trunk": {
+    "colourImportant": false
+   },
+   "bush": {
+    "colourImportant": false
+   },
+   "flower": {
+    "colourImportant": false
+   },
+   "canopy": {
+    "colourImportant": false
+   },
+   "fruit": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "deck",
+    "deck",
+    "deck",
+    "deck"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "rim",
+    "rim"
+   ],
+   [
+    "rim",
+    "rim",
+    "rim",
+    "rim"
+   ],
+   [
+    "trunk",
+    "bush",
+    "bush"
+   ],
+   [
+    "trunk",
+    "flower",
+    "flower"
+   ],
+   [
+    "trunk"
+   ],
+   [
+    "trunk"
+   ],
+   [
+    "canopy"
+   ],
+   [
+    "canopy"
+   ],
+   [
+    "canopy",
+    "fruit",
+    "fruit"
+   ],
+   [
+    "canopy"
+   ]
+  ]
+ }
+}

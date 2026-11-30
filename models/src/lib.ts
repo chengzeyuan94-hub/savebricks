@@ -28,6 +28,9 @@ export const ALIAS: Record<string, string> = {
   // slopes / curves
   S12: "3040", S22: "3039", S13: "4286", S23: "3298", C11: "54200", C12: "85984",
   I12: "3665", I22: "3660", CU2: "15068", CU3: "50950", CB12: "11477", AR12: "6091",
+  // v10-G new moulds
+  GR12: "2412", TQ1: "25269", DC14: "93273", TR2: "14769", FLW: "24866", ARCH4: "3659",
+  DOME2: "30367", TOOTH: "49668", CT1: "49307", CONE2: "3942", EYE_T: "98138p07", EYE_B: "3005pe1",
   // readable names
   "1x1 brick": "3005", "1x2 brick": "3004", "1x3 brick": "3622", "1x4 brick": "3010", "1x6 brick": "3009",
   "2x2 brick": "3003", "2x3 brick": "3002", "2x4 brick": "3001",
@@ -51,7 +54,12 @@ export type Dir = "x" | "z" | "-z" | "+z" | "-x" | "+x" | "+x+z" | "-x+z" | "-x-
 
 const FACE_ROT: Record<string, Rot> = { "-z": 0, "+x": 90, "+z": 180, "-x": 270 };
 const CORNER_ROT: Record<string, Rot> = { "+x+z": 0, "-x+z": 90, "-x-z": 180, "+x-z": 270 };
-const directional = (pd: PartDef) => ["slope", "slope-inverted", "curved"].includes(pd.kind);
+const QUARTER_ROT: Record<string, Rot> = { "+x-z": 0, "+x+z": 90, "-x+z": 180, "-x-z": 270 };
+const SYMMETRIC_CURVED = new Set(["3659", "93273", "49307"]);
+const DIRECTIONAL_EXTRA = new Set(["49668", "3005pe1", "98138p07"]);
+const directional = (pd: PartDef) =>
+  (["slope", "slope-inverted", "curved"].includes(pd.kind) && !SYMMETRIC_CURVED.has(pd.id)) ||
+  DIRECTIONAL_EXTRA.has(pd.id);
 
 export function part(id: string): PartDef {
   const pid = ALIAS[id] ?? id;
@@ -64,6 +72,11 @@ export function rotFor(pd: PartDef, dir?: Dir): Rot {
   if (pd.id === "2357" || pd.id === "2420") {
     const r = CORNER_ROT[dir ?? "+x+z"];
     if (r === undefined) throw new Error(`corner part ${pd.id} needs a corner dir, got ${dir}`);
+    return r;
+  }
+  if (pd.id === "25269") {
+    const r = QUARTER_ROT[dir ?? "+x-z"];
+    if (r === undefined) throw new Error(`quarter tile ${pd.id} needs a corner dir (+x-z/+x+z/-x+z/-x-z), got ${dir}`);
     return r;
   }
   if (directional(pd)) {

@@ -1,0 +1,84 @@
+{
+ "id": "v10-frog",
+ "name": "荷叶小青蛙",
+ "theme": "动物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-frog",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-frog",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 4,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-frog/v10-frog.ldr",
+ "image": "v10-frog/v10-frog.png",
+ "csv": "v10-frog/v10-frog.csv",
+ "metadata": "v10-frog/v10-frog.json",
+ "recognition": "full",
+ "newMoulds": [
+  "98138p07"
+ ],
+ "newMouldPieces": 2,
+ "classes41Only": false,
+ "pieces": 13,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "leaf": {
+    "colourImportant": false
+   },
+   "mouth": {
+    "colourImportant": true
+   },
+   "foot": {
+    "colourImportant": false
+   },
+   "flower": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "head": {
+    "colourImportant": false
+   },
+   "eye": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "leaf"
+   ],
+   [
+    "mouth",
+    "foot",
+    "flower"
+   ],
+   [
+    "foot",
+    "body",
+    "foot"
+   ],
+   [
+    "head"
+   ],
+   [
+    "eye",
+    "eye",
+    "body"
+   ],
+   [
+    "eye",
+    "eye"
+   ]
+  ]
+ }
+}

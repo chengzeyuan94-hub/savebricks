@@ -1,0 +1,63 @@
+{
+ "id": "v10-util-coaster",
+ "name": "拼色几何杯垫",
+ "theme": "日常用品",
+ "difficulty": 1,
+ "category": "desk",
+ "series": "F",
+ "style": "coaster",
+ "variant": "v10-util",
+ "family": "v10-util-coaster",
+ "variantLabel": "8x8",
+ "size": "8x8",
+ "width": 8,
+ "depth": 8,
+ "maxPieces": 30,
+ "features": {
+  "utility": true,
+  "storageKind": "desk",
+  "usage": "6.4×6.4 cm 隔热平整杯垫，适配常见马克杯与玻璃水杯"
+ },
+ "ldr": "v10-util-coaster/v10-util-coaster.ldr",
+ "image": "v10-util-coaster/v10-util-coaster.png",
+ "csv": "v10-util-coaster/v10-util-coaster.csv",
+ "metadata": "v10-util-coaster/v10-util-coaster.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 12,
+ "steps": 3,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "floor-azure": {
+    "colourImportant": false
+   },
+   "floor-white": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base",
+    "base",
+    "base",
+    "base"
+   ],
+   [
+    "floor-azure",
+    "floor-white",
+    "floor-white",
+    "floor-azure"
+   ],
+   [
+    "floor-azure",
+    "floor-white",
+    "floor-white",
+    "floor-azure"
+   ]
+  ]
+ }
+}

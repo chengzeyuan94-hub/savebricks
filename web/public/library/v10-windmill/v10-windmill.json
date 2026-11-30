@@ -1,0 +1,94 @@
+{
+ "id": "v10-windmill",
+ "name": "荷兰小风车",
+ "theme": "建筑",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-windmill",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-windmill",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-windmill/v10-windmill.ldr",
+ "image": "v10-windmill/v10-windmill.png",
+ "csv": "v10-windmill/v10-windmill.csv",
+ "metadata": "v10-windmill/v10-windmill.json",
+ "recognition": "full",
+ "newMoulds": [
+  "3942"
+ ],
+ "newMouldPieces": 1,
+ "classes41Only": false,
+ "pieces": 17,
+ "steps": 9,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "grass": {
+    "colourImportant": false
+   },
+   "door": {
+    "colourImportant": false
+   },
+   "tower": {
+    "colourImportant": false
+   },
+   "sail-brown": {
+    "colourImportant": false
+   },
+   "sail-tan": {
+    "colourImportant": false
+   },
+   "roof": {
+    "colourImportant": false
+   },
+   "rotor": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "grass"
+   ],
+   [
+    "grass",
+    "door",
+    "tower"
+   ],
+   [
+    "sail-brown",
+    "tower"
+   ],
+   [
+    "sail-tan",
+    "tower"
+   ],
+   [
+    "roof"
+   ],
+   [
+    "sail-tan",
+    "roof"
+   ],
+   [
+    "sail-brown",
+    "rotor",
+    "sail-brown"
+   ],
+   [
+    "sail-tan",
+    "roof"
+   ],
+   [
+    "sail-brown"
+   ]
+  ]
+ }
+}

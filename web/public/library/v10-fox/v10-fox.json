@@ -1,0 +1,106 @@
+{
+ "id": "v10-fox",
+ "name": "森林小红狐",
+ "theme": "动物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-fox",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-fox",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 3,
+ "depth": 5,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-fox/v10-fox.ldr",
+ "image": "v10-fox/v10-fox.png",
+ "csv": "v10-fox/v10-fox.csv",
+ "metadata": "v10-fox/v10-fox.json",
+ "recognition": "full",
+ "newMoulds": [
+  "3005pe1"
+ ],
+ "newMouldPieces": 2,
+ "classes41Only": false,
+ "pieces": 22,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "foot": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "belly": {
+    "colourImportant": false
+   },
+   "muzzle": {
+    "colourImportant": false
+   },
+   "tail": {
+    "colourImportant": false
+   },
+   "eye": {
+    "colourImportant": true
+   },
+   "head": {
+    "colourImportant": false
+   },
+   "nose": {
+    "colourImportant": true
+   },
+   "ear-tip": {
+    "colourImportant": true
+   },
+   "tail-tip": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "foot",
+    "foot",
+    "body"
+   ],
+   [
+    "body"
+   ],
+   [
+    "body",
+    "belly",
+    "body",
+    "body"
+   ],
+   [
+    "muzzle",
+    "body",
+    "tail",
+    "body"
+   ],
+   [
+    "muzzle",
+    "eye",
+    "eye",
+    "head"
+   ],
+   [
+    "tail",
+    "nose"
+   ],
+   [
+    "muzzle",
+    "ear-tip"
+   ],
+   [
+    "ear-tip",
+    "tail-tip"
+   ]
+  ]
+ }
+}

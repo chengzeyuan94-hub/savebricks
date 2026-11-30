@@ -1,0 +1,94 @@
+{
+ "id": "v10-steam-train",
+ "name": "蒸汽小火车",
+ "theme": "交通",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-steam-train",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-steam-train",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-steam-train/v10-steam-train.ldr",
+ "image": "v10-steam-train/v10-steam-train.png",
+ "csv": "v10-steam-train/v10-steam-train.csv",
+ "metadata": "v10-steam-train/v10-steam-train.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 16,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "wheels": {
+    "colourImportant": false
+   },
+   "hull": {
+    "colourImportant": false
+   },
+   "cowcatcher": {
+    "colourImportant": false
+   },
+   "boiler": {
+    "colourImportant": false
+   },
+   "cabin": {
+    "colourImportant": false
+   },
+   "light": {
+    "colourImportant": false
+   },
+   "chimney": {
+    "colourImportant": false
+   },
+   "window": {
+    "colourImportant": false
+   },
+   "steam": {
+    "colourImportant": true
+   },
+   "roof": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "wheels",
+    "wheels",
+    "wheels"
+   ],
+   [
+    "hull"
+   ],
+   [
+    "cowcatcher",
+    "boiler",
+    "cabin",
+    "cabin"
+   ],
+   [
+    "light",
+    "chimney",
+    "window",
+    "cabin"
+   ],
+   [
+    "window",
+    "steam"
+   ],
+   [
+    "roof"
+   ],
+   [
+    "roof"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "id": "v10-rainbow-cloud",
+ "name": "彩虹小云朵",
+ "theme": "奇幻",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-rainbow-cloud",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-rainbow-cloud",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-rainbow-cloud/v10-rainbow-cloud.ldr",
+ "image": "v10-rainbow-cloud/v10-rainbow-cloud.png",
+ "csv": "v10-rainbow-cloud/v10-rainbow-cloud.csv",
+ "metadata": "v10-rainbow-cloud/v10-rainbow-cloud.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 13,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "cloud": {
+    "colourImportant": false
+   },
+   "bar-blue": {
+    "colourImportant": true
+   },
+   "bar-lime": {
+    "colourImportant": true
+   },
+   "bar-yellow": {
+    "colourImportant": true
+   },
+   "bar-orange": {
+    "colourImportant": true
+   },
+   "bar-red": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "cloud",
+    "cloud"
+   ],
+   [
+    "cloud",
+    "bar-blue",
+    "bar-blue",
+    "cloud"
+   ],
+   [
+    "bar-lime"
+   ],
+   [
+    "bar-yellow"
+   ],
+   [
+    "bar-orange"
+   ],
+   [
+    "bar-red"
+   ],
+   [
+    "bar-red",
+    "bar-red"
+   ]
+  ]
+ }
+}

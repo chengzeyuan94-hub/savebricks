@@ -86,7 +86,10 @@ function unnamedGroup(id: string, p: Placement, review: UnnamedReview): string |
 const exact = new Set((
   "eye mouth beak nose teeth face ear-tip heart dot spot shell-pattern band rind flesh seed " +
   "tomato cheese lettuce patty apple berry flame fruit scarlet-cap red-sail red-fin blue-wing wing-stripe " +
-  "keys-black keys-white bulb awning-pattern"
+  "keys-black keys-white bulb awning-pattern " +
+  "lantern-body panda-band panda-ear pepperoni salmon nori rice wasabi ginger toast crust buckle gem steam screen " +
+  "bar-red bar-orange bar-yellow bar-lime bar-azure bar-blue " +
+  "egg yolk pearl moon ornament stamp cake solar"
 ).split(" "));
 
 // A name ending with a designer colour (e.g. roof-red or ladder-brown) is not itself a colour restriction.
@@ -100,7 +103,10 @@ const ordinary = new Set((
   "mullions muzzle periscope petal pier plinth pole pollen post pot pumpkin rail ribbon ridge rim rock rocket-tip roof " +
   "rope rotor sail sapling sapling-foliage sapling-tip scarf scoop seat shelf shell shutters sill skid slit snow sofa " +
   "soil sponge sponge2 stalks star stem stone table tail tail-tip tent top transom treads tree treetop trunk trunk-support " +
-  "uprights valance wall water wheels window windowsill wing wood arm-tips upholstery ball music-sheet stand switch counter"
+  "uprights valance wall water wheels window windowsill wing wood arm-tips upholstery ball music-sheet stand switch counter " +
+  "standing-tile hedge pillar arch brace posts claw tassel tentacle beam grill tray planet ring cowcatcher boiler mallet cup handle " +
+  "cloud bush plaque cornice sun art marquee merlon spire bulkhead buttress beacon whisker tower column corbel balcony turret portal pedestal step trim accent ledge divider slot hook clip crest " +
+  "anchor camera guitar drum cymbal trumpet horn hoop backboard pin ball bowling dumbbell mat dial console clock sand log rainbow disc"
 ).split(" "));
 
 const footprints = new Map(parts.parts.map(part => [part.id, part]));
@@ -148,7 +154,7 @@ function wallDecision(source: ColourPolicySource, p: Placement, region: string):
   return flexible(inside ? "divider" : "wall", "按旋转后整块占地分外墙和隔板，结构用料各组可统一换色");
 }
 
-const namedColourSuffix = /-(black|red|blue|green|yellow|orange|white|brown|tan|lgrey|dgrey)$/;
+const namedColourSuffix = /-(black|red|blue|green|yellow|orange|white|brown|tan|lgrey|dgrey|dred|azure|pink|lime|mblue)$/;
 export function colourDecision(source: ColourPolicySource, p: Placement): Decision {
   const { id, style, category } = source;
   let region = p.region;
@@ -177,8 +183,8 @@ export function colourDecision(source: ColourPolicySource, p: Placement): Decisi
     return fixed(region, "红幕是本款舞台明确命名的部位");
   if (id === "traffic-light" && ["red", "amber", "green"].includes(region))
     return fixed(region, "灯色表示停车、等待和通行");
-  if (/^(stripe-[wr]|shell-[oy]|balloon-[ab]|funnel-(red|black)|sprinkle-\w+|fruit-\w+)$/.test(region))
-    return fixed(region, "条带、壳纹或多色装饰中的各色用于区别花纹或果实");
+  if (/^(stripe-[wr]|shell-[oy]|balloon-[ab]|funnel-(red|black)|sprinkle-\w+|fruit-\w+|gem-\w+)$/.test(region))
+    return fixed(region, "条带、壳纹、宝石或多色装饰中的各色用于区别花纹或装饰");
   if (id === "rocket" && region === "nose") return flexible(region, "此处是火箭锥顶，属于外形结构");
   if (id === "penguin" && region === "belly") return fixed(region, "白肚皮是企鹅的对比斑纹");
   if (id === "pumpkin" && region === "pumpkin") return fixed(region, "灯笼的橙色果皮和镂空表情共同标识南瓜");

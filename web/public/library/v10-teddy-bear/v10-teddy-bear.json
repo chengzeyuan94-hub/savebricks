@@ -1,0 +1,111 @@
+{
+ "id": "v10-teddy-bear",
+ "name": "泰迪小熊",
+ "theme": "玩具",
+ "difficulty": 3,
+ "category": "mini",
+ "style": "v10-teddy-bear",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-teddy-bear",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 4,
+ "depth": 3,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-teddy-bear/v10-teddy-bear.ldr",
+ "image": "v10-teddy-bear/v10-teddy-bear.png",
+ "csv": "v10-teddy-bear/v10-teddy-bear.csv",
+ "metadata": "v10-teddy-bear/v10-teddy-bear.json",
+ "recognition": "full",
+ "newMoulds": [
+  "3005pe1"
+ ],
+ "newMouldPieces": 2,
+ "classes41Only": false,
+ "pieces": 25,
+ "steps": 9,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "foot": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "arm": {
+    "colourImportant": false
+   },
+   "belly": {
+    "colourImportant": false
+   },
+   "collar": {
+    "colourImportant": false
+   },
+   "muzzle": {
+    "colourImportant": false
+   },
+   "eye": {
+    "colourImportant": true
+   },
+   "head": {
+    "colourImportant": false
+   },
+   "nose": {
+    "colourImportant": true
+   },
+   "ear": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "foot",
+    "foot",
+    "body"
+   ],
+   [
+    "body"
+   ],
+   [
+    "arm",
+    "belly",
+    "arm",
+    "body"
+   ],
+   [
+    "arm",
+    "collar",
+    "arm",
+    "body"
+   ],
+   [
+    "muzzle",
+    "eye",
+    "eye",
+    "head"
+   ],
+   [
+    "nose",
+    "muzzle"
+   ],
+   [
+    "head",
+    "head",
+    "head"
+   ],
+   [
+    "head"
+   ],
+   [
+    "ear",
+    "head",
+    "ear"
+   ]
+  ]
+ }
+}

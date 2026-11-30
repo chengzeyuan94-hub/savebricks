@@ -14,13 +14,12 @@ import { selectDesigns, type Review } from "./selection";
 import { v9HandfulDesigns } from "./v9-miniatures";
 
 const library = path.join(root, "web/public/library");
-const evidence = path.join(root, "evidence/gen/v9");
-const indexFile = path.join(library, "index.json");
-
-const releaseSeries: readonly string[] = ["A", "B", "C", "D", "E"];
+const releaseSeries: readonly string[] = ["A", "B", "C", "D", "E", "F"];
 const stageArg = process.argv.find(a => a.startsWith("--stage="))?.slice(8);
 if (stageArg && stageArg !== "v9" && stageArg !== "infra" && !releaseSeries.includes(stageArg)) throw new Error("Unknown stage: " + stageArg);
-const through = stageArg === "v9" ? "E" : stageArg ?? "E";
+const evidence = path.join(root, stageArg === "F" ? "evidence/gen/v10" : "evidence/gen/v9");
+const indexFile = path.join(library, "index.json");
+const through = stageArg === "v9" ? "E" : stageArg ?? "F";
 const { selected: cumulative, log: cumulativeLog } = selectDesigns(catalogue, through as Series | "infra");
 // An incremental stage writes just its family of files. The default builds all families.
 const v9Ids = new Set(v9HandfulDesigns.map(d => d.id));
@@ -61,7 +60,14 @@ try {
   const retained = index.models.filter((old: { id: string; metadata?: string; series?: Series }) => {
     const entry = newById.get(old.id);
     if (entry && old.metadata !== entry.metadata) throw new Error("Existing library ID conflict: " + old.id);
-    if (entry) newById.set(old.id, { ...old, ...entry });
+    if (entry) {
+      const merged: Record<string, unknown> = { ...old, ...entry };
+      if (!("newMoulds" in entry)) {
+        delete merged.newMoulds;
+        delete merged.newMouldPieces;
+      }
+      newById.set(old.id, merged as typeof entry);
+    }
     if (!entry && old.series && releaseSeries.includes(old.series) && (!stageArg || old.series === stageArg) && old.metadata === old.id + "/" + old.id + ".json") {
       if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(old.id)) throw new Error("Invalid generated ID: " + old.id);
       superseded.push(old.id);

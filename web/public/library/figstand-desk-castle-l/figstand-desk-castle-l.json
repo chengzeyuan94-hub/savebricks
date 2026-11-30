@@ -1,0 +1,157 @@
+{
+ "id": "figstand-desk-castle-l",
+ "name": "城堡手办台",
+ "theme": "桌面展示",
+ "difficulty": 3,
+ "category": "display",
+ "series": "F",
+ "family": "figstand-desk-castle-l",
+ "style": "figure-castle",
+ "size": "手办大号",
+ "variant": "classic",
+ "variantLabel": "手办大号 · 城堡高墙台",
+ "width": 12,
+ "depth": 10,
+ "maxPieces": 50,
+ "tallBackdrop": true,
+ "backdropHeightCm": 7.4,
+ "figureFootprintCm": {
+  "width": 8,
+  "depth": 6.4
+ },
+ "figureClearanceCm": 10.5,
+ "figureStand": {
+  "tier": "large",
+  "deckTileLayer": 4,
+  "minClearancePlates": 33,
+  "tallBackdrop": true
+ },
+ "features": {
+  "standType": "desktop",
+  "tier": "large",
+  "tallBackdrop": true,
+  "backdropHeightCm": 7.4,
+  "clearanceCm": 10.5,
+  "loadVerification": "待验证"
+ },
+ "ldr": "figstand-desk-castle-l/figstand-desk-castle-l.ldr",
+ "image": "figstand-desk-castle-l/figstand-desk-castle-l.png",
+ "csv": "figstand-desk-castle-l/figstand-desk-castle-l.csv",
+ "metadata": "figstand-desk-castle-l/figstand-desk-castle-l.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 48,
+ "steps": 16,
+ "待实物试拼": true,
+ "figureFit": "适合底面不超过 8×6.4 厘米、高不超过 10.5 厘米的手办",
+ "colourPolicy": {
+  "regions": {
+   "plinth": {
+    "colourImportant": false
+   },
+   "deck": {
+    "colourImportant": false
+   },
+   "standing-tile": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "tower": {
+    "colourImportant": false
+   },
+   "merlon": {
+    "colourImportant": false
+   },
+   "spire": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "plinth",
+    "plinth",
+    "plinth",
+    "plinth"
+   ],
+   [
+    "deck",
+    "deck",
+    "deck",
+    "deck"
+   ],
+   [
+    "deck"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "rim",
+    "rim",
+    "rim",
+    "rim"
+   ],
+   [
+    "rim",
+    "rim"
+   ],
+   [
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "wall",
+    "wall"
+   ],
+   [
+    "tower",
+    "tower",
+    "merlon",
+    "merlon"
+   ],
+   [
+    "tower",
+    "tower"
+   ],
+   [
+    "tower",
+    "tower"
+   ],
+   [
+    "tower",
+    "tower"
+   ],
+   [
+    "merlon",
+    "merlon",
+    "spire",
+    "merlon"
+   ],
+   [
+    "merlon",
+    "spire"
+   ]
+  ]
+ }
+}

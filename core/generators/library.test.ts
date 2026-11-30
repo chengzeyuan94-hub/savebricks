@@ -39,7 +39,7 @@ describe("published generator library", () => {
       const parts = entry.placements.flat().map(p => p.part);
       const outside = parts.filter(id => !allowed.has(id));
       expect(entry.recognition, entry.id).toBe(outside.length <= 3 ? "mvp23" : "full");
-      if (entry.series) expect(outside, entry.id).toEqual([]);
+      if (entry.series && entry.series !== "F") expect(outside, entry.id).toEqual([]);
       if (entry.recognition !== "mvp23") continue;
       mvp++;
       if (parts.length <= 8) small++;
@@ -54,7 +54,7 @@ describe("published generator library", () => {
 
   it("indexes the published expansion files under distinguishable family variants", () => {
     const entries = [...published.values()].filter(e => e.series);
-    expect(new Set(entries.map(e => e.series))).toEqual(new Set(["A", "B", "C", "D", "E"]));
+    expect(new Set(entries.map(e => e.series))).toEqual(new Set(["A", "B", "C", "D", "E", "F"]));
     const expected = selected.filter(r => r.candidate.series).map(r => r.candidate.model.id);
     expect(entries.map(e => e.id).sort()).toEqual(expected.sort());
     const variants = new Set<string>();

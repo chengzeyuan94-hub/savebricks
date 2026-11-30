@@ -74,5 +74,11 @@
     "step-2"
    ]
   ]
- }
+ },
+ "figureFootprintCm": {
+  "width": 9.6,
+  "depth": 1.6
+ },
+ "figureFit": "适合底面不超过 9.6×1.6 厘米的公仔",
+ "rimmedPlatform": false
 }

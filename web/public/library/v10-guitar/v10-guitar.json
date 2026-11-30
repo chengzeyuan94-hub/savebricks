@@ -1,0 +1,82 @@
+{
+ "id": "v10-guitar",
+ "name": "木质小吉他",
+ "theme": "乐器",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-guitar",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-guitar",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-guitar/v10-guitar.ldr",
+ "image": "v10-guitar/v10-guitar.png",
+ "csv": "v10-guitar/v10-guitar.csv",
+ "metadata": "v10-guitar/v10-guitar.json",
+ "recognition": "mvp23",
+ "classes41Only": true,
+ "pieces": 14,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "guitar-tan": {
+    "colourImportant": false
+   },
+   "guitar-brown": {
+    "colourImportant": false
+   },
+   "frame": {
+    "colourImportant": false
+   },
+   "guitar-black": {
+    "colourImportant": false
+   },
+   "accent": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "guitar-tan",
+    "guitar-brown"
+   ],
+   [
+    "guitar-tan",
+    "frame",
+    "guitar-tan",
+    "guitar-brown"
+   ],
+   [
+    "guitar-tan",
+    "guitar-tan",
+    "guitar-tan"
+   ],
+   [
+    "guitar-brown"
+   ],
+   [
+    "guitar-brown"
+   ],
+   [
+    "guitar-black"
+   ],
+   [
+    "accent"
+   ]
+  ]
+ }
+}

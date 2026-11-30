@@ -52,6 +52,18 @@
   "11477": {"file":"11477.bin","tris":152,"edges":105,"fixed":[],"bounds":{"min":[-10,-16,-20],"max":[10,0,20]}},
   "15068": {"file":"15068.bin","tris":286,"edges":176,"fixed":[],"bounds":{"min":[-20,-16,-20],"max":[20,0,20]}},
   "6091": {"file":"6091.bin","tris":140,"edges":101,"fixed":[],"bounds":{"min":[-10,0,-30],"max":[10,32,10]}},
-  "50950": {"file":"50950.bin","tris":172,"edges":143,"fixed":[],"bounds":{"min":[-10,0,-30],"max":[10,24,30]}}
+  "50950": {"file":"50950.bin","tris":172,"edges":143,"fixed":[],"bounds":{"min":[-10,0,-30],"max":[10,24,30]}},
+  "2412": {"file":"2412.bin","tris":130,"edges":104,"fixed":[],"bounds":{"min":[-20,0,-10],"max":[20,8,10]}},
+  "25269": {"file":"25269.bin","tris":96,"edges":65,"fixed":[],"bounds":{"min":[-10,0,-10],"max":[10,8,10]}},
+  "93273": {"file":"93273.bin","tris":328,"edges":222,"fixed":[],"bounds":{"min":[-10,-16,-40],"max":[10,0,40]}},
+  "14769": {"file":"14769.bin","tris":496,"edges":256,"fixed":[],"bounds":{"min":[-20.001,0,-20.001],"max":[20.001,8,20.001]}},
+  "24866": {"file":"24866.bin","tris":1002,"edges":366,"fixed":[],"bounds":{"min":[-9.926,-4,-9.5],"max":[9.926,8,10.043]}},
+  "3659": {"file":"3659.bin","tris":320,"edges":212,"fixed":[],"bounds":{"min":[-40,-4,-10],"max":[40,24,10]}},
+  "30367": {"file":"30367.bin","tris":832,"edges":294,"fixed":[],"bounds":{"min":[-20.001,-4,-20.001],"max":[20.001,24,20.001]}},
+  "49668": {"file":"49668.bin","tris":225,"edges":122,"fixed":[],"bounds":{"min":[-10,-4,-30],"max":[10,8,10]}},
+  "49307": {"file":"49307.bin","tris":100,"edges":60,"fixed":[],"bounds":{"min":[-10,-16,-10],"max":[10,0,10]}},
+  "3942": {"file":"3942.bin","tris":616,"edges":280,"fixed":[],"bounds":{"min":[-20,-4,-20],"max":[20,48,20]}},
+  "98138p07": {"file":"98138p07.bin","tris":328,"edges":96,"fixed":[{"colour":0,"start":282,"count":46}],"bounds":{"min":[-10,0,-10],"max":[10,8,10]}},
+  "3005pe1": {"file":"3005pe1.bin","tris":172,"edges":56,"fixed":[{"colour":0,"start":94,"count":50},{"colour":15,"start":144,"count":28}],"bounds":{"min":[-10,-4,-10],"max":[10,24,10]}}
  }
 }

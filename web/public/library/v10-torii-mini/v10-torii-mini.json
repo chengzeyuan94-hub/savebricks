@@ -1,0 +1,82 @@
+{
+ "id": "v10-torii-mini",
+ "name": "迷你红鸟居",
+ "theme": "建筑",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-torii-mini",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-torii-mini",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 6,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-torii-mini/v10-torii-mini.ldr",
+ "image": "v10-torii-mini/v10-torii-mini.png",
+ "csv": "v10-torii-mini/v10-torii-mini.csv",
+ "metadata": "v10-torii-mini/v10-torii-mini.json",
+ "recognition": "mvp23",
+ "classes41Only": true,
+ "pieces": 11,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "ground": {
+    "colourImportant": false
+   },
+   "base": {
+    "colourImportant": false
+   },
+   "pillar": {
+    "colourImportant": false
+   },
+   "beam": {
+    "colourImportant": false
+   },
+   "plaque": {
+    "colourImportant": false
+   },
+   "lintel": {
+    "colourImportant": false
+   },
+   "cap": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "ground"
+   ],
+   [
+    "base",
+    "base"
+   ],
+   [
+    "pillar",
+    "pillar"
+   ],
+   [
+    "pillar",
+    "pillar"
+   ],
+   [
+    "beam"
+   ],
+   [
+    "plaque"
+   ],
+   [
+    "lintel"
+   ],
+   [
+    "cap"
+   ]
+  ]
+ }
+}

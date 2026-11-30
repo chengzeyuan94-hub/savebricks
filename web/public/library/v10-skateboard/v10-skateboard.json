@@ -1,0 +1,71 @@
+{
+ "id": "v10-skateboard",
+ "name": "涂鸦滑板",
+ "theme": "运动",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-skateboard",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-skateboard",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 6,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-skateboard/v10-skateboard.ldr",
+ "image": "v10-skateboard/v10-skateboard.png",
+ "csv": "v10-skateboard/v10-skateboard.csv",
+ "metadata": "v10-skateboard/v10-skateboard.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 11,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "wheels": {
+    "colourImportant": false
+   },
+   "frame": {
+    "colourImportant": false
+   },
+   "deck-black": {
+    "colourImportant": false
+   },
+   "deck-azure": {
+    "colourImportant": false
+   },
+   "deck-yellow": {
+    "colourImportant": false
+   },
+   "deck-red": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "wheels",
+    "wheels",
+    "wheels",
+    "wheels"
+   ],
+   [
+    "frame",
+    "frame"
+   ],
+   [
+    "deck-black"
+   ],
+   [
+    "deck-azure",
+    "deck-yellow",
+    "deck-red",
+    "deck-azure"
+   ]
+  ]
+ }
+}

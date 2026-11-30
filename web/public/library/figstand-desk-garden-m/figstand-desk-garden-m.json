@@ -1,0 +1,138 @@
+{
+ "id": "figstand-desk-garden-m",
+ "name": "花园高拱台",
+ "theme": "桌面展示",
+ "difficulty": 3,
+ "category": "display",
+ "series": "F",
+ "family": "figstand-desk-garden-m",
+ "style": "figure-garden",
+ "size": "手办中号",
+ "variant": "classic",
+ "variantLabel": "手办中号 · 高拱门花园",
+ "width": 10,
+ "depth": 8,
+ "maxPieces": 40,
+ "tallBackdrop": true,
+ "backdropHeightCm": 7,
+ "figureFootprintCm": {
+  "width": 6.4,
+  "depth": 4.8
+ },
+ "figureClearanceCm": 10.5,
+ "figureStand": {
+  "tier": "medium",
+  "deckTileLayer": 1,
+  "minClearancePlates": 33,
+  "tallBackdrop": true
+ },
+ "features": {
+  "standType": "desktop",
+  "tier": "medium",
+  "tallBackdrop": true,
+  "backdropHeightCm": 7,
+  "clearanceCm": 10.5,
+  "loadVerification": "待验证"
+ },
+ "ldr": "figstand-desk-garden-m/figstand-desk-garden-m.ldr",
+ "image": "figstand-desk-garden-m/figstand-desk-garden-m.png",
+ "csv": "figstand-desk-garden-m/figstand-desk-garden-m.csv",
+ "metadata": "figstand-desk-garden-m/figstand-desk-garden-m.json",
+ "recognition": "full",
+ "newMoulds": [
+  "3659",
+  "24866"
+ ],
+ "newMouldPieces": 3,
+ "classes41Only": false,
+ "pieces": 32,
+ "steps": 12,
+ "待实物试拼": true,
+ "figureFit": "适合底面不超过 6.4×4.8 厘米、高不超过 10.5 厘米的手办",
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "standing-tile": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "pillar": {
+    "colourImportant": false
+   },
+   "hedge": {
+    "colourImportant": false
+   },
+   "arch": {
+    "colourImportant": false
+   },
+   "crown": {
+    "colourImportant": false
+   },
+   "flower": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck",
+    "deck",
+    "deck",
+    "deck"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "rim",
+    "rim"
+   ],
+   [
+    "rim",
+    "rim",
+    "rim",
+    "rim"
+   ],
+   [
+    "pillar",
+    "pillar",
+    "hedge",
+    "hedge"
+   ],
+   [
+    "pillar",
+    "pillar"
+   ],
+   [
+    "pillar",
+    "pillar"
+   ],
+   [
+    "pillar",
+    "pillar"
+   ],
+   [
+    "pillar",
+    "pillar"
+   ],
+   [
+    "arch"
+   ],
+   [
+    "crown"
+   ],
+   [
+    "flower",
+    "flower"
+   ]
+  ]
+ }
+}

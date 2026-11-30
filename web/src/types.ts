@@ -17,6 +17,7 @@ export interface ModelMeta {
   figures?: number;
   figureFit?: string;
   figureFootprintCm?: { width: number; depth: number };
+  figureClearanceCm?: number;
   cavityCm?: { width: number; depth: number; height: number };
   cavityNote?: string;
   width?: number;
@@ -25,6 +26,7 @@ export interface ModelMeta {
   magnetLocation?: string;
   magnet?: { face: string; x: number; layer: number; widthStuds: number; heightPlates: number; suggestion?: string; verification?: string };
   loadVerification?: string;
+  loadNote?: string;
   colourImportant?: boolean;
   partsList?: { part: string; colour: number | "any"; count: number; colourImportant?: boolean; allowSplit?: boolean }[];
   stats?: { heightPlates: number; bounds?: { minX: number; maxX: number; minZ: number; maxZ: number } };

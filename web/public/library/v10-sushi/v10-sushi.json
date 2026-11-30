@@ -1,0 +1,70 @@
+{
+ "id": "v10-sushi",
+ "name": "三文鱼寿司",
+ "theme": "食物",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-sushi",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-sushi",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 6,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-sushi/v10-sushi.ldr",
+ "image": "v10-sushi/v10-sushi.png",
+ "csv": "v10-sushi/v10-sushi.csv",
+ "metadata": "v10-sushi/v10-sushi.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 10,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "tray": {
+    "colourImportant": false
+   },
+   "wasabi": {
+    "colourImportant": true
+   },
+   "rice": {
+    "colourImportant": true
+   },
+   "ginger": {
+    "colourImportant": true
+   },
+   "salmon": {
+    "colourImportant": true
+   },
+   "nori": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "tray"
+   ],
+   [
+    "wasabi",
+    "rice",
+    "ginger"
+   ],
+   [
+    "salmon",
+    "nori",
+    "salmon"
+   ],
+   [
+    "salmon",
+    "nori",
+    "salmon"
+   ]
+  ]
+ }
+}

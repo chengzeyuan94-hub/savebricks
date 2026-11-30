@@ -1,0 +1,81 @@
+{
+ "id": "v10-spinning-top",
+ "name": "彩虹小陀螺",
+ "theme": "玩具",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-spinning-top",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-spinning-top",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 4,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-spinning-top/v10-spinning-top.ldr",
+ "image": "v10-spinning-top/v10-spinning-top.png",
+ "csv": "v10-spinning-top/v10-spinning-top.csv",
+ "metadata": "v10-spinning-top/v10-spinning-top.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 12,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "bar-red": {
+    "colourImportant": true
+   },
+   "bar-azure": {
+    "colourImportant": true
+   },
+   "bar-yellow": {
+    "colourImportant": true
+   },
+   "handle-white": {
+    "colourImportant": false
+   },
+   "handle-red": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "body",
+    "body"
+   ],
+   [
+    "bar-red"
+   ],
+   [
+    "bar-azure"
+   ],
+   [
+    "bar-red",
+    "bar-yellow",
+    "handle-white",
+    "bar-yellow"
+   ],
+   [
+    "bar-red",
+    "handle-white"
+   ],
+   [
+    "handle-red"
+   ]
+  ]
+ }
+}

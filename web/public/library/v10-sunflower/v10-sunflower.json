@@ -1,0 +1,80 @@
+{
+ "id": "v10-sunflower",
+ "name": "向日葵盆栽",
+ "theme": "植物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-sunflower",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-sunflower",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 3,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-sunflower/v10-sunflower.ldr",
+ "image": "v10-sunflower/v10-sunflower.png",
+ "csv": "v10-sunflower/v10-sunflower.csv",
+ "metadata": "v10-sunflower/v10-sunflower.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 13,
+ "steps": 9,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "pot": {
+    "colourImportant": false
+   },
+   "stem": {
+    "colourImportant": false
+   },
+   "leaf": {
+    "colourImportant": false
+   },
+   "petal": {
+    "colourImportant": false
+   },
+   "pollen": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "pot"
+   ],
+   [
+    "pot"
+   ],
+   [
+    "stem"
+   ],
+   [
+    "leaf"
+   ],
+   [
+    "stem"
+   ],
+   [
+    "petal"
+   ],
+   [
+    "petal",
+    "pollen",
+    "petal"
+   ],
+   [
+    "petal"
+   ],
+   [
+    "petal",
+    "petal",
+    "petal"
+   ]
+  ]
+ }
+}

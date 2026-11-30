@@ -1,0 +1,91 @@
+{
+ "id": "v10-util-watch-stand",
+ "name": "手表立架",
+ "theme": "日常用品",
+ "difficulty": 2,
+ "category": "desk",
+ "series": "F",
+ "style": "watch-stand",
+ "variant": "v10-util",
+ "family": "v10-util-watch-stand",
+ "variantLabel": "6x4",
+ "size": "6x4",
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "utility": true,
+  "storageKind": "desk",
+  "usage": "上方横梁自然托住手表表带，底层浅托可放备用表扣或钥匙"
+ },
+ "ldr": "v10-util-watch-stand/v10-util-watch-stand.ldr",
+ "image": "v10-util-watch-stand/v10-util-watch-stand.png",
+ "csv": "v10-util-watch-stand/v10-util-watch-stand.csv",
+ "metadata": "v10-util-watch-stand/v10-util-watch-stand.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 15,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "accent": {
+    "colourImportant": false
+   },
+   "tray": {
+    "colourImportant": false
+   },
+   "plinth": {
+    "colourImportant": false
+   },
+   "pillar-black": {
+    "colourImportant": false
+   },
+   "pillar-dgrey": {
+    "colourImportant": false
+   },
+   "beam": {
+    "colourImportant": false
+   },
+   "cushion": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "accent",
+    "tray",
+    "accent",
+    "plinth"
+   ],
+   [
+    "tray",
+    "pillar-black"
+   ],
+   [
+    "pillar-dgrey"
+   ],
+   [
+    "pillar-black"
+   ],
+   [
+    "beam"
+   ],
+   [
+    "cushion",
+    "cushion"
+   ],
+   [
+    "cushion",
+    "cushion",
+    "cushion"
+   ]
+  ]
+ }
+}

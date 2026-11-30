@@ -1,7 +1,7 @@
 import type { Catalogue } from "../../core/types";
 import { createColourPolicy, type ColourPolicySource } from "../../core/colour-policy";
 import { DEFAULT_COLOUR } from "../../core/types";
-import { recognitionFor } from "./recognition";
+import { newMouldStats, recognitionFor } from "./recognition";
 import type { Review } from "./selection";
 
 interface BOMLine { part: string; colour: number; count: number; colourImportant?: boolean; allowSplit?: boolean }
@@ -41,16 +41,26 @@ export function libraryEntry({ candidate, stats }: Review) {
   const files = { ldr: id + "/" + id + ".ldr", image: id + "/" + id + ".png",
     csv: id + "/" + id + ".csv", metadata: id + "/" + id + ".json" };
   const { colourPolicy, partsList } = makeColourFields({ ...details, id, placements: model.steps });
-  const fit = candidate.category === "base" && candidate.figureFootprintCm;
+  const fit = (candidate.category === "base" || candidate.category === "display") && candidate.figureFootprintCm;
+  const clearance = (candidate.category === "base" || candidate.category === "display") && candidate.figureClearanceCm;
   const magnet = candidate.category === "base" && candidate.magnet;
+  const nm = newMouldStats(model.steps);
+  const figureFitText = fit
+    ? (clearance
+      ? `适合底面不超过 ${fit.width}×${fit.depth} 厘米、高不超过 ${clearance} 厘米的手办`
+      : `适合底面不超过 ${fit.width}×${fit.depth} 厘米的公仔`)
+    : undefined;
   const metadata = {
     id, name: model.name, theme: model.theme, difficulty: model.difficulty,
     ...details, ...files,
     family: candidate.family ?? candidate.category + "-" + candidate.style,
-    variantLabel: candidate.variantLabel ?? (candidate.category === "box" ? `${candidate.width}×${candidate.depth} · ${candidate.layers} 层`
-      : candidate.category === "base" ? `${candidate.figures} 人 · ${candidate.width}×${candidate.depth}` : candidate.size),
-    recognition: recognitionFor(model.steps), pieces: stats.pieces, steps: stats.steps, 待实物试拼: true,
-    ...(fit && { figureFit: `适合底面不超过 ${fit.width}×${fit.depth} 厘米的公仔` }),
+    variantLabel: candidate.variantLabel ?? (candidate.category === "box" && candidate.layers != null ? `${candidate.width}×${candidate.depth} · ${candidate.layers} 层`
+      : candidate.category === "base" && candidate.figures != null ? `${candidate.figures} 人 · ${candidate.width}×${candidate.depth}` : candidate.size),
+    recognition: recognitionFor(model.steps),
+    ...(nm.newMouldPieces > 0 ? { newMoulds: nm.newMoulds, newMouldPieces: nm.newMouldPieces } : {}),
+    ...(candidate.series === "F" ? { classes41Only: nm.classes41Only } : {}),
+    pieces: stats.pieces, steps: stats.steps, 待实物试拼: true,
+    ...(figureFitText && { figureFit: figureFitText }),
     ...(magnet && { magnetLocation: `面对背墙外侧，从右往左数第 ${magnet.x + 1}–${magnet.x + magnet.widthStuds} 列，从底面向上数第 ${magnet.layer + 1}–${magnet.layer + magnet.heightPlates} 层板。` }),
     ...(candidate.category === "box" && candidate.style === "divider" && {
       cavityNote: "宽和深按两侧内壁之间的距离计算，隔板占用部分空间。",

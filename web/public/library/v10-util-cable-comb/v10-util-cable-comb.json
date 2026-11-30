@@ -1,0 +1,87 @@
+{
+ "id": "v10-util-cable-comb",
+ "name": "三槽桌面理线梳",
+ "theme": "日常用品",
+ "difficulty": 2,
+ "category": "desk",
+ "series": "F",
+ "style": "cable-comb",
+ "variant": "v10-util",
+ "family": "v10-util-cable-comb",
+ "variantLabel": "8x4",
+ "size": "8x4",
+ "width": 8,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "utility": true,
+  "storageKind": "desk",
+  "usage": "三道独立理线槽固定手机/电脑数据线，拔下不滑落桌底"
+ },
+ "ldr": "v10-util-cable-comb/v10-util-cable-comb.ldr",
+ "image": "v10-util-cable-comb/v10-util-cable-comb.png",
+ "csv": "v10-util-cable-comb/v10-util-cable-comb.csv",
+ "metadata": "v10-util-cable-comb/v10-util-cable-comb.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 17,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "posts": {
+    "colourImportant": false
+   },
+   "slot": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "cap-red": {
+    "colourImportant": false
+   },
+   "cap-yellow": {
+    "colourImportant": false
+   },
+   "cap-azure": {
+    "colourImportant": false
+   },
+   "cap-lime": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base",
+    "base"
+   ],
+   [
+    "posts",
+    "slot",
+    "posts",
+    "slot"
+   ],
+   [
+    "posts",
+    "slot",
+    "posts",
+    "slot"
+   ],
+   [
+    "slot",
+    "slot",
+    "wall"
+   ],
+   [
+    "cap-red",
+    "cap-yellow",
+    "cap-azure",
+    "cap-lime"
+   ]
+  ]
+ }
+}

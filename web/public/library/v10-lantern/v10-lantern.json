@@ -1,0 +1,86 @@
+{
+ "id": "v10-lantern",
+ "name": "中秋红灯笼",
+ "theme": "节日",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-lantern",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-lantern",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-lantern/v10-lantern.ldr",
+ "image": "v10-lantern/v10-lantern.png",
+ "csv": "v10-lantern/v10-lantern.csv",
+ "metadata": "v10-lantern/v10-lantern.json",
+ "recognition": "full",
+ "newMoulds": [
+  "3659"
+ ],
+ "newMouldPieces": 1,
+ "classes41Only": false,
+ "pieces": 13,
+ "steps": 10,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "tassel": {
+    "colourImportant": false
+   },
+   "band": {
+    "colourImportant": true
+   },
+   "lantern-body": {
+    "colourImportant": true
+   },
+   "handle-yellow": {
+    "colourImportant": false
+   },
+   "handle-black": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "tassel"
+   ],
+   [
+    "tassel",
+    "tassel"
+   ],
+   [
+    "band"
+   ],
+   [
+    "lantern-body",
+    "lantern-body"
+   ],
+   [
+    "lantern-body"
+   ],
+   [
+    "band"
+   ],
+   [
+    "lantern-body",
+    "lantern-body"
+   ],
+   [
+    "band"
+   ],
+   [
+    "handle-yellow"
+   ],
+   [
+    "handle-black"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "id": "v10-xylophone",
+ "name": "彩虹小木琴",
+ "theme": "乐器",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-xylophone",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-xylophone",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-xylophone/v10-xylophone.ldr",
+ "image": "v10-xylophone/v10-xylophone.png",
+ "csv": "v10-xylophone/v10-xylophone.csv",
+ "metadata": "v10-xylophone/v10-xylophone.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 11,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "frame": {
+    "colourImportant": false
+   },
+   "mallet": {
+    "colourImportant": false
+   },
+   "bar-red": {
+    "colourImportant": true
+   },
+   "bar-orange": {
+    "colourImportant": true
+   },
+   "bar-yellow": {
+    "colourImportant": true
+   },
+   "bar-lime": {
+    "colourImportant": true
+   },
+   "bar-azure": {
+    "colourImportant": true
+   },
+   "bar-blue": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "frame",
+    "frame"
+   ],
+   [
+    "mallet",
+    "frame",
+    "frame"
+   ],
+   [
+    "bar-red",
+    "bar-orange",
+    "bar-yellow",
+    "bar-lime"
+   ],
+   [
+    "bar-azure",
+    "bar-blue"
+   ]
+  ]
+ }
+}

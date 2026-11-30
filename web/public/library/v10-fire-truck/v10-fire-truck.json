@@ -1,0 +1,105 @@
+{
+ "id": "v10-fire-truck",
+ "name": "消防云梯车",
+ "theme": "交通",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-fire-truck",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-fire-truck",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 8,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-fire-truck/v10-fire-truck.ldr",
+ "image": "v10-fire-truck/v10-fire-truck.png",
+ "csv": "v10-fire-truck/v10-fire-truck.csv",
+ "metadata": "v10-fire-truck/v10-fire-truck.json",
+ "recognition": "full",
+ "newMoulds": [
+  "2412"
+ ],
+ "newMouldPieces": 3,
+ "classes41Only": false,
+ "pieces": 18,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "wheels": {
+    "colourImportant": false
+   },
+   "hull": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "stripe-w": {
+    "colourImportant": true
+   },
+   "window": {
+    "colourImportant": false
+   },
+   "light-yellow": {
+    "colourImportant": false
+   },
+   "roof": {
+    "colourImportant": false
+   },
+   "turret": {
+    "colourImportant": false
+   },
+   "light-blue": {
+    "colourImportant": false
+   },
+   "ladder-white": {
+    "colourImportant": false
+   },
+   "ladder-lgrey": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "wheels",
+    "wheels",
+    "wheels"
+   ],
+   [
+    "hull"
+   ],
+   [
+    "body",
+    "body"
+   ],
+   [
+    "stripe-w"
+   ],
+   [
+    "window",
+    "light-yellow",
+    "body"
+   ],
+   [
+    "roof",
+    "turret"
+   ],
+   [
+    "light-blue",
+    "ladder-white",
+    "light-blue"
+   ],
+   [
+    "ladder-lgrey",
+    "ladder-lgrey",
+    "ladder-lgrey"
+   ]
+  ]
+ }
+}

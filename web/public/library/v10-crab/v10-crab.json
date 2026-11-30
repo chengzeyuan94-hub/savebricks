@@ -1,0 +1,97 @@
+{
+ "id": "v10-crab",
+ "name": "红钳小螃蟹",
+ "theme": "海洋",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-crab",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-crab",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-crab/v10-crab.ldr",
+ "image": "v10-crab/v10-crab.png",
+ "csv": "v10-crab/v10-crab.csv",
+ "metadata": "v10-crab/v10-crab.json",
+ "recognition": "full",
+ "newMoulds": [
+  "49668",
+  "98138p07"
+ ],
+ "newMouldPieces": 4,
+ "classes41Only": false,
+ "pieces": 17,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "leg": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "arm": {
+    "colourImportant": false
+   },
+   "shell-red": {
+    "colourImportant": false
+   },
+   "claw-red": {
+    "colourImportant": false
+   },
+   "claw-orange": {
+    "colourImportant": false
+   },
+   "stalks": {
+    "colourImportant": false
+   },
+   "shell-dred": {
+    "colourImportant": false
+   },
+   "eye": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "leg",
+    "leg",
+    "leg",
+    "leg"
+   ],
+   [
+    "body"
+   ],
+   [
+    "arm",
+    "arm",
+    "shell-red"
+   ],
+   [
+    "claw-red",
+    "claw-red"
+   ],
+   [
+    "claw-orange",
+    "claw-orange"
+   ],
+   [
+    "stalks",
+    "stalks",
+    "shell-dred"
+   ],
+   [
+    "eye",
+    "eye"
+   ]
+  ]
+ }
+}

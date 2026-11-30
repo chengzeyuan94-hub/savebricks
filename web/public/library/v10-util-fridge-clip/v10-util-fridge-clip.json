@@ -1,0 +1,87 @@
+{
+ "id": "v10-util-fridge-clip",
+ "name": "磁吸迷你托架",
+ "theme": "日常用品",
+ "difficulty": 2,
+ "category": "desk",
+ "series": "F",
+ "style": "fridge-shelf",
+ "variant": "v10-util",
+ "family": "v10-util-fridge-clip",
+ "variantLabel": "6x3",
+ "size": "6x3",
+ "width": 6,
+ "depth": 3,
+ "maxPieces": 30,
+ "features": {
+  "utility": true,
+  "storageKind": "desk",
+  "usage": "背面预留磁贴位吸附冰箱，前方浅槽夹便签、门票或放小钥匙"
+ },
+ "ldr": "v10-util-fridge-clip/v10-util-fridge-clip.ldr",
+ "image": "v10-util-fridge-clip/v10-util-fridge-clip.png",
+ "csv": "v10-util-fridge-clip/v10-util-fridge-clip.csv",
+ "metadata": "v10-util-fridge-clip/v10-util-fridge-clip.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 15,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "wall-white": {
+    "colourImportant": false
+   },
+   "rim-red": {
+    "colourImportant": false
+   },
+   "floor": {
+    "colourImportant": false
+   },
+   "wall-red": {
+    "colourImportant": false
+   },
+   "rim-white": {
+    "colourImportant": false
+   },
+   "accent": {
+    "colourImportant": false
+   },
+   "cap": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base",
+    "base"
+   ],
+   [
+    "wall-white",
+    "rim-red",
+    "wall-white",
+    "floor"
+   ],
+   [
+    "wall-red",
+    "rim-white"
+   ],
+   [
+    "accent",
+    "wall-white",
+    "wall-white",
+    "wall-white"
+   ],
+   [
+    "wall-red"
+   ],
+   [
+    "cap",
+    "cap"
+   ]
+  ]
+ }
+}

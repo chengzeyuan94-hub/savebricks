@@ -1,0 +1,83 @@
+{
+ "id": "v10-yellow-taxi",
+ "name": "黄色出租车",
+ "theme": "交通",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-yellow-taxi",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-yellow-taxi",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-yellow-taxi/v10-yellow-taxi.ldr",
+ "image": "v10-yellow-taxi/v10-yellow-taxi.png",
+ "csv": "v10-yellow-taxi/v10-yellow-taxi.csv",
+ "metadata": "v10-yellow-taxi/v10-yellow-taxi.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 13,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "wheels": {
+    "colourImportant": false
+   },
+   "hull": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "window": {
+    "colourImportant": false
+   },
+   "cabin": {
+    "colourImportant": false
+   },
+   "light": {
+    "colourImportant": false
+   },
+   "roof": {
+    "colourImportant": false
+   },
+   "plaque": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "wheels",
+    "wheels"
+   ],
+   [
+    "hull"
+   ],
+   [
+    "body",
+    "body",
+    "body"
+   ],
+   [
+    "body",
+    "window",
+    "cabin",
+    "window"
+   ],
+   [
+    "light",
+    "roof"
+   ],
+   [
+    "plaque"
+   ]
+  ]
+ }
+}

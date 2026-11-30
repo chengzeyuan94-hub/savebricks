@@ -1,0 +1,71 @@
+{
+ "id": "v10-firecracker",
+ "name": "新春爆竹",
+ "theme": "节日",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-firecracker",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-firecracker",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-firecracker/v10-firecracker.ldr",
+ "image": "v10-firecracker/v10-firecracker.png",
+ "csv": "v10-firecracker/v10-firecracker.csv",
+ "metadata": "v10-firecracker/v10-firecracker.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 11,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "band": {
+    "colourImportant": true
+   },
+   "flame": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "body",
+    "band",
+    "body"
+   ],
+   [
+    "body",
+    "band"
+   ],
+   [
+    "band",
+    "band"
+   ],
+   [
+    "body"
+   ],
+   [
+    "band"
+   ],
+   [
+    "flame"
+   ]
+  ]
+ }
+}

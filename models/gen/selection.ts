@@ -43,7 +43,7 @@ function addUsage(usage: Map<string, number>, steps: LibraryCandidate["model"]["
   for (const id of new Set(steps.flat().map(p => p.part))) usage.set(id, (usage.get(id) ?? 0) + 1);
 }
 
-export function selectDesigns(catalogue: Catalogue, through: Series | "infra" = "E") {
+export function selectDesigns(catalogue: Catalogue, through: Series | "infra" = "F") {
   const candidates: LibraryCandidate[] = [...boxCandidates(catalogue), ...baseCandidates(catalogue)];
   const usage = new Map<string, number>();
   const originalDir = path.join(root, "models/fixed");
@@ -52,7 +52,7 @@ export function selectDesigns(catalogue: Catalogue, through: Series | "infra" = 
     addUsage(usage, model.steps);
   }
   const frozen: Record<string, string> = v3;
-  if (through !== "infra") for (const series of ["A","B","C","D","E"] as const) {
+  if (through !== "infra") for (const series of ["A","B","C","D","E","F"] as const) {
     const generator = seriesGenerators[series];
     if (generator) candidates.push(...generator(catalogue));
     if (series === through) break;

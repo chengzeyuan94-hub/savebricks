@@ -1,0 +1,84 @@
+{
+ "id": "v10-ufo",
+ "name": "外星飞碟",
+ "theme": "太空",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-ufo",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-ufo",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 4,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-ufo/v10-ufo.ldr",
+ "image": "v10-ufo/v10-ufo.png",
+ "csv": "v10-ufo/v10-ufo.csv",
+ "metadata": "v10-ufo/v10-ufo.json",
+ "recognition": "full",
+ "newMoulds": [
+  "2412",
+  "30367"
+ ],
+ "newMouldPieces": 3,
+ "classes41Only": false,
+ "pieces": 12,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "beam": {
+    "colourImportant": false
+   },
+   "hull-lgrey": {
+    "colourImportant": false
+   },
+   "light-yellow": {
+    "colourImportant": false
+   },
+   "hull-dgrey": {
+    "colourImportant": false
+   },
+   "engine": {
+    "colourImportant": false
+   },
+   "cabin": {
+    "colourImportant": false
+   },
+   "light-red": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "beam"
+   ],
+   [
+    "beam"
+   ],
+   [
+    "hull-lgrey"
+   ],
+   [
+    "light-yellow",
+    "hull-dgrey",
+    "light-yellow",
+    "engine"
+   ],
+   [
+    "cabin",
+    "engine",
+    "light-red",
+    "hull-dgrey"
+   ],
+   [
+    "light-red"
+   ]
+  ]
+ }
+}

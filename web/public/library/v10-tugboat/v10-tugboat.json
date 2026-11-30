@@ -1,0 +1,93 @@
+{
+ "id": "v10-tugboat",
+ "name": "港口拖船",
+ "theme": "交通",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-tugboat",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-tugboat",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-tugboat/v10-tugboat.ldr",
+ "image": "v10-tugboat/v10-tugboat.png",
+ "csv": "v10-tugboat/v10-tugboat.csv",
+ "metadata": "v10-tugboat/v10-tugboat.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 13,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "water-azure": {
+    "colourImportant": false
+   },
+   "hull-red": {
+    "colourImportant": false
+   },
+   "water-white": {
+    "colourImportant": false
+   },
+   "hull-black": {
+    "colourImportant": false
+   },
+   "deck": {
+    "colourImportant": false
+   },
+   "window": {
+    "colourImportant": false
+   },
+   "cabin": {
+    "colourImportant": false
+   },
+   "roof": {
+    "colourImportant": false
+   },
+   "chimney-yellow": {
+    "colourImportant": false
+   },
+   "chimney-black": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "water-azure"
+   ],
+   [
+    "hull-red",
+    "water-white",
+    "water-white"
+   ],
+   [
+    "hull-red",
+    "hull-black",
+    "hull-red"
+   ],
+   [
+    "deck"
+   ],
+   [
+    "window",
+    "cabin"
+   ],
+   [
+    "roof"
+   ],
+   [
+    "chimney-yellow"
+   ],
+   [
+    "chimney-black"
+   ]
+  ]
+ }
+}

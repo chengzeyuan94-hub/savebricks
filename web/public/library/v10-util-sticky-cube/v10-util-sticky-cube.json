@@ -1,0 +1,84 @@
+{
+ "id": "v10-util-sticky-cube",
+ "name": "迷你杂物方盒",
+ "theme": "日常用品",
+ "difficulty": 2,
+ "category": "desk",
+ "series": "F",
+ "style": "mini-cube",
+ "variant": "v10-util",
+ "family": "v10-util-sticky-cube",
+ "variantLabel": "6x6",
+ "size": "6x6",
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 3.2,
+  "height": 2.9
+ },
+ "width": 6,
+ "depth": 6,
+ "maxPieces": 30,
+ "features": {
+  "utility": true,
+  "storageKind": "box",
+  "usage": "小巧方盒收纳回形针、内存卡、取卡针或橡皮"
+ },
+ "ldr": "v10-util-sticky-cube/v10-util-sticky-cube.ldr",
+ "image": "v10-util-sticky-cube/v10-util-sticky-cube.png",
+ "csv": "v10-util-sticky-cube/v10-util-sticky-cube.csv",
+ "metadata": "v10-util-sticky-cube/v10-util-sticky-cube.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 18,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "wall-lime": {
+    "colourImportant": false
+   },
+   "wall-white": {
+    "colourImportant": false
+   },
+   "wall-green": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base",
+    "base"
+   ],
+   [
+    "wall-lime",
+    "wall-lime",
+    "wall-lime",
+    "wall-lime"
+   ],
+   [
+    "wall-white",
+    "wall-white",
+    "wall-white",
+    "wall-white"
+   ],
+   [
+    "wall-green",
+    "wall-green",
+    "wall-green",
+    "wall-green"
+   ],
+   [
+    "rim",
+    "rim",
+    "rim",
+    "rim"
+   ]
+  ]
+ }
+}

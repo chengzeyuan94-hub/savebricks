@@ -1,0 +1,79 @@
+{
+ "id": "v10-util-ring-dish",
+ "name": "戒指小物托盘",
+ "theme": "日常用品",
+ "difficulty": 2,
+ "category": "desk",
+ "series": "F",
+ "style": "ring-dish",
+ "variant": "v10-util",
+ "family": "v10-util-ring-dish",
+ "variantLabel": "6x6",
+ "size": "6x6",
+ "cavityCm": {
+  "width": 3.2,
+  "depth": 3.2,
+  "height": 0.6
+ },
+ "width": 6,
+ "depth": 6,
+ "maxPieces": 30,
+ "features": {
+  "utility": true,
+  "storageKind": "box",
+  "usage": "中柱套放戒指，浅盘顺手放耳钉、手链或发圈"
+ },
+ "ldr": "v10-util-ring-dish/v10-util-ring-dish.ldr",
+ "image": "v10-util-ring-dish/v10-util-ring-dish.png",
+ "csv": "v10-util-ring-dish/v10-util-ring-dish.csv",
+ "metadata": "v10-util-ring-dish/v10-util-ring-dish.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 13,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "floor": {
+    "colourImportant": false
+   },
+   "post-white": {
+    "colourImportant": false
+   },
+   "post-yellow": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base",
+    "base"
+   ],
+   [
+    "rim",
+    "rim",
+    "floor",
+    "rim"
+   ],
+   [
+    "floor",
+    "post-white",
+    "floor",
+    "floor"
+   ],
+   [
+    "rim",
+    "post-yellow"
+   ],
+   [
+    "post-yellow"
+   ]
+  ]
+ }
+}

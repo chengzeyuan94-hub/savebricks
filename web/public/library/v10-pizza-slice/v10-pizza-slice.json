@@ -1,0 +1,71 @@
+{
+ "id": "v10-pizza-slice",
+ "name": "芝士披萨角",
+ "theme": "食物",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-pizza-slice",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-pizza-slice",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 4,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-pizza-slice/v10-pizza-slice.ldr",
+ "image": "v10-pizza-slice/v10-pizza-slice.png",
+ "csv": "v10-pizza-slice/v10-pizza-slice.csv",
+ "metadata": "v10-pizza-slice/v10-pizza-slice.json",
+ "recognition": "full",
+ "newMoulds": [
+  "25269",
+  "24866"
+ ],
+ "newMouldPieces": 3,
+ "classes41Only": false,
+ "pieces": 12,
+ "steps": 4,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "cheese": {
+    "colourImportant": true
+   },
+   "pepperoni": {
+    "colourImportant": true
+   },
+   "lettuce": {
+    "colourImportant": true
+   },
+   "crust": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "cheese",
+    "cheese",
+    "cheese"
+   ],
+   [
+    "cheese",
+    "cheese",
+    "pepperoni",
+    "cheese"
+   ],
+   [
+    "pepperoni",
+    "lettuce",
+    "cheese",
+    "crust"
+   ],
+   [
+    "crust"
+   ]
+  ]
+ }
+}

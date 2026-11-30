@@ -1,0 +1,86 @@
+{
+ "id": "v10-scooter",
+ "name": "城市踏板车",
+ "theme": "交通",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-scooter",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-scooter",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 3,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-scooter/v10-scooter.ldr",
+ "image": "v10-scooter/v10-scooter.png",
+ "csv": "v10-scooter/v10-scooter.csv",
+ "metadata": "v10-scooter/v10-scooter.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 14,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "wheels": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "seat": {
+    "colourImportant": false
+   },
+   "light-red": {
+    "colourImportant": false
+   },
+   "handle-lgrey": {
+    "colourImportant": false
+   },
+   "handle-black": {
+    "colourImportant": false
+   },
+   "light-yellow": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "wheels",
+    "wheels"
+   ],
+   [
+    "body"
+   ],
+   [
+    "body",
+    "body",
+    "body"
+   ],
+   [
+    "body",
+    "seat",
+    "light-red"
+   ],
+   [
+    "handle-lgrey"
+   ],
+   [
+    "handle-black",
+    "light-yellow",
+    "handle-black"
+   ]
+  ]
+ }
+}

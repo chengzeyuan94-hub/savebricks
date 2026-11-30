@@ -1,0 +1,77 @@
+{
+ "id": "v10-starfish",
+ "name": "海滩大海星",
+ "theme": "海洋",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-starfish",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-starfish",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 6,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-starfish/v10-starfish.ldr",
+ "image": "v10-starfish/v10-starfish.png",
+ "csv": "v10-starfish/v10-starfish.csv",
+ "metadata": "v10-starfish/v10-starfish.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 19,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "water": {
+    "colourImportant": false
+   },
+   "arm": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "accent": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "water",
+    "water"
+   ],
+   [
+    "arm",
+    "body",
+    "arm",
+    "arm"
+   ],
+   [
+    "arm",
+    "arm",
+    "arm"
+   ],
+   [
+    "arm",
+    "arm",
+    "accent",
+    "accent"
+   ],
+   [
+    "arm",
+    "body",
+    "arm",
+    "arm"
+   ],
+   [
+    "arm",
+    "body"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "id": "v10-util-coin-tray",
+ "name": "圆角玄关零钱盘",
+ "theme": "日常用品",
+ "difficulty": 2,
+ "category": "desk",
+ "series": "F",
+ "style": "coin-tray",
+ "variant": "v10-util",
+ "family": "v10-util-coin-tray",
+ "variantLabel": "8x6",
+ "size": "8x6",
+ "cavityCm": {
+  "width": 4.8,
+  "depth": 3.2,
+  "height": 1
+ },
+ "width": 8,
+ "depth": 6,
+ "maxPieces": 30,
+ "features": {
+  "utility": true,
+  "storageKind": "box",
+  "usage": "放玄关或梳妆台收零钱、口红、门卡，四角圆润不刮手"
+ },
+ "ldr": "v10-util-coin-tray/v10-util-coin-tray.ldr",
+ "image": "v10-util-coin-tray/v10-util-coin-tray.png",
+ "csv": "v10-util-coin-tray/v10-util-coin-tray.csv",
+ "metadata": "v10-util-coin-tray/v10-util-coin-tray.json",
+ "recognition": "full",
+ "newMoulds": [
+  "25269"
+ ],
+ "newMouldPieces": 4,
+ "classes41Only": false,
+ "pieces": 21,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "rim-brown": {
+    "colourImportant": false
+   },
+   "floor": {
+    "colourImportant": false
+   },
+   "corners": {
+    "colourImportant": false
+   },
+   "rim-tan": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base",
+    "base",
+    "base"
+   ],
+   [
+    "rim-brown",
+    "rim-brown",
+    "rim-brown",
+    "floor"
+   ],
+   [
+    "floor",
+    "floor",
+    "floor",
+    "rim-brown"
+   ],
+   [
+    "corners",
+    "rim-tan",
+    "rim-tan",
+    "corners"
+   ],
+   [
+    "rim-tan",
+    "rim-tan",
+    "corners",
+    "rim-tan"
+   ],
+   [
+    "rim-tan",
+    "corners"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "id": "v10-saturn",
+ "name": "光环土星",
+ "theme": "太空",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-saturn",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-saturn",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 8,
+ "depth": 6,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-saturn/v10-saturn.ldr",
+ "image": "v10-saturn/v10-saturn.png",
+ "csv": "v10-saturn/v10-saturn.csv",
+ "metadata": "v10-saturn/v10-saturn.json",
+ "recognition": "mvp23",
+ "newMoulds": [
+  "30367"
+ ],
+ "newMouldPieces": 1,
+ "classes41Only": false,
+ "pieces": 16,
+ "steps": 9,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "stand": {
+    "colourImportant": false
+   },
+   "planet": {
+    "colourImportant": false
+   },
+   "ring": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "stand"
+   ],
+   [
+    "planet"
+   ],
+   [
+    "planet"
+   ],
+   [
+    "planet",
+    "planet",
+    "planet"
+   ],
+   [
+    "ring",
+    "ring",
+    "planet",
+    "ring"
+   ],
+   [
+    "ring",
+    "planet"
+   ],
+   [
+    "planet",
+    "planet"
+   ],
+   [
+    "planet"
+   ]
+  ]
+ }
+}

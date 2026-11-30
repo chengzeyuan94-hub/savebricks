@@ -1,0 +1,77 @@
+{
+ "id": "v10-campfire",
+ "name": "露营小篝火",
+ "theme": "日常用品",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-campfire",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-campfire",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 4,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-campfire/v10-campfire.ldr",
+ "image": "v10-campfire/v10-campfire.png",
+ "csv": "v10-campfire/v10-campfire.csv",
+ "metadata": "v10-campfire/v10-campfire.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 12,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "grass": {
+    "colourImportant": false
+   },
+   "rock-lgrey": {
+    "colourImportant": false
+   },
+   "rock-dgrey": {
+    "colourImportant": false
+   },
+   "log": {
+    "colourImportant": false
+   },
+   "flame": {
+    "colourImportant": true
+   },
+   "bar-orange": {
+    "colourImportant": true
+   },
+   "bar-yellow": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "grass"
+   ],
+   [
+    "rock-lgrey",
+    "rock-dgrey",
+    "log",
+    "rock-dgrey"
+   ],
+   [
+    "rock-lgrey",
+    "log"
+   ],
+   [
+    "flame"
+   ],
+   [
+    "flame",
+    "bar-orange",
+    "bar-orange",
+    "bar-yellow"
+   ]
+  ]
+ }
+}

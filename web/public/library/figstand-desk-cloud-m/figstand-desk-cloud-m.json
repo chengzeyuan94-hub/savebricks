@@ -1,0 +1,105 @@
+{
+ "id": "figstand-desk-cloud-m",
+ "name": "云朵手办台",
+ "theme": "桌面展示",
+ "difficulty": 3,
+ "category": "display",
+ "series": "F",
+ "family": "figstand-desk-cloud-m",
+ "style": "figure-cloud",
+ "size": "手办中号",
+ "variant": "classic",
+ "variantLabel": "手办中号 · 蓝白云朵台",
+ "width": 10,
+ "depth": 8,
+ "maxPieces": 30,
+ "figureFootprintCm": {
+  "width": 6.4,
+  "depth": 4.8
+ },
+ "figureClearanceCm": 10.5,
+ "figureStand": {
+  "tier": "medium",
+  "deckTileLayer": 1,
+  "minClearancePlates": 33
+ },
+ "features": {
+  "standType": "desktop",
+  "tier": "medium",
+  "clearanceCm": 10.5,
+  "loadVerification": "待验证"
+ },
+ "ldr": "figstand-desk-cloud-m/figstand-desk-cloud-m.ldr",
+ "image": "figstand-desk-cloud-m/figstand-desk-cloud-m.png",
+ "csv": "figstand-desk-cloud-m/figstand-desk-cloud-m.csv",
+ "metadata": "figstand-desk-cloud-m/figstand-desk-cloud-m.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 26,
+ "steps": 8,
+ "待实物试拼": true,
+ "figureFit": "适合底面不超过 6.4×4.8 厘米、高不超过 10.5 厘米的手办",
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "standing-tile": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "cloud": {
+    "colourImportant": false
+   },
+   "star": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck",
+    "deck",
+    "deck",
+    "deck"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "rim",
+    "rim"
+   ],
+   [
+    "rim",
+    "rim",
+    "rim",
+    "rim"
+   ],
+   [
+    "cloud",
+    "cloud",
+    "cloud",
+    "cloud"
+   ],
+   [
+    "cloud",
+    "cloud",
+    "cloud"
+   ],
+   [
+    "cloud"
+   ],
+   [
+    "star",
+    "star"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "id": "v10-retro-tv",
+ "name": "复古小电视",
+ "theme": "日常用品",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-retro-tv",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-retro-tv",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 3,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-retro-tv/v10-retro-tv.ldr",
+ "image": "v10-retro-tv/v10-retro-tv.png",
+ "csv": "v10-retro-tv/v10-retro-tv.csv",
+ "metadata": "v10-retro-tv/v10-retro-tv.json",
+ "recognition": "mvp23",
+ "newMoulds": [
+  "2412"
+ ],
+ "newMouldPieces": 1,
+ "classes41Only": false,
+ "pieces": 22,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "feet": {
+    "colourImportant": false
+   },
+   "case": {
+    "colourImportant": false
+   },
+   "screen": {
+    "colourImportant": true
+   },
+   "button-dgrey": {
+    "colourImportant": false
+   },
+   "button-white": {
+    "colourImportant": false
+   },
+   "button-red": {
+    "colourImportant": false
+   },
+   "antenna-lgrey": {
+    "colourImportant": false
+   },
+   "antenna-black": {
+    "colourImportant": false
+   },
+   "grill": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "feet",
+    "feet"
+   ],
+   [
+    "case",
+    "case"
+   ],
+   [
+    "case",
+    "screen",
+    "button-dgrey",
+    "case"
+   ],
+   [
+    "case",
+    "case"
+   ],
+   [
+    "case",
+    "screen",
+    "button-white",
+    "button-red"
+   ],
+   [
+    "case",
+    "case"
+   ],
+   [
+    "case",
+    "case"
+   ],
+   [
+    "antenna-lgrey",
+    "antenna-black",
+    "antenna-lgrey",
+    "grill"
+   ]
+  ]
+ }
+}

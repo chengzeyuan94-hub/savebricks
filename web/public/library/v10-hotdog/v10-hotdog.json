@@ -1,0 +1,74 @@
+{
+ "id": "v10-hotdog",
+ "name": "芥末小热狗",
+ "theme": "食物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-hotdog",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-hotdog",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 8,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-hotdog/v10-hotdog.ldr",
+ "image": "v10-hotdog/v10-hotdog.png",
+ "csv": "v10-hotdog/v10-hotdog.csv",
+ "metadata": "v10-hotdog/v10-hotdog.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 17,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "bun": {
+    "colourImportant": false
+   },
+   "patty": {
+    "colourImportant": true
+   },
+   "cheese": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "bun"
+   ],
+   [
+    "bun"
+   ],
+   [
+    "bun",
+    "patty",
+    "bun"
+   ],
+   [
+    "bun",
+    "bun",
+    "bun",
+    "patty"
+   ],
+   [
+    "bun",
+    "bun",
+    "bun"
+   ],
+   [
+    "patty",
+    "cheese",
+    "cheese",
+    "patty"
+   ],
+   [
+    "cheese"
+   ]
+  ]
+ }
+}

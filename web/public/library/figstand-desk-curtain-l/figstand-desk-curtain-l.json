@@ -1,0 +1,159 @@
+{
+ "id": "figstand-desk-curtain-l",
+ "name": "红幕高舞台",
+ "theme": "桌面展示",
+ "difficulty": 3,
+ "category": "display",
+ "series": "F",
+ "family": "figstand-desk-curtain-l",
+ "style": "figure-curtain",
+ "size": "手办大号",
+ "variant": "classic",
+ "variantLabel": "手办大号 · 高幕剧院台",
+ "width": 12,
+ "depth": 10,
+ "maxPieces": 50,
+ "tallBackdrop": true,
+ "backdropHeightCm": 7.7,
+ "figureFootprintCm": {
+  "width": 8,
+  "depth": 6.4
+ },
+ "figureClearanceCm": 10.5,
+ "figureStand": {
+  "tier": "large",
+  "deckTileLayer": 4,
+  "minClearancePlates": 33,
+  "tallBackdrop": true
+ },
+ "features": {
+  "standType": "desktop",
+  "tier": "large",
+  "tallBackdrop": true,
+  "backdropHeightCm": 7.7,
+  "clearanceCm": 10.5,
+  "loadVerification": "待验证"
+ },
+ "ldr": "figstand-desk-curtain-l/figstand-desk-curtain-l.ldr",
+ "image": "figstand-desk-curtain-l/figstand-desk-curtain-l.png",
+ "csv": "figstand-desk-curtain-l/figstand-desk-curtain-l.csv",
+ "metadata": "figstand-desk-curtain-l/figstand-desk-curtain-l.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 47,
+ "steps": 16,
+ "待实物试拼": true,
+ "figureFit": "适合底面不超过 8×6.4 厘米、高不超过 10.5 厘米的手办",
+ "colourPolicy": {
+  "regions": {
+   "plinth": {
+    "colourImportant": false
+   },
+   "deck": {
+    "colourImportant": false
+   },
+   "standing-tile": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "curtains": {
+    "colourImportant": false
+   },
+   "backdrop": {
+    "colourImportant": false
+   },
+   "valance": {
+    "colourImportant": false
+   },
+   "marquee": {
+    "colourImportant": false
+   },
+   "bulbs": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "plinth",
+    "plinth",
+    "plinth",
+    "plinth"
+   ],
+   [
+    "deck",
+    "deck",
+    "deck",
+    "deck"
+   ],
+   [
+    "deck"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "rim",
+    "rim",
+    "rim",
+    "rim"
+   ],
+   [
+    "rim",
+    "rim"
+   ],
+   [
+    "curtains",
+    "curtains",
+    "backdrop"
+   ],
+   [
+    "curtains",
+    "curtains",
+    "backdrop"
+   ],
+   [
+    "curtains",
+    "curtains"
+   ],
+   [
+    "curtains",
+    "curtains"
+   ],
+   [
+    "curtains",
+    "curtains"
+   ],
+   [
+    "valance",
+    "valance"
+   ],
+   [
+    "marquee",
+    "marquee"
+   ],
+   [
+    "bulbs",
+    "bulbs",
+    "bulbs",
+    "bulbs"
+   ]
+  ]
+ }
+}

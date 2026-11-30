@@ -58,6 +58,19 @@ PARTS = [
     ("15068", "15068", "curved", 33, "2×2 弧形砖", "Brick Curved 2 x 2 x 2/3"),
     ("6091", "6091", "curved", 73, "1×2 拱顶砖", "Brick Curved 1 x 2 x 1 1/3 with Curved Top"),
     ("50950", "50950", "curved", 94, "1×3 弧形砖", "Brick Curved 3 x 1 No Studs"),
+    # v10-G Phase A additions (append-only; studs-up, integer-grid, existing KIND_ZH kinds)
+    ("2412", "2412b", "tile", 21, "1×2 格栅光面板", "Tile 1 x 2 Grille with Groove"),
+    ("25269", "25269", "tile", 85, "1×1 扇形光面板", "Tile Round 1 x 1 Quarter"),
+    ("93273", "93273", "curved", 90, "1×4 双弧形砖", "Brick Curved 4 x 1 Double No Studs"),
+    ("14769", "14769", "round", 102, "2×2 圆光面板", "Tile Round 2 x 2"),
+    ("24866", "24866", "round", 125, "1×1 五瓣小花", "Plate Round 1 x 1 with 5 Petals"),
+    ("3659", "3659", "curved", 156, "1×4 拱形砖", "Arch 1 x 4"),
+    ("30367", "30367c", "round", 332, "2×2 半球砖", "Brick Round 2 x 2 Dome Top"),
+    ("49668", "49668", "plate", 204, "1×1 水平尖牙板", "Plate 1 x 1 with Tooth Horizontal"),
+    ("49307", "49307", "curved", 221, "1×1 弧顶砖", "Brick Curved 1 x 1 x 2/3 Double Curved Top"),
+    ("3942", "3942c", "cone", 255, "2×2 圆锥", "Cone 2 x 2 x 2"),
+    ("98138p07", "98138p07", "round", 551, "1×1 眼睛圆光面板", "Tile Round 1 x 1 with Eye Pattern"),
+    ("3005pe1", "3005pe1", "brick", 1081, "1×1 眼睛砖", "Brick 1 x 1 with Eye Pattern"),
 ]
 
 COLOURS = [

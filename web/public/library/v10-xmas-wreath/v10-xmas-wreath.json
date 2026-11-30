@@ -1,0 +1,80 @@
+{
+ "id": "v10-xmas-wreath",
+ "name": "圣诞花环",
+ "theme": "节日",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-xmas-wreath",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-xmas-wreath",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-xmas-wreath/v10-xmas-wreath.ldr",
+ "image": "v10-xmas-wreath/v10-xmas-wreath.png",
+ "csv": "v10-xmas-wreath/v10-xmas-wreath.csv",
+ "metadata": "v10-xmas-wreath/v10-xmas-wreath.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 15,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "leaf-green": {
+    "colourImportant": false
+   },
+   "leaf-lime": {
+    "colourImportant": false
+   },
+   "berry": {
+    "colourImportant": true
+   },
+   "ribbon": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "leaf-green"
+   ],
+   [
+    "leaf-lime",
+    "leaf-green",
+    "leaf-lime"
+   ],
+   [
+    "leaf-green"
+   ],
+   [
+    "leaf-lime",
+    "berry",
+    "leaf-lime"
+   ],
+   [
+    "leaf-green",
+    "leaf-green"
+   ],
+   [
+    "leaf-green"
+   ],
+   [
+    "leaf-green",
+    "ribbon",
+    "leaf-green"
+   ]
+  ]
+ }
+}

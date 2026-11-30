@@ -1,0 +1,79 @@
+{
+ "id": "v10-chick",
+ "name": "破壳小黄鸡",
+ "theme": "动物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-chick",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-chick",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 4,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-chick/v10-chick.ldr",
+ "image": "v10-chick/v10-chick.png",
+ "csv": "v10-chick/v10-chick.csv",
+ "metadata": "v10-chick/v10-chick.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 16,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "shell": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "beak": {
+    "colourImportant": true
+   },
+   "eye": {
+    "colourImportant": true
+   },
+   "head": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "shell"
+   ],
+   [
+    "shell"
+   ],
+   [
+    "shell",
+    "shell",
+    "body",
+    "shell"
+   ],
+   [
+    "shell",
+    "beak"
+   ],
+   [
+    "body",
+    "body",
+    "body"
+   ],
+   [
+    "eye",
+    "head",
+    "eye",
+    "head"
+   ],
+   [
+    "head"
+   ]
+  ]
+ }
+}

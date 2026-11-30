@@ -1,0 +1,83 @@
+{
+ "id": "v10-bee",
+ "name": "采蜜小蜜蜂",
+ "theme": "动物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-bee",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-bee",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 4,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-bee/v10-bee.ldr",
+ "image": "v10-bee/v10-bee.png",
+ "csv": "v10-bee/v10-bee.csv",
+ "metadata": "v10-bee/v10-bee.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 13,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "grass": {
+    "colourImportant": false
+   },
+   "flower": {
+    "colourImportant": false
+   },
+   "stem": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "head": {
+    "colourImportant": false
+   },
+   "band": {
+    "colourImportant": true
+   },
+   "wing": {
+    "colourImportant": false
+   },
+   "tail": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "grass"
+   ],
+   [
+    "flower",
+    "stem"
+   ],
+   [
+    "body"
+   ],
+   [
+    "head",
+    "band",
+    "body",
+    "band"
+   ],
+   [
+    "wing",
+    "wing",
+    "tail"
+   ],
+   [
+    "wing",
+    "wing"
+   ]
+  ]
+ }
+}

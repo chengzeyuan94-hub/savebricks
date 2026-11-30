@@ -1,0 +1,137 @@
+{
+ "id": "figstand-desk-window-m",
+ "name": "飘窗手办台",
+ "theme": "桌面展示",
+ "difficulty": 3,
+ "category": "display",
+ "series": "F",
+ "family": "figstand-desk-window-m",
+ "style": "figure-window",
+ "size": "手办中号",
+ "variant": "classic",
+ "variantLabel": "手办中号 · 飘窗高窗台",
+ "width": 10,
+ "depth": 8,
+ "maxPieces": 40,
+ "tallBackdrop": true,
+ "backdropHeightCm": 7,
+ "figureFootprintCm": {
+  "width": 6.4,
+  "depth": 4.8
+ },
+ "figureClearanceCm": 10.5,
+ "figureStand": {
+  "tier": "medium",
+  "deckTileLayer": 1,
+  "minClearancePlates": 33,
+  "tallBackdrop": true
+ },
+ "features": {
+  "standType": "desktop",
+  "tier": "medium",
+  "tallBackdrop": true,
+  "backdropHeightCm": 7,
+  "clearanceCm": 10.5,
+  "loadVerification": "待验证"
+ },
+ "ldr": "figstand-desk-window-m/figstand-desk-window-m.ldr",
+ "image": "figstand-desk-window-m/figstand-desk-window-m.png",
+ "csv": "figstand-desk-window-m/figstand-desk-window-m.csv",
+ "metadata": "figstand-desk-window-m/figstand-desk-window-m.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 33,
+ "steps": 12,
+ "待实物试拼": true,
+ "figureFit": "适合底面不超过 6.4×4.8 厘米、高不超过 10.5 厘米的手办",
+ "colourPolicy": {
+  "regions": {
+   "deck": {
+    "colourImportant": false
+   },
+   "standing-tile": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "sill": {
+    "colourImportant": false
+   },
+   "frame": {
+    "colourImportant": false
+   },
+   "mullion": {
+    "colourImportant": false
+   },
+   "transom": {
+    "colourImportant": false
+   },
+   "cornice": {
+    "colourImportant": false
+   },
+   "sun": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "deck",
+    "deck",
+    "deck",
+    "deck"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "standing-tile",
+    "standing-tile"
+   ],
+   [
+    "standing-tile",
+    "standing-tile",
+    "rim",
+    "rim"
+   ],
+   [
+    "rim",
+    "rim",
+    "rim",
+    "rim"
+   ],
+   [
+    "sill"
+   ],
+   [
+    "frame",
+    "mullion",
+    "frame"
+   ],
+   [
+    "frame",
+    "mullion",
+    "frame"
+   ],
+   [
+    "frame",
+    "mullion",
+    "frame"
+   ],
+   [
+    "frame",
+    "mullion",
+    "frame"
+   ],
+   [
+    "transom"
+   ],
+   [
+    "cornice"
+   ],
+   [
+    "sun",
+    "sun"
+   ]
+  ]
+ }
+}

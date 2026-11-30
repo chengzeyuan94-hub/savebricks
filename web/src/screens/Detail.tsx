@@ -91,10 +91,12 @@ export function Detail() {
         {(model.figures || foot || model.figureFit || cavity || model.cavityNote) && <BrickCard className="kit-size">
           <Icon name={cavity ? "storage-box" : "brick"} size={24} />
           <div>{model.figures && <strong>适合 {model.figures} 个玩偶</strong>}
-            {foot && <p>底面不超过 {foot.width} × {foot.depth} 厘米</p>}
+            {foot && <p>底面不超过 {foot.width} × {foot.depth} 厘米{model.figureClearanceCm != null && `，高不超过 ${model.figureClearanceCm} 厘米`}</p>}
             {cavity && <><strong>收纳盒内腔</strong><p>{cavity.width} × {cavity.depth} 厘米 · 高 {cavity.height} 厘米</p></>}
             {!foot && model.figureFit && <p>{model.figureFit}</p>}
             {model.cavityNote && <small>{model.cavityNote}</small>}
+            {model.loadNote && <small className="kit-trial">{model.loadVerification ?? "承重待实物验证"}</small>}
+            {model.loadNote && <p>{model.loadNote}</p>}
             {model["待实物试拼"] && <small className="kit-trial">待实物试拼</small>}
           </div>
         </BrickCard>}

@@ -12,7 +12,13 @@ function dimensionLabel(c: LibraryCandidate) {
     const d = c.cavityCm;
     return `内腔 ${d.width} × ${d.depth} × ${d.height} cm`;
   }
+  if (c.category === "display" && c.figureFootprintCm) {
+    return `净面 ${c.figureFootprintCm.width} × ${c.figureFootprintCm.depth} cm · 净空 ≥${c.figureClearanceCm ?? 10.5} cm`;
+  }
   if (c.category !== "base") return c.variantLabel ?? `${c.width} × ${c.depth} 凸点`;
+  if (c.size === "figure-medium" || c.size === "figure-large") {
+    return `手办净面 ${c.figureFootprintCm?.width} × ${c.figureFootprintCm?.depth} cm · 斜撑冰箱贴`;
+  }
   return `平台外沿 ${c.width} × ${c.depth} 凸点 · ${c.figures} 人仔`;
 }
 
@@ -39,7 +45,8 @@ export async function renderDesigns(designs: Review[], stage: string) {
         group.push(design); groups.set(key, group);
       }
       const titles: Record<string, string> = { box: "收纳盒", base: "冰箱贴底座", A: "像素画",
-        B: "桌面小物", C: "收纳盒扩展", D: "人仔与盲盒展示", E: "口袋玩具、常见零件小物与方块改写" };
+        B: "桌面小物", C: "收纳盒扩展", D: "人仔与盲盒展示", E: "口袋玩具、常见零件小物与方块改写",
+        F: "阶段 A 样张 · 新造型与手办底座" };
       const sheets: string[] = [];
       for (const [key, rows] of groups) {
         if (key === "base") rows.sort((a, b) => a.candidate.size.localeCompare(b.candidate.size));

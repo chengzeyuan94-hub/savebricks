@@ -1,0 +1,86 @@
+{
+ "id": "v10-util-earbud-dock",
+ "name": "耳机盒桌面座",
+ "theme": "日常用品",
+ "difficulty": 2,
+ "category": "desk",
+ "series": "F",
+ "style": "earbud-dock",
+ "variant": "v10-util",
+ "family": "v10-util-earbud-dock",
+ "variantLabel": "8x5",
+ "size": "8x5",
+ "cavityCm": {
+  "width": 4.8,
+  "depth": 2.4,
+  "height": 1.9
+ },
+ "width": 8,
+ "depth": 5,
+ "maxPieces": 30,
+ "features": {
+  "utility": true,
+  "storageKind": "box",
+  "usage": "内腔贴合常见蓝牙耳机充电盒，前口留槽方便单手拿取"
+ },
+ "ldr": "v10-util-earbud-dock/v10-util-earbud-dock.ldr",
+ "image": "v10-util-earbud-dock/v10-util-earbud-dock.png",
+ "csv": "v10-util-earbud-dock/v10-util-earbud-dock.csv",
+ "metadata": "v10-util-earbud-dock/v10-util-earbud-dock.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 18,
+ "steps": 6,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "wall": {
+    "colourImportant": false
+   },
+   "floor": {
+    "colourImportant": false
+   },
+   "rim": {
+    "colourImportant": false
+   },
+   "cap": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base",
+    "base",
+    "base"
+   ],
+   [
+    "wall",
+    "wall",
+    "floor",
+    "floor"
+   ],
+   [
+    "floor",
+    "wall"
+   ],
+   [
+    "rim",
+    "rim",
+    "wall",
+    "wall"
+   ],
+   [
+    "wall",
+    "cap"
+   ],
+   [
+    "cap",
+    "cap",
+    "cap"
+   ]
+  ]
+ }
+}

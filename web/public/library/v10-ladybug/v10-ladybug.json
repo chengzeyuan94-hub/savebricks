@@ -1,0 +1,68 @@
+{
+ "id": "v10-ladybug",
+ "name": "七星小瓢虫",
+ "theme": "动物",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-ladybug",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-ladybug",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-ladybug/v10-ladybug.ldr",
+ "image": "v10-ladybug/v10-ladybug.png",
+ "csv": "v10-ladybug/v10-ladybug.csv",
+ "metadata": "v10-ladybug/v10-ladybug.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 12,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "leaf": {
+    "colourImportant": false
+   },
+   "shell": {
+    "colourImportant": false
+   },
+   "head": {
+    "colourImportant": false
+   },
+   "spot": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "leaf"
+   ],
+   [
+    "shell",
+    "head"
+   ],
+   [
+    "shell",
+    "shell",
+    "shell"
+   ],
+   [
+    "head",
+    "spot"
+   ],
+   [
+    "shell",
+    "spot",
+    "spot",
+    "spot"
+   ]
+  ]
+ }
+}

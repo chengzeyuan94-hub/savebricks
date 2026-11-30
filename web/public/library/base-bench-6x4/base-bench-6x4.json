@@ -89,5 +89,11 @@
     "backrest"
    ]
   ]
- }
+ },
+ "figureFootprintCm": {
+  "width": 3.2,
+  "depth": 1.6
+ },
+ "figureFit": "适合底面不超过 3.2×1.6 厘米的公仔",
+ "rimmedPlatform": false
 }

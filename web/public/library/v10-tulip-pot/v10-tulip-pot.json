@@ -1,0 +1,83 @@
+{
+ "id": "v10-tulip-pot",
+ "name": "郁金香盆栽",
+ "theme": "植物",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-tulip-pot",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-tulip-pot",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 4,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-tulip-pot/v10-tulip-pot.ldr",
+ "image": "v10-tulip-pot/v10-tulip-pot.png",
+ "csv": "v10-tulip-pot/v10-tulip-pot.csv",
+ "metadata": "v10-tulip-pot/v10-tulip-pot.json",
+ "recognition": "mvp23",
+ "classes41Only": true,
+ "pieces": 11,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "pot-brown": {
+    "colourImportant": false
+   },
+   "pot-orange": {
+    "colourImportant": false
+   },
+   "soil": {
+    "colourImportant": false
+   },
+   "leaf-green": {
+    "colourImportant": false
+   },
+   "leaf-lime": {
+    "colourImportant": false
+   },
+   "stem": {
+    "colourImportant": false
+   },
+   "petal": {
+    "colourImportant": false
+   },
+   "pollen": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "pot-brown"
+   ],
+   [
+    "pot-orange"
+   ],
+   [
+    "soil"
+   ],
+   [
+    "leaf-green"
+   ],
+   [
+    "leaf-lime",
+    "stem",
+    "leaf-lime"
+   ],
+   [
+    "petal"
+   ],
+   [
+    "petal",
+    "pollen",
+    "petal"
+   ]
+  ]
+ }
+}

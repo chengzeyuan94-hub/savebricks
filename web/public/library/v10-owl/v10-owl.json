@@ -1,0 +1,97 @@
+{
+ "id": "v10-owl",
+ "name": "猫头鹰站枝",
+ "theme": "动物",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-owl",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-owl",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-owl/v10-owl.ldr",
+ "image": "v10-owl/v10-owl.png",
+ "csv": "v10-owl/v10-owl.csv",
+ "metadata": "v10-owl/v10-owl.json",
+ "recognition": "full",
+ "newMoulds": [
+  "3005pe1"
+ ],
+ "newMouldPieces": 2,
+ "classes41Only": false,
+ "pieces": 16,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "branch": {
+    "colourImportant": false
+   },
+   "foot": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "wing": {
+    "colourImportant": false
+   },
+   "belly": {
+    "colourImportant": false
+   },
+   "head": {
+    "colourImportant": false
+   },
+   "eye": {
+    "colourImportant": true
+   },
+   "beak": {
+    "colourImportant": true
+   },
+   "ear": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "branch"
+   ],
+   [
+    "foot",
+    "foot"
+   ],
+   [
+    "body"
+   ],
+   [
+    "wing",
+    "belly",
+    "wing"
+   ],
+   [
+    "head"
+   ],
+   [
+    "eye",
+    "beak",
+    "eye",
+    "head"
+   ],
+   [
+    "head"
+   ],
+   [
+    "ear",
+    "head",
+    "ear"
+   ]
+  ]
+ }
+}

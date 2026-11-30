@@ -1,0 +1,134 @@
+[
+  {
+    "engine": "chromium",
+    "id": "figstand-fridge-arch-m",
+    "name": "白拱手办贴",
+    "stepsExpected": 10,
+    "clickedSteps": 9,
+    "finished": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "chromium",
+    "id": "figstand-fridge-balcony-m",
+    "name": "花窗阳台贴",
+    "stepsExpected": 9,
+    "clickedSteps": 8,
+    "finished": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "chromium",
+    "id": "v10-alarm-clock",
+    "name": "双铃小闹钟",
+    "stepsExpected": 8,
+    "clickedSteps": 7,
+    "finished": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "chromium",
+    "id": "v10-teddy-bear",
+    "name": "泰迪小熊",
+    "stepsExpected": 9,
+    "clickedSteps": 8,
+    "finished": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "chromium",
+    "id": "v10-camera",
+    "name": "复古相机",
+    "stepsExpected": 9,
+    "clickedSteps": 8,
+    "finished": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "chromium",
+    "id": "v10-treasure-chest",
+    "name": "海盗藏宝箱",
+    "stepsExpected": 8,
+    "clickedSteps": 7,
+    "finished": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "webkit",
+    "id": "figstand-fridge-arch-m",
+    "name": "白拱手办贴",
+    "stepsExpected": 10,
+    "clickedSteps": 9,
+    "finished": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "webkit",
+    "id": "figstand-fridge-balcony-m",
+    "name": "花窗阳台贴",
+    "stepsExpected": 9,
+    "clickedSteps": 8,
+    "finished": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "webkit",
+    "id": "v10-alarm-clock",
+    "name": "双铃小闹钟",
+    "stepsExpected": 8,
+    "clickedSteps": 7,
+    "finished": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "webkit",
+    "id": "v10-teddy-bear",
+    "name": "泰迪小熊",
+    "stepsExpected": 9,
+    "clickedSteps": 8,
+    "finished": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "webkit",
+    "id": "v10-camera",
+    "name": "复古相机",
+    "stepsExpected": 9,
+    "clickedSteps": 8,
+    "finished": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "badResponses": []
+  },
+  {
+    "engine": "webkit",
+    "id": "v10-treasure-chest",
+    "name": "海盗藏宝箱",
+    "stepsExpected": 8,
+    "clickedSteps": 7,
+    "finished": true,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "badResponses": []
+  }
+]

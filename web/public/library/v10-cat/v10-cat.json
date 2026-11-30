@@ -1,0 +1,119 @@
+{
+ "id": "v10-cat",
+ "name": "橘色小奶猫",
+ "theme": "动物",
+ "difficulty": 3,
+ "category": "mini",
+ "style": "v10-cat",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-cat",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 5,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-cat/v10-cat.ldr",
+ "image": "v10-cat/v10-cat.png",
+ "csv": "v10-cat/v10-cat.csv",
+ "metadata": "v10-cat/v10-cat.json",
+ "recognition": "full",
+ "newMoulds": [
+  "49668",
+  "3005pe1"
+ ],
+ "newMouldPieces": 4,
+ "classes41Only": false,
+ "pieces": 27,
+ "steps": 10,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "foot": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "tail": {
+    "colourImportant": false
+   },
+   "belly": {
+    "colourImportant": false
+   },
+   "muzzle": {
+    "colourImportant": false
+   },
+   "whisker": {
+    "colourImportant": false
+   },
+   "nose": {
+    "colourImportant": true
+   },
+   "head": {
+    "colourImportant": false
+   },
+   "eye": {
+    "colourImportant": true
+   },
+   "tail-tip": {
+    "colourImportant": false
+   },
+   "ear": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "foot",
+    "foot",
+    "body"
+   ],
+   [
+    "body",
+    "tail",
+    "body"
+   ],
+   [
+    "body",
+    "belly",
+    "body",
+    "body"
+   ],
+   [
+    "tail",
+    "muzzle"
+   ],
+   [
+    "tail",
+    "whisker"
+   ],
+   [
+    "nose",
+    "whisker",
+    "head"
+   ],
+   [
+    "eye",
+    "muzzle",
+    "eye",
+    "head"
+   ],
+   [
+    "tail-tip",
+    "ear"
+   ],
+   [
+    "head",
+    "ear"
+   ],
+   [
+    "ear",
+    "ear"
+   ]
+  ]
+ }
+}

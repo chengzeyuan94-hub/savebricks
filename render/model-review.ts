@@ -44,10 +44,17 @@ async function main() {
       const grp = new THREE.Group();
       grp.matrixAutoUpdate = false;
       grp.matrix.copy(mat4);
-      const mesh = new THREE.Mesh(g.tri, new THREE.MeshStandardMaterial({
-        color: new THREE.Color(col.rgb), roughness: 0.6, metalness: 0, side: THREE.DoubleSide,
-        polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
-      }));
+      const matFor = (c: number) => {
+        const mc = colourMap.get(c) ?? col;
+        return new THREE.MeshStandardMaterial({
+          color: new THREE.Color(mc.rgb), roughness: 0.6, metalness: 0, side: THREE.DoubleSide,
+          polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+        });
+      };
+      const mats: THREE.Material | THREE.Material[] = g.info.fixed.length
+        ? [matFor(code), ...g.info.fixed.map(f => matFor(f.colour))]
+        : matFor(code);
+      const mesh = new THREE.Mesh(g.tri, mats);
       grp.add(mesh);
       const edgeColour = code === 0 || code === 70 ? 0x9a9a9a : 0x000000;
       grp.add(new THREE.LineSegments(g.edge, new THREE.LineBasicMaterial({ color: edgeColour })));
@@ -104,6 +111,11 @@ async function geometry(id: string, index: Record<string, MeshInfo>) {
   const tri = new THREE.BufferGeometry();
   tri.setAttribute("position", new THREE.BufferAttribute(f.slice(0, info.tris * 9), 3));
   tri.computeVertexNormals();
+  if (info.fixed.length) {
+    const main = info.fixed[0].start;
+    tri.addGroup(0, main * 3, 0);
+    info.fixed.forEach((fx, i) => tri.addGroup(fx.start * 3, fx.count * 3, i + 1));
+  }
   const edge = new THREE.BufferGeometry();
   edge.setAttribute("position", new THREE.BufferAttribute(f.slice(info.tris * 9, info.tris * 9 + info.edges * 6), 3));
   const g = { tri, edge, info };

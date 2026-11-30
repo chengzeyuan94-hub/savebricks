@@ -1476,3 +1476,141 @@ Chromium 和 WebKit 各在 375×667 通过普通操作走过全部 12 个路由�
 - lego-moc 每个用户 ID 每天 60 张，网关默认最多用 50 张；用完后只能用家里电脑，家里电脑也不在线时显示"今天的云端识别次数用完了"。
 - 本机开代理且使用 fake-IP DNS 时，本机可能访问不到刚建好的隧道地址（TLS 握手被断开），外网访问不受影响。脚本因此以网关返回的 `local_online` 判断是否上线。
 - 平台上的发布（替换云函数、执行迁移、设置密钥、用新前端重新发布）需要在 StepX 上操作，步骤见 `deploy/stepx/README.md`。
+
+---
+
+## PROGRESS v10-G — 新造型翻倍（阶段 A 完成，待确认后再进阶段 B）
+
+### 新增零件目录（12 种常见造型件，追加式，原 51 种逐字节不变）
+
+- 在 `tools/ldraw/catalog_def.py` 末尾追加 12 种凸点朝上、整数凸点对齐、高出现率造型零件，通过 `tools/ldraw/copy_subset.py --merge` 增量同步 LDraw 子集（含阴影 `SNAP_INCL` 闭包，保留既有干扰件文件），重跑 `catalog/parts.json`（51 → 63 种）、`web/public/catalog/parts.json` 与 `web/public/meshes/`（全部 `shadow/shadow` 无告警）。
+- 12 种新零件：`2412`（1×2 格栅光面板）、`25269`（1×1 扇形光面板）、`93273`（1×4 双弧形砖）、`14769`（2×2 圆光面板）、`24866`（1×1 五瓣小花）、`3659`（1×4 拱形砖）、`30367`（2×2 半球砖）、`49668`（1×1 水平尖牙板）、`49307`（1×1 弧顶砖）、`3942`（2×2 圆锥）、`98138p07`（1×1 眼睛圆光面板，固定色印刷）、`3005pe1`（1×1 眼睛砖，固定色印刷）。
+- 目录影响核查：`api/shape.py` 运行时类别由权重 `config["labels"]` 固定，追加不影响推理；`api/train.py` 与 `eval/run_eval.py` 仅在省略 `--classes` 时默认读全目录（v11/v12 均显式传 `--classes`）；`deploy/stepx/build-catalog.py` 下次发布时需重跑同步；12 种新件的 `kind` 均复用前端已有 8 类，未改动 `web/src/`。
+- `render/model-review.ts` 增加多材质 `info.fixed` 三角面分组支持，使印刷眼睛件在审阅图与缩略图中按固定印刷色正确呈现。
+
+### 大号手办底座（参数化 + 新结构检查）与旧底座补齐
+
+- 新增 `core/generators/figure-stand.ts` 与 `FIGURE_STAND_SPEC`（中号净面 ≥ 8×6 凸点 = 6.4×4.8 厘米、≤30 件；大号 ≥ 10×8 凸点 = 8.0×6.4 厘米、≤40 件；上方净空 ≥ 10.5 厘米 = 33 板层；平铺光面板 + 四面 1 砖高防滑边；每步 ≤4 件）。改一处规格即可重生成全部大号手办底座。
+- 阶段 A 交付 4 张大号手办底座：3 张桌面底座（`figstand-desk-garden-m`、`figstand-desk-stage-l`、`figstand-desk-terrace-m`）+ 1 张带斜撑的冰箱贴托架底座（`figstand-fridge-bracket-m`）。
+- 在 `core/library-checks.ts` 新增 `V10_NEW_MOULDS` 每张 ≤4 件校验、`checkFigureStandingDeck`（大号手办平铺光面 + 矮防滑边 + ≥10.5 cm 净空）、`checkFigureFridgeBase`（保持人仔冰箱贴 4 凸点伸出规则不放松，另为手办冰箱贴增设底部反斜坡/逐层收进斜撑、平台每块底板 ≥2 个不同下层件支撑、背墙-平台多点跨接、背墙磁贴平整面 ≥4×6 凸点），并在 `figstand-fridge-bracket-m` 标注 `loadVerification: "承重待实物验证"` 与安全提示「先用轻的公仔试，确认不掉再放手办」。
+- 补齐现有 18 张缺 `figureFootprintCm` 的底座（8 张原型底座 + 10 张 D 系列冰箱贴底座）的 `figureFootprintCm`、`figureFit` 与 `rimmedPlatform` 元数据，未改动其零件布局、`.ldr`、`.csv` 或 `.png`。
+
+### 阶段 A 20 张样张（系列 F）与审图闭环
+
+- 新增 `models/gen/v10-designs.ts`（16 个创意新造型 + 4 张大号手办底座 = 20 张，覆盖海洋、节日、动物、食物、太空、日常用品、交通、乐器、运动、桌面展示、冰箱贴底座，其中 12 张使用新模具、8 张纯 `classes-41.json`）。
+- 用新模具重新尝试 `models/DROPPED.md` 全部 5 个历史放弃造型，5/5 挽救收录：`v10-crab`（红钳小螃蟹）、`v10-lantern`（中秋红灯笼）、`v10-panda`（坐姿小熊猫）、`v10-cat`（橘色小奶猫）、`v10-fish`（珊瑚小丑鱼）。
+- 盲看自审中放弃 `v10-toaster`（复古吐司机，2 版仍易误读为小台面，已记入 `models/DROPPED.md`），替换为 `v10-retro-tv`（复古小电视）。
+- 输出评审证据：`evidence/gen/v10/F-review.png`（双视角）、`evidence/gen/v10/contact-sheet-a.png`（不标名只标编号 01–20、单格 288×288 px）、`evidence/gen/v10/contact-sheet-a-key.md`（答案与一句话盲看自审）、`evidence/gen/v10/figure-stands-scale.png`（4 张大号手办底座 1:1 侧视图配 9 cm 盲盒手办轮廓）。
+
+### 验收与体积（阶段 A）
+
+- 单元测试：`source env.sh && make test` 24 文件 436/436 通过（含 `core/generators/figure-stand.test.ts` 与 `core/generators/library.test.ts` 149 项）；网页 `npx vitest run --config web/vite.config.ts` 307/307 通过；根与网页 `tsc --noEmit` 0 错误；`pnpm build:web` 通过，首屏冷加载 JS `84.83 kB` gzip（≤ 120 kB 上限）。
+- 图纸完整性与体积：共 201 张图纸（原 181 + 阶段 A 20），缺失文件 0，单张四文件最大 60.2 kB（≤ 1 MB）；`web/public/library/` 6.94 MB（基线 6.11 MB，+807.4 kB）；`web/public/meshes/` 1.42 MB（基线 1.20 MB，+214.8 kB）；已预热 20 张新图纸暖光缩略图至 `web/public/thumbnails/warm-2/`。
+- G5 外观相似度：新增间最高体素 IoU 仅见于同尺寸中号手办底座 `figstand-desk-garden-m` vs `figstand-desk-terrace-m`（87.1%，背饰拱门 vs 暖木栏杆区分明显），创意造型间最高 68.5%（`v10-lantern` vs `v10-retro-tv`）；新增对既有 181 张最高 81.7%（`v10-bday-crown` vs `box-mini-4x4-h2`，仅 4×4 包围盒接近，外观与轮廓完全不同）。
+- 无头浏览器抽检（独立临时端口、`?mock=1`、375×667）：Chromium 走通 5 张（`v10-crab`、`v10-panda`、`figstand-desk-garden-m`、`figstand-fridge-bracket-m`、`v10-bday-crown`），WebKit 走通 3 张（`v10-panda`、`figstand-desk-garden-m`、`v10-bday-crown`），全部 100% 步进至完成，0 console error / 0 pageerror / 0 4xx，截图留存于 `evidence/gen/v10/browser-*.png`。
+- 备注给下一轮 UI 任务：`web/src/screens/Detail.tsx` 当前在存在 `figureFootprintCm` 时只显示底面尺寸、隐藏了 `figureFit` 中的净空高度提示；`loadNote` 也仅在磁贴提示语复用展示，后续 UI 可把 `figureClearanceCm` 和 `loadNote` 单独显式呈现。
+
+---
+
+## PROGRESS v10-G — 新造型翻倍（阶段 B 完成：系列 F 全量 102 张图纸）
+
+### 1. 阶段 A 评审反馈全项落地（7/7）
+
+- **3 个重做造型**：
+  - `v10-jellyfish`（发光小水母）：拆分为 4 条彼此独立悬垂的粉白触手，水母伞盖圆润清晰，告别整块实心方体。
+  - `v10-retro-tv`（复古小电视）：居中 4 凸点宽浅蓝大屏配棕木机壳、顶部两根纤细圆锥兔耳天线与旋钮细节，彻底摆脱「收音机」观感。
+  - `v10-saturn`（土星光环）：4×4 橙色丰满球体配闭合连续薄片浅棕斜环，消除空心洞感。
+- **3 个小修造型**：
+  - `v10-lantern`（中秋红灯笼）：底部加垂直金黄流苏、顶部配 `3659` 弧形提梁。
+  - `v10-cat`（橘色小奶猫）：耳朵增高拉尖并用 `49668` 尖牙板在脸颊做胡须，猫耳与脸型更鲜明。
+  - `v10-bday-crown`（生日小皇冠）：收窄为空心镂空圆环配四面下凹锯齿王冠尖。
+- **大号手办底座（扩至 14 张，含高背景与多样轮廓）**：
+  - `core/generators/figure-stand.ts` 扩充至 **14 张**（10 张桌面底座 + 4 张斜撑冰箱贴底座），均满足中号净面 ≥ 8×6 凸点（6.4×4.8 cm）、大号净面 ≥ 10×8 凸点（8.0×6.4 cm）、上方净空 ≥ 10.5 cm（33 板层）、每步 ≤ 4 件。
+  - **7/10 张桌面底座（70%，超 ≥50% 目标）带 ≥ 6.0 cm 高背景**：花门拱廊、林间树屋（7.0 cm）、鸟居门廊（7.0 cm）、窗框画阁（7.0 cm）、歌剧舞台（6.7 cm）、幕布剧场（6.7 cm）、城堡城垛（7.0 cm）、太空舱门（7.0 cm）等，涵盖拱门/云朵/树冠/折角 L 型/双塔/城垛/舱门等不同造型；并用 `figstand-desk-cloud-m`（云朵手办台）替换原 `figstand-desk-terrace-m`（露台款）。件数上限放宽至中号 ≤ 40 件、大号 ≤ 50 件（已在 `core/library-checks.ts` 增加 `figure_backdrop_height` ≥ 19 板层自动门禁）。
+  - 4 张冰箱贴底座（`figstand-fridge-bracket-m`、`figstand-fridge-arch-m`、`figstand-fridge-balcony-m`、`figstand-fridge-wing-m`）均通过斜撑、双下层支撑、多点跨接与 ≥ 4×6 凸点背墙磁贴面检查，全部标注 `loadVerification: "承重待实物验证"` 与安全提示「先用轻的公仔试，确认不掉再放手办」。
+
+### 2. 全量 102 张系列 F 新图纸（库总量 181 → 283 张）
+
+- **组成与配额达标情况**：
+  - **14 张大号盲盒手办底座**（`core/generators/figure-stand.ts`）：10 桌面 + 4 冰箱贴。
+  - **14 张实用小物**（`models/gen/v10-utilities.ts`，`category: "desk"`，含 5 款带 `cavityCm` 实测内腔尺寸的收纳盒/托盘）：名片照片立架、戒指小物托盘、手表充电座、像素方块杯垫、玄关钥匙挂架、耳机盒桌面座、便签纸收纳盒、桌面眼镜支架、双槽卧笔架、三槽桌面理线梳、迷你杂物方盒、卧式充电手机座、冰箱贴便签槽、圆角玄关零钱盘。
+  - **74 张创意小造型**（`models/gen/v10-designs.ts` 16 张 + `models/gen/v10-batch-b1.ts` 30 张 + `models/gen/v10-batch-b2.ts` 28 张）：
+    - 件数梯度：≤ 12 件 **32 张**（目标 ≥ 25），≤ 20 件 **71 张**（目标 ≥ 50），全量创意造型均 ≤ 30 件。
+    - 零件池口径：纯 `classes-41.json` 零新模具 **76 张**（目标 ≥ 40–60），使用新模具 **26 张**（且每张新模具件数均 ≤ 4 件，总计 12 种新模具全部用到）。
+    - 主题覆盖：海洋 8 张、节日 9 张（春节/中秋/万圣/圣诞/生日全覆盖）、动物 8 张、食物 8 张、太空 7 张、交通 7 张、日常/乐器/运动/玩具/景观 27 张。
+- **零撞题与审图返工闭环**：
+  - 逐一对照旧库 181 张清理 13 处题材重叠（替换冰激凌/西瓜/甜甜圈/奶茶/圣诞树/雪人/蛋糕/灯塔/直升机/柴犬/企鹅/机器人/小鸭/仙人掌为冰棒、热狗、拉面、薯条、圣诞雪橇、圣诞花环、纸杯蛋糕、章鱼、挖掘机、狐狸、猫头鹰、陀螺、摇摇木马、盆景树）。
+  - 多轮盲看总览图返工修复 8 款辨识度不足设计（饭团、万圣小幽灵、外星机器人、破壳小鸡、七星瓢虫、热拿铁、猫头鹰、圣诞花环），全部放弃/替换/返工过程记录在 `models/DROPPED.md`。
+- **评审视觉产物**：
+  - 4 张不标名盲看编号总览图（单格 276×276 px，每张 ≤ 28 格）：`evidence/gen/v10/contact-sheet-b-1.png` ~ `-4.png`。
+  - 完整 102 行答案与双栏盲看自审表（目标识别 vs 最可能被看成的另一个东西）：`evidence/gen/v10/contact-sheet-b-key.md`。
+  - 14 张大号手办底座 1:1 比例侧视图（含 9.0 cm 盲盒手办轮廓与 6.0 cm 高背景参考线）：`evidence/gen/v10/figure-stands-scale.png`。
+
+### 3. 量化验收、体积与双浏览器抽检
+
+- **零件堆模拟矩阵（seed=20261128，`matchWeb` 全库对照：181 张 → 283 张）**：
+  - `mvp23` 历史分布（`independent` / `sets`，100%/70%/50% 留存）：15–25 件小堆零缺件与 ≤2 缺件率保持不退化（`sets 50%` 26–45 件档 ≤2 缺件率 98.0% → **99.0%**，大堆可选 ≤2 缺件图纸均数 27.5 → **28.3** / 14.1 → **15.1**），主因本轮 102 张聚焦 41 类造型件与 12 种新模具（仅 14 张落在旧 23 类）。
+  - `classes-41` 识别器分布（100% 留存，300 随机堆）：整体 0 缺件率 39.0% → **39.3%**（46–80 件档 80.0% → **81.0%**，平均可拼 0 缺件方案 3.3 → **3.7**，≤2 缺件方案 16.8 → **22.3**，全档均数 8.3 → **10.3**，+24% 可选方案）。
+- **G5 外观相似度（体素 IoU×0.6 + 配色 IoU×0.4）**：
+  - 新增间最高：创意造型 `v10-panda` ↔ `v10-ghost`（78.9%，形状 64.8%，仅黑白配色重叠）；手办底座 `figstand-desk-cloud-m` ↔ `figstand-desk-window-m`（74.0%，云朵低背 vs 7 cm 窗框高背）；冰箱贴同宽度底座因共用 8×6 底盘与斜撑形状重叠，正面主题栏杆/拱门/护翼明确区分。
+  - 新增对既有 181 张最高：`v10-util-coaster` ↔ `mosaic-cloud-8`（86.7%，同为 8×8 像素薄板尺寸，一为棋盘杯垫实用件一为云朵像素画）；其余均 ≤ 76.7%。
+- **四文件完整性、暖光缩略图与体积增量**：
+  - 全库 283 张图纸（原 181 + 系列 F 102）四文件（`.json`/`.ldr`/`.csv`/`.png`）完整无缺（缺失 0）；`web/public/thumbnails/warm-2/` 全部 283 张唯一对应 WebP 缩略图已预热（缺失 0、重复 0）。
+  - 新增体积：系列 F 102 套四文件 **3.42 MB**，102 张 `warm-2` 缩略图 **0.80 MB**，12 个新模具 `.bin` 网格 **213.3 KB**；`web/public/library/index.json` **1502.0 KB**（全库 4 文件共 8.16 MB，全库缩略图共 2.36 MB）。
+- **测试、类型检查与构建**：
+  - `npx tsx models/gen/build.ts --stage=F`：102/102 通过、102 发布、181 保留。
+  - `npx tsc --noEmit`（根）与 `npx tsc -p web/tsconfig.json --noEmit`（网页）：均 **0 错误**。
+  - `source env.sh && make test`：**24 文件 518/518 通过**（含更新后的 `core/generators/figure-stand.test.ts` 14 张底座全覆盖、与 `core/generators/library.test.ts` 231 项全量四文件一致性与准入检查）。
+  - `npx vitest run --config web/vite.config.ts src/recommend.test.ts`：**396/396 通过**。
+  - `pnpm build:web`：字号与对比度检查通过，构建成功，首屏入口 JS `index-B4kgQj2D.js` **84.83 kB gzip**（≤ 120 kB 上限）。
+- **无头浏览器端到端抽检（375×667，`?mock=1`，临时 Vite 端口，未触碰 5273/8273/8274）**：
+  - Chromium 走通 5 张（`figstand-desk-space-l` 16/16 步、`figstand-fridge-arch-m` 9/9 步、`v10-util-earbud-dock` 6/6 步、`v10-xmas-wreath` 8/8 步、`v10-saturn` 9/9 步），WebKit 走通 3 张（`figstand-desk-space-l`、`v10-util-earbud-dock`、`v10-saturn`），全部 **0 console error / 0 pageerror / 0 HTTP 4xx**，截图已目视确认并留存于 `evidence/gen/v10/browser-b-*.png`。
+
+---
+
+## PROGRESS v10-G — 新造型翻倍（阶段 C 完成：返工与收口轮，系列 F 定稿 91 张）
+
+### 1. 冰箱贴手办底座 011–014 显著外形差异化（`core/generators/figure-stand.ts`）
+
+- 保留 `011`（`figstand-fridge-bracket-m`）作为基础无饰斜撑款；其余 3 款改为 9 件精简悬臂斜撑骨架，在严格 `≤ 30` 件上限内释放 5 件用于正面与顶部大轮廓，全部通过斜撑、双下层支撑与 ≥ 4×6 磁贴面校验：
+  - `012`（`figstand-fridge-arch-m` 拱门贴）：顶部升起 4 层高白砖立柱 + `3659` 拱门 + 顶部飞檐冠饰。
+  - `013`（`figstand-fridge-balcony-m` 阳台贴）：前方升起镂空阳台栏杆、双角立柱与 `24866` 小花装饰。
+  - `014`（`figstand-fridge-wing-m` 机甲飞翼贴）：左右高耸外展机甲斜翼与顶部翼尖。
+- 已更新 1:1 比例侧视图 `evidence/gen/v10/figure-stands-scale.png`（全 14 张手办底座）。
+
+### 2. 商标与商业品牌去指向合规（5/5 处理完毕）
+
+- `v10-camera`：原「拍立得相机」改名「复古相机」，去掉彩虹横条，重绘为黑白银复古旁轴相机（银顶军舰部 + 左偏大圆镜头 + 右侧快门与取景器）。
+- `v10-fries`：去掉红盒黄条指向，改为白/蔚蓝条纹法式小馆纸杯配金黄薯条。
+- `v10-alien-bot`：去掉绿头蓝衣宇航员指向，改为橙白宇航服 + 天蓝圆头 + 双黄天线。
+- `v10-scooter`：原「复古踏板车」改名「城市踏板车」，去掉薄荷绿复古配色，重绘为红白通勤踏板车。
+- `v10-gameboy`：先改名去特征重绘为横屏掌机，复审阶段 C 仍未达到强辨识度标准，最终果断放弃并记入 `models/DROPPED.md`。
+
+### 3. 10 项小修 + 19 项重做/放弃的严格双轮视觉自审
+
+- **10 项小修（10/10 升级并保留）**：`v10-lantern`（中秋红灯笼）、`v10-retro-tv`（复古小电视）、`v10-bday-crown`（生日小皇冠）、`v10-starfish`（橙色海星）、`v10-lunar-rover`（月球探测车）、`v10-fire-truck`（小消防车）、`v10-biplane`（双翼飞机）、`v10-excavator`（小挖掘机）、`v10-camera`（复古相机）、`v10-windmill`（荷兰小风车）。
+- **19 项重做或放弃（保留 8 项高质量重做，放弃 11 项）**：
+  - **保留 8 项**：`v10-hotdog`（经典热狗，U 型切口面包夹长红香肠与芥末锯齿）、`v10-ramen`（拉面碗，外撇碗配长条竹筷与温泉蛋鸣门卷）、`v10-scooter`（城市踏板车，高前斜挡板+车把+阶梯坐垫）、`v10-alarm-clock`（双铃小闹钟，`30367` 顶置双铃+白表盘红指针+双脚）、`v10-spinning-top`（彩色小陀螺，尖锥脚+宽盘彩色旋身+捏柄）、`v10-rocking-horse`（摇摇木马，高马颈马头+弯底弧形摇板）、`v10-teddy-bear`（泰迪小熊，坐姿前伸短腿+圆耳+`3005pe1` 印刷眼）、`v10-treasure-chest`（小宝箱，敞口棕箱配金锁扣与闪烁金砖宝石）。
+  - **果断放弃 11 项**（已全部从代码、库文件与索引移除，并逐条记录原因至 `models/DROPPED.md`）：`v10-jellyfish`、`v10-onigiri`、`v10-mooncake`、`v10-anchor`、`v10-crescent-moon`、`v10-drum-kit`、`v10-trumpet`、`v10-gramophone`、`v10-coffee-cup`、`v10-gameboy`（含过渡名 `v10-handheld-console`）、`v10-hourglass`。
+- **修复构建合并边界**：`models/gen/build.ts` 更新已有条目时，当某图纸不再使用新模具（如 `figstand-fridge-wing-m`、`v10-camera`）不再残留旧 `newMoulds` / `newMouldPieces` 字段，保证四文件与元数据完全一致。
+
+### 4. 阶段 C 专项视觉产物与全量验收
+
+- **阶段 C 专项评审产物**（仅含本轮改动/重做/去品牌/底座重绘的 **23 款**）：
+  - `evidence/gen/v10/contact-sheet-c.png`：纯编号 `C01`–`C23` 盲看总览图（不标名字，单格 288×288 px）。
+  - `evidence/gen/v10/phase-c-before-after-1.png`、`evidence/gen/v10/phase-c-before-after-2.png`：23 款阶段 B vs 阶段 C 左右对比图。
+  - `evidence/gen/v10/contact-sheet-c-key.md`：23 款答案表（逐项列明 ≥2 处真实可见几何区分特征与误认排查）+ 放弃 11 项清单。
+  - `evidence/gen/v10/figure-stands-scale.png`：更新版全 14 张大号手办底座 1:1 比例侧视图。
+- **定稿规模与配额**：
+  - 全库总计 **272** 张（原 181 保留 + 系列 F **91** 张：14 张大号手办底座 + 14 张实用小物 + 63 张创意小造型；创意造型中 ≤12 件 20 张、≤20 件 55 张；系列 F 纯 `classes-41.json` 65 张、含新模具 26 张）。
+  - `web/public/thumbnails/warm-2/` 全量 **272** 张暖光 WebP 缩略图已清理旧孤儿并重新预热完毕（0 缺、0 孤儿；总计 2.8 MB；`web/public/library/` 共 12 MB，`index.json` 1.4 MB）。
+- **测试、类型检查、构建与双浏览器抽检**：
+  - `npx tsx models/gen/build.ts --stage=F`：91/91 通过，91 发布，181 保留（放弃的 11 款旧目录已自动清理）。
+  - `npx tsc --noEmit` 与 `npx tsc -p web/tsconfig.json --noEmit`：**0 错误**。
+  - `source env.sh && make test`：**24 文件 507/507 通过**（含 `library.test.ts` 全 220 项四文件一致性与准入校验）。
+  - `npx vitest run --config web/vite.config.ts src/recommend.test.ts`：**387/387 通过**。
+  - `pnpm build:web`：字号与对比度检查通过，构建成功，首屏入口 JS `index-B4kgQj2D.js` **84.83 kB gzip**。
+  - 无头双浏览器抽检（`tools/v10-phase-c-browser-verify.ts`，375×667，`?mock=1`，独立临时端口）：Chromium 6/6 + WebKit 6/6（共 **12/12**）全部完整步进至完成，**0 console error / 0 pageerror / 0 HTTP 4xx**，结果留存于 `evidence/gen/v10/phase-c-browser-verify.json`。
+
+
+

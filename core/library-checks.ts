@@ -3,10 +3,16 @@ import { checkPlatformSeams } from "./generators/platform-check";
 import targetClasses from "../catalog/classes-23.json";
 import { analyse, checkModel, resolvePieces, type Analysis, type Piece } from "./checker";
 import { cellKey, cellLayerKey } from "./geometry";
-import type { BaseCandidate, BoxCandidate, LibraryCandidate } from "./generators/types";
+import type { BaseCandidate, BoxCandidate, LibraryCandidate, UtilityCandidate } from "./generators/types";
 import type { Catalogue, CheckStats, PlacementRef } from "./types";
 
 const targetParts = new Set(targetClasses.classes);
+/** The 12 new moulds added in v10-G Phase A; at most 4 pieces of these per drawing. */
+export const V10_NEW_MOULDS = new Set([
+  "2412", "25269", "93273", "14769", "24866", "3659",
+  "30367", "49668", "49307", "3942", "98138p07", "3005pe1",
+]);
+export const FIGURE_MIN_CLEARANCE_PLATES = 33; // 33 * 0.32 cm = 10.56 cm >= 10.5 cm
 
 interface LibraryError {
   code: string;
@@ -186,6 +192,12 @@ function checkStandingArea(base: BaseCandidate, pieces: Piece[], voxels: Map<str
     return positiveInteger(studs) && Math.abs(cm - studs * 0.8) < 1e-8 ? studs : 0;
   };
   const w = toStuds(base.figureFootprintCm.width), d = toStuds(base.figureFootprintCm.depth);
+  if (base.rimmedPlatform === false) {
+    if (!w || !d || !starts.some(([x, z, level]) => clear(x, z, level, w, d))) {
+      errors.push({ code: "figure_footprint", message: "标称平台净面须与无遮挡的同高站立区域相符" });
+    }
+    return;
+  }
   // Follow the air immediately above the deck to find areas bounded on all sides by a
   // raised rim. A flower can overhang a rimmed tray and reduce its usable rectangle.
   const enclosed = new Set<string>();
@@ -218,7 +230,173 @@ function checkStandingArea(base: BaseCandidate, pieces: Piece[], voxels: Map<str
   }
 }
 
-function checkBase(base: BaseCandidate, pieces: Piece[], errors: LibraryError[]): void {
+function toStudsExact(cm: number): number {
+  const studs = Math.round(cm / 0.8);
+  return positiveInteger(studs) && Math.abs(cm - studs * 0.8) < 1e-8 ? studs : 0;
+}
+
+/** Validate flat tiled standing rectangle, 4-sided raised rim, and >= 10.5 cm (33 plates) clearance. */
+function checkFigureStandingDeck(
+  footprint: { width: number; depth: number } | undefined,
+  clearanceCm: number | undefined,
+  tier: "medium" | "large",
+  deckTileLayer: number,
+  minClearancePlates: number,
+  pieces: Piece[],
+  voxels: Map<string, Piece>,
+  errors: LibraryError[],
+): void {
+  const minW = tier === "large" ? 10 : 8;
+  const minD = tier === "large" ? 8 : 6;
+  const w = footprint ? toStudsExact(footprint.width) : 0;
+  const d = footprint ? toStudsExact(footprint.depth) : 0;
+  if (!w || !d || w < minW || d < minD) {
+    errors.push({ code: "figure_footprint", message: `手办档可站立净面至少需 ${minW}×${minD} 凸点` });
+    return;
+  }
+  if (!clearanceCm || clearanceCm < 10.5 || minClearancePlates < FIGURE_MIN_CLEARANCE_PLATES) {
+    errors.push({ code: "figure_clearance", message: "手办档站立面上方净空须至少 10.5 厘米（33 板层）" });
+    return;
+  }
+  const tileTop = deckTileLayer + 1;
+  // Collect cells topped by a flat studless tile at deckTileLayer.
+  const flatTiles = new Set<string>();
+  for (const piece of pieces) {
+    if (piece.shape.layer === deckTileLayer && piece.shape.h === 1 && piece.part.top.length === 0) {
+      for (const [x, z] of piece.shape.occupied) flatTiles.add(cellKey(x, z));
+    }
+  }
+  const highest = new Map<string, number>();
+  for (const { shape } of pieces) {
+    for (const [x, z] of shape.occupied) {
+      const k = cellKey(x, z);
+      highest.set(k, Math.max(highest.get(k) ?? 0, shape.layer + shape.h));
+    }
+  }
+  // Find a w x d rectangle of flat tiles surrounded on all 4 sides by a raised rim (>= tileTop + 1)
+  // and completely unobstructed for at least minClearancePlates above tileTop.
+  let found = false;
+  const xs = [...new Set(pieces.flatMap(p => p.shape.occupied.map(([x]) => x)))].sort((a, b) => a - b);
+  const zs = [...new Set(pieces.flatMap(p => p.shape.occupied.map(([, z]) => z)))].sort((a, b) => a - b);
+  for (const sx of xs) for (const sz of zs) {
+    if (found) break;
+    let tilesOk = true;
+    for (let x = sx; x < sx + w && tilesOk; x++) {
+      for (let z = sz; z < sz + d && tilesOk; z++) {
+        if (!flatTiles.has(cellKey(x, z))) tilesOk = false;
+        // Must have no voxel in [tileTop, tileTop + minClearancePlates)
+        for (let y = tileTop; y < tileTop + minClearancePlates && tilesOk; y++) {
+          if (voxels.has(cellLayerKey(x, z, y))) tilesOk = false;
+        }
+      }
+    }
+    if (!tilesOk) continue;
+    // Check 4-sided raised rim (immediately adjacent cells must rise >= tileTop + 1, i.e. occupied at layer tileTop)
+    let rimOk = true;
+    for (let x = sx; x < sx + w && rimOk; x++) {
+      if (!voxels.has(cellLayerKey(x, sz - 1, tileTop)) || !voxels.has(cellLayerKey(x, sz + d, tileTop))) rimOk = false;
+    }
+    for (let z = sz; z < sz + d && rimOk; z++) {
+      if (!voxels.has(cellLayerKey(sx - 1, z, tileTop)) || !voxels.has(cellLayerKey(sx + w, z, tileTop))) rimOk = false;
+    }
+    if (rimOk) found = true;
+  }
+  if (!found) {
+    errors.push({ code: "figure_flat_tile", message: `未找到 ${w}×${d} 凸点连续光面板平铺、四周有矮边防滑且上方净空 ≥${minClearancePlates} 板层的手办站立面` });
+  }
+}
+
+/** Structural checks for heavy blind-box figure fridge stands (corbel braces, dual plate support,
+ *  multi-point wall-platform bond, enlarged >=4x6 stud magnet face, flat tiled rimmed deck). */
+function checkFigureFridgeBase(base: BaseCandidate, analysis: Analysis, errors: LibraryError[]): void {
+  const { magnet, wallDepth, width, depth } = base;
+  const pieces = analysis.pieces;
+  const voxels = occupiedVoxels(pieces);
+  const platformLayer = base.platformLayer ?? 0;
+  const backStart = depth - wallDepth;
+
+  const outsideBounds = pieces.some(p => p.shape.occupied.some(([x, z]) => x < 0 || x >= width || z < 0 || z >= depth));
+  if (outsideBounds || !positiveInteger(wallDepth) || backStart <= 0) {
+    errors.push({ code: "platform_bounds", message: "手办冰箱贴底座结构须位于标称尺寸内" });
+  }
+
+  // 1. Flat tiled deck + 4-sided raised rim + >= 33 plates clearance
+  const tier = base.size === "figure-large" ? "large" : "medium";
+  checkFigureStandingDeck(
+    base.figureFootprintCm, base.figureClearanceCm, tier,
+    platformLayer + 1, FIGURE_MIN_CLEARANCE_PLATES, pieces, voxels, errors,
+  );
+
+  // 2. Diagonal / corbel brace existence below the cantilevered platform
+  const braces = pieces.filter(p =>
+    p.shape.layer < platformLayer &&
+    p.shape.occupied.some(([, z]) => z < backStart) &&
+    (p.part.kind === "slope-inverted" || p.part.kind === "brick" || p.part.kind === "plate"),
+  );
+  const hasInvertedOrCorbel = braces.some(p => p.part.kind === "slope-inverted") ||
+    new Set(braces.map(p => p.shape.layer)).size >= 2;
+  if (braces.length < 2 || !hasInvertedOrCorbel) {
+    errors.push({ code: "corbel_brace", message: "手办冰箱贴底座平台下方须有反斜坡或逐层收进的砖斜撑" });
+  }
+
+  // 3. Every platform floor plate must be gripped from below by at least 2 distinct pieces
+  const deckPlates = pieces
+    .map((piece, idx) => ({ piece, idx }))
+    .filter(({ piece }) => piece.shape.layer === platformLayer && piece.shape.occupied.some(([, z]) => z < backStart));
+  if (!deckPlates.length) {
+    errors.push({ code: "plate_dual_support", message: "未找到位于平台层的承托底板" });
+  } else {
+    for (const { piece, idx } of deckPlates) {
+      const supporters = new Set(analysis.connections.filter(c => c.upper === idx).map(c => c.lower));
+      if (supporters.size < 2) {
+        errors.push({
+          code: "plate_dual_support",
+          message: "手办冰箱贴底座的每块平台板下方须至少被两个不同零件咬住",
+          placements: [piece.ref],
+        });
+      }
+    }
+  }
+
+  // 4. Back wall <-> platform connection must not be single-point: >=2 bridging pieces across z=backStart-1/backStart
+  const bridges = pieces.filter(p =>
+    p.shape.occupied.some(([, z]) => z < backStart) &&
+    p.shape.occupied.some(([, z]) => z >= backStart),
+  );
+  const bridgeCols = new Set(bridges.flatMap(p => p.shape.occupied.filter(([, z]) => z >= backStart).map(([x]) => x)));
+  if (bridges.length < 2 || bridgeCols.size < 4) {
+    errors.push({ code: "wall_platform_bond", message: "背墙与平台的连接须由至少两个零件跨接并覆盖至少 4 列，不能单点连接" });
+  }
+
+  // 5. Enlarged continuous flat magnet face: >= 4x6 studs (4 cols x 15 plates OR 6 cols x 10 plates)
+  const { x, layer, widthStuds: w, heightPlates: h } = magnet;
+  const faceSizeOK = (w >= 4 && h >= 15) || (w >= 6 && h >= 10);
+  const protrudesBehind = pieces.some(p => p.shape.occupied.some(([, z]) => z >= depth));
+  if (magnet.face !== "maxZ" || protrudesBehind || ![w, h].every(positiveInteger) ||
+      !Number.isSafeInteger(x) || !Number.isSafeInteger(layer) || x < 0 || layer < 0 || x + w > width ||
+      !faceSizeOK) {
+    errors.push({ code: "magnet_surface", message: "手办档冰箱贴背墙磁贴区域须为至少 4×6 凸点的连续外侧平整面" });
+    return;
+  }
+  for (let col = x; col < x + w; col++) for (let y = layer; y < layer + h; y++) {
+    const face = voxels.get(cellLayerKey(col, depth - 1, y));
+    if (!face || !["brick", "plate"].includes(face.part.kind)) {
+      errors.push({ code: "magnet_surface", message: `背墙磁贴区域在 x=${col}、板层=${y} 缺少平整侧面` });
+      return;
+    }
+    for (let z = backStart; z < depth - 1; z++) if (!voxels.has(cellLayerKey(col, z, y))) {
+      errors.push({ code: "platform_projection", message: "磁贴区域的背墙实际厚度小于声明厚度" });
+      return;
+    }
+  }
+}
+
+function checkBase(base: BaseCandidate, analysis: Analysis, errors: LibraryError[]): void {
+  if (base.size === "figure-medium" || base.size === "figure-large") {
+    checkFigureFridgeBase(base, analysis, errors);
+    return;
+  }
+  const pieces = analysis.pieces;
   const { magnet, wallDepth, width, depth } = base;
   const ground = pieces.filter(p => p.shape.layer === 0);
   const floor = ground.flatMap(p => p.shape.occupied);
@@ -269,18 +447,52 @@ export function checkLibraryCandidate(candidate: LibraryCandidate, catalogue: Ca
   const errors: LibraryError[] = [...original];
   const pieces = resolvePieces(candidate.model, catalogue);
   if (!pieces.length) errors.push({ code: "empty_model", message: "图纸需要至少一件零件" });
-  const limit = candidate.category === "base" ? Math.min(candidate.maxPieces, 20) : candidate.maxPieces;
+  const isFigureBase = candidate.category === "base" &&
+    (candidate.size === "figure-medium" || candidate.size === "figure-large");
+  const figureCap = candidate.size === "figure-large" ? 40 : 30;
+  const isDesktopFigureStand = candidate.category === "display" && Boolean((candidate as UtilityCandidate).figureStand);
+  const desktopFigureCap = isDesktopFigureStand
+    ? ((candidate as UtilityCandidate).figureStand!.tier === "large"
+      ? ((candidate as UtilityCandidate).figureStand!.tallBackdrop ? 50 : 40)
+      : ((candidate as UtilityCandidate).figureStand!.tallBackdrop ? 40 : 30))
+    : candidate.maxPieces;
+  const limit = candidate.category === "base"
+    ? (isFigureBase ? Math.min(candidate.maxPieces, figureCap) : Math.min(candidate.maxPieces, 20))
+    : (isDesktopFigureStand ? Math.min(candidate.maxPieces, desktopFigureCap) : candidate.maxPieces);
   if (!positiveInteger(limit) || stats.pieces > limit) {
     errors.push({ code: "piece_limit", message: `图纸共 ${stats.pieces} 件，件数上限为 ${limit}` });
   }
-  const accents: PlacementRef[] = [];
-  for (const piece of pieces) {
-    if (targetParts.has(piece.part.id)) continue;
-    if (!candidate.series && isAccent(piece)) accents.push(piece.ref);
-    else errors.push({ code: "library_part", message: `${piece.part.id} 不在附录 C 或允许的点缀件范围内`, placements: [piece.ref] });
+  if (candidate.series === "F") {
+    const newMouldRefs = pieces.filter(p => V10_NEW_MOULDS.has(p.part.id)).map(p => p.ref);
+    if (newMouldRefs.length > 4) {
+      errors.push({ code: "new_mould_limit", message: `新模具零件共 ${newMouldRefs.length} 件，每张图纸最多 4 件`, placements: newMouldRefs });
+    }
+  } else {
+    const accents: PlacementRef[] = [];
+    for (const piece of pieces) {
+      if (targetParts.has(piece.part.id)) continue;
+      if (!candidate.series && isAccent(piece)) accents.push(piece.ref);
+      else errors.push({ code: "library_part", message: `${piece.part.id} 不在附录 C 或允许的点缀件范围内`, placements: [piece.ref] });
+    }
+    if (accents.length > 3) errors.push({ code: "accent_limit", message: `目录点缀件共 ${accents.length} 件，最多 3 件`, placements: accents });
   }
-  if (accents.length > 3) errors.push({ code: "accent_limit", message: `目录点缀件共 ${accents.length} 件，最多 3 件`, placements: accents });
-  if (candidate.category === "box") checkBox(candidate, analyse(pieces), errors);
-  else if (candidate.category === "base") checkBase(candidate, pieces, errors);
+  const analysis = analyse(pieces);
+  if (candidate.category === "box") checkBox(candidate, analysis, errors);
+  else if (candidate.category === "base") checkBase(candidate, analysis, errors);
+  else if (candidate.category === "display" && (candidate as UtilityCandidate).figureStand) {
+    const fs = (candidate as UtilityCandidate).figureStand!;
+    checkFigureStandingDeck(
+      (candidate as UtilityCandidate).figureFootprintCm,
+      (candidate as UtilityCandidate).figureClearanceCm,
+      fs.tier, fs.deckTileLayer, fs.minClearancePlates, pieces, occupiedVoxels(pieces), errors,
+    );
+    if (fs.tallBackdrop) {
+      const topPlate = Math.max(...pieces.map(p => p.placement.layer + p.part.h));
+      const backdropPlates = topPlate - (fs.deckTileLayer + 1);
+      if (backdropPlates < 19) {
+        errors.push({ code: "figure_backdrop_height", message: `带高背景手办底座背景净高需 ≥6.0 厘米（19 板层），当前仅 ${backdropPlates} 板层` });
+      }
+    }
+  }
   return { ok: !errors.length, errors, stats };
 }

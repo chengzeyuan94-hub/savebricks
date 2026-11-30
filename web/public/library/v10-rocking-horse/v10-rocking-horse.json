@@ -1,0 +1,96 @@
+{
+ "id": "v10-rocking-horse",
+ "name": "摇摇小木马",
+ "theme": "玩具",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-rocking-horse",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-rocking-horse",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 8,
+ "depth": 2,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-rocking-horse/v10-rocking-horse.ldr",
+ "image": "v10-rocking-horse/v10-rocking-horse.png",
+ "csv": "v10-rocking-horse/v10-rocking-horse.csv",
+ "metadata": "v10-rocking-horse/v10-rocking-horse.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 19,
+ "steps": 8,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "skid": {
+    "colourImportant": false
+   },
+   "leg": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "seat": {
+    "colourImportant": false
+   },
+   "head-tan": {
+    "colourImportant": false
+   },
+   "tail": {
+    "colourImportant": false
+   },
+   "muzzle": {
+    "colourImportant": false
+   },
+   "head-brown": {
+    "colourImportant": false
+   },
+   "ear": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "skid",
+    "skid"
+   ],
+   [
+    "skid",
+    "leg",
+    "leg",
+    "skid"
+   ],
+   [
+    "body"
+   ],
+   [
+    "body",
+    "seat",
+    "body"
+   ],
+   [
+    "head-tan",
+    "tail"
+   ],
+   [
+    "tail",
+    "head-tan"
+   ],
+   [
+    "muzzle",
+    "head-tan",
+    "head-brown"
+   ],
+   [
+    "ear",
+    "ear"
+   ]
+  ]
+ }
+}

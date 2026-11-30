@@ -1,0 +1,92 @@
+{
+ "id": "v10-camera",
+ "name": "复古相机",
+ "theme": "日常用品",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-camera",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-camera",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 3,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-camera/v10-camera.ldr",
+ "image": "v10-camera/v10-camera.png",
+ "csv": "v10-camera/v10-camera.csv",
+ "metadata": "v10-camera/v10-camera.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 19,
+ "steps": 9,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "camera-black": {
+    "colourImportant": false
+   },
+   "camera-dgrey": {
+    "colourImportant": false
+   },
+   "camera-lgrey": {
+    "colourImportant": false
+   },
+   "window-azure": {
+    "colourImportant": false
+   },
+   "light": {
+    "colourImportant": false
+   },
+   "window-lgrey": {
+    "colourImportant": false
+   },
+   "button": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "camera-black"
+   ],
+   [
+    "camera-dgrey",
+    "camera-black",
+    "camera-black",
+    "camera-black"
+   ],
+   [
+    "camera-black",
+    "camera-black"
+   ],
+   [
+    "camera-black",
+    "camera-black"
+   ],
+   [
+    "camera-lgrey"
+   ],
+   [
+    "window-azure",
+    "camera-black"
+   ],
+   [
+    "camera-lgrey"
+   ],
+   [
+    "light",
+    "camera-lgrey",
+    "window-lgrey",
+    "camera-lgrey"
+   ],
+   [
+    "button",
+    "camera-black"
+   ]
+  ]
+ }
+}

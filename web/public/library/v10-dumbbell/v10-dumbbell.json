@@ -1,0 +1,67 @@
+{
+ "id": "v10-dumbbell",
+ "name": "健身哑铃",
+ "theme": "运动",
+ "difficulty": 1,
+ "category": "mini",
+ "style": "v10-dumbbell",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-dumbbell",
+ "variantLabel": "小堆款",
+ "size": "小堆款",
+ "width": 6,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-dumbbell/v10-dumbbell.ldr",
+ "image": "v10-dumbbell/v10-dumbbell.png",
+ "csv": "v10-dumbbell/v10-dumbbell.csv",
+ "metadata": "v10-dumbbell/v10-dumbbell.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 11,
+ "steps": 5,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "mat": {
+    "colourImportant": false
+   },
+   "dumbbell-black": {
+    "colourImportant": false
+   },
+   "handle": {
+    "colourImportant": false
+   },
+   "dumbbell-dgrey": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "mat"
+   ],
+   [
+    "dumbbell-black",
+    "dumbbell-black"
+   ],
+   [
+    "handle",
+    "handle"
+   ],
+   [
+    "dumbbell-dgrey",
+    "handle",
+    "dumbbell-dgrey",
+    "handle"
+   ],
+   [
+    "dumbbell-black",
+    "dumbbell-black"
+   ]
+  ]
+ }
+}

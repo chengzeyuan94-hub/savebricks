@@ -1,0 +1,80 @@
+{
+ "id": "v10-bday-crown",
+ "name": "生日小皇冠",
+ "theme": "节日",
+ "difficulty": 3,
+ "category": "mini",
+ "style": "v10-bday-crown",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-bday-crown",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 6,
+ "depth": 6,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-bday-crown/v10-bday-crown.ldr",
+ "image": "v10-bday-crown/v10-bday-crown.png",
+ "csv": "v10-bday-crown/v10-bday-crown.csv",
+ "metadata": "v10-bday-crown/v10-bday-crown.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 23,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "crown": {
+    "colourImportant": false
+   },
+   "gem-red": {
+    "colourImportant": true
+   },
+   "gem-azure": {
+    "colourImportant": true
+   }
+  },
+  "placementRegions": [
+   [
+    "crown",
+    "crown",
+    "crown",
+    "crown"
+   ],
+   [
+    "crown",
+    "crown",
+    "gem-red",
+    "crown"
+   ],
+   [
+    "crown",
+    "crown"
+   ],
+   [
+    "crown",
+    "crown",
+    "crown",
+    "crown"
+   ],
+   [
+    "crown",
+    "crown",
+    "crown",
+    "crown"
+   ],
+   [
+    "crown",
+    "crown"
+   ],
+   [
+    "gem-red",
+    "gem-azure",
+    "gem-red"
+   ]
+  ]
+ }
+}

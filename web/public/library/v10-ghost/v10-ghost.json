@@ -1,0 +1,77 @@
+{
+ "id": "v10-ghost",
+ "name": "万圣小幽灵",
+ "theme": "节日",
+ "difficulty": 2,
+ "category": "mini",
+ "style": "v10-ghost",
+ "variant": "v10",
+ "series": "F",
+ "family": "v10-ghost",
+ "variantLabel": "标准款",
+ "size": "标准款",
+ "width": 4,
+ "depth": 4,
+ "maxPieces": 30,
+ "features": {
+  "source": "原创-v10"
+ },
+ "ldr": "v10-ghost/v10-ghost.ldr",
+ "image": "v10-ghost/v10-ghost.png",
+ "csv": "v10-ghost/v10-ghost.csv",
+ "metadata": "v10-ghost/v10-ghost.json",
+ "recognition": "full",
+ "classes41Only": true,
+ "pieces": 14,
+ "steps": 7,
+ "待实物试拼": true,
+ "colourPolicy": {
+  "regions": {
+   "base": {
+    "colourImportant": false
+   },
+   "body": {
+    "colourImportant": false
+   },
+   "arms": {
+    "colourImportant": false
+   },
+   "eye": {
+    "colourImportant": true
+   },
+   "head": {
+    "colourImportant": false
+   }
+  },
+  "placementRegions": [
+   [
+    "base"
+   ],
+   [
+    "body",
+    "body"
+   ],
+   [
+    "arms"
+   ],
+   [
+    "body",
+    "arms"
+   ],
+   [
+    "eye",
+    "head",
+    "eye",
+    "head"
+   ],
+   [
+    "head"
+   ],
+   [
+    "head",
+    "head",
+    "head"
+   ]
+  ]
+ }
+}

@@ -77,5 +77,11 @@
     "crown"
    ]
   ]
- }
+ },
+ "figureFootprintCm": {
+  "width": 4.8,
+  "depth": 2.4
+ },
+ "figureFit": "适合底面不超过 4.8×2.4 厘米的公仔",
+ "rimmedPlatform": false
 }
