@@ -1,0 +1,723 @@
+{
+  "targets": {
+    "crowded": 0.92,
+    "spread": 0.94,
+    "applies_to": "every group, both 23- and 41-class scoring"
+  },
+  "selection_data": "120 v12 tuning validation scenes (.tmp/tune-v12-records.pkl)",
+  "fixed": {
+    "reject_catalog_below": 0.22,
+    "uncertain_margin_below": 0.02,
+    "fragment_guard": {
+      "enabled": true,
+      "uncertain_min_area_ratio": 0.6,
+      "uncertain_min_long_ratio": 0.68,
+      "reject_min_area_ratio": 0.4,
+      "reject_abs_area_studs": 0.32,
+      "reject_same_ring_small": true
+    }
+  },
+  "grid_size": 1782,
+  "meets": true,
+  "chosen": {
+    "thresholds": {
+      "uncertain_prob_below": 0.985,
+      "uncertain_prob_below_small": 0.999,
+      "uncertain_scale_disagreement": 0.42
+    },
+    "geometry_gate_min_score": 0.9
+  },
+  "tuning_120": {
+    "v12": {
+      "m23": {
+        "groups": {
+          "synth-bl/train-spread": {
+            "targets": 662,
+            "matched": 609,
+            "top1": 0.8374,
+            "conf": 314,
+            "conf_ok": 299,
+            "conf_prec": 0.9522,
+            "conf_rec": 0.4517,
+            "wrong_all": 132,
+            "wrong_conf": 15
+          },
+          "synth-bl/train-crowded": {
+            "targets": 1128,
+            "matched": 923,
+            "top1": 0.6804,
+            "conf": 369,
+            "conf_ok": 320,
+            "conf_prec": 0.8672,
+            "conf_rec": 0.2837,
+            "wrong_all": 470,
+            "wrong_conf": 49
+          },
+          "synth/train-spread": {
+            "targets": 718,
+            "matched": 645,
+            "top1": 0.6651,
+            "conf": 254,
+            "conf_ok": 229,
+            "conf_prec": 0.9016,
+            "conf_rec": 0.3189,
+            "wrong_all": 205,
+            "wrong_conf": 25
+          },
+          "synth/train-crowded": {
+            "targets": 1063,
+            "matched": 879,
+            "top1": 0.5347,
+            "conf": 206,
+            "conf_ok": 178,
+            "conf_prec": 0.8641,
+            "conf_rec": 0.1675,
+            "wrong_all": 506,
+            "wrong_conf": 28
+          }
+        },
+        "conf_recall": 0.2873,
+        "min_spread_prec": 0.9016,
+        "min_crowded_prec": 0.8641
+      },
+      "m41": {
+        "groups": {
+          "synth-bl/train-spread": {
+            "targets": 1189,
+            "matched": 1086,
+            "top1": 0.8536,
+            "conf": 629,
+            "conf_ok": 603,
+            "conf_prec": 0.9587,
+            "conf_rec": 0.5071,
+            "wrong_all": 251,
+            "wrong_conf": 26
+          },
+          "synth-bl/train-crowded": {
+            "targets": 1906,
+            "matched": 1515,
+            "top1": 0.7043,
+            "conf": 691,
+            "conf_ok": 608,
+            "conf_prec": 0.8799,
+            "conf_rec": 0.319,
+            "wrong_all": 791,
+            "wrong_conf": 83
+          },
+          "synth/train-spread": {
+            "targets": 1293,
+            "matched": 1125,
+            "top1": 0.6684,
+            "conf": 434,
+            "conf_ok": 399,
+            "conf_prec": 0.9194,
+            "conf_rec": 0.3086,
+            "wrong_all": 363,
+            "wrong_conf": 35
+          },
+          "synth/train-crowded": {
+            "targets": 1891,
+            "matched": 1503,
+            "top1": 0.5369,
+            "conf": 382,
+            "conf_ok": 330,
+            "conf_prec": 0.8639,
+            "conf_rec": 0.1745,
+            "wrong_all": 986,
+            "wrong_conf": 52
+          }
+        },
+        "conf_recall": 0.309,
+        "min_spread_prec": 0.9194,
+        "min_crowded_prec": 0.8639
+      }
+    },
+    "strict": {
+      "m23": {
+        "groups": {
+          "synth-bl/train-spread": {
+            "targets": 662,
+            "matched": 609,
+            "top1": 0.8374,
+            "conf": 142,
+            "conf_ok": 137,
+            "conf_prec": 0.9648,
+            "conf_rec": 0.2069,
+            "wrong_all": 132,
+            "wrong_conf": 5
+          },
+          "synth-bl/train-crowded": {
+            "targets": 1128,
+            "matched": 923,
+            "top1": 0.6804,
+            "conf": 176,
+            "conf_ok": 162,
+            "conf_prec": 0.9205,
+            "conf_rec": 0.1436,
+            "wrong_all": 470,
+            "wrong_conf": 14
+          },
+          "synth/train-spread": {
+            "targets": 718,
+            "matched": 645,
+            "top1": 0.6651,
+            "conf": 120,
+            "conf_ok": 115,
+            "conf_prec": 0.9583,
+            "conf_rec": 0.1602,
+            "wrong_all": 205,
+            "wrong_conf": 5
+          },
+          "synth/train-crowded": {
+            "targets": 1063,
+            "matched": 879,
+            "top1": 0.5347,
+            "conf": 77,
+            "conf_ok": 72,
+            "conf_prec": 0.9351,
+            "conf_rec": 0.0677,
+            "wrong_all": 506,
+            "wrong_conf": 5
+          }
+        },
+        "conf_recall": 0.1361,
+        "min_spread_prec": 0.9583,
+        "min_crowded_prec": 0.9205
+      },
+      "m41": {
+        "groups": {
+          "synth-bl/train-spread": {
+            "targets": 1189,
+            "matched": 1086,
+            "top1": 0.8536,
+            "conf": 225,
+            "conf_ok": 218,
+            "conf_prec": 0.9689,
+            "conf_rec": 0.1833,
+            "wrong_all": 251,
+            "wrong_conf": 7
+          },
+          "synth-bl/train-crowded": {
+            "targets": 1906,
+            "matched": 1515,
+            "top1": 0.7043,
+            "conf": 255,
+            "conf_ok": 240,
+            "conf_prec": 0.9412,
+            "conf_rec": 0.1259,
+            "wrong_all": 791,
+            "wrong_conf": 15
+          },
+          "synth/train-spread": {
+            "targets": 1293,
+            "matched": 1125,
+            "top1": 0.6684,
+            "conf": 188,
+            "conf_ok": 181,
+            "conf_prec": 0.9628,
+            "conf_rec": 0.14,
+            "wrong_all": 363,
+            "wrong_conf": 7
+          },
+          "synth/train-crowded": {
+            "targets": 1891,
+            "matched": 1503,
+            "top1": 0.5369,
+            "conf": 112,
+            "conf_ok": 105,
+            "conf_prec": 0.9375,
+            "conf_rec": 0.0555,
+            "wrong_all": 986,
+            "wrong_conf": 7
+          }
+        },
+        "conf_recall": 0.1185,
+        "min_spread_prec": 0.9628,
+        "min_crowded_prec": 0.9375
+      }
+    }
+  },
+  "unused_150": {
+    "data": ".tmp/tune-v12-records-unused150.pkl",
+    "v12": {
+      "m23": {
+        "groups": {
+          "synth-bl/train-spread": {
+            "targets": 343,
+            "matched": 304,
+            "top1": 0.7829,
+            "conf": 166,
+            "conf_ok": 156,
+            "conf_prec": 0.9398,
+            "conf_rec": 0.4548,
+            "wrong_all": 57,
+            "wrong_conf": 10
+          },
+          "synth-bl/train-crowded": {
+            "targets": 635,
+            "matched": 521,
+            "top1": 0.666,
+            "conf": 214,
+            "conf_ok": 183,
+            "conf_prec": 0.8551,
+            "conf_rec": 0.2882,
+            "wrong_all": 252,
+            "wrong_conf": 31
+          },
+          "synth/train-spread": {
+            "targets": 1328,
+            "matched": 1199,
+            "top1": 0.6997,
+            "conf": 493,
+            "conf_ok": 449,
+            "conf_prec": 0.9108,
+            "conf_rec": 0.3381,
+            "wrong_all": 346,
+            "wrong_conf": 44
+          },
+          "synth/train-crowded": {
+            "targets": 2136,
+            "matched": 1684,
+            "top1": 0.5095,
+            "conf": 389,
+            "conf_ok": 318,
+            "conf_prec": 0.8175,
+            "conf_rec": 0.1489,
+            "wrong_all": 1040,
+            "wrong_conf": 71
+          }
+        },
+        "conf_recall": 0.249,
+        "min_spread_prec": 0.9108,
+        "min_crowded_prec": 0.8175
+      },
+      "m41": {
+        "groups": {
+          "synth-bl/train-spread": {
+            "targets": 628,
+            "matched": 545,
+            "top1": 0.8128,
+            "conf": 332,
+            "conf_ok": 316,
+            "conf_prec": 0.9518,
+            "conf_rec": 0.5032,
+            "wrong_all": 126,
+            "wrong_conf": 16
+          },
+          "synth-bl/train-crowded": {
+            "targets": 1031,
+            "matched": 839,
+            "top1": 0.6853,
+            "conf": 366,
+            "conf_ok": 315,
+            "conf_prec": 0.8607,
+            "conf_rec": 0.3055,
+            "wrong_all": 446,
+            "wrong_conf": 51
+          },
+          "synth/train-spread": {
+            "targets": 2392,
+            "matched": 2102,
+            "top1": 0.6927,
+            "conf": 863,
+            "conf_ok": 802,
+            "conf_prec": 0.9293,
+            "conf_rec": 0.3353,
+            "wrong_all": 641,
+            "wrong_conf": 61
+          },
+          "synth/train-crowded": {
+            "targets": 3917,
+            "matched": 2997,
+            "top1": 0.5152,
+            "conf": 745,
+            "conf_ok": 618,
+            "conf_prec": 0.8295,
+            "conf_rec": 0.1578,
+            "wrong_all": 2107,
+            "wrong_conf": 127
+          }
+        },
+        "conf_recall": 0.2574,
+        "min_spread_prec": 0.9293,
+        "min_crowded_prec": 0.8295
+      }
+    },
+    "strict": {
+      "m23": {
+        "groups": {
+          "synth-bl/train-spread": {
+            "targets": 343,
+            "matched": 304,
+            "top1": 0.7829,
+            "conf": 74,
+            "conf_ok": 71,
+            "conf_prec": 0.9595,
+            "conf_rec": 0.207,
+            "wrong_all": 57,
+            "wrong_conf": 3
+          },
+          "synth-bl/train-crowded": {
+            "targets": 635,
+            "matched": 521,
+            "top1": 0.666,
+            "conf": 81,
+            "conf_ok": 77,
+            "conf_prec": 0.9506,
+            "conf_rec": 0.1213,
+            "wrong_all": 252,
+            "wrong_conf": 4
+          },
+          "synth/train-spread": {
+            "targets": 1328,
+            "matched": 1199,
+            "top1": 0.6997,
+            "conf": 259,
+            "conf_ok": 241,
+            "conf_prec": 0.9305,
+            "conf_rec": 0.1815,
+            "wrong_all": 346,
+            "wrong_conf": 18
+          },
+          "synth/train-crowded": {
+            "targets": 2136,
+            "matched": 1684,
+            "top1": 0.5095,
+            "conf": 138,
+            "conf_ok": 129,
+            "conf_prec": 0.9348,
+            "conf_rec": 0.0604,
+            "wrong_all": 1040,
+            "wrong_conf": 9
+          }
+        },
+        "conf_recall": 0.1166,
+        "min_spread_prec": 0.9305,
+        "min_crowded_prec": 0.9348
+      },
+      "m41": {
+        "groups": {
+          "synth-bl/train-spread": {
+            "targets": 628,
+            "matched": 545,
+            "top1": 0.8128,
+            "conf": 124,
+            "conf_ok": 119,
+            "conf_prec": 0.9597,
+            "conf_rec": 0.1895,
+            "wrong_all": 126,
+            "wrong_conf": 5
+          },
+          "synth-bl/train-crowded": {
+            "targets": 1031,
+            "matched": 839,
+            "top1": 0.6853,
+            "conf": 118,
+            "conf_ok": 114,
+            "conf_prec": 0.9661,
+            "conf_rec": 0.1106,
+            "wrong_all": 446,
+            "wrong_conf": 4
+          },
+          "synth/train-spread": {
+            "targets": 2392,
+            "matched": 2102,
+            "top1": 0.6927,
+            "conf": 357,
+            "conf_ok": 338,
+            "conf_prec": 0.9468,
+            "conf_rec": 0.1413,
+            "wrong_all": 641,
+            "wrong_conf": 19
+          },
+          "synth/train-crowded": {
+            "targets": 3917,
+            "matched": 2997,
+            "top1": 0.5152,
+            "conf": 220,
+            "conf_ok": 208,
+            "conf_prec": 0.9455,
+            "conf_rec": 0.0531,
+            "wrong_all": 2107,
+            "wrong_conf": 12
+          }
+        },
+        "conf_recall": 0.0978,
+        "min_spread_prec": 0.9468,
+        "min_crowded_prec": 0.9455
+      }
+    }
+  },
+  "frontier_meeting_targets": [
+    {
+      "geo_min": 0.9,
+      "th": {
+        "uncertain_prob_below": 0.985,
+        "uncertain_prob_below_small": 0.999,
+        "uncertain_scale_disagreement": 0.42
+      },
+      "meets": true,
+      "score": 0.1593,
+      "min23": [
+        0.9583,
+        0.9205
+      ],
+      "min41": [
+        0.9628,
+        0.9375
+      ]
+    },
+    {
+      "geo_min": 0.9,
+      "th": {
+        "uncertain_prob_below": 0.985,
+        "uncertain_prob_below_small": 0.999,
+        "uncertain_scale_disagreement": 0.3
+      },
+      "meets": true,
+      "score": 0.1593,
+      "min23": [
+        0.9583,
+        0.9205
+      ],
+      "min41": [
+        0.9628,
+        0.9375
+      ]
+    },
+    {
+      "geo_min": 0.9,
+      "th": {
+        "uncertain_prob_below": 0.985,
+        "uncertain_prob_below_small": 0.999,
+        "uncertain_scale_disagreement": 0.2
+      },
+      "meets": true,
+      "score": 0.159,
+      "min23": [
+        0.9583,
+        0.9205
+      ],
+      "min41": [
+        0.9624,
+        0.9375
+      ]
+    },
+    {
+      "geo_min": 0.9,
+      "th": {
+        "uncertain_prob_below": 0.985,
+        "uncertain_prob_below_small": 0.999,
+        "uncertain_scale_disagreement": 0.15
+      },
+      "meets": true,
+      "score": 0.1578,
+      "min23": [
+        0.9583,
+        0.92
+      ],
+      "min41": [
+        0.9624,
+        0.9375
+      ]
+    },
+    {
+      "geo_min": 0.9,
+      "th": {
+        "uncertain_prob_below": 0.99,
+        "uncertain_prob_below_small": 0.999,
+        "uncertain_scale_disagreement": 0.42
+      },
+      "meets": true,
+      "score": 0.1413,
+      "min23": [
+        0.9672,
+        0.9254
+      ],
+      "min41": [
+        0.9697,
+        0.9381
+      ]
+    },
+    {
+      "geo_min": 0.9,
+      "th": {
+        "uncertain_prob_below": 0.99,
+        "uncertain_prob_below_small": 0.999,
+        "uncertain_scale_disagreement": 0.3
+      },
+      "meets": true,
+      "score": 0.1413,
+      "min23": [
+        0.9672,
+        0.9254
+      ],
+      "min41": [
+        0.9697,
+        0.9381
+      ]
+    },
+    {
+      "geo_min": 0.9,
+      "th": {
+        "uncertain_prob_below": 0.99,
+        "uncertain_prob_below_small": 0.999,
+        "uncertain_scale_disagreement": 0.2
+      },
+      "meets": true,
+      "score": 0.141,
+      "min23": [
+        0.9672,
+        0.9254
+      ],
+      "min41": [
+        0.9697,
+        0.9381
+      ]
+    },
+    {
+      "geo_min": 0.9,
+      "th": {
+        "uncertain_prob_below": 0.99,
+        "uncertain_prob_below_small": 0.999,
+        "uncertain_scale_disagreement": 0.15
+      },
+      "meets": true,
+      "score": 0.1401,
+      "min23": [
+        0.9667,
+        0.9254
+      ],
+      "min41": [
+        0.9692,
+        0.9381
+      ]
+    },
+    {
+      "geo_min": 0.85,
+      "th": {
+        "uncertain_prob_below": 0.995,
+        "uncertain_prob_below_small": 0.997,
+        "uncertain_scale_disagreement": 0.42
+      },
+      "meets": true,
+      "score": 0.1391,
+      "min23": [
+        0.9619,
+        0.9219
+      ],
+      "min41": [
+        0.9683,
+        0.9231
+      ]
+    },
+    {
+      "geo_min": 0.85,
+      "th": {
+        "uncertain_prob_below": 0.995,
+        "uncertain_prob_below_small": 0.997,
+        "uncertain_scale_disagreement": 0.3
+      },
+      "meets": true,
+      "score": 0.1391,
+      "min23": [
+        0.9619,
+        0.9219
+      ],
+      "min41": [
+        0.9683,
+        0.9231
+      ]
+    },
+    {
+      "geo_min": 0.85,
+      "th": {
+        "uncertain_prob_below": 0.995,
+        "uncertain_prob_below_small": 0.997,
+        "uncertain_scale_disagreement": 0.2
+      },
+      "meets": true,
+      "score": 0.1373,
+      "min23": [
+        0.9619,
+        0.9206
+      ],
+      "min41": [
+        0.9679,
+        0.92
+      ]
+    },
+    {
+      "geo_min": 0.9,
+      "th": {
+        "uncertain_prob_below": 0.99,
+        "uncertain_prob_below_small": 0.999,
+        "uncertain_scale_disagreement": 0.12
+      },
+      "meets": true,
+      "score": 0.1361,
+      "min23": [
+        0.9655,
+        0.9254
+      ],
+      "min41": [
+        0.9679,
+        0.9381
+      ]
+    },
+    {
+      "geo_min": 0.9,
+      "th": {
+        "uncertain_prob_below": 0.99,
+        "uncertain_prob_below_small": 0.999,
+        "uncertain_scale_disagreement": 0.1
+      },
+      "meets": true,
+      "score": 0.13,
+      "min23": [
+        0.9652,
+        0.9254
+      ],
+      "min41": [
+        0.9684,
+        0.9348
+      ]
+    },
+    {
+      "geo_min": 0.9,
+      "th": {
+        "uncertain_prob_below": 0.993,
+        "uncertain_prob_below_small": 0.997,
+        "uncertain_scale_disagreement": 0.12
+      },
+      "meets": true,
+      "score": 0.1293,
+      "min23": [
+        0.9694,
+        0.9291
+      ],
+      "min41": [
+        0.9679,
+        0.9205
+      ]
+    },
+    {
+      "geo_min": 0.9,
+      "th": {
+        "uncertain_prob_below": 0.993,
+        "uncertain_prob_below_small": 0.999,
+        "uncertain_scale_disagreement": 0.42
+      },
+      "meets": true,
+      "score": 0.1238,
+      "min23": [
+        0.9688,
+        0.9298
+      ],
+      "min41": [
+        0.9711,
+        0.9359
+      ]
+    }
+  ]
+}

@@ -103,3 +103,45 @@ class ForegroundContract(unittest.TestCase):
             self.assertTrue(screenshot_metadata(image))
             image.info.clear()
             self.assertFalse(screenshot_metadata(image))
+
+    def test_v12_candidate_mode_supports_independent_switches(self):
+        from fastapi.testclient import TestClient
+        from api import foreground_service as service
+        seg = SimpleNamespace(detections=[], settings={"merge_fragments": False}, elapsed_s=0., crowded=False)
+        seg_calls = []
+        def make_seg(**kw):
+            seg_calls.append(kw)
+            return SimpleNamespace(segment=lambda image: seg)
+        shape_calls = []
+        def make_shape(root, **kw):
+            shape_calls.append(kw)
+            return SimpleNamespace(classify_detections=lambda image, dets: {}, fragment_guard_config={"enabled": True})
+        photo = io.BytesIO()
+        Image.new("RGB", (64, 48)).save(photo, format="PNG")
+        env_patch = {
+            "SAVEBRICK_BACKGROUND_MODE": "v12-candidate",
+            "SAVEBRICK_V12_WEIGHTS": "weights/recog-v4",
+            "SAVEBRICK_V12_MERGE_FRAGMENTS": "0",
+            "SAVEBRICK_V12_FRAGMENT_GUARD": "0",
+            "SAVEBRICK_V12_BACKGROUND_GATE": "1",
+            "SAVEBRICK_V12_NONBRICK_HEAD": "0",
+            "SAVEBRICK_V12_COLOUR_REVIEW": "0",
+        }
+        with (patch.dict(os.environ, env_patch),
+              patch.object(service.recogniser, "BrickSegmenter", side_effect=make_seg),
+              patch.object(service.recogniser, "ShapeClassifier", side_effect=make_shape),
+              patch.object(service.recogniser, "ColourMatcher")):
+            with TestClient(service.app) as client:
+                res = client.post("/recognize", files={"image": ("photo.png", photo.getvalue(), "image/png")})
+                self.assertEqual(res.status_code, 200)
+                body = res.json()
+                self.assertTrue(body["version"].endswith("v12-candidate"))
+                self.assertEqual(body["policy"], {
+                    "merge_fragments": False,
+                    "fragment_guard": False,
+                    "background_gate": True,
+                    "nonbrick_head": False,
+                    "colour_review": False,
+                })
+        self.assertEqual(seg_calls, [{"merge_fragments": False}])
+        self.assertEqual(shape_calls, [{"weights": "weights/recog-v4"}])

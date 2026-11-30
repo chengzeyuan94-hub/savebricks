@@ -294,7 +294,8 @@ def estimate_photo_scale(
             L = float(max(int(p["w"]), int(p["d"])))
             W = float(min(int(p["w"]), int(p["d"])))
             H = float(p["h"]) * PLATE_HEIGHT_STUDS
-            delta = plate_delta if p.get("kind") == "plate" else brick_delta
+            is_thin = p.get("kind") in {"plate", "tile"} or int(p.get("h", 3)) <= 1
+            delta = plate_delta if is_thin else brick_delta
             obs_asp = float(rect["long"]) / max(1e-3, float(rect["short"]))
             top_L, top_W = L + delta, W + delta
             top_asp = top_L / top_W
@@ -372,16 +373,34 @@ def estimate_photo_scale(
     )
 
 
+def _mask_bounds(mask: np.ndarray, bbox: list[int] | tuple[int, int, int, int] | None = None) -> tuple[int, int, int, int, int] | None:
+    h, w = mask.shape[:2]
+    if bbox is not None and len(bbox) == 4:
+        bx, by, bw, bh = int(bbox[0]), int(bbox[1]), int(bbox[2]), int(bbox[3])
+        if bw > 0 and bh > 0:
+            x0, y0 = max(0, bx), max(0, by)
+            x1, y1 = min(w, bx + bw), min(h, by + bh)
+            if x1 > x0 and y1 > y0:
+                sub = mask[y0:y1, x0:x1]
+                area = int(sub.sum())
+                if area > 0:
+                    return x0, y0, x1, y1, area
+    ys, xs = np.nonzero(mask)
+    if not len(xs):
+        return None
+    return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1, len(xs)
+
+
 def _rotated_brick_crop(
     image_rgb: np.ndarray,
     mask: np.ndarray,
+    bbox: list[int] | tuple[int, int, int, int] | None = None,
 ) -> tuple[np.ndarray, np.ndarray, tuple[float, float], tuple[float, float], float] | None:
     """Rotate the local brick crop so the minAreaRect long axis is horizontal."""
-    ys, xs = np.nonzero(mask)
-    if len(xs) < 16:
+    bounds = _mask_bounds(mask, bbox)
+    if bounds is None or bounds[4] < 16:
         return None
-    y0, y1 = int(ys.min()), int(ys.max()) + 1
-    x0, x1 = int(xs.min()), int(xs.max()) + 1
+    x0, y0, x1, y1, _ = bounds
     sub_mask = mask[y0:y1, x0:x1].astype(np.uint8)
     cnts, _ = cv2.findContours(sub_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     if not cnts:
@@ -506,17 +525,22 @@ def measure_detection(
     rect: dict[str, float],
     photo_scale: PhotoScale,
     det_studs: list[dict[str, Any]] | None = None,
+    bbox: list[int] | tuple[int, int, int, int] | None = None,
 ) -> BrickMeasurement:
     """Measure one brick detection in stud units using local photo scale."""
-    ys, xs = np.nonzero(mask)
-    if not len(xs):
+    bounds = _mask_bounds(mask, bbox)
+    if bounds is None:
         return BrickMeasurement()
-    cx = float(xs.mean())
-    cy = float(ys.mean())
+    x0, y0, x1, y1, area_int = bounds
+    sub_ys, sub_xs = np.nonzero(mask[y0:y1, x0:x1])
+    if not len(sub_xs):
+        return BrickMeasurement()
+    cx = float(sub_xs.mean() + x0)
+    cy = float(sub_ys.mean() + y0)
     s = photo_scale.at(cx, cy) if photo_scale.reliable else 0.0
     long_px = float(rect.get("long", 0.0))
     short_px = float(rect.get("short", 0.0))
-    area_px = float(mask.sum())
+    area_px = float(area_int)
     meas = BrickMeasurement(
         local_scale=s,
         long_px=long_px,
@@ -533,7 +557,7 @@ def measure_detection(
     meas.short_studs = short_px / s
     meas.area_studs = area_px / (s * s)
 
-    rot = _rotated_brick_crop(image_rgb, mask)
+    rot = _rotated_brick_crop(image_rgb, mask, bbox=(x0, y0, x1 - x0, y1 - y0))
     if rot is not None:
         rot_img, rot_m, (rcx, rcy), (rw, rh), angle = rot
         meas.cx, meas.cy, meas.angle = rcx, rcy, angle
@@ -562,6 +586,36 @@ def measure_detection(
     return meas
 
 
+def part_area_factor(part: dict[str, Any]) -> tuple[float, float]:
+    """Return (top_area_factor, side_area_factor) accounting for round, cone, slope, and L-shapes."""
+    kind = str(part.get("kind", ""))
+    L = float(max(int(part["w"]), int(part["d"])))
+    W = float(min(int(part["w"]), int(part["d"])))
+    cells = part.get("cells")
+    if kind in {"round", "cone"}:
+        top_f = math.pi * 0.25
+        side_f = 0.68 if kind == "cone" else 0.92
+        return top_f, side_f
+    top_f = float(len(cells)) / max(1.0, L * W) if cells else 1.0
+    top_f = min(1.0, max(0.5, top_f))
+    if kind in {"slope", "slope-inverted", "curved"}:
+        return top_f, 0.72
+    return top_f, 1.0
+
+
+def min_projection_dims(part: dict[str, Any]) -> tuple[float, float]:
+    """Minimum plausible physical (area_studs, long_studs) across top and side views."""
+    L = float(max(int(part["w"]), int(part["d"])))
+    W = float(min(int(part["w"]), int(part["d"])))
+    H = float(part.get("h", 1)) * PLATE_HEIGHT_STUDS
+    top_f, side_f = part_area_factor(part)
+    top_area = L * W * top_f
+    side_areas = [L * H * side_f, W * H * side_f]
+    min_area = min([top_area, *side_areas])
+    min_long = min(L, max(W, H))
+    return float(min_area), float(min_long)
+
+
 def score_candidate_measurement(
     part: dict[str, Any],
     meas: BrickMeasurement,
@@ -587,16 +641,18 @@ def score_candidate_measurement(
     W = float(min(int(part["w"]), int(part["d"])))
     kind = str(part.get("kind", ""))
     H = float(part.get("h", 1)) * PLATE_HEIGHT_STUDS
-    delta = plate_delta if kind == "plate" else brick_delta
+    is_thin = kind in {"plate", "tile"} or int(part.get("h", 3)) <= 1
+    delta = plate_delta if is_thin else brick_delta
+    top_f, side_f = part_area_factor(part)
 
     # Candidate poses: (exp_long, exp_short, exp_area, pose_name, pose_prior_log)
     poses: list[tuple[float, float, float, str, float]] = [
-        (L + delta, W + delta, (L + 0.7 * delta) * (W + 0.7 * delta), "top", 0.0)
+        (L + delta, W + delta, (L + 0.7 * delta) * (W + 0.7 * delta) * top_f, "top", 0.0)
     ]
     # Side-lying poses: brick (h=1.2) or plate (h=0.4) standing on its side
     for horiz in ({L, W} if W != L else {L}):
         sl, sw = max(horiz, H), min(horiz, H)
-        poses.append((sl + side_delta, sw + side_delta, (sl + 0.5 * side_delta) * (sw + 0.5 * side_delta), "side", -0.35))
+        poses.append((sl + side_delta, sw + side_delta, (sl + 0.5 * side_delta) * (sw + 0.5 * side_delta) * side_f, "side", -0.35))
 
     best_ll = -1e9
     best_pose = "top"

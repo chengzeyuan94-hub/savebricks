@@ -1,0 +1,850 @@
+{
+  "ablations": [
+    {
+      "name": "none",
+      "fragment_guard": {
+        "enabled": false
+      },
+      "result": {
+        "m41": {
+          "groups": {
+            "synth-bl/train-crowded": {
+              "targets": 1906,
+              "matched": 1515,
+              "top1": 0.7056,
+              "conf": 764,
+              "conf_ok": 660,
+              "conf_prec": 0.8639,
+              "conf_rec": 0.3463,
+              "wrong_all": 838,
+              "wrong_conf": 104
+            },
+            "synth-bl/train-spread": {
+              "targets": 1189,
+              "matched": 1086,
+              "top1": 0.8536,
+              "conf": 674,
+              "conf_ok": 645,
+              "conf_prec": 0.957,
+              "conf_rec": 0.5425,
+              "wrong_all": 278,
+              "wrong_conf": 29
+            },
+            "synth/train-crowded": {
+              "targets": 1891,
+              "matched": 1503,
+              "top1": 0.5376,
+              "conf": 439,
+              "conf_ok": 376,
+              "conf_prec": 0.8565,
+              "conf_rec": 0.1988,
+              "wrong_all": 1032,
+              "wrong_conf": 63
+            },
+            "synth/train-spread": {
+              "targets": 1293,
+              "matched": 1125,
+              "top1": 0.6693,
+              "conf": 474,
+              "conf_ok": 430,
+              "conf_prec": 0.9072,
+              "conf_rec": 0.3326,
+              "wrong_all": 380,
+              "wrong_conf": 44
+            }
+          },
+          "conf_recall": 0.3362,
+          "wrong_all": 2528,
+          "wrong_conf": 240,
+          "min_group_prec": 0.8565,
+          "min_spread_prec": 0.9072,
+          "min_crowded_prec": 0.8565
+        },
+        "m23": {
+          "groups": {
+            "synth-bl/train-crowded": {
+              "targets": 1128,
+              "matched": 923,
+              "top1": 0.6815,
+              "conf": 426,
+              "conf_ok": 358,
+              "conf_prec": 0.8404,
+              "conf_rec": 0.3174,
+              "wrong_all": 486,
+              "wrong_conf": 68
+            },
+            "synth-bl/train-spread": {
+              "targets": 662,
+              "matched": 609,
+              "top1": 0.8374,
+              "conf": 345,
+              "conf_ok": 328,
+              "conf_prec": 0.9507,
+              "conf_rec": 0.4955,
+              "wrong_all": 139,
+              "wrong_conf": 17
+            },
+            "synth/train-crowded": {
+              "targets": 1063,
+              "matched": 879,
+              "top1": 0.5358,
+              "conf": 245,
+              "conf_ok": 209,
+              "conf_prec": 0.8531,
+              "conf_rec": 0.1966,
+              "wrong_all": 528,
+              "wrong_conf": 36
+            },
+            "synth/train-spread": {
+              "targets": 718,
+              "matched": 645,
+              "top1": 0.6651,
+              "conf": 282,
+              "conf_ok": 249,
+              "conf_prec": 0.883,
+              "conf_rec": 0.3468,
+              "wrong_all": 213,
+              "wrong_conf": 33
+            }
+          },
+          "conf_recall": 0.3204,
+          "wrong_all": 1366,
+          "wrong_conf": 154,
+          "min_group_prec": 0.8404,
+          "min_spread_prec": 0.883,
+          "min_crowded_prec": 0.8404
+        }
+      }
+    },
+    {
+      "name": "unc_only_0.55",
+      "fragment_guard": {
+        "enabled": true,
+        "uncertain_min_area_ratio": 0.55,
+        "uncertain_min_long_ratio": 0.62
+      },
+      "result": {
+        "m41": {
+          "groups": {
+            "synth-bl/train-crowded": {
+              "targets": 1906,
+              "matched": 1515,
+              "top1": 0.7056,
+              "conf": 764,
+              "conf_ok": 660,
+              "conf_prec": 0.8639,
+              "conf_rec": 0.3463,
+              "wrong_all": 838,
+              "wrong_conf": 104
+            },
+            "synth-bl/train-spread": {
+              "targets": 1189,
+              "matched": 1086,
+              "top1": 0.8536,
+              "conf": 674,
+              "conf_ok": 645,
+              "conf_prec": 0.957,
+              "conf_rec": 0.5425,
+              "wrong_all": 278,
+              "wrong_conf": 29
+            },
+            "synth/train-crowded": {
+              "targets": 1891,
+              "matched": 1503,
+              "top1": 0.5376,
+              "conf": 439,
+              "conf_ok": 376,
+              "conf_prec": 0.8565,
+              "conf_rec": 0.1988,
+              "wrong_all": 1032,
+              "wrong_conf": 63
+            },
+            "synth/train-spread": {
+              "targets": 1293,
+              "matched": 1125,
+              "top1": 0.6693,
+              "conf": 474,
+              "conf_ok": 430,
+              "conf_prec": 0.9072,
+              "conf_rec": 0.3326,
+              "wrong_all": 380,
+              "wrong_conf": 44
+            }
+          },
+          "conf_recall": 0.3362,
+          "wrong_all": 2528,
+          "wrong_conf": 240,
+          "min_group_prec": 0.8565,
+          "min_spread_prec": 0.9072,
+          "min_crowded_prec": 0.8565
+        },
+        "m23": {
+          "groups": {
+            "synth-bl/train-crowded": {
+              "targets": 1128,
+              "matched": 923,
+              "top1": 0.6815,
+              "conf": 426,
+              "conf_ok": 358,
+              "conf_prec": 0.8404,
+              "conf_rec": 0.3174,
+              "wrong_all": 486,
+              "wrong_conf": 68
+            },
+            "synth-bl/train-spread": {
+              "targets": 662,
+              "matched": 609,
+              "top1": 0.8374,
+              "conf": 345,
+              "conf_ok": 328,
+              "conf_prec": 0.9507,
+              "conf_rec": 0.4955,
+              "wrong_all": 139,
+              "wrong_conf": 17
+            },
+            "synth/train-crowded": {
+              "targets": 1063,
+              "matched": 879,
+              "top1": 0.5358,
+              "conf": 245,
+              "conf_ok": 209,
+              "conf_prec": 0.8531,
+              "conf_rec": 0.1966,
+              "wrong_all": 528,
+              "wrong_conf": 36
+            },
+            "synth/train-spread": {
+              "targets": 718,
+              "matched": 645,
+              "top1": 0.6651,
+              "conf": 282,
+              "conf_ok": 249,
+              "conf_prec": 0.883,
+              "conf_rec": 0.3468,
+              "wrong_all": 213,
+              "wrong_conf": 33
+            }
+          },
+          "conf_recall": 0.3204,
+          "wrong_all": 1366,
+          "wrong_conf": 154,
+          "min_group_prec": 0.8404,
+          "min_spread_prec": 0.883,
+          "min_crowded_prec": 0.8404
+        }
+      }
+    },
+    {
+      "name": "unc_0.58_rej_0.35",
+      "fragment_guard": {
+        "enabled": true,
+        "uncertain_min_area_ratio": 0.58,
+        "uncertain_min_long_ratio": 0.65,
+        "reject_min_area_ratio": 0.35,
+        "reject_abs_area_studs": 0.28
+      },
+      "result": {
+        "m41": {
+          "groups": {
+            "synth-bl/train-crowded": {
+              "targets": 1906,
+              "matched": 1515,
+              "top1": 0.705,
+              "conf": 764,
+              "conf_ok": 660,
+              "conf_prec": 0.8639,
+              "conf_rec": 0.3463,
+              "wrong_all": 822,
+              "wrong_conf": 104
+            },
+            "synth-bl/train-spread": {
+              "targets": 1189,
+              "matched": 1086,
+              "top1": 0.8536,
+              "conf": 674,
+              "conf_ok": 645,
+              "conf_prec": 0.957,
+              "conf_rec": 0.5425,
+              "wrong_all": 273,
+              "wrong_conf": 29
+            },
+            "synth/train-crowded": {
+              "targets": 1891,
+              "matched": 1503,
+              "top1": 0.5376,
+              "conf": 439,
+              "conf_ok": 376,
+              "conf_prec": 0.8565,
+              "conf_rec": 0.1988,
+              "wrong_all": 1020,
+              "wrong_conf": 63
+            },
+            "synth/train-spread": {
+              "targets": 1293,
+              "matched": 1125,
+              "top1": 0.6693,
+              "conf": 474,
+              "conf_ok": 430,
+              "conf_prec": 0.9072,
+              "conf_rec": 0.3326,
+              "wrong_all": 379,
+              "wrong_conf": 44
+            }
+          },
+          "conf_recall": 0.3362,
+          "wrong_all": 2494,
+          "wrong_conf": 240,
+          "min_group_prec": 0.8565,
+          "min_spread_prec": 0.9072,
+          "min_crowded_prec": 0.8565
+        },
+        "m23": {
+          "groups": {
+            "synth-bl/train-crowded": {
+              "targets": 1128,
+              "matched": 923,
+              "top1": 0.6815,
+              "conf": 426,
+              "conf_ok": 358,
+              "conf_prec": 0.8404,
+              "conf_rec": 0.3174,
+              "wrong_all": 482,
+              "wrong_conf": 68
+            },
+            "synth-bl/train-spread": {
+              "targets": 662,
+              "matched": 609,
+              "top1": 0.8374,
+              "conf": 345,
+              "conf_ok": 328,
+              "conf_prec": 0.9507,
+              "conf_rec": 0.4955,
+              "wrong_all": 137,
+              "wrong_conf": 17
+            },
+            "synth/train-crowded": {
+              "targets": 1063,
+              "matched": 879,
+              "top1": 0.5358,
+              "conf": 245,
+              "conf_ok": 209,
+              "conf_prec": 0.8531,
+              "conf_rec": 0.1966,
+              "wrong_all": 524,
+              "wrong_conf": 36
+            },
+            "synth/train-spread": {
+              "targets": 718,
+              "matched": 645,
+              "top1": 0.6651,
+              "conf": 282,
+              "conf_ok": 249,
+              "conf_prec": 0.883,
+              "conf_rec": 0.3468,
+              "wrong_all": 213,
+              "wrong_conf": 33
+            }
+          },
+          "conf_recall": 0.3204,
+          "wrong_all": 1356,
+          "wrong_conf": 154,
+          "min_group_prec": 0.8404,
+          "min_spread_prec": 0.883,
+          "min_crowded_prec": 0.8404
+        }
+      }
+    },
+    {
+      "name": "unc_0.60_rej_0.40_ring",
+      "fragment_guard": {
+        "enabled": true,
+        "uncertain_min_area_ratio": 0.6,
+        "uncertain_min_long_ratio": 0.68,
+        "reject_min_area_ratio": 0.4,
+        "reject_abs_area_studs": 0.32,
+        "reject_same_ring_small": true
+      },
+      "result": {
+        "m41": {
+          "groups": {
+            "synth-bl/train-crowded": {
+              "targets": 1906,
+              "matched": 1515,
+              "top1": 0.705,
+              "conf": 764,
+              "conf_ok": 660,
+              "conf_prec": 0.8639,
+              "conf_rec": 0.3463,
+              "wrong_all": 811,
+              "wrong_conf": 104
+            },
+            "synth-bl/train-spread": {
+              "targets": 1189,
+              "matched": 1086,
+              "top1": 0.8536,
+              "conf": 674,
+              "conf_ok": 645,
+              "conf_prec": 0.957,
+              "conf_rec": 0.5425,
+              "wrong_all": 255,
+              "wrong_conf": 29
+            },
+            "synth/train-crowded": {
+              "targets": 1891,
+              "matched": 1503,
+              "top1": 0.5376,
+              "conf": 438,
+              "conf_ok": 376,
+              "conf_prec": 0.8584,
+              "conf_rec": 0.1988,
+              "wrong_all": 1013,
+              "wrong_conf": 62
+            },
+            "synth/train-spread": {
+              "targets": 1293,
+              "matched": 1125,
+              "top1": 0.6693,
+              "conf": 474,
+              "conf_ok": 430,
+              "conf_prec": 0.9072,
+              "conf_rec": 0.3326,
+              "wrong_all": 374,
+              "wrong_conf": 44
+            }
+          },
+          "conf_recall": 0.3362,
+          "wrong_all": 2453,
+          "wrong_conf": 239,
+          "min_group_prec": 0.8584,
+          "min_spread_prec": 0.9072,
+          "min_crowded_prec": 0.8584
+        },
+        "m23": {
+          "groups": {
+            "synth-bl/train-crowded": {
+              "targets": 1128,
+              "matched": 923,
+              "top1": 0.6815,
+              "conf": 426,
+              "conf_ok": 358,
+              "conf_prec": 0.8404,
+              "conf_rec": 0.3174,
+              "wrong_all": 481,
+              "wrong_conf": 68
+            },
+            "synth-bl/train-spread": {
+              "targets": 662,
+              "matched": 609,
+              "top1": 0.8374,
+              "conf": 345,
+              "conf_ok": 328,
+              "conf_prec": 0.9507,
+              "conf_rec": 0.4955,
+              "wrong_all": 136,
+              "wrong_conf": 17
+            },
+            "synth/train-crowded": {
+              "targets": 1063,
+              "matched": 879,
+              "top1": 0.5358,
+              "conf": 245,
+              "conf_ok": 209,
+              "conf_prec": 0.8531,
+              "conf_rec": 0.1966,
+              "wrong_all": 521,
+              "wrong_conf": 36
+            },
+            "synth/train-spread": {
+              "targets": 718,
+              "matched": 645,
+              "top1": 0.6651,
+              "conf": 282,
+              "conf_ok": 249,
+              "conf_prec": 0.883,
+              "conf_rec": 0.3468,
+              "wrong_all": 211,
+              "wrong_conf": 33
+            }
+          },
+          "conf_recall": 0.3204,
+          "wrong_all": 1349,
+          "wrong_conf": 154,
+          "min_group_prec": 0.8404,
+          "min_spread_prec": 0.883,
+          "min_crowded_prec": 0.8404
+        }
+      }
+    },
+    {
+      "name": "unc_0.60_rej_0.42_small0.22",
+      "fragment_guard": {
+        "enabled": true,
+        "uncertain_min_area_ratio": 0.6,
+        "uncertain_min_long_ratio": 0.68,
+        "reject_min_area_ratio": 0.42,
+        "reject_abs_area_studs": 0.32,
+        "small_part_reject_below": 0.22
+      },
+      "result": {
+        "m41": {
+          "groups": {
+            "synth-bl/train-crowded": {
+              "targets": 1906,
+              "matched": 1515,
+              "top1": 0.705,
+              "conf": 764,
+              "conf_ok": 660,
+              "conf_prec": 0.8639,
+              "conf_rec": 0.3463,
+              "wrong_all": 811,
+              "wrong_conf": 104
+            },
+            "synth-bl/train-spread": {
+              "targets": 1189,
+              "matched": 1086,
+              "top1": 0.8536,
+              "conf": 674,
+              "conf_ok": 645,
+              "conf_prec": 0.957,
+              "conf_rec": 0.5425,
+              "wrong_all": 270,
+              "wrong_conf": 29
+            },
+            "synth/train-crowded": {
+              "targets": 1891,
+              "matched": 1503,
+              "top1": 0.5376,
+              "conf": 439,
+              "conf_ok": 376,
+              "conf_prec": 0.8565,
+              "conf_rec": 0.1988,
+              "wrong_all": 1011,
+              "wrong_conf": 63
+            },
+            "synth/train-spread": {
+              "targets": 1293,
+              "matched": 1125,
+              "top1": 0.6684,
+              "conf": 474,
+              "conf_ok": 430,
+              "conf_prec": 0.9072,
+              "conf_rec": 0.3326,
+              "wrong_all": 377,
+              "wrong_conf": 44
+            }
+          },
+          "conf_recall": 0.3362,
+          "wrong_all": 2469,
+          "wrong_conf": 240,
+          "min_group_prec": 0.8565,
+          "min_spread_prec": 0.9072,
+          "min_crowded_prec": 0.8565
+        },
+        "m23": {
+          "groups": {
+            "synth-bl/train-crowded": {
+              "targets": 1128,
+              "matched": 923,
+              "top1": 0.6815,
+              "conf": 426,
+              "conf_ok": 358,
+              "conf_prec": 0.8404,
+              "conf_rec": 0.3174,
+              "wrong_all": 481,
+              "wrong_conf": 68
+            },
+            "synth-bl/train-spread": {
+              "targets": 662,
+              "matched": 609,
+              "top1": 0.8374,
+              "conf": 345,
+              "conf_ok": 328,
+              "conf_prec": 0.9507,
+              "conf_rec": 0.4955,
+              "wrong_all": 136,
+              "wrong_conf": 17
+            },
+            "synth/train-crowded": {
+              "targets": 1063,
+              "matched": 879,
+              "top1": 0.5358,
+              "conf": 245,
+              "conf_ok": 209,
+              "conf_prec": 0.8531,
+              "conf_rec": 0.1966,
+              "wrong_all": 523,
+              "wrong_conf": 36
+            },
+            "synth/train-spread": {
+              "targets": 718,
+              "matched": 645,
+              "top1": 0.6651,
+              "conf": 282,
+              "conf_ok": 249,
+              "conf_prec": 0.883,
+              "conf_rec": 0.3468,
+              "wrong_all": 212,
+              "wrong_conf": 33
+            }
+          },
+          "conf_recall": 0.3204,
+          "wrong_all": 1352,
+          "wrong_conf": 154,
+          "min_group_prec": 0.8404,
+          "min_spread_prec": 0.883,
+          "min_crowded_prec": 0.8404
+        }
+      }
+    },
+    {
+      "name": "unc_0.60_rej_0.42_small0.30",
+      "fragment_guard": {
+        "enabled": true,
+        "uncertain_min_area_ratio": 0.6,
+        "uncertain_min_long_ratio": 0.68,
+        "reject_min_area_ratio": 0.42,
+        "reject_abs_area_studs": 0.32,
+        "small_part_reject_below": 0.3
+      },
+      "result": {
+        "m41": {
+          "groups": {
+            "synth-bl/train-crowded": {
+              "targets": 1906,
+              "matched": 1515,
+              "top1": 0.7043,
+              "conf": 764,
+              "conf_ok": 660,
+              "conf_prec": 0.8639,
+              "conf_rec": 0.3463,
+              "wrong_all": 800,
+              "wrong_conf": 104
+            },
+            "synth-bl/train-spread": {
+              "targets": 1189,
+              "matched": 1086,
+              "top1": 0.8536,
+              "conf": 674,
+              "conf_ok": 645,
+              "conf_prec": 0.957,
+              "conf_rec": 0.5425,
+              "wrong_all": 266,
+              "wrong_conf": 29
+            },
+            "synth/train-crowded": {
+              "targets": 1891,
+              "matched": 1503,
+              "top1": 0.5369,
+              "conf": 439,
+              "conf_ok": 376,
+              "conf_prec": 0.8565,
+              "conf_rec": 0.1988,
+              "wrong_all": 971,
+              "wrong_conf": 63
+            },
+            "synth/train-spread": {
+              "targets": 1293,
+              "matched": 1125,
+              "top1": 0.6684,
+              "conf": 474,
+              "conf_ok": 430,
+              "conf_prec": 0.9072,
+              "conf_rec": 0.3326,
+              "wrong_all": 371,
+              "wrong_conf": 44
+            }
+          },
+          "conf_recall": 0.3362,
+          "wrong_all": 2408,
+          "wrong_conf": 240,
+          "min_group_prec": 0.8565,
+          "min_spread_prec": 0.9072,
+          "min_crowded_prec": 0.8565
+        },
+        "m23": {
+          "groups": {
+            "synth-bl/train-crowded": {
+              "targets": 1128,
+              "matched": 923,
+              "top1": 0.6804,
+              "conf": 426,
+              "conf_ok": 358,
+              "conf_prec": 0.8404,
+              "conf_rec": 0.3174,
+              "wrong_all": 474,
+              "wrong_conf": 68
+            },
+            "synth-bl/train-spread": {
+              "targets": 662,
+              "matched": 609,
+              "top1": 0.8374,
+              "conf": 345,
+              "conf_ok": 328,
+              "conf_prec": 0.9507,
+              "conf_rec": 0.4955,
+              "wrong_all": 133,
+              "wrong_conf": 17
+            },
+            "synth/train-crowded": {
+              "targets": 1063,
+              "matched": 879,
+              "top1": 0.5358,
+              "conf": 245,
+              "conf_ok": 209,
+              "conf_prec": 0.8531,
+              "conf_rec": 0.1966,
+              "wrong_all": 511,
+              "wrong_conf": 36
+            },
+            "synth/train-spread": {
+              "targets": 718,
+              "matched": 645,
+              "top1": 0.6651,
+              "conf": 282,
+              "conf_ok": 249,
+              "conf_prec": 0.883,
+              "conf_rec": 0.3468,
+              "wrong_all": 210,
+              "wrong_conf": 33
+            }
+          },
+          "conf_recall": 0.3204,
+          "wrong_all": 1328,
+          "wrong_conf": 154,
+          "min_group_prec": 0.8404,
+          "min_spread_prec": 0.883,
+          "min_crowded_prec": 0.8404
+        }
+      }
+    }
+  ],
+  "chosen": {
+    "meets": true,
+    "thresholds": {
+      "reject_catalog_below": 0.22,
+      "other_wins_margin": 0.0,
+      "uncertain_prob_below": 0.96,
+      "uncertain_margin_below": 0.02,
+      "uncertain_prob_below_agree": null,
+      "uncertain_prob_below_small": 0.97
+    },
+    "fragment_guard": {
+      "enabled": true,
+      "uncertain_min_area_ratio": 0.6,
+      "uncertain_min_long_ratio": 0.68,
+      "reject_min_area_ratio": 0.4,
+      "reject_abs_area_studs": 0.32,
+      "reject_same_ring_small": true
+    },
+    "metrics": {
+      "m41": {
+        "groups": {
+          "synth-bl/train-crowded": {
+            "targets": 1906,
+            "matched": 1515,
+            "top1": 0.7043,
+            "conf": 691,
+            "conf_ok": 608,
+            "conf_prec": 0.8799,
+            "conf_rec": 0.319,
+            "wrong_all": 791,
+            "wrong_conf": 83
+          },
+          "synth-bl/train-spread": {
+            "targets": 1189,
+            "matched": 1086,
+            "top1": 0.8536,
+            "conf": 629,
+            "conf_ok": 603,
+            "conf_prec": 0.9587,
+            "conf_rec": 0.5071,
+            "wrong_all": 251,
+            "wrong_conf": 26
+          },
+          "synth/train-crowded": {
+            "targets": 1891,
+            "matched": 1503,
+            "top1": 0.5369,
+            "conf": 382,
+            "conf_ok": 330,
+            "conf_prec": 0.8639,
+            "conf_rec": 0.1745,
+            "wrong_all": 986,
+            "wrong_conf": 52
+          },
+          "synth/train-spread": {
+            "targets": 1293,
+            "matched": 1125,
+            "top1": 0.6684,
+            "conf": 434,
+            "conf_ok": 399,
+            "conf_prec": 0.9194,
+            "conf_rec": 0.3086,
+            "wrong_all": 363,
+            "wrong_conf": 35
+          }
+        },
+        "conf_recall": 0.309,
+        "wrong_all": 2391,
+        "wrong_conf": 196,
+        "min_group_prec": 0.8639,
+        "min_spread_prec": 0.9194,
+        "min_crowded_prec": 0.8639
+      },
+      "m23": {
+        "groups": {
+          "synth-bl/train-crowded": {
+            "targets": 1128,
+            "matched": 923,
+            "top1": 0.6804,
+            "conf": 369,
+            "conf_ok": 320,
+            "conf_prec": 0.8672,
+            "conf_rec": 0.2837,
+            "wrong_all": 470,
+            "wrong_conf": 49
+          },
+          "synth-bl/train-spread": {
+            "targets": 662,
+            "matched": 609,
+            "top1": 0.8374,
+            "conf": 314,
+            "conf_ok": 299,
+            "conf_prec": 0.9522,
+            "conf_rec": 0.4517,
+            "wrong_all": 132,
+            "wrong_conf": 15
+          },
+          "synth/train-crowded": {
+            "targets": 1063,
+            "matched": 879,
+            "top1": 0.5347,
+            "conf": 206,
+            "conf_ok": 178,
+            "conf_prec": 0.8641,
+            "conf_rec": 0.1675,
+            "wrong_all": 506,
+            "wrong_conf": 28
+          },
+          "synth/train-spread": {
+            "targets": 718,
+            "matched": 645,
+            "top1": 0.6651,
+            "conf": 254,
+            "conf_ok": 229,
+            "conf_prec": 0.9016,
+            "conf_rec": 0.3189,
+            "wrong_all": 205,
+            "wrong_conf": 25
+          }
+        },
+        "conf_recall": 0.2873,
+        "wrong_all": 1313,
+        "wrong_conf": 117,
+        "min_group_prec": 0.8641,
+        "min_spread_prec": 0.9016,
+        "min_crowded_prec": 0.8641
+      }
+    }
+  }
+}

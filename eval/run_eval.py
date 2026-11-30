@@ -278,6 +278,7 @@ def evaluate_subset(rows: list[dict[str, Any]], segmenter: BrickSegmenter, shape
                     {
                         "subset": subset,
                         "image": scene["stem"],
+                        "gt_index": int(gi),
                         "true": true_part,
                         "predicted": pred,
                         "top3": pred_top3[:3],

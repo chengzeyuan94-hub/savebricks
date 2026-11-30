@@ -1,0 +1,2383 @@
+{
+  "timestamp": "2026-11-30T15:00:35",
+  "data": "data/synth",
+  "weights": "weights/recog-v4",
+  "max_side": 2048,
+  "classes": [
+    "15068",
+    "2357",
+    "2431",
+    "2456",
+    "3001",
+    "3002",
+    "3003",
+    "3004",
+    "3005",
+    "3008",
+    "3009",
+    "3010",
+    "3020",
+    "3021",
+    "3022",
+    "3023",
+    "3024",
+    "3031",
+    "3032",
+    "3034",
+    "3039",
+    "3040",
+    "3062",
+    "3068",
+    "3069",
+    "3070",
+    "3460",
+    "3622",
+    "3623",
+    "3660",
+    "3665",
+    "3666",
+    "3710",
+    "3795",
+    "3941",
+    "4032",
+    "54200",
+    "59900",
+    "6141",
+    "85984",
+    "87079"
+  ],
+  "offset": 0,
+  "stride": 1,
+  "subsets": {
+    "test-spread": {
+      "subset": "test-spread",
+      "images": 60,
+      "gt_targets": 2427,
+      "detection_recall": 0.8994643592913062,
+      "detection_precision": 0.8484259619121648,
+      "raw": {
+        "matched_targets": 2183,
+        "matched_total": 2183,
+        "detections": 3991,
+        "shape_top1_hits": 1421,
+        "shape_top3_hits": 1952,
+        "colour_hits": 1943,
+        "uncertain_count": 3191,
+        "nonuncertain_matched": 780,
+        "nonuncertain_correct": 745,
+        "counted_false_positives": 390,
+        "unmatched_or_distractor_other": 1418,
+        "unmatched_or_distractor_catalogue": 390,
+        "matched_wrong_catalogue": 459,
+        "matched_pred_other": 303
+      },
+      "shape_top1_matched": 0.6509390746678883,
+      "shape_top3_matched": 0.8941823179111315,
+      "correct_inventory_rate": 0.5854964977338277,
+      "confident_correct_inventory_rate": 0.30696332921302016,
+      "colour_accuracy_matched": 0.8900595510765003,
+      "uncertain_share": 0.7995489852167377,
+      "top1_nonuncertain_matched": 0.9551282051282052,
+      "confident_precision": 0.93125,
+      "confident_total": 800,
+      "confident_correct": 745,
+      "wrong_inventory_all": 849,
+      "wrong_inventory_confident": 55,
+      "seconds_per_image_mean": 14.257166902790777,
+      "seconds_per_image_max": 30.20417100051418,
+      "parts_per_image_mean": 40.45,
+      "parts_per_image_max": 103,
+      "timings_mean": {
+        "segment_s": 13.490094175740767,
+        "classify_s": 0.7670727270500114,
+        "total_s": 14.257166902790777
+      },
+      "confusions": [
+        {
+          "true": "3622",
+          "predicted": "other",
+          "count": 20
+        },
+        {
+          "true": "87079",
+          "predicted": "other",
+          "count": 18
+        },
+        {
+          "true": "4032",
+          "predicted": "3941",
+          "count": 16
+        },
+        {
+          "true": "15068",
+          "predicted": "other",
+          "count": 15
+        },
+        {
+          "true": "3795",
+          "predicted": "2456",
+          "count": 15
+        },
+        {
+          "true": "3665",
+          "predicted": "other",
+          "count": 14
+        },
+        {
+          "true": "3010",
+          "predicted": "other",
+          "count": 13
+        },
+        {
+          "true": "3023",
+          "predicted": "other",
+          "count": 13
+        },
+        {
+          "true": "2431",
+          "predicted": "3710",
+          "count": 13
+        },
+        {
+          "true": "3070",
+          "predicted": "54200",
+          "count": 13
+        },
+        {
+          "true": "3069",
+          "predicted": "85984",
+          "count": 12
+        },
+        {
+          "true": "3039",
+          "predicted": "other",
+          "count": 12
+        },
+        {
+          "true": "3623",
+          "predicted": "other",
+          "count": 12
+        },
+        {
+          "true": "3004",
+          "predicted": "other",
+          "count": 11
+        },
+        {
+          "true": "3040",
+          "predicted": "other",
+          "count": 11
+        }
+      ],
+      "colour_confusions": [
+        {
+          "true": "15",
+          "predicted": "71",
+          "count": 26
+        },
+        {
+          "true": "71",
+          "predicted": "15",
+          "count": 23
+        },
+        {
+          "true": "71",
+          "predicted": "72",
+          "count": 22
+        },
+        {
+          "true": "72",
+          "predicted": "71",
+          "count": 19
+        },
+        {
+          "true": "0",
+          "predicted": "72",
+          "count": 16
+        },
+        {
+          "true": "1",
+          "predicted": "73",
+          "count": 15
+        },
+        {
+          "true": "72",
+          "predicted": "70",
+          "count": 13
+        },
+        {
+          "true": "71",
+          "predicted": "19",
+          "count": 11
+        },
+        {
+          "true": "71",
+          "predicted": "70",
+          "count": 10
+        },
+        {
+          "true": "19",
+          "predicted": "25",
+          "count": 10
+        }
+      ],
+      "per_image": [
+        {
+          "image": "000000",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 100,
+          "detections": 125,
+          "matches": 92,
+          "timings": {
+            "segment_s": 26.007474332582206,
+            "classify_s": 1.5349211669526994,
+            "total_s": 27.542395499534905,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9523809523809523
+        },
+        {
+          "image": "000001",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 59,
+          "detections": 78,
+          "matches": 54,
+          "timings": {
+            "segment_s": 14.814058041200042,
+            "classify_s": 0.903095708694309,
+            "total_s": 15.71715374989435,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000002",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 11,
+          "detections": 20,
+          "matches": 10,
+          "timings": {
+            "segment_s": 10.793674666900188,
+            "classify_s": 0.32101875031366944,
+            "total_s": 11.114693417213857,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000003",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 39,
+          "detections": 67,
+          "matches": 34,
+          "timings": {
+            "segment_s": 10.055134917143732,
+            "classify_s": 0.7779875420965254,
+            "total_s": 10.833122459240258,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000004",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 19,
+          "detections": 28,
+          "matches": 18,
+          "timings": {
+            "segment_s": 12.87887758295983,
+            "classify_s": 0.3797225416637957,
+            "total_s": 13.258600124623626,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000005",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 50,
+          "detections": 56,
+          "matches": 47,
+          "timings": {
+            "segment_s": 13.95496950019151,
+            "classify_s": 0.6415067920461297,
+            "total_s": 14.59647629223764,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000006",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 15,
+          "detections": 77,
+          "matches": 14,
+          "timings": {
+            "segment_s": 11.04818566609174,
+            "classify_s": 0.8492959998548031,
+            "total_s": 11.897481665946543,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000007",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 23,
+          "detections": 29,
+          "matches": 22,
+          "timings": {
+            "segment_s": 12.382211458869278,
+            "classify_s": 0.4249227908439934,
+            "total_s": 12.807134249713272,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000008",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 49,
+          "detections": 72,
+          "matches": 46,
+          "timings": {
+            "segment_s": 12.529356874991208,
+            "classify_s": 0.8847194579429924,
+            "total_s": 13.4140763329342,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9629629629629629
+        },
+        {
+          "image": "000009",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 23,
+          "detections": 33,
+          "matches": 22,
+          "timings": {
+            "segment_s": 14.38030408276245,
+            "classify_s": 0.4807751253247261,
+            "total_s": 14.861079208087176,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000010",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 58,
+          "detections": 94,
+          "matches": 53,
+          "timings": {
+            "segment_s": 9.9143097079359,
+            "classify_s": 1.0115692499093711,
+            "total_s": 10.92587895784527,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8421052631578947
+        },
+        {
+          "image": "000011",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 14,
+          "detections": 31,
+          "matches": 13,
+          "timings": {
+            "segment_s": 12.927445458248258,
+            "classify_s": 0.41104525001719594,
+            "total_s": 13.338490708265454,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000012",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 86,
+          "detections": 115,
+          "matches": 74,
+          "timings": {
+            "segment_s": 29.01135633420199,
+            "classify_s": 1.192814666312188,
+            "total_s": 30.20417100051418,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.9629629629629629
+        },
+        {
+          "image": "000013",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 14,
+          "detections": 28,
+          "matches": 14,
+          "timings": {
+            "segment_s": 13.239536250010133,
+            "classify_s": 0.3834007498808205,
+            "total_s": 13.622936999890953,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8571428571428571
+        },
+        {
+          "image": "000014",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 45,
+          "detections": 76,
+          "matches": 44,
+          "timings": {
+            "segment_s": 11.980457125231624,
+            "classify_s": 0.8987315418198705,
+            "total_s": 12.879188667051494,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9545454545454546
+        },
+        {
+          "image": "000015",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 26,
+          "detections": 48,
+          "matches": 24,
+          "timings": {
+            "segment_s": 8.426089958753437,
+            "classify_s": 0.5897027920000255,
+            "total_s": 9.015792750753462,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000016",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 42,
+          "detections": 51,
+          "matches": 40,
+          "timings": {
+            "segment_s": 10.071723042055964,
+            "classify_s": 0.6136612077243626,
+            "total_s": 10.685384249780327,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000017",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 20,
+          "detections": 38,
+          "matches": 17,
+          "timings": {
+            "segment_s": 12.979260750114918,
+            "classify_s": 0.4739810419268906,
+            "total_s": 13.453241792041808,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000018",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 29,
+          "detections": 46,
+          "matches": 28,
+          "timings": {
+            "segment_s": 9.125959041994065,
+            "classify_s": 0.5670172502286732,
+            "total_s": 9.692976292222738,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8
+        },
+        {
+          "image": "000019",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 58,
+          "detections": 85,
+          "matches": 52,
+          "timings": {
+            "segment_s": 11.850668457802385,
+            "classify_s": 0.9529480407945812,
+            "total_s": 12.803616498596966,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8421052631578947
+        },
+        {
+          "image": "000020",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 20,
+          "detections": 27,
+          "matches": 19,
+          "timings": {
+            "segment_s": 13.344870416913182,
+            "classify_s": 0.3578194589354098,
+            "total_s": 13.702689875848591,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8888888888888888
+        },
+        {
+          "image": "000021",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 36,
+          "detections": 90,
+          "matches": 35,
+          "timings": {
+            "segment_s": 9.826498250011355,
+            "classify_s": 0.9906029156409204,
+            "total_s": 10.817101165652275,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9473684210526315
+        },
+        {
+          "image": "000022",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 16,
+          "detections": 29,
+          "matches": 15,
+          "timings": {
+            "segment_s": 10.818457125220448,
+            "classify_s": 0.38333837501704693,
+            "total_s": 11.201795500237495,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8
+        },
+        {
+          "image": "000023",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 85,
+          "detections": 91,
+          "matches": 68,
+          "timings": {
+            "segment_s": 12.057450666092336,
+            "classify_s": 0.9901750413700938,
+            "total_s": 13.04762570746243,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000024",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 78,
+          "detections": 110,
+          "matches": 74,
+          "timings": {
+            "segment_s": 11.576878749765456,
+            "classify_s": 1.1914457082748413,
+            "total_s": 12.768324458040297,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8461538461538461
+        },
+        {
+          "image": "000025",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 56,
+          "detections": 75,
+          "matches": 53,
+          "timings": {
+            "segment_s": 12.742873582988977,
+            "classify_s": 0.8307649167254567,
+            "total_s": 13.573638499714434,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.9333333333333333
+        },
+        {
+          "image": "000026",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 33,
+          "detections": 62,
+          "matches": 31,
+          "timings": {
+            "segment_s": 7.5465387078002095,
+            "classify_s": 0.7553843748755753,
+            "total_s": 8.301923082675785,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.7777777777777778
+        },
+        {
+          "image": "000027",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 67,
+          "detections": 71,
+          "matches": 52,
+          "timings": {
+            "segment_s": 12.813520791940391,
+            "classify_s": 0.777112124953419,
+            "total_s": 13.59063291689381,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8
+        },
+        {
+          "image": "000028",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 24,
+          "detections": 49,
+          "matches": 21,
+          "timings": {
+            "segment_s": 10.62445450015366,
+            "classify_s": 0.6034412090666592,
+            "total_s": 11.22789570922032,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.6666666666666666
+        },
+        {
+          "image": "000029",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 33,
+          "detections": 47,
+          "matches": 30,
+          "timings": {
+            "segment_s": 12.236076709348708,
+            "classify_s": 0.5960444579832256,
+            "total_s": 12.832121167331934,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.9333333333333333
+        },
+        {
+          "image": "000030",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 9,
+          "detections": 68,
+          "matches": 9,
+          "timings": {
+            "segment_s": 11.405516957864165,
+            "classify_s": 0.7865847921930254,
+            "total_s": 12.19210175005719,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000031",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 82,
+          "detections": 112,
+          "matches": 76,
+          "timings": {
+            "segment_s": 23.710941416211426,
+            "classify_s": 1.1803820421919227,
+            "total_s": 24.89132345840335,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.95
+        },
+        {
+          "image": "000032",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 57,
+          "detections": 78,
+          "matches": 51,
+          "timings": {
+            "segment_s": 13.001850540749729,
+            "classify_s": 0.8688958752900362,
+            "total_s": 13.870746416039765,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8888888888888888
+        },
+        {
+          "image": "000033",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 61,
+          "detections": 71,
+          "matches": 42,
+          "timings": {
+            "segment_s": 12.704716582782567,
+            "classify_s": 0.7928799167275429,
+            "total_s": 13.49759649951011,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000034",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 38,
+          "detections": 73,
+          "matches": 38,
+          "timings": {
+            "segment_s": 11.906351667363197,
+            "classify_s": 0.8681720001623034,
+            "total_s": 12.7745236675255,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8571428571428571
+        },
+        {
+          "image": "000035",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 13,
+          "detections": 37,
+          "matches": 13,
+          "timings": {
+            "segment_s": 12.535336417146027,
+            "classify_s": 0.4681982910260558,
+            "total_s": 13.003534708172083,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.6666666666666666
+        },
+        {
+          "image": "000036",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 50,
+          "detections": 72,
+          "matches": 44,
+          "timings": {
+            "segment_s": 14.027849541977048,
+            "classify_s": 0.8191057909280062,
+            "total_s": 14.846955332905054,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000037",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 67,
+          "detections": 84,
+          "matches": 63,
+          "timings": {
+            "segment_s": 7.844342750031501,
+            "classify_s": 0.9593995418399572,
+            "total_s": 8.803742291871458,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9166666666666666
+        },
+        {
+          "image": "000038",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 100,
+          "detections": 145,
+          "matches": 95,
+          "timings": {
+            "segment_s": 20.945890750270337,
+            "classify_s": 1.5090403342619538,
+            "total_s": 22.45493108453229,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.8461538461538461
+        },
+        {
+          "image": "000039",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 57,
+          "detections": 89,
+          "matches": 55,
+          "timings": {
+            "segment_s": 12.33951179124415,
+            "classify_s": 0.9597562081180513,
+            "total_s": 13.2992679993622,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000040",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 29,
+          "detections": 45,
+          "matches": 27,
+          "timings": {
+            "segment_s": 10.990717417094857,
+            "classify_s": 0.5662097088061273,
+            "total_s": 11.556927125900984,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000041",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 18,
+          "detections": 28,
+          "matches": 17,
+          "timings": {
+            "segment_s": 11.207304584328085,
+            "classify_s": 0.3904978749342263,
+            "total_s": 11.597802459262311,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000042",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 15,
+          "detections": 31,
+          "matches": 14,
+          "timings": {
+            "segment_s": 10.278533792123199,
+            "classify_s": 0.4439189159311354,
+            "total_s": 10.722452708054334,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000043",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 54,
+          "detections": 83,
+          "matches": 50,
+          "timings": {
+            "segment_s": 13.169944333843887,
+            "classify_s": 0.9775730827823281,
+            "total_s": 14.147517416626215,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.84
+        },
+        {
+          "image": "000044",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 27,
+          "detections": 37,
+          "matches": 26,
+          "timings": {
+            "segment_s": 11.840663291979581,
+            "classify_s": 0.4704335839487612,
+            "total_s": 12.311096875928342,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000045",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 10,
+          "detections": 30,
+          "matches": 10,
+          "timings": {
+            "segment_s": 12.907800415996462,
+            "classify_s": 0.39669366739690304,
+            "total_s": 13.304494083393365,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000046",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 47,
+          "detections": 50,
+          "matches": 44,
+          "timings": {
+            "segment_s": 12.329270166810602,
+            "classify_s": 0.6425819578580558,
+            "total_s": 12.971852124668658,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9090909090909091
+        },
+        {
+          "image": "000047",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 67,
+          "detections": 94,
+          "matches": 60,
+          "timings": {
+            "segment_s": 7.809582749847323,
+            "classify_s": 0.9981097499839962,
+            "total_s": 8.807692499831319,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000048",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 13,
+          "detections": 18,
+          "matches": 13,
+          "timings": {
+            "segment_s": 12.380703542381525,
+            "classify_s": 0.27961608301848173,
+            "total_s": 12.660319625400007,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8571428571428571
+        },
+        {
+          "image": "000049",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 26,
+          "detections": 43,
+          "matches": 23,
+          "timings": {
+            "segment_s": 11.956891749985516,
+            "classify_s": 0.5344470827840269,
+            "total_s": 12.491338832769543,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8888888888888888
+        },
+        {
+          "image": "000050",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 14,
+          "detections": 20,
+          "matches": 12,
+          "timings": {
+            "segment_s": 14.036248875316232,
+            "classify_s": 0.2984032081440091,
+            "total_s": 14.334652083460242,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000051",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 83,
+          "detections": 86,
+          "matches": 54,
+          "timings": {
+            "segment_s": 15.880226334091276,
+            "classify_s": 0.9510772498324513,
+            "total_s": 16.831303583923727,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000052",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 28,
+          "detections": 60,
+          "matches": 27,
+          "timings": {
+            "segment_s": 12.634886916261166,
+            "classify_s": 0.7547720829024911,
+            "total_s": 13.389658999163657,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000053",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 103,
+          "detections": 103,
+          "matches": 76,
+          "timings": {
+            "segment_s": 28.302441291045398,
+            "classify_s": 1.0718494169414043,
+            "total_s": 29.374290707986802,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000054",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 53,
+          "detections": 127,
+          "matches": 51,
+          "timings": {
+            "segment_s": 23.853398125153035,
+            "classify_s": 1.3418275420553982,
+            "total_s": 25.195225667208433,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9
+        },
+        {
+          "image": "000055",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 11,
+          "detections": 312,
+          "matches": 11,
+          "timings": {
+            "segment_s": 26.045883166603744,
+            "classify_s": 3.036144250072539,
+            "total_s": 29.082027416676283,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.0
+        },
+        {
+          "image": "000056",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 15,
+          "detections": 44,
+          "matches": 15,
+          "timings": {
+            "segment_s": 12.930626125074923,
+            "classify_s": 0.5476829577237368,
+            "total_s": 13.47830908279866,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9
+        },
+        {
+          "image": "000057",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 13,
+          "detections": 41,
+          "matches": 12,
+          "timings": {
+            "segment_s": 11.149512208998203,
+            "classify_s": 0.4876641249284148,
+            "total_s": 11.637176333926618,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.5
+        },
+        {
+          "image": "000058",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 21,
+          "detections": 36,
+          "matches": 21,
+          "timings": {
+            "segment_s": 11.886353999841958,
+            "classify_s": 0.511069375090301,
+            "total_s": 12.39742337493226,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.875
+        },
+        {
+          "image": "000059",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 18,
+          "detections": 26,
+          "matches": 18,
+          "timings": {
+            "segment_s": 15.433680291753262,
+            "classify_s": 0.34241066593676805,
+            "total_s": 15.77609095769003,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        }
+      ]
+    },
+    "test-crowded": {
+      "subset": "test-crowded",
+      "images": 50,
+      "gt_targets": 3171,
+      "detection_recall": 0.793440555029959,
+      "detection_precision": 0.7039731393396754,
+      "raw": {
+        "matched_targets": 2516,
+        "matched_total": 2516,
+        "detections": 6468,
+        "shape_top1_hits": 1234,
+        "shape_top3_hits": 1889,
+        "colour_hits": 2188,
+        "uncertain_count": 5821,
+        "nonuncertain_matched": 594,
+        "nonuncertain_correct": 534,
+        "counted_false_positives": 1058,
+        "unmatched_or_distractor_other": 2894,
+        "unmatched_or_distractor_catalogue": 1058,
+        "matched_wrong_catalogue": 751,
+        "matched_pred_other": 531
+      },
+      "shape_top1_matched": 0.4904610492845787,
+      "shape_top3_matched": 0.7507949125596184,
+      "correct_inventory_rate": 0.3891516871649322,
+      "confident_correct_inventory_rate": 0.1684011352885525,
+      "colour_accuracy_matched": 0.8696343402225755,
+      "uncertain_share": 0.8999690785405071,
+      "top1_nonuncertain_matched": 0.898989898989899,
+      "confident_precision": 0.8253477588871716,
+      "confident_total": 647,
+      "confident_correct": 534,
+      "wrong_inventory_all": 1809,
+      "wrong_inventory_confident": 113,
+      "seconds_per_image_mean": 18.737099505057557,
+      "seconds_per_image_max": 35.268871126230806,
+      "parts_per_image_mean": 63.42,
+      "parts_per_image_max": 149,
+      "timings_mean": {
+        "segment_s": 17.30922514925711,
+        "classify_s": 1.4278743558004499,
+        "total_s": 18.737099505057557
+      },
+      "confusions": [
+        {
+          "true": "3665",
+          "predicted": "other",
+          "count": 25
+        },
+        {
+          "true": "3004",
+          "predicted": "other",
+          "count": 23
+        },
+        {
+          "true": "2431",
+          "predicted": "other",
+          "count": 22
+        },
+        {
+          "true": "15068",
+          "predicted": "other",
+          "count": 22
+        },
+        {
+          "true": "3622",
+          "predicted": "other",
+          "count": 22
+        },
+        {
+          "true": "3010",
+          "predicted": "other",
+          "count": 21
+        },
+        {
+          "true": "3005",
+          "predicted": "other",
+          "count": 20
+        },
+        {
+          "true": "3710",
+          "predicted": "other",
+          "count": 18
+        },
+        {
+          "true": "3070",
+          "predicted": "other",
+          "count": 18
+        },
+        {
+          "true": "54200",
+          "predicted": "other",
+          "count": 17
+        },
+        {
+          "true": "3001",
+          "predicted": "other",
+          "count": 17
+        },
+        {
+          "true": "2357",
+          "predicted": "other",
+          "count": 16
+        },
+        {
+          "true": "85984",
+          "predicted": "other",
+          "count": 15
+        },
+        {
+          "true": "3039",
+          "predicted": "other",
+          "count": 15
+        },
+        {
+          "true": "3024",
+          "predicted": "other",
+          "count": 15
+        }
+      ],
+      "colour_confusions": [
+        {
+          "true": "15",
+          "predicted": "71",
+          "count": 33
+        },
+        {
+          "true": "71",
+          "predicted": "72",
+          "count": 27
+        },
+        {
+          "true": "0",
+          "predicted": "72",
+          "count": 23
+        },
+        {
+          "true": "320",
+          "predicted": "4",
+          "count": 19
+        },
+        {
+          "true": "72",
+          "predicted": "70",
+          "count": 19
+        },
+        {
+          "true": "72",
+          "predicted": "0",
+          "count": 16
+        },
+        {
+          "true": "4",
+          "predicted": "320",
+          "count": 15
+        },
+        {
+          "true": "71",
+          "predicted": "70",
+          "count": 13
+        },
+        {
+          "true": "71",
+          "predicted": "19",
+          "count": 13
+        },
+        {
+          "true": "72",
+          "predicted": "71",
+          "count": 12
+        }
+      ],
+      "per_image": [
+        {
+          "image": "000000",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 64,
+          "detections": 146,
+          "matches": 59,
+          "timings": {
+            "segment_s": 24.622568417340517,
+            "classify_s": 1.7046885420568287,
+            "total_s": 26.327256959397346,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000001",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 27,
+          "detections": 75,
+          "matches": 25,
+          "timings": {
+            "segment_s": 10.260862458962947,
+            "classify_s": 0.9190885829739273,
+            "total_s": 11.179951041936874,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000002",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 54,
+          "detections": 120,
+          "matches": 50,
+          "timings": {
+            "segment_s": 10.593153667170554,
+            "classify_s": 1.4019252499565482,
+            "total_s": 11.995078917127103,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9523809523809523
+        },
+        {
+          "image": "000003",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 27,
+          "detections": 74,
+          "matches": 26,
+          "timings": {
+            "segment_s": 8.90865687513724,
+            "classify_s": 0.9411016250960529,
+            "total_s": 9.849758500233293,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.7142857142857143
+        },
+        {
+          "image": "000004",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 30,
+          "detections": 80,
+          "matches": 29,
+          "timings": {
+            "segment_s": 8.378384707961231,
+            "classify_s": 1.0031038327142596,
+            "total_s": 9.381488540675491,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.6
+        },
+        {
+          "image": "000005",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 29,
+          "detections": 81,
+          "matches": 25,
+          "timings": {
+            "segment_s": 7.926633290946484,
+            "classify_s": 0.9603241663426161,
+            "total_s": 8.8869574572891,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.875
+        },
+        {
+          "image": "000006",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 55,
+          "detections": 119,
+          "matches": 48,
+          "timings": {
+            "segment_s": 13.668383708689362,
+            "classify_s": 1.3066417081281543,
+            "total_s": 14.975025416817516,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.9444444444444444
+        },
+        {
+          "image": "000007",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 23,
+          "detections": 83,
+          "matches": 20,
+          "timings": {
+            "segment_s": 10.033491249661893,
+            "classify_s": 1.0646204580552876,
+            "total_s": 11.09811170771718,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.7333333333333333
+        },
+        {
+          "image": "000008",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 35,
+          "detections": 82,
+          "matches": 32,
+          "timings": {
+            "segment_s": 8.175705750007182,
+            "classify_s": 0.9756466671824455,
+            "total_s": 9.151352417189628,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.8461538461538461
+        },
+        {
+          "image": "000009",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 34,
+          "detections": 96,
+          "matches": 27,
+          "timings": {
+            "segment_s": 11.776909291744232,
+            "classify_s": 1.1113120838999748,
+            "total_s": 12.888221375644207,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.75
+        },
+        {
+          "image": "000010",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 44,
+          "detections": 111,
+          "matches": 38,
+          "timings": {
+            "segment_s": 20.043498875573277,
+            "classify_s": 1.2840320826508105,
+            "total_s": 21.327530958224088,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.7142857142857143
+        },
+        {
+          "image": "000011",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 89,
+          "detections": 235,
+          "matches": 72,
+          "timings": {
+            "segment_s": 21.905530583113432,
+            "classify_s": 2.472263458184898,
+            "total_s": 24.37779404129833,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.8
+        },
+        {
+          "image": "000012",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 82,
+          "detections": 201,
+          "matches": 73,
+          "timings": {
+            "segment_s": 23.292898083105683,
+            "classify_s": 2.2729902919381857,
+            "total_s": 25.56588837504387,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9230769230769231
+        },
+        {
+          "image": "000013",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 122,
+          "detections": 102,
+          "matches": 66,
+          "timings": {
+            "segment_s": 11.095907500013709,
+            "classify_s": 1.0804247502237558,
+            "total_s": 12.176332250237465,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.0
+        },
+        {
+          "image": "000014",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 29,
+          "detections": 77,
+          "matches": 27,
+          "timings": {
+            "segment_s": 8.411075042095035,
+            "classify_s": 0.9848375841975212,
+            "total_s": 9.395912626292557,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000015",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 63,
+          "detections": 196,
+          "matches": 55,
+          "timings": {
+            "segment_s": 21.06643445789814,
+            "classify_s": 2.0726048327051103,
+            "total_s": 23.13903929060325,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.7058823529411765
+        },
+        {
+          "image": "000016",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 45,
+          "detections": 93,
+          "matches": 33,
+          "timings": {
+            "segment_s": 10.327832250390202,
+            "classify_s": 1.0018967501819134,
+            "total_s": 11.329729000572115,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.7
+        },
+        {
+          "image": "000017",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 29,
+          "detections": 91,
+          "matches": 27,
+          "timings": {
+            "segment_s": 8.905648875050247,
+            "classify_s": 1.0719099999405444,
+            "total_s": 9.977558874990791,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000018",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 56,
+          "detections": 87,
+          "matches": 37,
+          "timings": {
+            "segment_s": 10.35655075032264,
+            "classify_s": 1.0189670412801206,
+            "total_s": 11.37551779160276,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000019",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 96,
+          "detections": 112,
+          "matches": 61,
+          "timings": {
+            "segment_s": 28.525831083767116,
+            "classify_s": 1.1899552918039262,
+            "total_s": 29.715786375571042,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.9333333333333333
+        },
+        {
+          "image": "000020",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 58,
+          "detections": 162,
+          "matches": 50,
+          "timings": {
+            "segment_s": 24.158303833100945,
+            "classify_s": 1.7430529580451548,
+            "total_s": 25.9013567911461,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9523809523809523
+        },
+        {
+          "image": "000021",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 58,
+          "detections": 140,
+          "matches": 52,
+          "timings": {
+            "segment_s": 26.178754959255457,
+            "classify_s": 1.499132583849132,
+            "total_s": 27.67788754310459,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.7727272727272727
+        },
+        {
+          "image": "000022",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 57,
+          "detections": 120,
+          "matches": 51,
+          "timings": {
+            "segment_s": 26.482320541981608,
+            "classify_s": 1.3768988749943674,
+            "total_s": 27.859219416975975,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9333333333333333
+        },
+        {
+          "image": "000023",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 87,
+          "detections": 209,
+          "matches": 77,
+          "timings": {
+            "segment_s": 24.729503832757473,
+            "classify_s": 2.2885682922787964,
+            "total_s": 27.01807212503627,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.8181818181818182
+        },
+        {
+          "image": "000024",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 40,
+          "detections": 92,
+          "matches": 37,
+          "timings": {
+            "segment_s": 8.994861042127013,
+            "classify_s": 1.1289389999583364,
+            "total_s": 10.12380004208535,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000025",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 36,
+          "detections": 72,
+          "matches": 31,
+          "timings": {
+            "segment_s": 13.11245399992913,
+            "classify_s": 0.8055265829898417,
+            "total_s": 13.917980582918972,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8
+        },
+        {
+          "image": "000026",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 69,
+          "detections": 130,
+          "matches": 57,
+          "timings": {
+            "segment_s": 33.83870258415118,
+            "classify_s": 1.4301685420796275,
+            "total_s": 35.268871126230806,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.8095238095238095
+        },
+        {
+          "image": "000027",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 108,
+          "detections": 222,
+          "matches": 89,
+          "timings": {
+            "segment_s": 24.884620666503906,
+            "classify_s": 2.314730958081782,
+            "total_s": 27.199351624585688,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.8333333333333334
+        },
+        {
+          "image": "000028",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 86,
+          "detections": 153,
+          "matches": 65,
+          "timings": {
+            "segment_s": 25.470209458377212,
+            "classify_s": 1.6248088339343667,
+            "total_s": 27.09501829231158,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.8888888888888888
+        },
+        {
+          "image": "000029",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 36,
+          "detections": 90,
+          "matches": 33,
+          "timings": {
+            "segment_s": 12.242109667044133,
+            "classify_s": 1.1178505420684814,
+            "total_s": 13.359960209112614,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.7777777777777778
+        },
+        {
+          "image": "000030",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 34,
+          "detections": 123,
+          "matches": 34,
+          "timings": {
+            "segment_s": 11.669193624984473,
+            "classify_s": 1.4736965419724584,
+            "total_s": 13.142890166956931,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.625
+        },
+        {
+          "image": "000031",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 66,
+          "detections": 155,
+          "matches": 46,
+          "timings": {
+            "segment_s": 23.711434458382428,
+            "classify_s": 1.7058294997550547,
+            "total_s": 25.417263958137482,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.8181818181818182
+        },
+        {
+          "image": "000032",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 90,
+          "detections": 173,
+          "matches": 63,
+          "timings": {
+            "segment_s": 26.267354250885546,
+            "classify_s": 1.7508342079818249,
+            "total_s": 28.01818845886737,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.7777777777777778
+        },
+        {
+          "image": "000033",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 71,
+          "detections": 118,
+          "matches": 60,
+          "timings": {
+            "segment_s": 11.205858458764851,
+            "classify_s": 1.2732852920889854,
+            "total_s": 12.479143750853837,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8
+        },
+        {
+          "image": "000034",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 92,
+          "detections": 225,
+          "matches": 70,
+          "timings": {
+            "segment_s": 24.58476995769888,
+            "classify_s": 2.347876582760364,
+            "total_s": 26.932646540459245,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.7407407407407407
+        },
+        {
+          "image": "000035",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 149,
+          "detections": 226,
+          "matches": 108,
+          "timings": {
+            "segment_s": 20.961868250276893,
+            "classify_s": 2.2704179999418557,
+            "total_s": 23.23228625021875,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.8
+        },
+        {
+          "image": "000036",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 121,
+          "detections": 157,
+          "matches": 90,
+          "timings": {
+            "segment_s": 28.170270000118762,
+            "classify_s": 1.6316826660186052,
+            "total_s": 29.801952666137367,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.75
+        },
+        {
+          "image": "000037",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 70,
+          "detections": 77,
+          "matches": 45,
+          "timings": {
+            "segment_s": 10.659816708881408,
+            "classify_s": 0.8210571249946952,
+            "total_s": 11.480873833876103,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.8333333333333334
+        },
+        {
+          "image": "000038",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 55,
+          "detections": 122,
+          "matches": 50,
+          "timings": {
+            "segment_s": 11.478565208148211,
+            "classify_s": 1.3836629576981068,
+            "total_s": 12.862228165846318,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9473684210526315
+        },
+        {
+          "image": "000039",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 74,
+          "detections": 200,
+          "matches": 57,
+          "timings": {
+            "segment_s": 21.079042582772672,
+            "classify_s": 2.0959612079896033,
+            "total_s": 23.175003790762275,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9285714285714286
+        },
+        {
+          "image": "000040",
+          "size": [
+            768,
+            1024
+          ],
+          "targets": 46,
+          "detections": 85,
+          "matches": 38,
+          "timings": {
+            "segment_s": 9.21889558294788,
+            "classify_s": 0.9430065420456231,
+            "total_s": 10.161902124993503,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000041",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 39,
+          "detections": 66,
+          "matches": 32,
+          "timings": {
+            "segment_s": 10.5189831671305,
+            "classify_s": 0.8014118326827884,
+            "total_s": 11.320394999813288,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.5
+        },
+        {
+          "image": "000042",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 44,
+          "detections": 114,
+          "matches": 33,
+          "timings": {
+            "segment_s": 23.96163799939677,
+            "classify_s": 1.2393993749283254,
+            "total_s": 25.201037374325097,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.8666666666666667
+        },
+        {
+          "image": "000043",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 29,
+          "detections": 88,
+          "matches": 27,
+          "timings": {
+            "segment_s": 11.254272082820535,
+            "classify_s": 1.0712657500989735,
+            "total_s": 12.325537832919508,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.75
+        },
+        {
+          "image": "000044",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 83,
+          "detections": 198,
+          "matches": 71,
+          "timings": {
+            "segment_s": 22.838400249835104,
+            "classify_s": 2.2000416251830757,
+            "total_s": 25.03844187501818,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.7222222222222222
+        },
+        {
+          "image": "000045",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 81,
+          "detections": 172,
+          "matches": 74,
+          "timings": {
+            "segment_s": 21.907755583990365,
+            "classify_s": 1.786524625029415,
+            "total_s": 23.69428020901978,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.8421052631578947
+        },
+        {
+          "image": "000046",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 83,
+          "detections": 87,
+          "matches": 45,
+          "timings": {
+            "segment_s": 11.271579999942333,
+            "classify_s": 0.9144538752734661,
+            "total_s": 12.186033875215799,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.4
+        },
+        {
+          "image": "000047",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 72,
+          "detections": 77,
+          "matches": 49,
+          "timings": {
+            "segment_s": 14.016113374847919,
+            "classify_s": 0.845834624953568,
+            "total_s": 14.861947999801487,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 1.0
+        },
+        {
+          "image": "000048",
+          "size": [
+            1024,
+            768
+          ],
+          "targets": 72,
+          "detections": 127,
+          "matches": 47,
+          "timings": {
+            "segment_s": 27.557277750223875,
+            "classify_s": 1.3001811248250306,
+            "total_s": 28.857458875048906,
+            "segment_cached": true
+          },
+          "crowded": false,
+          "confident_precision": 0.375
+        },
+        {
+          "image": "000049",
+          "size": [
+            1024,
+            1024
+          ],
+          "targets": 132,
+          "detections": 227,
+          "matches": 105,
+          "timings": {
+            "segment_s": 24.76037066662684,
+            "classify_s": 2.369282166007906,
+            "total_s": 27.129652832634747,
+            "segment_cached": true
+          },
+          "crowded": true,
+          "confident_precision": 0.9090909090909091
+        }
+      ]
+    }
+  }
+}

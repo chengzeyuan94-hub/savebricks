@@ -77,13 +77,27 @@ def contour_features(mask: np.ndarray) -> dict[str, float]:
     }
 
 
-def rect_geometry(mask: np.ndarray) -> dict[str, float]:
-    """Min-area-rectangle geometry of a full-image binary mask."""
+def _bbox_slice(mask: np.ndarray, bbox: list[int] | tuple[int, int, int, int] | None = None) -> tuple[int, int, int, int] | None:
+    h, w = mask.shape[:2]
+    if bbox is not None and len(bbox) == 4:
+        bx, by, bw, bh = int(bbox[0]), int(bbox[1]), int(bbox[2]), int(bbox[3])
+        if bw > 0 and bh > 0:
+            x0, y0 = max(0, bx), max(0, by)
+            x1, y1 = min(w, bx + bw), min(h, by + bh)
+            if x1 > x0 and y1 > y0 and np.any(mask[y0:y1, x0:x1]):
+                return x0, y0, x1, y1
     ys, xs = np.nonzero(mask)
     if not len(xs):
+        return None
+    return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+
+
+def rect_geometry(mask: np.ndarray, bbox: list[int] | tuple[int, int, int, int] | None = None) -> dict[str, float]:
+    """Min-area-rectangle geometry of a full-image binary mask."""
+    bounds = _bbox_slice(mask, bbox)
+    if bounds is None:
         return {"long": 0.0, "short": 0.0, "aspect": 1.0, "rect_fill": 0.0, "circularity": 0.0}
-    x0, x1 = int(xs.min()), int(xs.max()) + 1
-    y0, y1 = int(ys.min()), int(ys.max()) + 1
+    x0, y0, x1, y1 = bounds
     local = mask[y0:y1, x0:x1].astype(np.uint8)
     contours, _ = cv2.findContours(local, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     if not contours:
@@ -95,7 +109,7 @@ def rect_geometry(mask: np.ndarray) -> dict[str, float]:
         rw, rh = float(x1 - x0), float(y1 - y0)
     long_side = float(max(rw, rh))
     short_side = float(max(min(rw, rh), 1e-3))
-    area = float(mask.sum())
+    area = float(local.sum())
     perimeter = max(1e-6, float(cv2.arcLength(contour, True)))
     return {
         "long": long_side,
@@ -106,17 +120,20 @@ def rect_geometry(mask: np.ndarray) -> dict[str, float]:
     }
 
 
-def same_colour_ring(image: np.ndarray, mask: np.ndarray) -> dict[str, float | bool]:
+def same_colour_ring(
+    image: np.ndarray,
+    mask: np.ndarray,
+    bbox: list[int] | tuple[int, int, int, int] | None = None,
+) -> dict[str, float | bool]:
     """Measure whether the surround just outside a small mask is the same colour.
 
     This is the physical signature of a stud on a larger same-coloured part.  The
     ring test is deliberately independent of the classifier's shape hypothesis.
     """
-    ys, xs = np.nonzero(mask)
-    if not len(xs):
+    bounds = _bbox_slice(mask, bbox)
+    if bounds is None:
         return {"ring_same_colour": False, "ring_same_frac": 0.0, "ring_median_delta": 999.0, "ring_pixels": 0}
-    x0, x1 = int(xs.min()), int(xs.max()) + 1
-    y0, y1 = int(ys.min()), int(ys.max()) + 1
+    x0, y0, x1, y1 = bounds
     # ring widths were tuned at a 1024 px long side; keep them proportional for larger uploads
     px = max(1.0, max(image.shape[:2]) / 1024)
     pad = int(round(8 * px))
@@ -263,6 +280,58 @@ class NumpyMLP:
         return p.astype(np.float32)
 
 
+class NumpyDeepMLP:
+    """Picklable multi-layer LayerNorm+GELU(tanh) MLP for frozen embeddings."""
+
+    def __init__(
+        self,
+        blocks: list[tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]],
+        w_out: np.ndarray,
+        b_out: np.ndarray,
+        classes: list[str],
+        eps: float = 1e-5,
+    ):
+        self.blocks = [
+            (w.astype(np.float32), b.astype(np.float32), g.astype(np.float32), beta.astype(np.float32))
+            for w, b, g, beta in blocks
+        ]
+        self.w_out = w_out.astype(np.float32)
+        self.b_out = b_out.astype(np.float32)
+        self.classes_ = np.array(classes, dtype=object)
+        self.eps = float(eps)
+
+    def predict_proba(self, x: np.ndarray) -> np.ndarray:
+        h = x.astype(np.float32, copy=False)
+        c = np.float32(np.sqrt(2.0 / np.pi))
+        for w, b, gamma, beta in self.blocks:
+            h = h @ w + b
+            mean = h.mean(axis=1, keepdims=True)
+            var = ((h - mean) ** 2).mean(axis=1, keepdims=True)
+            h = (h - mean) / np.sqrt(var + self.eps) * gamma + beta
+            h = np.float32(0.5) * h * (np.float32(1.0) + np.tanh(c * (h + np.float32(0.044715) * (h * h * h))))
+        logits = h @ self.w_out + self.b_out
+        logits = logits - logits.max(axis=1, keepdims=True)
+        p = np.exp(logits)
+        p /= p.sum(axis=1, keepdims=True)
+        return p.astype(np.float32)
+
+
+class NumpyEnsemble:
+    """Picklable probability-averaging ensemble of pure-NumPy classifiers."""
+
+    def __init__(self, members: list[Any], classes: list[str]):
+        self.members = members
+        self.classes_ = np.array(classes, dtype=object)
+
+    def predict_proba(self, x: np.ndarray) -> np.ndarray:
+        probs = None
+        for member in self.members:
+            p = member.predict_proba(x)
+            probs = p if probs is None else (probs + p)
+        assert probs is not None
+        return (probs / float(len(self.members))).astype(np.float32)
+
+
 @dataclass
 class ShapePrediction:
     part: str
@@ -291,6 +360,9 @@ class ShapePrediction:
     measurement_agrees: bool = True
     measurement_used: bool = False
     top_down_ambiguous: bool = False
+    fragment_uncertain: bool = False
+    fragment_reject: bool = False
+    min_proj_area_ratio: float = 1.0
 
 
 class ShapeClassifier:
@@ -324,6 +396,7 @@ class ShapeClassifier:
         self.top_down_config = dict(self.config.get("top_down_ambiguity", {"enabled": False}))
         self.agreement_config = dict(self.config.get("agreement_confident", {"enabled": False}))
         self.segmentation_config = dict(self.config.get("segmentation", {}))
+        self.fragment_guard_config = dict(self.config.get("fragment_guard", {"enabled": False}))
         self.geometry_config = {
             "enabled": True,
             "aspect_tolerance": 0.32,
@@ -420,7 +493,12 @@ class ShapeClassifier:
         if self.head_meas is None:
             raise RuntimeError("head_meas weights missing")
         gn = (geoms - self.geom_mean) / np.maximum(self.geom_scale, 1e-6)
-        mn = (meas_vecs - self.meas_mean) / np.maximum(self.meas_scale, 1e-6)
+        mn = np.where(
+            meas_vecs[:, :1] > 0.5,
+            (meas_vecs - self.meas_mean) / np.maximum(self.meas_scale, 1e-6),
+            0.0,
+        ).astype(np.float32)
+        mn[:, 0] = meas_vecs[:, 0]
         x = np.concatenate([embeddings, gn, mn], axis=1).astype(np.float32)
         probs = self.head_meas.predict_proba(x).astype(np.float32)
         labels = [str(c) for c in self.head_meas.classes_]
@@ -710,6 +788,17 @@ class ShapeClassifier:
         prob_uncertain_agree = self.thresholds.get("uncertain_prob_below_agree")
         prob_uncertain_small = self.thresholds.get("uncertain_prob_below_small")
         small_max_cells = int(self.thresholds.get("small_part_max_cells", 2))
+        frag_guard_on = bool(self.fragment_guard_config.get("enabled", False))
+        small_other_margin = (
+            self.fragment_guard_config.get("small_part_other_margin")
+            if frag_guard_on
+            else None
+        )
+        small_reject_below = (
+            self.fragment_guard_config.get("small_part_reject_below")
+            if frag_guard_on
+            else None
+        )
         for pred in preds:
             catalog_entries = [(pid, p) for pid, p in pred.probs.items() if pid in self.parts]
             if catalog_entries:
@@ -720,11 +809,20 @@ class ShapeClassifier:
             pred.top_prob = best_cat_prob
             second_cat = cat_sorted[1][1] if len(cat_sorted) > 1 else 0.0
             pred.margin = best_cat_prob - second_cat
+            eff_other_margin = other_wins_margin
+            eff_reject_below = reject_below
+            cand_cells = len(self.parts.get(best_pid, {}).get("cells", []) or [0, 0, 0])
+            if frag_guard_on and cand_cells <= small_max_cells:
+                if small_other_margin is not None:
+                    eff_other_margin = float(small_other_margin)
+                if small_reject_below is not None:
+                    eff_reject_below = max(eff_reject_below, float(small_reject_below))
             rejected = (
-                pred.other_prob >= best_cat_prob + other_wins_margin
-                or best_cat_prob < reject_below
+                pred.other_prob >= best_cat_prob + eff_other_margin
+                or best_cat_prob < eff_reject_below
                 or pred.oversized
                 or pred.stud_reject
+                or (frag_guard_on and pred.fragment_reject)
             )
             if rejected:
                 pred.part = OTHER
@@ -752,6 +850,7 @@ class ShapeClassifier:
             ambiguous_uncertain = pred.ambiguous and pred.top_prob < ambiguity_confident
             meas_bad = bool(self.agreement_config.get("enabled", False) and not pred.measurement_agrees)
             td_ambig = bool(pred.top_down_ambiguous)
+            frag_unc = bool(frag_guard_on and pred.fragment_uncertain)
             measured_ok = bool(pred.measurement_used and pred.measurement_agrees and pred.geometry_confident)
             prob_floor = (
                 min(prob_uncertain, float(prob_uncertain_agree))
@@ -770,6 +869,7 @@ class ShapeClassifier:
                     or not pred.geometry_confident
                     or meas_bad
                     or td_ambig
+                    or frag_unc
                 )
             )
             if rejected:
@@ -785,6 +885,8 @@ class ShapeClassifier:
                 confidence *= 0.80
             if td_ambig:
                 confidence *= 0.82
+            if frag_unc:
+                confidence *= 0.80
             pred.confidence = round(float(max(0.0, min(1.0, confidence))), 3)
 
     def apply_measurement_stage(
@@ -803,6 +905,7 @@ class ShapeClassifier:
             is_top_down_brick_plate_ambiguous,
             measure_detection,
             measurement_feature_vector,
+            min_projection_dims,
             score_candidate_measurement,
         )
 
@@ -837,7 +940,7 @@ class ShapeClassifier:
         measurements = []
         for v_idx, (det, rect) in enumerate(zip(valid_dets, rects)):
             det_studs = [dict(st, parent_idx=v_idx) for st in (det.get("studs") or [])]
-            meas = measure_detection(arr, det["mask"].astype(bool), rect, photo_scale, det_studs=det_studs)
+            meas = measure_detection(arr, det["mask"].astype(bool), rect, photo_scale, det_studs=det_studs, bbox=det.get("bbox"))
             measurements.append(meas)
 
         rerank_enabled = bool(self.rerank_config.get("enabled", False))
@@ -881,7 +984,14 @@ class ShapeClassifier:
         stud_ring_same = float(self.geometry_config.get("stud_ring_same_frac_above", 0.35))
         stud_b_delta = float(self.geometry_config.get("stud_boundary_delta_below", 45.0))
         rectangular = {"brick", "plate", "tile"}
-        explanatory = {"round", "slope", "arch", "wheel", "cone", "dish"}
+        explanatory = {"round", "curved", "slope", "slope-inverted", "arch", "wheel", "cone", "dish"}
+        frag_guard_on = bool(self.fragment_guard_config.get("enabled", False))
+        frag_unc_area_ratio = float(self.fragment_guard_config.get("uncertain_min_area_ratio", 0.58))
+        frag_unc_long_ratio = float(self.fragment_guard_config.get("uncertain_min_long_ratio", 0.65))
+        frag_rej_area_ratio = self.fragment_guard_config.get("reject_min_area_ratio")
+        frag_rej_abs_area = self.fragment_guard_config.get("reject_abs_area_studs")
+        frag_rej_same_ring = bool(self.fragment_guard_config.get("reject_same_ring_small", False))
+        frag_rej_same_ring_area = float(self.fragment_guard_config.get("reject_same_ring_max_area", 1.15))
 
         for pred, meas, rect, crop_geom, ring in zip(preds, measurements, rects, geoms, ring_infos):
             old_part = pred.part
@@ -959,8 +1069,11 @@ class ShapeClassifier:
                 pred.geometry_score = 0.0
 
             kind = self.parts.get(pred.part, {}).get("kind", "")
+            part_info = self.parts.get(pred.part, {})
+            is_l_shape = bool(part_info and len(part_info.get("cells") or []) < int(part_info.get("w", 1)) * int(part_info.get("d", 1)))
             odd_geometry = bool(
                 kind in rectangular
+                and not is_l_shape
                 and (
                     float(rect.get("rect_fill", 0.0)) < odd_fill_below
                     or float(crop_geom.get("solidity", 1.0)) < 0.55
@@ -968,6 +1081,21 @@ class ShapeClassifier:
             )
             if kind in explanatory:
                 odd_geometry = False
+            if frag_guard_on and pred.part in self.parts and meas.local_scale > 1e-6:
+                min_proj_a, min_proj_l = min_projection_dims(part_info)
+                area_ratio = meas.area_studs / max(0.12, min_proj_a)
+                long_ratio = meas.long_studs / max(0.5, min_proj_l)
+                pred.min_proj_area_ratio = float(area_ratio)
+                if area_ratio < frag_unc_area_ratio or long_ratio < frag_unc_long_ratio:
+                    pred.fragment_uncertain = True
+                if frag_rej_area_ratio is not None and area_ratio < float(frag_rej_area_ratio):
+                    pred.fragment_reject = True
+                if frag_rej_abs_area is not None and meas.area_studs < float(frag_rej_abs_area):
+                    pred.fragment_reject = True
+                if frag_rej_same_ring and meas.area_studs <= frag_rej_same_ring_area and (
+                    ring.get("ring_same_colour") or ring.get("inside_same_colour_parent")
+                ):
+                    pred.fragment_reject = True
             pred.oversized = oversized
             pred.stud_reject = stud_like
             pred.odd_shape = odd_geometry
@@ -1022,8 +1150,9 @@ class ShapeClassifier:
                 continue
             crops.append(crop)
             geoms.append(feats)
-            rects.append(rect_geometry(mask_bool))
-            ring_info = same_colour_ring(arr, mask_bool)
+            bbox = det.get("bbox")
+            rects.append(rect_geometry(mask_bool, bbox=bbox))
+            ring_info = same_colour_ring(arr, mask_bool, bbox=bbox)
             ring_info["inside_same_colour_parent"] = bool(det.get("feature", {}).get("inside_same_colour_parent", False))
             ring_infos.append(ring_info)
             valid_indices.append(i)

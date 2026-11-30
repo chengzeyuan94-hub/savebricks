@@ -103,8 +103,11 @@ class NonBrickHead:
         self.trees = [{k: np.asarray(v) for k, v in tree.items()} for tree in spec["trees"]]
 
     @classmethod
-    def load(cls, root):
-        return cls(json.loads((Path(root) / ARTIFACT).read_text()))
+    def load(cls, root, artifact: str | Path | None = None):
+        path = Path(artifact) if artifact is not None else (Path(root) / ARTIFACT)
+        if not path.is_absolute():
+            path = Path(root) / path
+        return cls(json.loads(path.read_text()))
 
     def scores(self, rows: np.ndarray) -> np.ndarray:
         logits = np.full(len(rows), self.intercept)

@@ -284,12 +284,25 @@ def merge_same_brick_fragments(
     absorbed_n = 0
     merged_n = 0
 
-    def _stats(mask: np.ndarray) -> dict[str, Any]:
-        px = lab[mask]
-        ys, xs = np.nonzero(mask)
-        y0, y1 = int(ys.min()), int(ys.max()) + 1
-        x0, x1 = int(xs.min()), int(xs.max()) + 1
-        sub = mask[y0:y1, x0:x1].astype(np.uint8)
+    def _stats(mask: np.ndarray, bbox_hint: tuple[int, int, int, int] | None = None) -> dict[str, Any]:
+        if bbox_hint is not None:
+            bx, by, bw, bh = bbox_hint
+            x0, y0 = max(0, int(bx)), max(0, int(by))
+            x1, y1 = min(w, int(bx + bw)), min(h, int(by + bh))
+            sub_b = mask[y0:y1, x0:x1]
+            if not np.any(sub_b):
+                ys, xs = np.nonzero(mask)
+                y0, y1 = int(ys.min()), int(ys.max()) + 1
+                x0, x1 = int(xs.min()), int(xs.max()) + 1
+                sub_b = mask[y0:y1, x0:x1]
+        else:
+            ys, xs = np.nonzero(mask)
+            y0, y1 = int(ys.min()), int(ys.max()) + 1
+            x0, x1 = int(xs.min()), int(xs.max()) + 1
+            sub_b = mask[y0:y1, x0:x1]
+        px = lab[y0:y1, x0:x1][sub_b]
+        area_int = int(sub_b.sum())
+        sub = sub_b.astype(np.uint8)
         cnts, _ = cv2.findContours(sub, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         cnt = max(cnts, key=cv2.contourArea) if cnts else None
         if cnt is not None and len(cnt) >= 5:
@@ -298,11 +311,11 @@ def merge_same_brick_fragments(
                 rw, rh = rh, rw
                 ang += 90.0
             hull_a = max(1.0, float(cv2.contourArea(cv2.convexHull(cnt))))
-            sol = float(mask.sum()) / hull_a
+            sol = float(area_int) / hull_a
         else:
             rw, rh, ang, sol = float(x1 - x0), float(y1 - y0), 0.0, 1.0
         return {
-            "area": int(mask.sum()),
+            "area": area_int,
             "bbox": (x0, y0, x1, y1),
             "ab": np.median(px[:, 1:3], axis=0).astype(np.float32),
             "L": float(np.median(px[:, 0])),
@@ -312,7 +325,7 @@ def merge_same_brick_fragments(
             "solidity": float(sol),
         }
 
-    stats = [_stats(d["mask"]) for d in work]
+    stats = [_stats(d["mask"], tuple(d["bbox"]) if d.get("bbox") else None) for d in work]
     alive = [True] * len(work)
     dil_r = max(2, int(round(3 * scale)))
     dil_k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * dil_r + 1, 2 * dil_r + 1))
@@ -355,7 +368,7 @@ def merge_same_brick_fragments(
                 comb_sub = mi | mj
                 work[i]["mask"][uy0:uy1, ux0:ux1] = comb_sub
                 alive[j] = False
-                stats[i] = _stats(work[i]["mask"])
+                stats[i] = _stats(work[i]["mask"], (ux0, uy0, ux1 - ux0, uy1 - uy0))
                 absorbed_n += 1
                 continue
 
@@ -391,22 +404,30 @@ def merge_same_brick_fragments(
             if comb_sol >= min_comb_sol and comb_rect >= min_comb_rect and comb_sol >= min(si["solidity"], sj["solidity"]) - 0.04:
                 work[i]["mask"][uy0:uy1, ux0:ux1] = comb_sub
                 alive[j] = False
-                stats[i] = _stats(work[i]["mask"])
+                stats[i] = _stats(work[i]["mask"], (ux0, uy0, ux1 - ux0, uy1 - uy0))
                 merged_n += 1
 
     out: list[dict[str, Any]] = []
-    for det, ok in zip(work, alive):
+    for det, st, ok in zip(work, stats, alive):
         if not ok:
             continue
-        det["area"] = int(det["mask"].sum())
-        _refresh_poly_bbox(det)
+        det["area"] = int(st["area"])
+        _refresh_poly_bbox(det, st["bbox"])
         out.append(det)
     return out, {"absorbed": absorbed_n, "merged_faces": merged_n}
 
 
-def _refresh_poly_bbox(det: dict[str, Any]) -> None:
-    mask = det["mask"].astype(np.uint8)
-    cnts, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+def _refresh_poly_bbox(det: dict[str, Any], bounds: tuple[int, int, int, int] | None = None) -> None:
+    full_mask = det["mask"]
+    if bounds is not None:
+        x0, y0, x1, y1 = bounds
+        sub = full_mask[y0:y1, x0:x1].astype(np.uint8)
+        cnts, _ = cv2.findContours(sub, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        ox, oy = x0, y0
+    else:
+        sub = full_mask.astype(np.uint8)
+        cnts, _ = cv2.findContours(sub, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        ox, oy = 0, 0
     if not cnts:
         return
     cnt = max(cnts, key=cv2.contourArea)
@@ -416,6 +437,6 @@ def _refresh_poly_bbox(det: dict[str, Any]) -> None:
     while len(approx) > 64 and eps < peri * 0.08:
         eps *= 1.35
         approx = cv2.approxPolyDP(cnt, eps, True)
-    det["polygon"] = [[int(p[0][0]), int(p[0][1])] for p in approx]
+    det["polygon"] = [[int(p[0][0] + ox), int(p[0][1] + oy)] for p in approx]
     x, y, w, h = cv2.boundingRect(cnt)
-    det["bbox"] = [int(x), int(y), int(w), int(h)]
+    det["bbox"] = [int(x + ox), int(y + oy), int(w), int(h)]
