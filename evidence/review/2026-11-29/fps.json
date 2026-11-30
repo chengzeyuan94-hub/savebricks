@@ -1,0 +1,24 @@
+[
+  {
+    "engine": "chromium",
+    "model": "城堡大门",
+    "tags": "40 块 12 步 ★★★",
+    "steps": 12,
+    "dragMs": 3010,
+    "framesWithDraws": 179,
+    "fps": 59.5,
+    "moves": 171,
+    "renderer": "headless Chrome (default GL)"
+  },
+  {
+    "engine": "webkit",
+    "model": "城堡大门",
+    "tags": "40 块 12 步 ★★★",
+    "steps": 12,
+    "dragMs": 3006,
+    "framesWithDraws": 180,
+    "fps": 59.9,
+    "moves": 245,
+    "renderer": "Playwright WebKit"
+  }
+]

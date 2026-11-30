@@ -1,0 +1,502 @@
+{
+  "requestsSent": 3,
+  "runs": [
+    {
+      "sample": "1",
+      "category": "toy",
+      "secondsClickToResults": 19.988,
+      "upstreamMs": 19498,
+      "counts": {
+        "detections": 506,
+        "confident": 22,
+        "uncertain": 180,
+        "other": 304,
+        "backgroundRisk": 0,
+        "crowded": true,
+        "quality": null,
+        "qualityReasons": null,
+        "timings": {
+          "segment_s": 12.258,
+          "classify_s": 7.21,
+          "total_s": 19.469
+        },
+        "version": "pinsha-recogniser/0.2+sam2.1-hiera-small+dinov2-shape",
+        "image": {
+          "width": 965,
+          "height": 1024
+        }
+      },
+      "before": {
+        "target": {
+          "plan": "display-steps-4p-2tier",
+          "title": "四人观众席",
+          "found": "已找到 5 / 6 块",
+          "status": "1 块待核对",
+          "action": "先确认"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 3 张图纸",
+          "再找 2 块就能拼",
+          "只差几件 7 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "差 2 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 2 块",
+          "差 2 块",
+          "差 3 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "review": {
+        "clicks": 2,
+        "singles": 1,
+        "batches": 0
+      },
+      "after": {
+        "target": {
+          "plan": "display-steps-4p-2tier",
+          "title": "四人观众席",
+          "found": "要用 6 块，你都有",
+          "status": "能拼！",
+          "action": "开始拼"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 3 张图纸",
+          "再找 1 块就能拼",
+          "只差几件 7 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 2 块",
+          "差 2 块",
+          "差 3 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "finds": [
+        {
+          "part": "在照片上找米色 4×4 薄板，共 2 块",
+          "file": "chromium-real-1-find-1.png",
+          "notes": []
+        }
+      ],
+      "errors": [],
+      "audits": [
+        {
+          "flow": "real-1",
+          "name": "results",
+          "file": "chromium-real-1-results.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "先确认",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            }
+          ],
+          "scrollHeight": 1787,
+          "screen": "results"
+        },
+        {
+          "flow": "real-1",
+          "name": "results-after-confirm",
+          "file": "chromium-real-1-results-after-confirm.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "开始拼",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            },
+            {
+              "text": "要用 6 块，你都有",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1750,
+          "screen": "results"
+        },
+        {
+          "flow": "real-1",
+          "name": "detail",
+          "file": "chromium-real-1-detail.png",
+          "primary": "[data-testid=\"start-build\"]",
+          "primaryText": "开始搭建",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 785,
+          "screen": "detail"
+        }
+      ],
+      "clicks": [
+        "entry-toy",
+        "任意一个",
+        "示例 1",
+        "先确认",
+        "选第一候选",
+        "开始拼/查看图纸",
+        "start-build"
+      ]
+    },
+    {
+      "sample": "2",
+      "category": "base",
+      "secondsClickToResults": 25.683,
+      "upstreamMs": 25239,
+      "counts": {
+        "detections": 252,
+        "confident": 2,
+        "uncertain": 53,
+        "other": 197,
+        "backgroundRisk": 0,
+        "crowded": true,
+        "quality": null,
+        "qualityReasons": null,
+        "timings": {
+          "segment_s": 21.954,
+          "classify_s": 3.27,
+          "total_s": 25.225
+        },
+        "version": "pinsha-recogniser/0.2+sam2.1-hiera-small+dinov2-shape",
+        "image": {
+          "width": 1024,
+          "height": 682
+        }
+      },
+      "before": {
+        "target": {
+          "plan": "base-a-stairs",
+          "title": "彩虹台阶冰箱贴底座",
+          "found": "已找到 0 / 6 块",
+          "status": "6 块待核对",
+          "action": "先确认"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "最接近的图纸 5 张图纸"
+        ],
+        "cardBadges": [
+          "差 4 块",
+          "差 4 块",
+          "差 4 块",
+          "差 4 块",
+          "差 4 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "review": {
+        "clicks": 12,
+        "singles": 11,
+        "batches": 0
+      },
+      "after": {
+        "target": {
+          "plan": "base-a-stairs",
+          "title": "彩虹台阶冰箱贴底座",
+          "found": "已找到 5 / 6 块",
+          "status": "还差 1 块",
+          "action": "查看图纸"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "只差几件 3 张图纸"
+        ],
+        "cardBadges": [
+          "差 1 块",
+          "差 2 块",
+          "差 3 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "finds": [
+        {
+          "part": "在照片上找黑色 4×6 薄板，共 1 块",
+          "file": "chromium-real-2-find-1.png",
+          "notes": []
+        }
+      ],
+      "errors": [],
+      "audits": [
+        {
+          "flow": "real-2",
+          "name": "results",
+          "file": "chromium-real-2-results.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "先确认",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            },
+            {
+              "text": "彩虹台阶冰箱贴底座",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1242,
+          "screen": "results"
+        },
+        {
+          "flow": "real-2",
+          "name": "results-after-confirm",
+          "file": "chromium-real-2-results-after-confirm.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "查看图纸",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            },
+            {
+              "text": "彩虹台阶冰箱贴底座",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1242,
+          "screen": "results"
+        },
+        {
+          "flow": "real-2",
+          "name": "detail",
+          "file": "chromium-real-2-detail.png",
+          "primary": "[data-testid=\"start-build\"]",
+          "primaryText": "开始搭建",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "彩虹台阶冰箱贴底座",
+              "lines": 2
+            },
+            {
+              "text": "面对背墙外侧，从右往左数第 3–5 列，从底面向上数第 2–7 层板。",
+              "lines": 3
+            },
+            {
+              "text": "建议直径 10 毫米钕磁片 · 规格待验证",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1047,
+          "screen": "detail"
+        }
+      ],
+      "clicks": [
+        "entry-base",
+        "任意一个",
+        "示例 2",
+        "先确认",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "开始拼/查看图纸",
+        "start-build"
+      ]
+    },
+    {
+      "sample": "3",
+      "category": "box",
+      "secondsClickToResults": 24.715,
+      "upstreamMs": 24284,
+      "counts": {
+        "detections": 279,
+        "confident": 12,
+        "uncertain": 114,
+        "other": 153,
+        "backgroundRisk": 0,
+        "crowded": true,
+        "quality": null,
+        "qualityReasons": null,
+        "timings": {
+          "segment_s": 20.524,
+          "classify_s": 3.744,
+          "total_s": 24.27
+        },
+        "version": "pinsha-recogniser/0.2+sam2.1-hiera-small+dinov2-shape",
+        "image": {
+          "width": 1024,
+          "height": 768
+        }
+      },
+      "before": {
+        "target": {
+          "plan": "box-mini-4x4-h1",
+          "title": "薄荷纽扣碟",
+          "found": "已找到 2 / 6 块",
+          "status": "4 块待核对",
+          "action": "先确认"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 1 张图纸",
+          "再找 5 块就能拼",
+          "只差几件 4 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "差 5 块",
+          "差 1 块",
+          "差 2 块",
+          "差 2 块",
+          "差 3 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "review": {
+        "clicks": 13,
+        "singles": 11,
+        "batches": 1
+      },
+      "after": {
+        "target": {
+          "plan": "box-mini-4x4-h1",
+          "title": "薄荷纽扣碟",
+          "found": "要用 6 块，你都有",
+          "status": "能拼！",
+          "action": "开始拼"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 2 张图纸",
+          "再找 2 块就能拼",
+          "只差几件 11 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "差 2 块",
+          "差 2 块",
+          "差 2 块",
+          "差 2 块",
+          "差 2 块",
+          "差 2 块",
+          "差 2 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "finds": [
+        {
+          "part": "在照片上找红色 2×4 薄板，共 2 块",
+          "file": "chromium-real-3-find-1.png",
+          "notes": []
+        }
+      ],
+      "errors": [],
+      "audits": [
+        {
+          "flow": "real-3",
+          "name": "results",
+          "file": "chromium-real-3-results.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "先确认",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            }
+          ],
+          "scrollHeight": 1790,
+          "screen": "results"
+        },
+        {
+          "flow": "real-3",
+          "name": "results-after-confirm",
+          "file": "chromium-real-3-results-after-confirm.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "开始拼",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            },
+            {
+              "text": "要用 6 块，你都有",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1778,
+          "screen": "results"
+        },
+        {
+          "flow": "real-3",
+          "name": "detail",
+          "file": "chromium-real-3-detail.png",
+          "primary": "[data-testid=\"start-build\"]",
+          "primaryText": "开始搭建",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 914,
+          "screen": "detail"
+        }
+      ],
+      "clicks": [
+        "entry-box",
+        "任意一个",
+        "示例 3",
+        "先确认",
+        "这几块都对",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "选第一候选",
+        "开始拼/查看图纸",
+        "start-build"
+      ]
+    }
+  ]
+}

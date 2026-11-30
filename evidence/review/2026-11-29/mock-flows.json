@@ -1,0 +1,2868 @@
+{
+  "restored": [
+    {
+      "url": "http://127.0.0.1:5374/?mock=1",
+      "restoredScreen": "plans"
+    },
+    {
+      "url": "http://127.0.0.1:5374/?mock=1",
+      "restoredScreen": "results"
+    },
+    {
+      "url": "http://127.0.0.1:5374/?mock=1",
+      "restoredScreen": "build"
+    },
+    {
+      "url": "http://127.0.0.1:5374/?mock=1",
+      "restoredScreen": "plans"
+    },
+    {
+      "url": "http://127.0.0.1:5374/?mock=1",
+      "restoredScreen": "results"
+    },
+    {
+      "url": "http://127.0.0.1:5374/?mock=1",
+      "restoredScreen": "build"
+    }
+  ],
+  "report": [
+    {
+      "engine": "chromium",
+      "flow": "target-toy",
+      "category": "toy",
+      "interrupt": "reload",
+      "targetFacts": {
+        "groups": [
+          "植物",
+          "交通",
+          "家具",
+          "动物",
+          "建筑",
+          "食物",
+          "节日",
+          "机器人",
+          "像素画",
+          "桌面小物",
+          "桌面展示",
+          "玩具",
+          "运动"
+        ],
+        "cards": [
+          "苹果树 22 块 ★★★",
+          "仙人掌 12 块 ★★★",
+          "花朵 12 块 ★★★",
+          "蘑菇 11 块 ★★★",
+          "小树 11 块 ★★★",
+          "红伞小蘑菇 5 块 ★★★",
+          "小小松树 6 块 ★★★"
+        ],
+        "anyButton": "任意一个小玩意都行"
+      },
+      "variantSheet": false,
+      "consentShown": true,
+      "clicksToPhoto": 2,
+      "clicksToBuildStart": 8,
+      "before": {
+        "target": {
+          "plan": "apple-tree",
+          "title": "苹果树",
+          "found": "已找到 11 / 22 块",
+          "status": "1 块待核对，另缺 10 块",
+          "action": "先确认"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 5 张图纸",
+          "只差几件 22 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "换个颜色也能拼",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 2 块",
+          "差 2 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "review": {
+        "clicks": 2,
+        "singles": 1,
+        "batches": 0
+      },
+      "after": {
+        "target": {
+          "plan": "apple-tree",
+          "title": "苹果树",
+          "found": "已找到 12 / 22 块",
+          "status": "还差 10 块",
+          "action": "查看图纸"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 5 张图纸",
+          "只差几件 22 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "换个颜色也能拼",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 2 块",
+          "差 2 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "steps": 10,
+      "partsPerStep": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "resumed": {
+        "how": "reload",
+        "progress": "第 2 步 / 共 10 步"
+      },
+      "detail": {
+        "tags": "22 块 10 步 ★★★",
+        "size": null,
+        "magnet": null,
+        "bomRows": 11,
+        "missing": [
+          "缺 6",
+          "缺 2",
+          "缺 2"
+        ]
+      },
+      "totalClicks": 22,
+      "errors": [],
+      "recognitionRequests": 0,
+      "audits": [
+        {
+          "flow": "target-toy",
+          "name": "home",
+          "file": "chromium-target-toy-home.png",
+          "primary": "[data-testid=\"take-photo\"]",
+          "primaryText": "拍一堆积木",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "拍一堆积木",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "home"
+        },
+        {
+          "flow": "target-toy",
+          "name": "target",
+          "file": "chromium-target-toy-target.png",
+          "primary": "[data-testid=\"target-card\"]",
+          "primaryText": "苹果树 22 块 ★★★",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 1310,
+          "screen": "target"
+        },
+        {
+          "flow": "target-toy",
+          "name": "photo-guide",
+          "file": "chromium-target-toy-photo-guide.png",
+          "primary": "[data-testid=\"pick-photo\"]",
+          "primaryText": "从相册选",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 741,
+          "screen": "photo-guide"
+        },
+        {
+          "flow": "target-toy",
+          "name": "recognizing",
+          "file": "chromium-target-toy-recognizing.png",
+          "primary": null,
+          "primaryText": null,
+          "primaryInView": null,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 781,
+          "screen": "recognizing"
+        },
+        {
+          "flow": "target-toy",
+          "name": "results",
+          "file": "chromium-target-toy-results.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "先确认",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            }
+          ],
+          "scrollHeight": 1537,
+          "screen": "results"
+        },
+        {
+          "flow": "target-toy",
+          "name": "results-after-confirm",
+          "file": "chromium-target-toy-results-after-confirm.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "查看图纸",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            },
+            {
+              "text": "已找到 12 / 22 块",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1537,
+          "screen": "results"
+        },
+        {
+          "flow": "target-toy",
+          "name": "detail",
+          "file": "chromium-target-toy-detail.png",
+          "primary": "[data-testid=\"start-build\"]",
+          "primaryText": "开始搭建",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 962,
+          "screen": "detail"
+        },
+        {
+          "flow": "target-toy",
+          "name": "build-step1",
+          "file": "chromium-target-toy-build-step1.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "下一步",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-toy",
+          "name": "photo-find",
+          "file": "chromium-target-toy-photo-find.png",
+          "primary": ".kit-find-actions .brick-button",
+          "primaryText": "找到了",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "绿色 2×4 薄板 · 找 2 块",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-toy",
+          "name": "build-last",
+          "file": "chromium-target-toy-build-last.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "拼好了！",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-toy",
+          "name": "done",
+          "file": "chromium-target-toy-done.png",
+          "primary": "[data-testid=\"again\"]",
+          "primaryText": "再拼一个",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "target-toy",
+          "name": "again-options",
+          "file": "chromium-target-toy-again-options.png",
+          "primary": "[data-testid=\"again-deduct\"]",
+          "primaryText": "扣掉刚用的零件",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "target-toy",
+          "name": "plans-after-again",
+          "file": "chromium-target-toy-plans-after-again.png",
+          "primary": "[data-testid=\"plan-card\"]",
+          "primaryText": "小城堡门楼 12 块 · 6 步 能拼！ 会用你手上的颜色",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "更多图纸",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 885,
+          "screen": "plans"
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "flow": "extras",
+      "facts": {
+        "openedOn": "plans",
+        "homeCounts": "可用 21 块 · 待确认 5 块",
+        "reuseBadges": [
+          "差 18 块",
+          "差 8 块",
+          "差 9 块",
+          "差 10 块",
+          "差 9 块",
+          "差 2 块",
+          "差 1 块"
+        ],
+        "reusePicked": "苹果树 22 块 ★★★ 差 18 块",
+        "reuseResult": {
+          "target": {
+            "plan": "apple-tree",
+            "title": "苹果树",
+            "found": "已找到 4 / 22 块",
+            "status": "5 块待核对，另缺 13 块",
+            "action": "先确认"
+          },
+          "summary": null,
+          "organize": null,
+          "groups": [
+            "马上能拼 4 张图纸",
+            "只差几件 18 张图纸"
+          ],
+          "cardBadges": [
+            "能拼！",
+            "能拼！",
+            "能拼！",
+            "能拼！",
+            "差 1 块",
+            "差 1 块",
+            "差 2 块",
+            "差 2 块",
+            "差 2 块",
+            "差 2 块"
+          ],
+          "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+          "advice": null
+        },
+        "reuseSkippedPhoto": true,
+        "manualAdd": {
+          "before": "可用 21",
+          "after": "可用 22"
+        },
+        "pendingRows": 5,
+        "works": 1,
+        "workOpens": "detail",
+        "settingsText": "设置与隐私 | 照片去哪了？ | 识别完立即删除，服务器不会保存。 | 这台设备上存了 | 零件清单 | 找件用的压缩照片 | 搭建进度 | 我的作品 | 匿名使用统计 | 不含照片，仅保存开关状态。 | 清除本机全部数据 | 本产品与乐高集团无关联",
+        "footer": [
+          "本产品与乐高集团无关联"
+        ],
+        "statsDefault": "false",
+        "storageBefore": {
+          "localStorage": [
+            "pinsha-state-v1"
+          ],
+          "sessionStorage": [
+            "pinsha-history-assembly:mx1nj2zyl0a4tdfmq3s",
+            "pinsha-history-assembly:mx1nj54c807blyuhwmv",
+            "pinsha-history-assembly:mx1njbybxido8kv5n0p",
+            "pinsha-history-assembly:mx1nj2l6ywyjvtetg5c"
+          ],
+          "idbKeys": [
+            "photo:9115fa76-d507-4bed-af53-b4293149139f",
+            "thumb:warm-2:part:2357:4",
+            "thumb:warm-2:part:2456:4",
+            "thumb:warm-2:part:3001:0",
+            "thumb:warm-2:part:3001:1",
+            "thumb:warm-2:part:3001:15",
+            "thumb:warm-2:part:3001:25",
+            "thumb:warm-2:part:3001:4",
+            "thumb:warm-2:part:3002:4",
+            "thumb:warm-2:part:3003:0",
+            "thumb:warm-2:part:3003:1",
+            "thumb:warm-2:part:3003:2",
+            "thumb:warm-2:part:3003:25",
+            "thumb:warm-2:part:3003:4",
+            "thumb:warm-2:part:3003:70",
+            "thumb:warm-2:part:3004:4",
+            "thumb:warm-2:part:3005:15",
+            "thumb:warm-2:part:3005:2",
+            "thumb:warm-2:part:3005:4",
+            "thumb:warm-2:part:3008:4",
+            "thumb:warm-2:part:3009:4",
+            "thumb:warm-2:part:3010:4",
+            "thumb:warm-2:part:3020:0",
+            "thumb:warm-2:part:3020:2",
+            "thumb:warm-2:part:3020:25",
+            "thumb:warm-2:part:3020:4",
+            "thumb:warm-2:part:3020:71",
+            "thumb:warm-2:part:3039:0",
+            "thumb:warm-2:part:3039:1",
+            "thumb:warm-2:part:3039:25",
+            "thumb:warm-2:part:3622:4",
+            "thumb:warm-2:part:6141:2",
+            "thumb:warm-2:part:6141:4"
+          ],
+          "databases": [
+            "pinsha"
+          ]
+        },
+        "screenAfterClear": "home",
+        "storageAfterClear": {
+          "localStorage": [],
+          "sessionStorage": [],
+          "idbKeys": [],
+          "databases": [
+            "pinsha"
+          ]
+        },
+        "reopenAfterClear": "home",
+        "homeAfterClear": "可用 0 块 · 待确认 0 块",
+        "lastInventoryAfterClear": 0,
+        "storageAfterReload": {
+          "localStorage": [],
+          "sessionStorage": [],
+          "idbKeys": [],
+          "databases": [
+            "pinsha"
+          ]
+        },
+        "clicks": 16
+      },
+      "audits": [
+        {
+          "flow": "extras",
+          "name": "reuse-target",
+          "file": "chromium-extras-reuse-target.png",
+          "primary": ".entry-stock-badge",
+          "primaryText": "差 18 块",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 1458,
+          "screen": "target"
+        },
+        {
+          "flow": "extras",
+          "name": "reuse-results",
+          "file": "chromium-extras-reuse-results.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "先确认",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            }
+          ],
+          "scrollHeight": 1512,
+          "screen": "results"
+        },
+        {
+          "flow": "extras",
+          "name": "inventory",
+          "file": "chromium-extras-inventory.png",
+          "primary": "[data-testid=\"inventory-photo\"]",
+          "primaryText": "补拍一张",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "可用 21 块",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "inventory"
+        },
+        {
+          "flow": "extras",
+          "name": "inventory-add",
+          "file": "chromium-extras-inventory-add.png",
+          "primary": "[data-testid=\"add-confirm\"]",
+          "primaryText": "先选一个形状",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "可用 21 块",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "inventory"
+        },
+        {
+          "flow": "extras",
+          "name": "inventory-edit",
+          "file": "chromium-extras-inventory-edit.png",
+          "primary": "[data-testid=\"edit-save\"]",
+          "primaryText": "完成",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "可用 22 块",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "inventory"
+        },
+        {
+          "flow": "extras",
+          "name": "works",
+          "file": "chromium-extras-works.png",
+          "primary": ".work-card",
+          "primaryText": "苹果树 11月29日",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "works"
+        },
+        {
+          "flow": "extras",
+          "name": "settings",
+          "file": "chromium-extras-settings.png",
+          "primary": "[data-testid=\"clear-data\"]",
+          "primaryText": "清除本机全部数据",
+          "primaryInView": false,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 824,
+          "screen": "settings"
+        },
+        {
+          "flow": "extras",
+          "name": "clear-confirm",
+          "file": "chromium-extras-clear-confirm.png",
+          "primary": null,
+          "primaryText": null,
+          "primaryInView": null,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片、零件、作品和搭建进度都会删除，清除后无法恢复。",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 824,
+          "screen": "settings"
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "flow": "target-base",
+      "category": "base",
+      "interrupt": "leave",
+      "targetFacts": {
+        "groups": [
+          "1 人仔",
+          "2–3 人仔"
+        ],
+        "cards": [
+          "拱门冰箱贴底座 13 块 ★★★",
+          "小花坛冰箱贴底座 16 块 ★★★",
+          "彩虹台阶冰箱贴底座 6 块 ★★★",
+          "小相框冰箱贴底座 10 块 ★★★",
+          "小屋檐冰箱贴底座 8 块 ★★★",
+          "迷你领奖台冰箱贴底座 10 块 ★★★",
+          "公园小长椅冰箱贴底座 12 块 ★★★",
+          "红幕小舞台冰箱贴底座 14 块 ★★★"
+        ],
+        "anyButton": "任意一个冰箱贴底座都行"
+      },
+      "variantSheet": false,
+      "consentShown": true,
+      "clicksToPhoto": 2,
+      "clicksToBuildStart": 9,
+      "before": {
+        "target": {
+          "plan": "base-a-arch",
+          "title": "拱门冰箱贴底座",
+          "found": "已找到 7 / 13 块",
+          "status": "2 块待核对，另缺 4 块",
+          "action": "先确认"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 5 张图纸",
+          "只差几件 22 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "换个颜色也能拼",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 2 块",
+          "差 2 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "review": {
+        "clicks": 3,
+        "singles": 2,
+        "batches": 0
+      },
+      "after": {
+        "target": {
+          "plan": "base-a-arch",
+          "title": "拱门冰箱贴底座",
+          "found": "已找到 8 / 13 块",
+          "status": "还差 5 块",
+          "action": "查看图纸"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 5 张图纸",
+          "只差几件 24 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "换个颜色也能拼",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 2 块",
+          "差 2 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "steps": 7,
+      "partsPerStep": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        1,
+        1
+      ],
+      "resumed": {
+        "how": "leave-and-return",
+        "openedOn": "build",
+        "homeButton": "继续搭建 · 第 2 步",
+        "progress": "第 2 步 / 共 7 步"
+      },
+      "detail": {
+        "tags": "13 块 7 步 ★★★",
+        "size": "适合 1 个玩偶待实物试拼",
+        "magnet": "磁铁贴在背墙外侧 面对背墙外侧，从右往左数第 1–2 列，从底面向上数第 2–10 层板。 建议直径 10 毫米钕磁片 · 规格待验证",
+        "bomRows": 10,
+        "missing": [
+          "缺 2",
+          "缺 1",
+          "缺 1",
+          "缺 1"
+        ]
+      },
+      "totalClicks": 21,
+      "errors": [],
+      "recognitionRequests": 0,
+      "audits": [
+        {
+          "flow": "target-base",
+          "name": "home",
+          "file": "chromium-target-base-home.png",
+          "primary": "[data-testid=\"take-photo\"]",
+          "primaryText": "拍一堆积木",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "拍一堆积木",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "home"
+        },
+        {
+          "flow": "target-base",
+          "name": "target",
+          "file": "chromium-target-base-target.png",
+          "primary": "[data-testid=\"target-card\"]",
+          "primaryText": "拱门冰箱贴底座 13 块 ★★★",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 1618,
+          "screen": "target"
+        },
+        {
+          "flow": "target-base",
+          "name": "photo-guide",
+          "file": "chromium-target-base-photo-guide.png",
+          "primary": "[data-testid=\"pick-photo\"]",
+          "primaryText": "从相册选",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 741,
+          "screen": "photo-guide"
+        },
+        {
+          "flow": "target-base",
+          "name": "recognizing",
+          "file": "chromium-target-base-recognizing.png",
+          "primary": null,
+          "primaryText": null,
+          "primaryInView": null,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 781,
+          "screen": "recognizing"
+        },
+        {
+          "flow": "target-base",
+          "name": "results",
+          "file": "chromium-target-base-results.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "先确认",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            },
+            {
+              "text": "拱门冰箱贴底座",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1537,
+          "screen": "results"
+        },
+        {
+          "flow": "target-base",
+          "name": "results-after-confirm",
+          "file": "chromium-target-base-results-after-confirm.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "查看图纸",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            },
+            {
+              "text": "拱门冰箱贴底座",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1537,
+          "screen": "results"
+        },
+        {
+          "flow": "target-base",
+          "name": "detail",
+          "file": "chromium-target-base-detail.png",
+          "primary": "[data-testid=\"start-build\"]",
+          "primaryText": "开始搭建",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "拱门冰箱贴底座",
+              "lines": 2
+            },
+            {
+              "text": "面对背墙外侧，从右往左数第 1–2 列，从底面向上数第 2–10 层板。",
+              "lines": 3
+            },
+            {
+              "text": "建议直径 10 毫米钕磁片 · 规格待验证",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1225,
+          "screen": "detail"
+        },
+        {
+          "flow": "target-base",
+          "name": "build-step1",
+          "file": "chromium-target-base-build-step1.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "下一步",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-base",
+          "name": "photo-find",
+          "file": "chromium-target-base-photo-find.png",
+          "primary": ".kit-find-actions .brick-button",
+          "primaryText": "返回这一步",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "米色 4×6 薄板 · 找 1 块",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-base",
+          "name": "home-resume",
+          "file": "chromium-target-base-home-resume.png",
+          "primary": "[data-testid=\"resume-build\"]",
+          "primaryText": "继续搭建 · 第 2 步",
+          "primaryInView": false,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "拍一堆积木",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "home"
+        },
+        {
+          "flow": "target-base",
+          "name": "build-last",
+          "file": "chromium-target-base-build-last.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "拼好了！",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-base",
+          "name": "done",
+          "file": "chromium-target-base-done.png",
+          "primary": "[data-testid=\"again\"]",
+          "primaryText": "再拼一个",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "target-base",
+          "name": "again-options",
+          "file": "chromium-target-base-again-options.png",
+          "primary": "[data-testid=\"again-deduct\"]",
+          "primaryText": "扣掉刚用的零件",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "target-base",
+          "name": "plans-after-again",
+          "file": "chromium-target-base-plans-after-again.png",
+          "primary": "[data-testid=\"plan-card\"]",
+          "primaryText": "楼梯 5 级 · 每级深 2 · 带底板 能拼！",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "更多图纸",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 883,
+          "screen": "plans"
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "flow": "target-box",
+      "category": "box",
+      "interrupt": null,
+      "targetFacts": {
+        "groups": [
+          "小 · 首饰盒",
+          "中 · 小物盒",
+          "大 · 笔筒"
+        ],
+        "cards": [
+          "蓝莓小物盒 11 块 ★★★",
+          "糖果条纹盒 19 块 ★★★",
+          "饼干格子盒 15 块 ★★★",
+          "分格宝物盒 14 块 ★★★",
+          "月牙首饰盒 12 块 ★★★",
+          "薄荷纽扣碟 6 块 ★★★ 3 种尺寸",
+          "彩格粉笔槽 12 块 ★★★ 2 种尺寸",
+          "浅蓝长托盒 10 块 ★★★"
+        ],
+        "anyButton": "任意一个收纳盒都行"
+      },
+      "variantSheet": false,
+      "consentShown": true,
+      "clicksToPhoto": 2,
+      "clicksToBuildStart": 8,
+      "before": {
+        "target": {
+          "plan": "box-small-solid",
+          "title": "蓝莓小物盒",
+          "found": "已找到 2 / 11 块",
+          "status": "1 块待核对，另缺 8 块",
+          "action": "先确认"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 5 张图纸",
+          "只差几件 22 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "换个颜色也能拼",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 2 块",
+          "差 2 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "review": {
+        "clicks": 2,
+        "singles": 1,
+        "batches": 0
+      },
+      "after": {
+        "target": {
+          "plan": "box-small-solid",
+          "title": "蓝莓小物盒",
+          "found": "已找到 3 / 11 块",
+          "status": "还差 8 块",
+          "action": "查看图纸"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 5 张图纸",
+          "只差几件 22 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "换个颜色也能拼",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 2 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "steps": 3,
+      "partsPerStep": [
+        1,
+        3,
+        3
+      ],
+      "resumed": null,
+      "detail": {
+        "tags": "11 块 3 步 ★★★",
+        "size": "收纳盒内腔 3.2 × 3.2 厘米 · 高 1.92 厘米 待实物试拼",
+        "magnet": null,
+        "bomRows": 5,
+        "missing": [
+          "缺 4",
+          "缺 3",
+          "缺 1"
+        ]
+      },
+      "totalClicks": 15,
+      "errors": [],
+      "recognitionRequests": 0,
+      "audits": [
+        {
+          "flow": "target-box",
+          "name": "home",
+          "file": "chromium-target-box-home.png",
+          "primary": "[data-testid=\"take-photo\"]",
+          "primaryText": "拍一堆积木",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "拍一堆积木",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "home"
+        },
+        {
+          "flow": "target-box",
+          "name": "target",
+          "file": "chromium-target-box-target.png",
+          "primary": "[data-testid=\"target-card\"]",
+          "primaryText": "蓝莓小物盒 11 块 ★★★",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "小 · 首饰盒",
+              "lines": 2
+            },
+            {
+              "text": "中 · 小物盒",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1856,
+          "screen": "target"
+        },
+        {
+          "flow": "target-box",
+          "name": "photo-guide",
+          "file": "chromium-target-box-photo-guide.png",
+          "primary": "[data-testid=\"pick-photo\"]",
+          "primaryText": "从相册选",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 741,
+          "screen": "photo-guide"
+        },
+        {
+          "flow": "target-box",
+          "name": "recognizing",
+          "file": "chromium-target-box-recognizing.png",
+          "primary": null,
+          "primaryText": null,
+          "primaryInView": null,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 781,
+          "screen": "recognizing"
+        },
+        {
+          "flow": "target-box",
+          "name": "results",
+          "file": "chromium-target-box-results.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "先确认",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            }
+          ],
+          "scrollHeight": 1537,
+          "screen": "results"
+        },
+        {
+          "flow": "target-box",
+          "name": "results-after-confirm",
+          "file": "chromium-target-box-results-after-confirm.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "查看图纸",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            }
+          ],
+          "scrollHeight": 1537,
+          "screen": "results"
+        },
+        {
+          "flow": "target-box",
+          "name": "detail",
+          "file": "chromium-target-box-detail.png",
+          "primary": "[data-testid=\"start-build\"]",
+          "primaryText": "开始搭建",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 962,
+          "screen": "detail"
+        },
+        {
+          "flow": "target-box",
+          "name": "build-step1",
+          "file": "chromium-target-box-build-step1.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "下一步",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-box",
+          "name": "photo-find",
+          "file": "chromium-target-box-photo-find.png",
+          "primary": ".kit-find-actions .brick-button",
+          "primaryText": "返回这一步",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "中蓝色 2×6 薄板 · 找 3 块",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-box",
+          "name": "build-last",
+          "file": "chromium-target-box-build-last.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "拼好了！",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-box",
+          "name": "done",
+          "file": "chromium-target-box-done.png",
+          "primary": "[data-testid=\"again\"]",
+          "primaryText": "再拼一个",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "target-box",
+          "name": "again-options",
+          "file": "chromium-target-box-again-options.png",
+          "primary": "[data-testid=\"again-deduct\"]",
+          "primaryText": "扣掉刚用的零件",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "target-box",
+          "name": "plans-after-again",
+          "file": "chromium-target-box-plans-after-again.png",
+          "primary": "[data-testid=\"plan-card\"]",
+          "primaryText": "小城堡门楼 12 块 · 6 步 能拼！ 会用你手上的颜色",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "想和图上一样：再找 天蓝色 2×2 薄板 ×1",
+              "lines": 2
+            },
+            {
+              "text": "更多图纸",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 910,
+          "screen": "plans"
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "flow": "browse",
+      "consentShown": true,
+      "results": {
+        "target": null,
+        "summary": "可用 28 块",
+        "organize": "整理零件 · 待确认 279 块",
+        "groups": [
+          "马上能拼 4 张图纸",
+          "再找 2 块就能拼",
+          "只差几件 8 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "差 2 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 3 块",
+          "差 3 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "afterReload": {
+        "target": null,
+        "summary": "可用 28 块",
+        "organize": "整理零件 · 待确认 279 块",
+        "groups": [
+          "马上能拼 4 张图纸",
+          "再找 2 块就能拼",
+          "只差几件 8 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "差 2 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 3 块",
+          "差 3 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "tabs": "可用 28 待确认 279 不认识 322",
+      "firstCard": "宽屏海浪架 8 块 · 3 步 能拼！ 会用你手上的颜色",
+      "clicksToFirstCard": 5,
+      "steps": 3,
+      "partsPerStep": [
+        2,
+        4,
+        2
+      ],
+      "detail": {
+        "tags": "8 块 3 步 ★★★",
+        "size": null,
+        "magnet": null,
+        "bomRows": 8,
+        "missing": []
+      },
+      "totalClicks": 13,
+      "errors": [],
+      "recognitionRequests": 0,
+      "audits": [
+        {
+          "flow": "browse",
+          "name": "results",
+          "file": "chromium-browse-results.png",
+          "primary": "[data-testid=\"plan-card\"]",
+          "primaryText": "宽屏海浪架 8 块 · 3 步 能拼！ 会用你手上的颜色",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            }
+          ],
+          "scrollHeight": 1440,
+          "screen": "results"
+        },
+        {
+          "flow": "browse",
+          "name": "inventory-pending",
+          "file": "chromium-browse-inventory-pending.png",
+          "primary": "[data-testid=\"inventory-detection\"]",
+          "primaryText": "1×2 弧形砖 深灰色 确认",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "inventory"
+        },
+        {
+          "flow": "browse",
+          "name": "detail",
+          "file": "chromium-browse-detail.png",
+          "primary": "[data-testid=\"start-build\"]",
+          "primaryText": "开始搭建",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 833,
+          "screen": "detail"
+        },
+        {
+          "flow": "browse",
+          "name": "build-step1",
+          "file": "chromium-browse-build-step1.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "下一步",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "browse",
+          "name": "photo-find",
+          "file": "chromium-browse-photo-find.png",
+          "primary": ".kit-find-actions .brick-button",
+          "primaryText": "找到了",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "绿色 4×6 薄板 · 找 1 块",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "browse",
+          "name": "build-last",
+          "file": "chromium-browse-build-last.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "拼好了！",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "browse",
+          "name": "done",
+          "file": "chromium-browse-done.png",
+          "primary": "[data-testid=\"again\"]",
+          "primaryText": "再拼一个",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "browse",
+          "name": "again-options",
+          "file": "chromium-browse-again-options.png",
+          "primary": "[data-testid=\"again-deduct\"]",
+          "primaryText": "扣掉刚用的零件",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "browse",
+          "name": "plans-after-again",
+          "file": "chromium-browse-plans-after-again.png",
+          "primary": "[data-testid=\"plan-card\"]",
+          "primaryText": "小塔楼 4×4 · 6 层薄板 能拼！",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "核对待确认零件，还有机会拼 44 个",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1348,
+          "screen": "plans"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "flow": "target-toy",
+      "category": "toy",
+      "interrupt": "reload",
+      "targetFacts": {
+        "groups": [
+          "植物",
+          "交通",
+          "家具",
+          "动物",
+          "建筑",
+          "食物",
+          "节日",
+          "机器人",
+          "像素画",
+          "桌面小物",
+          "桌面展示",
+          "玩具",
+          "运动"
+        ],
+        "cards": [
+          "苹果树 22 块 ★★★",
+          "仙人掌 12 块 ★★★",
+          "花朵 12 块 ★★★",
+          "蘑菇 11 块 ★★★",
+          "小树 11 块 ★★★",
+          "红伞小蘑菇 5 块 ★★★",
+          "小小松树 6 块 ★★★"
+        ],
+        "anyButton": "任意一个小玩意都行"
+      },
+      "variantSheet": false,
+      "consentShown": true,
+      "clicksToPhoto": 2,
+      "clicksToBuildStart": 8,
+      "before": {
+        "target": {
+          "plan": "apple-tree",
+          "title": "苹果树",
+          "found": "已找到 11 / 22 块",
+          "status": "1 块待核对，另缺 10 块",
+          "action": "先确认"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 5 张图纸",
+          "只差几件 22 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "换个颜色也能拼",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 2 块",
+          "差 2 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "review": {
+        "clicks": 2,
+        "singles": 1,
+        "batches": 0
+      },
+      "after": {
+        "target": {
+          "plan": "apple-tree",
+          "title": "苹果树",
+          "found": "已找到 12 / 22 块",
+          "status": "还差 10 块",
+          "action": "查看图纸"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 5 张图纸",
+          "只差几件 22 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "换个颜色也能拼",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 2 块",
+          "差 2 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "steps": 10,
+      "partsPerStep": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "resumed": {
+        "how": "reload",
+        "progress": "第 2 步 / 共 10 步"
+      },
+      "detail": {
+        "tags": "22 块 10 步 ★★★",
+        "size": null,
+        "magnet": null,
+        "bomRows": 11,
+        "missing": [
+          "缺 6",
+          "缺 2",
+          "缺 2"
+        ]
+      },
+      "totalClicks": 22,
+      "errors": [],
+      "recognitionRequests": 0,
+      "audits": [
+        {
+          "flow": "target-toy",
+          "name": "home",
+          "file": "webkit-target-toy-home.png",
+          "primary": "[data-testid=\"take-photo\"]",
+          "primaryText": "拍一堆积木",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "拍一堆积木",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "home"
+        },
+        {
+          "flow": "target-toy",
+          "name": "target",
+          "file": "webkit-target-toy-target.png",
+          "primary": "[data-testid=\"target-card\"]",
+          "primaryText": "苹果树 22 块 ★★★",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 1294,
+          "screen": "target"
+        },
+        {
+          "flow": "target-toy",
+          "name": "photo-guide",
+          "file": "webkit-target-toy-photo-guide.png",
+          "primary": "[data-testid=\"pick-photo\"]",
+          "primaryText": "从相册选",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 730,
+          "screen": "photo-guide"
+        },
+        {
+          "flow": "target-toy",
+          "name": "recognizing",
+          "file": "webkit-target-toy-recognizing.png",
+          "primary": null,
+          "primaryText": null,
+          "primaryInView": null,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 776,
+          "screen": "recognizing"
+        },
+        {
+          "flow": "target-toy",
+          "name": "results",
+          "file": "webkit-target-toy-results.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "先确认",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            }
+          ],
+          "scrollHeight": 1533,
+          "screen": "results"
+        },
+        {
+          "flow": "target-toy",
+          "name": "results-after-confirm",
+          "file": "webkit-target-toy-results-after-confirm.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "查看图纸",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            }
+          ],
+          "scrollHeight": 1537,
+          "screen": "results"
+        },
+        {
+          "flow": "target-toy",
+          "name": "detail",
+          "file": "webkit-target-toy-detail.png",
+          "primary": "[data-testid=\"start-build\"]",
+          "primaryText": "开始搭建",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 946,
+          "screen": "detail"
+        },
+        {
+          "flow": "target-toy",
+          "name": "build-step1",
+          "file": "webkit-target-toy-build-step1.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "下一步",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-toy",
+          "name": "photo-find",
+          "file": "webkit-target-toy-photo-find.png",
+          "primary": ".kit-find-actions .brick-button",
+          "primaryText": "找到了",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-toy",
+          "name": "build-last",
+          "file": "webkit-target-toy-build-last.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "拼好了！",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-toy",
+          "name": "done",
+          "file": "webkit-target-toy-done.png",
+          "primary": "[data-testid=\"again\"]",
+          "primaryText": "再拼一个",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "target-toy",
+          "name": "again-options",
+          "file": "webkit-target-toy-again-options.png",
+          "primary": "[data-testid=\"again-deduct\"]",
+          "primaryText": "扣掉刚用的零件",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "target-toy",
+          "name": "plans-after-again",
+          "file": "webkit-target-toy-plans-after-again.png",
+          "primary": "[data-testid=\"plan-card\"]",
+          "primaryText": "小城堡门楼 12 块 · 6 步 能拼！ 会用你手上的颜色",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "更多图纸",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 885,
+          "screen": "plans"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "flow": "extras",
+      "facts": {
+        "openedOn": "plans",
+        "homeCounts": "可用 21 块 · 待确认 5 块",
+        "reuseBadges": [
+          "差 18 块",
+          "差 8 块",
+          "差 9 块",
+          "差 10 块",
+          "差 9 块",
+          "差 2 块",
+          "差 1 块"
+        ],
+        "reusePicked": "苹果树 22 块 ★★★ 差 18 块",
+        "reuseResult": {
+          "target": {
+            "plan": "apple-tree",
+            "title": "苹果树",
+            "found": "已找到 4 / 22 块",
+            "status": "5 块待核对，另缺 13 块",
+            "action": "先确认"
+          },
+          "summary": null,
+          "organize": null,
+          "groups": [
+            "马上能拼 4 张图纸",
+            "只差几件 18 张图纸"
+          ],
+          "cardBadges": [
+            "能拼！",
+            "能拼！",
+            "能拼！",
+            "能拼！",
+            "差 1 块",
+            "差 1 块",
+            "差 2 块",
+            "差 2 块",
+            "差 2 块",
+            "差 2 块"
+          ],
+          "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+          "advice": null
+        },
+        "reuseSkippedPhoto": true,
+        "manualAdd": {
+          "before": "可用 21",
+          "after": "可用 22"
+        },
+        "pendingRows": 5,
+        "works": 1,
+        "workOpens": "detail",
+        "settingsText": "设置与隐私 | 照片去哪了？ | 识别完立即删除，服务器不会保存。 | 这台设备上存了 | 零件清单 | 找件用的压缩照片 | 搭建进度 | 我的作品 | 匿名使用统计 | 不含照片，仅保存开关状态。 | 清除本机全部数据 | 本产品与乐高集团无关联",
+        "footer": [
+          "本产品与乐高集团无关联"
+        ],
+        "statsDefault": "false",
+        "storageBefore": {
+          "localStorage": [
+            "pinsha-state-v1"
+          ],
+          "sessionStorage": [
+            "pinsha-history-assembly:mx1nk95utawa40dwt2f",
+            "pinsha-history-assembly:mx1nk9l160zqtmpzckq",
+            "pinsha-history-assembly:mx1nkbpxrmcm68k9e4",
+            "pinsha-history-assembly:mx1nkihjnesy8c9drkb"
+          ],
+          "idbKeys": [
+            "photo:13bd263e-47cc-437c-ba36-18fbe01d87a7",
+            "thumb:warm-2:part:2357:4",
+            "thumb:warm-2:part:2456:4",
+            "thumb:warm-2:part:3001:0",
+            "thumb:warm-2:part:3001:1",
+            "thumb:warm-2:part:3001:15",
+            "thumb:warm-2:part:3001:25",
+            "thumb:warm-2:part:3001:4",
+            "thumb:warm-2:part:3002:4",
+            "thumb:warm-2:part:3003:0",
+            "thumb:warm-2:part:3003:1",
+            "thumb:warm-2:part:3003:2",
+            "thumb:warm-2:part:3003:25",
+            "thumb:warm-2:part:3003:4",
+            "thumb:warm-2:part:3003:70",
+            "thumb:warm-2:part:3004:4",
+            "thumb:warm-2:part:3005:15",
+            "thumb:warm-2:part:3005:2",
+            "thumb:warm-2:part:3005:4",
+            "thumb:warm-2:part:3008:4",
+            "thumb:warm-2:part:3009:4",
+            "thumb:warm-2:part:3010:4",
+            "thumb:warm-2:part:3020:0",
+            "thumb:warm-2:part:3020:2",
+            "thumb:warm-2:part:3020:25",
+            "thumb:warm-2:part:3020:4",
+            "thumb:warm-2:part:3020:71",
+            "thumb:warm-2:part:3039:0",
+            "thumb:warm-2:part:3039:1",
+            "thumb:warm-2:part:3039:25",
+            "thumb:warm-2:part:3622:4",
+            "thumb:warm-2:part:6141:2",
+            "thumb:warm-2:part:6141:4"
+          ],
+          "databases": [
+            "pinsha"
+          ]
+        },
+        "screenAfterClear": "home",
+        "storageAfterClear": {
+          "localStorage": [],
+          "sessionStorage": [],
+          "idbKeys": [],
+          "databases": [
+            "pinsha"
+          ]
+        },
+        "reopenAfterClear": "home",
+        "homeAfterClear": "可用 0 块 · 待确认 0 块",
+        "lastInventoryAfterClear": 0,
+        "storageAfterReload": {
+          "localStorage": [],
+          "sessionStorage": [],
+          "idbKeys": [],
+          "databases": [
+            "pinsha"
+          ]
+        },
+        "clicks": 16
+      },
+      "audits": [
+        {
+          "flow": "extras",
+          "name": "reuse-target",
+          "file": "webkit-extras-reuse-target.png",
+          "primary": ".entry-stock-badge",
+          "primaryText": "差 18 块",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 1442,
+          "screen": "target"
+        },
+        {
+          "flow": "extras",
+          "name": "reuse-results",
+          "file": "webkit-extras-reuse-results.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "先确认",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            }
+          ],
+          "scrollHeight": 1508,
+          "screen": "results"
+        },
+        {
+          "flow": "extras",
+          "name": "inventory",
+          "file": "webkit-extras-inventory.png",
+          "primary": "[data-testid=\"inventory-photo\"]",
+          "primaryText": "补拍一张",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "可用 21 块",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "inventory"
+        },
+        {
+          "flow": "extras",
+          "name": "inventory-add",
+          "file": "webkit-extras-inventory-add.png",
+          "primary": "[data-testid=\"add-confirm\"]",
+          "primaryText": "先选一个形状",
+          "primaryInView": true,
+          "small": [
+            {
+              "label": "砖",
+              "w": 48,
+              "h": 48,
+              "y": 184
+            }
+          ],
+          "wrapped": [
+            {
+              "text": "可用 21 块",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "inventory"
+        },
+        {
+          "flow": "extras",
+          "name": "inventory-edit",
+          "file": "webkit-extras-inventory-edit.png",
+          "primary": "[data-testid=\"edit-save\"]",
+          "primaryText": "完成",
+          "primaryInView": true,
+          "small": [
+            {
+              "label": "砖",
+              "w": 48,
+              "h": 48,
+              "y": 400
+            }
+          ],
+          "wrapped": [
+            {
+              "text": "可用 22 块",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "inventory"
+        },
+        {
+          "flow": "extras",
+          "name": "works",
+          "file": "webkit-extras-works.png",
+          "primary": ".work-card",
+          "primaryText": "苹果树 11月29日",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "works"
+        },
+        {
+          "flow": "extras",
+          "name": "settings",
+          "file": "webkit-extras-settings.png",
+          "primary": "[data-testid=\"clear-data\"]",
+          "primaryText": "清除本机全部数据",
+          "primaryInView": false,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 821,
+          "screen": "settings"
+        },
+        {
+          "flow": "extras",
+          "name": "clear-confirm",
+          "file": "webkit-extras-clear-confirm.png",
+          "primary": null,
+          "primaryText": null,
+          "primaryInView": null,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片、零件、作品和搭建进度都会删除，清除后无法恢复。",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 821,
+          "screen": "settings"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "flow": "target-base",
+      "category": "base",
+      "interrupt": "leave",
+      "targetFacts": {
+        "groups": [
+          "1 人仔",
+          "2–3 人仔"
+        ],
+        "cards": [
+          "拱门冰箱贴底座 13 块 ★★★",
+          "小花坛冰箱贴底座 16 块 ★★★",
+          "彩虹台阶冰箱贴底座 6 块 ★★★",
+          "小相框冰箱贴底座 10 块 ★★★",
+          "小屋檐冰箱贴底座 8 块 ★★★",
+          "迷你领奖台冰箱贴底座 10 块 ★★★",
+          "公园小长椅冰箱贴底座 12 块 ★★★",
+          "红幕小舞台冰箱贴底座 14 块 ★★★"
+        ],
+        "anyButton": "任意一个冰箱贴底座都行"
+      },
+      "variantSheet": false,
+      "consentShown": true,
+      "clicksToPhoto": 2,
+      "clicksToBuildStart": 9,
+      "before": {
+        "target": {
+          "plan": "base-a-arch",
+          "title": "拱门冰箱贴底座",
+          "found": "已找到 7 / 13 块",
+          "status": "2 块待核对，另缺 4 块",
+          "action": "先确认"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 5 张图纸",
+          "只差几件 22 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "换个颜色也能拼",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 2 块",
+          "差 2 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "review": {
+        "clicks": 3,
+        "singles": 2,
+        "batches": 0
+      },
+      "after": {
+        "target": {
+          "plan": "base-a-arch",
+          "title": "拱门冰箱贴底座",
+          "found": "已找到 8 / 13 块",
+          "status": "还差 5 块",
+          "action": "查看图纸"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 5 张图纸",
+          "只差几件 24 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "换个颜色也能拼",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 2 块",
+          "差 2 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "steps": 7,
+      "partsPerStep": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        1,
+        1
+      ],
+      "resumed": {
+        "how": "leave-and-return",
+        "openedOn": "build",
+        "homeButton": "继续搭建 · 第 2 步",
+        "progress": "第 2 步 / 共 7 步"
+      },
+      "detail": {
+        "tags": "13 块 7 步 ★★★",
+        "size": "适合 1 个玩偶待实物试拼",
+        "magnet": "磁铁贴在背墙外侧 面对背墙外侧，从右往左数第 1–2 列，从底面向上数第 2–10 层板。 建议直径 10 毫米钕磁片 · 规格待验证",
+        "bomRows": 10,
+        "missing": [
+          "缺 2",
+          "缺 1",
+          "缺 1",
+          "缺 1"
+        ]
+      },
+      "totalClicks": 21,
+      "errors": [],
+      "recognitionRequests": 0,
+      "audits": [
+        {
+          "flow": "target-base",
+          "name": "home",
+          "file": "webkit-target-base-home.png",
+          "primary": "[data-testid=\"take-photo\"]",
+          "primaryText": "拍一堆积木",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "拍一堆积木",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "home"
+        },
+        {
+          "flow": "target-base",
+          "name": "target",
+          "file": "webkit-target-base-target.png",
+          "primary": "[data-testid=\"target-card\"]",
+          "primaryText": "拱门冰箱贴底座 13 块 ★★★",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 1598,
+          "screen": "target"
+        },
+        {
+          "flow": "target-base",
+          "name": "photo-guide",
+          "file": "webkit-target-base-photo-guide.png",
+          "primary": "[data-testid=\"pick-photo\"]",
+          "primaryText": "从相册选",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 730,
+          "screen": "photo-guide"
+        },
+        {
+          "flow": "target-base",
+          "name": "recognizing",
+          "file": "webkit-target-base-recognizing.png",
+          "primary": null,
+          "primaryText": null,
+          "primaryInView": null,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 776,
+          "screen": "recognizing"
+        },
+        {
+          "flow": "target-base",
+          "name": "results",
+          "file": "webkit-target-base-results.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "先确认",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            },
+            {
+              "text": "拱门冰箱贴底座",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1533,
+          "screen": "results"
+        },
+        {
+          "flow": "target-base",
+          "name": "results-after-confirm",
+          "file": "webkit-target-base-results-after-confirm.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "查看图纸",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            },
+            {
+              "text": "拱门冰箱贴底座",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1537,
+          "screen": "results"
+        },
+        {
+          "flow": "target-base",
+          "name": "detail",
+          "file": "webkit-target-base-detail.png",
+          "primary": "[data-testid=\"start-build\"]",
+          "primaryText": "开始搭建",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "拱门冰箱贴底座",
+              "lines": 2
+            },
+            {
+              "text": "面对背墙外侧，从右往左数第 1–2 列，从底面向上数第 2–10 层板。",
+              "lines": 3
+            },
+            {
+              "text": "建议直径 10 毫米钕磁片 · 规格待验证",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1205,
+          "screen": "detail"
+        },
+        {
+          "flow": "target-base",
+          "name": "build-step1",
+          "file": "webkit-target-base-build-step1.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "下一步",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-base",
+          "name": "photo-find",
+          "file": "webkit-target-base-photo-find.png",
+          "primary": ".kit-find-actions .brick-button",
+          "primaryText": "返回这一步",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-base",
+          "name": "home-resume",
+          "file": "webkit-target-base-home-resume.png",
+          "primary": "[data-testid=\"resume-build\"]",
+          "primaryText": "继续搭建 · 第 2 步",
+          "primaryInView": false,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "拍一堆积木",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "home"
+        },
+        {
+          "flow": "target-base",
+          "name": "build-last",
+          "file": "webkit-target-base-build-last.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "拼好了！",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-base",
+          "name": "done",
+          "file": "webkit-target-base-done.png",
+          "primary": "[data-testid=\"again\"]",
+          "primaryText": "再拼一个",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "target-base",
+          "name": "again-options",
+          "file": "webkit-target-base-again-options.png",
+          "primary": "[data-testid=\"again-deduct\"]",
+          "primaryText": "扣掉刚用的零件",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "target-base",
+          "name": "plans-after-again",
+          "file": "webkit-target-base-plans-after-again.png",
+          "primary": "[data-testid=\"plan-card\"]",
+          "primaryText": "楼梯 5 级 · 每级深 2 · 带底板 能拼！",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "更多图纸",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 883,
+          "screen": "plans"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "flow": "target-box",
+      "category": "box",
+      "interrupt": null,
+      "targetFacts": {
+        "groups": [
+          "小 · 首饰盒",
+          "中 · 小物盒",
+          "大 · 笔筒"
+        ],
+        "cards": [
+          "蓝莓小物盒 11 块 ★★★",
+          "糖果条纹盒 19 块 ★★★",
+          "饼干格子盒 15 块 ★★★",
+          "分格宝物盒 14 块 ★★★",
+          "月牙首饰盒 12 块 ★★★",
+          "薄荷纽扣碟 6 块 ★★★ 3 种尺寸",
+          "彩格粉笔槽 12 块 ★★★ 2 种尺寸",
+          "浅蓝长托盒 10 块 ★★★"
+        ],
+        "anyButton": "任意一个收纳盒都行"
+      },
+      "variantSheet": false,
+      "consentShown": true,
+      "clicksToPhoto": 2,
+      "clicksToBuildStart": 8,
+      "before": {
+        "target": {
+          "plan": "box-small-solid",
+          "title": "蓝莓小物盒",
+          "found": "已找到 2 / 11 块",
+          "status": "1 块待核对，另缺 8 块",
+          "action": "先确认"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 5 张图纸",
+          "只差几件 22 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "换个颜色也能拼",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 2 块",
+          "差 2 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "review": {
+        "clicks": 2,
+        "singles": 1,
+        "batches": 0
+      },
+      "after": {
+        "target": {
+          "plan": "box-small-solid",
+          "title": "蓝莓小物盒",
+          "found": "已找到 3 / 11 块",
+          "status": "还差 8 块",
+          "action": "查看图纸"
+        },
+        "summary": null,
+        "organize": null,
+        "groups": [
+          "马上能拼 5 张图纸",
+          "只差几件 22 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "换个颜色也能拼",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 2 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "steps": 3,
+      "partsPerStep": [
+        1,
+        3,
+        3
+      ],
+      "resumed": null,
+      "detail": {
+        "tags": "11 块 3 步 ★★★",
+        "size": "收纳盒内腔 3.2 × 3.2 厘米 · 高 1.92 厘米 待实物试拼",
+        "magnet": null,
+        "bomRows": 5,
+        "missing": [
+          "缺 4",
+          "缺 3",
+          "缺 1"
+        ]
+      },
+      "totalClicks": 15,
+      "errors": [],
+      "recognitionRequests": 0,
+      "audits": [
+        {
+          "flow": "target-box",
+          "name": "home",
+          "file": "webkit-target-box-home.png",
+          "primary": "[data-testid=\"take-photo\"]",
+          "primaryText": "拍一堆积木",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "拍一堆积木",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "home"
+        },
+        {
+          "flow": "target-box",
+          "name": "target",
+          "file": "webkit-target-box-target.png",
+          "primary": "[data-testid=\"target-card\"]",
+          "primaryText": "蓝莓小物盒 11 块 ★★★",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 1808,
+          "screen": "target"
+        },
+        {
+          "flow": "target-box",
+          "name": "photo-guide",
+          "file": "webkit-target-box-photo-guide.png",
+          "primary": "[data-testid=\"pick-photo\"]",
+          "primaryText": "从相册选",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 730,
+          "screen": "photo-guide"
+        },
+        {
+          "flow": "target-box",
+          "name": "recognizing",
+          "file": "webkit-target-box-recognizing.png",
+          "primary": null,
+          "primaryText": null,
+          "primaryInView": null,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 776,
+          "screen": "recognizing"
+        },
+        {
+          "flow": "target-box",
+          "name": "results",
+          "file": "webkit-target-box-results.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "先确认",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            }
+          ],
+          "scrollHeight": 1533,
+          "screen": "results"
+        },
+        {
+          "flow": "target-box",
+          "name": "results-after-confirm",
+          "file": "webkit-target-box-results-after-confirm.png",
+          "primary": "[data-testid=\"target-action\"]",
+          "primaryText": "查看图纸",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            }
+          ],
+          "scrollHeight": 1537,
+          "screen": "results"
+        },
+        {
+          "flow": "target-box",
+          "name": "detail",
+          "file": "webkit-target-box-detail.png",
+          "primary": "[data-testid=\"start-build\"]",
+          "primaryText": "开始搭建",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 946,
+          "screen": "detail"
+        },
+        {
+          "flow": "target-box",
+          "name": "build-step1",
+          "file": "webkit-target-box-build-step1.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "下一步",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-box",
+          "name": "photo-find",
+          "file": "webkit-target-box-photo-find.png",
+          "primary": ".kit-find-actions .brick-button",
+          "primaryText": "返回这一步",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "中蓝色 2×6 薄板 · 找 3 块",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-box",
+          "name": "build-last",
+          "file": "webkit-target-box-build-last.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "拼好了！",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "target-box",
+          "name": "done",
+          "file": "webkit-target-box-done.png",
+          "primary": "[data-testid=\"again\"]",
+          "primaryText": "再拼一个",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "target-box",
+          "name": "again-options",
+          "file": "webkit-target-box-again-options.png",
+          "primary": "[data-testid=\"again-deduct\"]",
+          "primaryText": "扣掉刚用的零件",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "target-box",
+          "name": "plans-after-again",
+          "file": "webkit-target-box-plans-after-again.png",
+          "primary": "[data-testid=\"plan-card\"]",
+          "primaryText": "小城堡门楼 12 块 · 6 步 能拼！ 会用你手上的颜色",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "想和图上一样：再找 天蓝色 2×2 薄板 ×1",
+              "lines": 2
+            },
+            {
+              "text": "更多图纸",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 910,
+          "screen": "plans"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "flow": "browse",
+      "consentShown": true,
+      "results": {
+        "target": null,
+        "summary": "可用 28 块",
+        "organize": "整理零件 · 待确认 279 块",
+        "groups": [
+          "马上能拼 4 张图纸",
+          "再找 2 块就能拼",
+          "只差几件 8 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "差 2 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 3 块",
+          "差 3 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "afterReload": {
+        "target": null,
+        "summary": "可用 28 块",
+        "organize": "整理零件 · 待确认 279 块",
+        "groups": [
+          "马上能拼 4 张图纸",
+          "再找 2 块就能拼",
+          "只差几件 8 张图纸"
+        ],
+        "cardBadges": [
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "能拼！",
+          "差 2 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 1 块",
+          "差 3 块",
+          "差 3 块"
+        ],
+        "quality": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+        "advice": null
+      },
+      "tabs": "可用 28 待确认 279 不认识 322",
+      "firstCard": "宽屏海浪架 8 块 · 3 步 能拼！ 会用你手上的颜色",
+      "clicksToFirstCard": 5,
+      "steps": 3,
+      "partsPerStep": [
+        2,
+        4,
+        2
+      ],
+      "detail": {
+        "tags": "8 块 3 步 ★★★",
+        "size": null,
+        "magnet": null,
+        "bomRows": 8,
+        "missing": []
+      },
+      "totalClicks": 13,
+      "errors": [],
+      "recognitionRequests": 0,
+      "audits": [
+        {
+          "flow": "browse",
+          "name": "results",
+          "file": "webkit-browse-results.png",
+          "primary": "[data-testid=\"plan-card\"]",
+          "primaryText": "宽屏海浪架 8 块 · 3 步 能拼！ 会用你手上的颜色",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "照片太小，分辨率太低。铺一张白纸或纯色布，把零件摊开一点再拍。",
+              "lines": 3
+            }
+          ],
+          "scrollHeight": 1440,
+          "screen": "results"
+        },
+        {
+          "flow": "browse",
+          "name": "inventory-pending",
+          "file": "webkit-browse-inventory-pending.png",
+          "primary": "[data-testid=\"inventory-detection\"]",
+          "primaryText": "1×2 弧形砖 深灰色 确认",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "inventory"
+        },
+        {
+          "flow": "browse",
+          "name": "detail",
+          "file": "webkit-browse-detail.png",
+          "primary": "[data-testid=\"start-build\"]",
+          "primaryText": "开始搭建",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 821,
+          "screen": "detail"
+        },
+        {
+          "flow": "browse",
+          "name": "build-step1",
+          "file": "webkit-browse-build-step1.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "下一步",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "browse",
+          "name": "photo-find",
+          "file": "webkit-browse-photo-find.png",
+          "primary": ".kit-find-actions .brick-button",
+          "primaryText": "找到了",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "browse",
+          "name": "build-last",
+          "file": "webkit-browse-build-last.png",
+          "primary": "[data-testid=\"next-step\"]",
+          "primaryText": "拼好了！",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "build"
+        },
+        {
+          "flow": "browse",
+          "name": "done",
+          "file": "webkit-browse-done.png",
+          "primary": "[data-testid=\"again\"]",
+          "primaryText": "再拼一个",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "browse",
+          "name": "again-options",
+          "file": "webkit-browse-again-options.png",
+          "primary": "[data-testid=\"again-deduct\"]",
+          "primaryText": "扣掉刚用的零件",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [],
+          "scrollHeight": 667,
+          "screen": "done"
+        },
+        {
+          "flow": "browse",
+          "name": "plans-after-again",
+          "file": "webkit-browse-plans-after-again.png",
+          "primary": "[data-testid=\"plan-card\"]",
+          "primaryText": "小塔楼 4×4 · 6 层薄板 能拼！",
+          "primaryInView": true,
+          "small": [],
+          "wrapped": [
+            {
+              "text": "核对待确认零件，还有机会拼 44 个",
+              "lines": 2
+            }
+          ],
+          "scrollHeight": 1340,
+          "screen": "plans"
+        }
+      ]
+    }
+  ]
+}
